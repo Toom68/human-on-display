@@ -648,7 +648,7 @@ class SceneBuilder:
         for rname, rel, off, rot, mkey in [
             ("W15_RockerB", "cad/ribcage/stl/rocker_B.stl", (hx - 74, hy - 38, 6.0), (0, 0, 0.0), "gear_mid"),
             ("W15_CombR5R7", "cad/ribcage/stl/comb_R5_R7.stl", (hx - 74, hy - 14, 6.0), (0, 0, 0.0), "gear_mid"),
-            ("W15_ClampShoeTPU", "cad/ribcage/stl/clamp_shoe_TPU.stl", (hx - 6, hy + 20, 44.5), (0, 0, 0.0), "tpu_bellows"),
+            ("W15_ClampShoeTPU", "cad/ribcage/stl/clamp_shoe_TPU.stl", (hx - 6, hy + 20, 47.5), (0, 0, 0.0), "tpu_bellows"),
         ]:
             p = resolve_cad(rel)
             if p:
