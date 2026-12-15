@@ -9,15 +9,15 @@
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.16,
     "wall_loops": 4,
-    "infill_pct": 25,
+    "infill_pct": 35,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 150.5,
-    "time_formatted": "2h 30m",
-    "filament_grams": 62.7,
-    "filament_meters": 21.02,
-    "method": "w29_shell_model"
+    "time_minutes": 187.9,
+    "time_formatted": "3h 08m",
+    "filament_grams": 78.3,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
@@ -44,7 +44,7 @@
       "height_z_mm": 8.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
     },
     {
       "name": "fit_test_gears_m175",
@@ -57,7 +57,7 @@
       "height_z_mm": 8.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
     },
     {
       "name": "fit_test_gears_m150",
@@ -70,7 +70,7 @@
       "height_z_mm": 8.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
     }
   ]
 }

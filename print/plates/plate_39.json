@@ -2,49 +2,36 @@
   "plate_id": "plate_39",
   "plate_num": 39,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 2,
-  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
   "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.12,
+    "layer_height_mm": 0.2,
     "wall_loops": 4,
-    "infill_pct": 30,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 15.0,
-    "time_formatted": "15m",
-    "filament_grams": 4.7,
-    "filament_meters": 1.54,
-    "method": "w29_shell_model"
+    "time_minutes": 40.3,
+    "time_formatted": "40m",
+    "filament_grams": 16.8,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
-      "name": "mech_worm_bracket",
-      "rel_path": "cad/gears/stl/mech_worm_bracket.stl",
+      "name": "plate2_r1_c3",
+      "rel_path": "cad/structure/02_layer_plates/plate2_r1_c3.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 45.2,
-      "footprint_y_mm": 26.0,
-      "height_z_mm": 18.5,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 10.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Upright (worm axis Z, asymmetric flanks print support-free)"
-    },
-    {
-      "name": "pinion_28BYJ_clamp_m2.0_z12_n",
-      "rel_path": "cad/gears/stl/pinion_28BYJ_clamp_m2.0_z12_n.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 35.0,
-      "footprint_x_mm": 28.0,
-      "footprint_y_mm": 28.0,
-      "height_z_mm": 14.5,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     }
   ]
 }

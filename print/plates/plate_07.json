@@ -13,11 +13,11 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 46.8,
-    "time_formatted": "47m",
-    "filament_grams": 19.5,
-    "filament_meters": 6.38,
-    "method": "w29_shell_model"
+    "time_minutes": 92.4,
+    "time_formatted": "1h 32m",
+    "filament_grams": 38.5,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (W29 lightweight 1.6-2mm shell: 3 walls, 10% gyroid)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     },
     {
       "name": "bearing_carrier_m4_624zz_single",
@@ -44,7 +44,7 @@
       "height_z_mm": 7.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     },
     {
       "name": "standoff_30mm_cavity",
@@ -57,7 +57,7 @@
       "height_z_mm": 30.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     }
   ]
 }

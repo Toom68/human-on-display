@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="605" height="650" viewBox="0 0 605 650">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="40" y="26" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="bold">PLATE_99 — Phase 6 — Liquid Circulation & Pipe Highway</text>
+<text x="40" y="46" fill="#cbd5e1" font-family="sans-serif" font-size="12">Material: PETG | 0.16mm layers, 4 walls, 25% gyroid | Est: 4h 13m, 105.5g (volumetric)</text>
+<rect x="40" y="65" width="540.0" height="540.0" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+<rect x="52.0" y="77.0" width="516.0" height="516.0" fill="none" stroke="#475569" stroke-dasharray="6,4" stroke-width="1"/>
+<line x1="130.0" y1="65" x2="130.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="515.0" x2="580.0" y2="515.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="220.0" y1="65" x2="220.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="425.0" x2="580.0" y2="425.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="310.0" y1="65" x2="310.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="335.0" x2="580.0" y2="335.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="400.0" y1="65" x2="400.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="245.0" x2="580.0" y2="245.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="490.0" y1="65" x2="490.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="155.0" x2="580.0" y2="155.0" stroke="#334155" stroke-width="0.6"/>
+<rect x="52.0" y="401.0" width="353.4" height="192.0" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="228.7" y="494.0" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">05_reservoir_body</text>
+<text x="228.7" y="507.0" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">118×64×23mm</text>
+<rect x="52.0" y="258.5" width="486.0" height="127.5" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="295.0" y="319.2" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">06_drip_gutter_segment</text>
+<text x="295.0" y="332.2" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">162×42×32mm</text>
+<rect x="52.0" y="81.5" width="228.0" height="162.0" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="166.0" y="159.5" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">05_reservoir_lid</text>
+<text x="166.0" y="172.5" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">76×54×4mm</text>
+<rect x="295.0" y="87.5" width="227.4" height="156.0" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="408.7" y="162.5" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">02_junction_cross</text>
+<text x="408.7" y="175.5" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">76×52×26mm [90°]</text>
+<rect x="420.4" y="417.8" width="117.6" height="175.2" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="479.2" y="502.4" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">07_return_bend_guide_...</text>
+<text x="479.2" y="515.4" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">39×58×10mm</text>
+<text x="40" y="629.0" fill="#94a3b8" font-family="sans-serif" font-size="11">Bambu Lab A1 Mini (180 × 180 × 180 mm) — 4 mm safe margin dashed — 5 parts</text>
+</svg>

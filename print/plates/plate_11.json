@@ -8,16 +8,16 @@
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
-    "wall_loops": 3,
-    "infill_pct": 10,
+    "wall_loops": 4,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 31.4,
-    "time_formatted": "31m",
-    "filament_grams": 13.1,
-    "filament_meters": 4.29,
-    "method": "w29_shell_model"
+    "time_minutes": 69.4,
+    "time_formatted": "1h 09m",
+    "filament_grams": 28.9,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (W29 lightweight 1.6-2mm shell: 3 walls, 10% gyroid)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     }
   ]
 }

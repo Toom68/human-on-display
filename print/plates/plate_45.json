@@ -2,36 +2,36 @@
   "plate_id": "plate_45",
   "plate_num": 45,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 4,
-  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
-  "material": "PLA+",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
+  "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
-    "wall_loops": 3,
-    "infill_pct": 10,
+    "wall_loops": 4,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 147.6,
-    "time_formatted": "2h 28m",
-    "filament_grams": 61.5,
-    "filament_meters": 20.62,
-    "method": "w29_shell_model"
+    "time_minutes": 60.0,
+    "time_formatted": "1h 00m",
+    "filament_grams": 25.0,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
-      "name": "heart_mould_lid_core_6mm",
-      "rel_path": "cad/organs/stl/moulds_heart/heart_mould_lid_core_6mm.stl",
+      "name": "plate2_r2_c3",
+      "rel_path": "cad/structure/02_layer_plates/plate2_r2_c3.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 171.2,
-      "footprint_y_mm": 125.6,
-      "height_z_mm": 38.61,
-      "rot_z_deg": 90,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 10.0,
+      "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat bottom down (W29 lightweight shell: 3 walls, 10% lightning infill; support-free)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     }
   ]
 }

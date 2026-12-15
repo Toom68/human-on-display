@@ -442,10 +442,21 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
         flags.append("VERIFY_CABOCHON: Confirm 25mm glass cabochon dome (W3) fits 24mm eyeball socket")
     if "valve" in fname and subsystem == "hydraulics":
         flags.append("HYDRAULIC_SAFETY: Prop valve ONLY — never restrict live peristaltic series loop (W2)")
-    if "trapped" in fname:
+    if "trapped" in fname and subsystem == "eyes":
         flags.append("OPTIONAL_PENDING_USER_CONFIRM: W26/R2 recommends cutting Trapped Eye (4-eye default) pending user confirmation; kept plated until confirmed")
+    elif fname == "anchor_trapped_eye_m2.0_z32_p.stl":
+        flags.append("REQUIRED_M2_IDLER: Train M2 primary driven gear (drives upper field + flywheel even in 4-eye default when Trapped Eye optics are omitted per LAYOUT.md)")
     if "mould_block" in fname:
         flags.append("CASTING_GATE_G1: Mandatory wet-sand + filler-primer + matte clear sealer + Gate G1 cure-inhibition test before casting Ecoflex 00-30 (W26/R2 FABRICATION.md §1.2)")
+    # W29 Compression Pass mechanisms
+    if fname == "mech_tumbling_counter_drum.stl":
+        qty = 3
+        flags.append("W29_MECHANISM: Print 3x drums for 3-digit tumbling counter at (556, 534)")
+    elif fname == "mech_needle_valve_body.stl":
+        material = "PETG"
+        flags.append("W29_MECHANISM: Inline 4mm capillary needle valve at (312, 512) — bleed/prop valve ONLY, keep open on live peristaltic loop")
+    elif fname in ("mech_needle_valve_knob.stl", "mech_flywheel_spoked_d76.stl", "mech_tumbling_counter_frame.stl"):
+        flags.append("W29_MECHANISM: Compression pass mechanism (see cad/gears/GEARMAP.md §5)")
 
     return {
         "subsystem": subsystem,

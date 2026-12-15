@@ -1293,119 +1293,117 @@
       "id": "mech_flywheel_upper",
       "category": "mechanism",
       "canonical_xy_mm": [
-        554.7,
-        84.7
+        544.9,
+        77.0
       ],
       "envelope_xyz_mm": [
-        62.0,
-        62.0,
-        9.5
+        76.0,
+        76.0,
+        11.0
       ],
       "z_local_range_mm": [
         26.5,
-        36.0
+        37.5
       ],
       "sources": {
         "W29_compression": {
-          "x": 554.7,
-          "y_raw": 84.7,
+          "x": 544.9,
+          "y_raw": 77.0,
           "coord_sys": "Y-down",
-          "y_canonical": 84.7,
-          "part": "cad/gears/stl/mech_flywheel_r31.stl"
+          "y_canonical": 77.0,
+          "part": "cad/gears/stl/mech_flywheel_spoked_d76.stl"
         }
       },
       "max_discrepancy_mm": 0.0,
       "status": "ADDED_W29",
-      "note": "Coaxial Plane 2 heavy spoked flywheel on M2_18_top_ne1 in upper-center zone (FP-3 top-edge crowding)."
+      "note": "Ø76 mm spoked flywheel coaxially driven by Train M2 (M2_23_p1_fly_hub) crowding upper frame edge (FP-1)."
     },
     {
       "id": "mech_needle_valve",
       "category": "mechanism",
       "canonical_xy_mm": [
-        225.0,
-        542.0
+        312.0,
+        512.0
       ],
       "envelope_xyz_mm": [
-        36.0,
-        16.0,
-        28.0
+        44.0,
+        30.0,
+        22.0
       ],
       "z_local_range_mm": [
-        24.0,
-        52.0
+        26.5,
+        48.5
       ],
       "sources": {
         "W29_compression": {
-          "x": 225.0,
-          "y_raw": 542.0,
+          "x": 312.0,
+          "y_raw": 512.0,
           "coord_sys": "Y-down",
-          "y_canonical": 542.0,
-          "part": "cad/gears/stl/mech_needle_valve_body.stl + mech_needle_valve_stem.stl"
+          "y_canonical": 512.0,
+          "parts": "cad/gears/stl/mech_needle_valve_body.stl + mech_needle_valve_knob.stl"
         }
       },
       "max_discrepancy_mm": 0.0,
       "status": "ADDED_W29",
-      "note": "Inline capillary needle valve regulating lower-left 4mm silicone capillary branch."
+      "note": "Inline 4 mm silicone capillary bleed/return needle valve spliced into CAP-4 bottom-edge return."
     },
     {
       "id": "mech_tumbling_counter",
       "category": "mechanism",
       "canonical_xy_mm": [
-        588.5,
-        542.5
+        556.0,
+        534.0
       ],
       "envelope_xyz_mm": [
-        48.0,
-        26.0,
-        20.5
+        67.3,
+        29.0,
+        27.0
       ],
       "z_local_range_mm": [
-        24.0,
-        44.5
+        26.5,
+        53.5
       ],
       "sources": {
         "W29_compression": {
-          "x": 588.5,
-          "y_raw": 542.5,
+          "x": 556.0,
+          "y_raw": 534.0,
           "coord_sys": "Y-down",
-          "y_canonical": 542.5,
-          "part": "cad/gears/stl/mech_counter_frame.stl + 3x mech_counter_wheel_10t.stl + mech_counter_pawl.stl"
+          "y_canonical": 534.0,
+          "parts": "cad/gears/stl/mech_tumbling_counter_frame.stl + 3x mech_tumbling_counter_drum.stl"
         }
       },
       "max_discrepancy_mm": 0.0,
       "status": "ADDED_W29",
-      "note": "3-digit mechanical ratchet tumbling counter indexed by pawl off M3_29_counter_drv."
+      "note": "3-drum mechanical cycle counter driven by Train M3 south-west root (M3_33_bc_s2), crowding bottom margin (FP-4) while clearing radar (457,580)."
     },
     {
-      "id": "w29_pipe_dives_and_capillaries",
-      "category": "hydraulics_w29",
+      "id": "w29_compression_metadata",
+      "category": "compression_layout",
       "canonical_xy_mm": [
-        467.5,
-        378.0
+        457.0,
+        305.0
       ],
-      "pipe_dive_x_ranges_mm": [
-        [68.0, 138.0],
-        [235.0, 290.0],
-        [548.0, 625.0],
-        [745.0, 815.0]
-      ],
-      "frame_pressure_zones": {
-        "FP-1_bottom_left": [15.0, 510.0, 130.0, 605.0],
-        "FP-2_left_mid": [15.0, 175.0, 75.0, 385.0],
-        "FP-3_top_center": [320.0, 15.0, 610.0, 85.0],
-        "FP-4_right_edge": [840.0, 115.0, 905.0, 565.0]
-      },
-      "flesh_patches_w29": {
-        "P-a": [310.0, 35.0, 470.0, 165.0],
-        "P-b": [590.0, 435.0, 725.0, 565.0],
-        "P-c": [15.0, 480.0, 220.0, 605.0],
-        "P-d": [220.0, 290.0, 315.0, 420.0],
-        "P-e": [20.0, 20.0, 150.0, 160.0],
-        "P-f": [285.0, 495.0, 525.0, 595.0]
-      },
-      "max_discrepancy_mm": 0.0,
       "status": "ADDED_W29",
-      "note": "Pipe Highway dives behind CP-1/P-d/CP-2/CP-3 at 4 points; 4mm capillary vessel network webs all 4 edges (clearing radar 457,580); 4 frame-pressure crowding zones."
+      "pipe_dive_behind_zones_x_mm": [
+        [75.0, 148.0, "CP-1 lower steel bridge"],
+        [225.0, 288.0, "P-d flesh/fascia compression clamp"],
+        [548.0, 628.0, "CP-2 cutaway steel shroud"],
+        [780.0, 842.0, "CP-3 lower steel cuff"]
+      ],
+      "flesh_patches_bbox_xy_mm": {
+        "P-a": [310.0, 38.0, 465.0, 175.0],
+        "P-b": [590.0, 425.0, 745.0, 560.0],
+        "P-c": [28.0, 465.0, 215.0, 592.0],
+        "P-d": [215.0, 295.0, 315.0, 415.0],
+        "P-e": [640.0, 195.0, 765.0, 290.0],
+        "P-f": [35.0, 195.0, 135.0, 295.0]
+      },
+      "frame_pressure_points": [
+        {"id": "FP-1", "edge": "top", "xy_mm": [380.0, 32.0], "note": "P-a membrane pressed to top rebate; Ø76mm flywheel rim at (544.9, 77.0) crowding top wall"},
+        {"id": "FP-2", "edge": "left+bottom-left", "xy_mm": [30.0, 540.0], "note": "P-f + CAP-3 pinned along left wall; P-c corner spill wedged into bottom-left corner"},
+        {"id": "FP-3", "edge": "right", "xy_mm": [880.0, 378.0], "note": "Throat, CP-3 voice rig, and right-end pipe U-bend crowded flush against right rebate"},
+        {"id": "FP-4", "edge": "bottom", "xy_mm": [556.0, 575.0], "note": "M1_21_s6, CAP-4 return, and Tumbling Counter crowding bottom rail (radar (457,580) clear)"}
+      ]
     }
   ],
   "updated_by": "W29 Compression Pass"

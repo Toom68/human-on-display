@@ -2,101 +2,36 @@
   "plate_id": "plate_33",
   "plate_num": 33,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 2,
-  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
-  "material": "PLA+",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
+  "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.12,
+    "layer_height_mm": 0.2,
     "wall_loops": 4,
-    "infill_pct": 30,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 59.0,
-    "time_formatted": "59m",
-    "filament_grams": 24.6,
-    "filament_meters": 8.25,
-    "method": "w29_shell_model"
+    "time_minutes": 48.5,
+    "time_formatted": "48m",
+    "filament_grams": 20.2,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
-      "name": "gear_hb_m2.0_z20_n_t7_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z20_n_t7_b4.2.stl",
+      "name": "plate2_r0_c3",
+      "rel_path": "cad/structure/02_layer_plates/plate2_r0_c3.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 44.0,
-      "footprint_y_mm": 44.0,
-      "height_z_mm": 7.0,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 10.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "gear_hb_m2.0_z20_p_t7_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z20_p_t7_b4.2.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 53.0,
-      "bed_y_mm": 4.0,
-      "footprint_x_mm": 44.0,
-      "footprint_y_mm": 44.0,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "mech_worm_wheel_m2.0_z20",
-      "rel_path": "cad/gears/stl/mech_worm_wheel_m2.0_z20.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 102.0,
-      "bed_y_mm": 4.0,
-      "footprint_x_mm": 44.0,
-      "footprint_y_mm": 44.0,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Upright (worm axis Z, asymmetric flanks print support-free)"
-    },
-    {
-      "name": "mech_escape_wheel_15t",
-      "rel_path": "cad/gears/stl/mech_escape_wheel_15t.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 53.0,
-      "footprint_x_mm": 43.83,
-      "footprint_y_mm": 43.76,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "mech_escapement_anchor",
-      "rel_path": "cad/gears/stl/mech_escapement_anchor.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 52.83,
-      "bed_y_mm": 53.0,
-      "footprint_x_mm": 47.16,
-      "footprint_y_mm": 38.81,
-      "height_z_mm": 8.0,
-      "rot_z_deg": 90,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "gear_hb_m2.0_z18_n_t7_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z18_n_t7_b4.2.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 104.99,
-      "bed_y_mm": 53.0,
-      "footprint_x_mm": 40.0,
-      "footprint_y_mm": 39.9,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     }
   ]
 }

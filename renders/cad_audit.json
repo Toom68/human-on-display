@@ -17,9 +17,9 @@
       "count": 1
     },
     {
-      "label": "W5 Verified 3-Plane Gear Field (112 gears; 4 floating orphans removed, REV4 shutter upgraded)",
+      "label": "W5 Verified 3-Plane Gear Field (139 gears; 4 floating orphans removed, REV4 shutter upgraded)",
       "path": "cad/gears/stl",
-      "count": 112
+      "count": 139
     },
     {
       "label": "W5/W29 Mechanism (mech_escapement_anchor.stl)",
@@ -47,8 +47,8 @@
       "count": 1
     },
     {
-      "label": "W5/W29 Mechanism (mech_flywheel_r31.stl)",
-      "path": "cad/gears/stl/mech_flywheel_r31.stl",
+      "label": "W5/W29 Mechanism (mech_flywheel_spoked_d76.stl)",
+      "path": "cad/gears/stl/mech_flywheel_spoked_d76.stl",
       "count": 1
     },
     {
@@ -57,34 +57,19 @@
       "count": 1
     },
     {
-      "label": "W5/W29 Mechanism (mech_needle_valve_stem.stl)",
-      "path": "cad/gears/stl/mech_needle_valve_stem.stl",
+      "label": "W5/W29 Mechanism (mech_needle_valve_knob.stl)",
+      "path": "cad/gears/stl/mech_needle_valve_knob.stl",
       "count": 1
     },
     {
-      "label": "W5/W29 Mechanism (mech_counter_frame.stl)",
-      "path": "cad/gears/stl/mech_counter_frame.stl",
+      "label": "W5/W29 Mechanism (mech_tumbling_counter_frame.stl)",
+      "path": "cad/gears/stl/mech_tumbling_counter_frame.stl",
       "count": 1
     },
     {
-      "label": "W5/W29 Mechanism (mech_counter_wheel_10t.stl)",
-      "path": "cad/gears/stl/mech_counter_wheel_10t.stl",
-      "count": 1
-    },
-    {
-      "label": "W5/W29 Mechanism (mech_counter_wheel_10t.stl)",
-      "path": "cad/gears/stl/mech_counter_wheel_10t.stl",
-      "count": 1
-    },
-    {
-      "label": "W5/W29 Mechanism (mech_counter_wheel_10t.stl)",
-      "path": "cad/gears/stl/mech_counter_wheel_10t.stl",
-      "count": 1
-    },
-    {
-      "label": "W5/W29 Mechanism (mech_counter_pawl.stl)",
-      "path": "cad/gears/stl/mech_counter_pawl.stl",
-      "count": 1
+      "label": "W29 Tumbling Counter Drums (3x)",
+      "path": "cad/gears/stl/mech_tumbling_counter_drum.stl",
+      "count": 3
     },
     {
       "label": "W15 Ribcage Backplate",
@@ -192,9 +177,9 @@
       "count": 12
     },
     {
-      "label": "W11 Compliant Pulse Chamber (housing + bulb)",
+      "label": "W11 Compliant Pulse Chambers x2 (housing + bulb)",
       "path": "cad/hydraulics/stl/07_pulse_housing_petg.stl",
-      "count": 2
+      "count": 4
     },
     {
       "label": "W11 Junction Tee Detour (supply)",
@@ -232,27 +217,22 @@
       "count": 1
     },
     {
-      "label": "W8 Flesh Web Master (F1_web_master.stl \u2014 P-a & P-d pipe swallow)",
+      "label": "W8 Flesh Web Master (F1_web_master.stl \u2014 P-a, P-d pipe swallow, P-e bridge)",
       "path": "cad/organs/stl/flesh/F1_web_master.stl",
+      "count": 3
+    },
+    {
+      "label": "W8 Flesh Fatpad Master (F3_fatpad_master.stl \u2014 P-b & P-f left-edge squeeze)",
+      "path": "cad/organs/stl/flesh/F3_fatpad_master.stl",
       "count": 2
     },
     {
-      "label": "W8 Flesh Fatpad Master (F3_fatpad_master.stl \u2014 P-b)",
-      "path": "cad/organs/stl/flesh/F3_fatpad_master.stl",
-      "count": 1
-    },
-    {
-      "label": "W8 Flesh Drape Master (F4_drape_master.stl \u2014 P-c, FP-1 & FP-2)",
+      "label": "W8 Flesh Drape Master (F4_drape_master.stl \u2014 P-c corner spill)",
       "path": "cad/organs/stl/flesh/F4_drape_master.stl",
-      "count": 3
+      "count": 2
     },
     {
-      "label": "W8 Flesh Web Master (F1 \u2014 W29 P-e, P-f & FP-3)",
-      "path": "cad/organs/stl/flesh/F1_web_master.stl",
-      "count": 3
-    },
-    {
-      "label": "W8 Flesh Gearcap Master (F2_gearcap_master.stl \u2014 jammed gears & FP-4)",
+      "label": "W8 Flesh Gearcap Master (F2_gearcap_master.stl \u2014 STATIC_01..03)",
       "path": "cad/organs/stl/flesh/F2_gearcap_master.stl",
       "count": 3
     }
@@ -279,8 +259,8 @@
       "notes": "Trapped eye cut per docs/ART_DIRECTION.md default; all W7 square faceplates buried under flesh/metal"
     },
     {
-      "label": "Frosted lab-glass supply main, smoked return main, brass barbs, stainless jubilee clips & organic vessels",
-      "notes": "Paired with real W11 CAD clamps, tees, pulse chamber, bend guide, and closed diaphragm valve"
+      "label": "Frosted lab-glass supply main, smoked return main, brass barbs, stainless jubilee clips & 4mm silicone capillary network (C-1..C-9)",
+      "notes": "Paired with real W11 CAD clamps, tees, pulse chamber, bend guide, closed diaphragm valve, and W29 inline needle valve"
     },
     {
       "label": "Plated-shut throat column & real black rubber O-ring slipped belt (RM-2)",

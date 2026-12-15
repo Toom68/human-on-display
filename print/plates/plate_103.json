@@ -1,0 +1,128 @@
+{
+  "plate_id": "plate_103",
+  "plate_num": 103,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 6,
+  "phase_name": "Phase 6 \u2014 Liquid Circulation & Pipe Highway",
+  "material": "TPU 95A",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_loops": 3,
+    "infill_pct": 20,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 15.4,
+    "time_formatted": "15m",
+    "filament_grams": 6.4,
+    "filament_meters": 0.0,
+    "method": "volumetric"
+  },
+  "parts": [
+    {
+      "name": "05_reservoir_gasket_tpu",
+      "rel_path": "cad/hydraulics/stl/05_reservoir_gasket_tpu.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 76.0,
+      "footprint_y_mm": 54.0,
+      "height_z_mm": 2.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    },
+    {
+      "name": "03_valve_diaphragm_tpu",
+      "rel_path": "cad/hydraulics/stl/03_valve_diaphragm_tpu.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 85.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 30.0,
+      "footprint_y_mm": 30.0,
+      "height_z_mm": 2.6,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    },
+    {
+      "name": "04_bulkhead_gasket_tpu",
+      "rel_path": "cad/hydraulics/stl/04_bulkhead_gasket_tpu.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 120.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 22.0,
+      "footprint_y_mm": 22.0,
+      "height_z_mm": 1.8,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    },
+    {
+      "name": "04_pump_grommet_tpu",
+      "rel_path": "cad/hydraulics/stl/04_pump_grommet_tpu.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 147.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 19.0,
+      "footprint_y_mm": 19.0,
+      "height_z_mm": 12.3,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    },
+    {
+      "name": "01_clamp_gasket_tpu",
+      "rel_path": "cad/hydraulics/stl/01_clamp_gasket_tpu.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 63.0,
+      "footprint_x_mm": 16.45,
+      "footprint_y_mm": 16.6,
+      "height_z_mm": 21.4,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    },
+    {
+      "name": "02_junction_tpu_seal",
+      "rel_path": "cad/hydraulics/stl/02_junction_tpu_seal.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 25.45,
+      "bed_y_mm": 63.0,
+      "footprint_x_mm": 15.65,
+      "footprint_y_mm": 15.65,
+      "height_z_mm": 5.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    },
+    {
+      "name": "05_fill_bleed_gasket_tpu",
+      "rel_path": "cad/hydraulics/stl/05_fill_bleed_gasket_tpu.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 46.1,
+      "bed_y_mm": 63.0,
+      "footprint_x_mm": 13.6,
+      "footprint_y_mm": 13.6,
+      "height_z_mm": 2.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    },
+    {
+      "name": "05_drain_gasket_tpu",
+      "rel_path": "cad/hydraulics/stl/05_drain_gasket_tpu.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 64.7,
+      "bed_y_mm": 63.0,
+      "footprint_x_mm": 11.6,
+      "footprint_y_mm": 11.6,
+      "height_z_mm": 2.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    }
+  ]
+}

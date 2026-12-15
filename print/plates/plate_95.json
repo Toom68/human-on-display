@@ -1,0 +1,102 @@
+{
+  "plate_id": "plate_95",
+  "plate_num": 95,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 5,
+  "phase_name": "Phase 5 \u2014 Lung Pneumatics & Throat Voice",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "wall_loops": 4,
+    "infill_pct": 35,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 173.8,
+    "time_formatted": "2h 54m",
+    "filament_grams": 72.4,
+    "filament_meters": 0.0,
+    "method": "volumetric"
+  },
+  "parts": [
+    {
+      "name": "A10_bellows_clamp_ring_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A10_bellows_clamp_ring_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 152.0,
+      "footprint_y_mm": 30.0,
+      "height_z_mm": 4.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "A08_airway_y_manifold_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A08_airway_y_manifold_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 39.0,
+      "footprint_x_mm": 67.04,
+      "footprint_y_mm": 62.73,
+      "height_z_mm": 26.0,
+      "rot_z_deg": 0,
+      "supports": "Tree (auto, build plate only)",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "A04_crank_drive_gear_m2_30t_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_m2_30t_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 106.73,
+      "footprint_x_mm": 63.8,
+      "footprint_y_mm": 63.78,
+      "height_z_mm": 20.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "B06_throat_strain_collar_petg",
+      "rel_path": "cad/pneumatics/stl/throat_voice/B06_throat_strain_collar_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 76.04,
+      "bed_y_mm": 39.0,
+      "footprint_x_mm": 70.4,
+      "footprint_y_mm": 54.0,
+      "height_z_mm": 42.0,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "B04_voice_pulleys_and_linkage_petg",
+      "rel_path": "cad/pneumatics/stl/throat_voice/B04_voice_pulleys_and_linkage_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 72.8,
+      "bed_y_mm": 106.73,
+      "footprint_x_mm": 67.5,
+      "footprint_y_mm": 55.0,
+      "height_z_mm": 13.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "A09_leak_valve_needle_knob_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A09_leak_valve_needle_knob_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 151.44,
+      "bed_y_mm": 39.0,
+      "footprint_x_mm": 17.8,
+      "footprint_y_mm": 38.3,
+      "height_z_mm": 24.0,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    }
+  ]
+}

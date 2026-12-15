@@ -2,101 +2,36 @@
   "plate_id": "plate_36",
   "plate_num": 36,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 2,
-  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
-  "material": "PLA+",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
+  "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.16,
+    "layer_height_mm": 0.2,
     "wall_loops": 4,
-    "infill_pct": 20,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 22.1,
-    "time_formatted": "22m",
-    "filament_grams": 9.2,
-    "filament_meters": 3.08,
-    "method": "w29_shell_model"
+    "time_minutes": 24.5,
+    "time_formatted": "24m",
+    "filament_grams": 10.2,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
-      "name": "mech_cam_follower_arm",
-      "rel_path": "cad/gears/stl/mech_cam_follower_arm.stl",
+      "name": "plate2_r1_c0",
+      "rel_path": "cad/structure/02_layer_plates/plate2_r1_c0.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 55.2,
-      "footprint_y_mm": 14.5,
-      "height_z_mm": 8.0,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 10.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "pinion_28BYJ_m2.0_z12_n_t7",
-      "rel_path": "cad/gears/stl/pinion_28BYJ_m2.0_z12_n_t7.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 23.5,
-      "footprint_x_mm": 28.0,
-      "footprint_y_mm": 28.0,
-      "height_z_mm": 14.5,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "slip_clutch_flange_m4",
-      "rel_path": "cad/gears/stl/slip_clutch_flange_m4.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 37.0,
-      "bed_y_mm": 23.5,
-      "footprint_x_mm": 26.0,
-      "footprint_y_mm": 26.0,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "slip_clutch_spring_cap_m4",
-      "rel_path": "cad/gears/stl/slip_clutch_spring_cap_m4.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 68.0,
-      "bed_y_mm": 23.5,
-      "footprint_x_mm": 25.8,
-      "footprint_y_mm": 24.0,
-      "height_z_mm": 6.5,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "mech_needle_valve_body",
-      "rel_path": "cad/gears/stl/mech_needle_valve_body.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 98.8,
-      "bed_y_mm": 23.5,
-      "footprint_x_mm": 36.0,
-      "footprint_y_mm": 16.0,
-      "height_z_mm": 22.5,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
-    },
-    {
-      "name": "mech_voice_pulley_18t_htd3m",
-      "rel_path": "cad/gears/stl/mech_voice_pulley_18t_htd3m.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 139.8,
-      "bed_y_mm": 23.5,
-      "footprint_x_mm": 22.19,
-      "footprint_y_mm": 22.19,
-      "height_z_mm": 9.7,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     }
   ]
 }

@@ -1,0 +1,63 @@
+{
+  "plate_id": "plate_90",
+  "plate_num": 90,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "infill_pct": 25,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 94.3,
+    "time_formatted": "1h 34m",
+    "filament_grams": 39.3,
+    "filament_meters": 0.0,
+    "method": "volumetric"
+  },
+  "parts": [
+    {
+      "name": "lung_L_small_backing_plate",
+      "rel_path": "cad/organs/stl/lungs/lung_L_small_backing_plate.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 130.4,
+      "footprint_y_mm": 94.8,
+      "height_z_mm": 23.0,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed (M3 nut traps / flange face flat, support-free)"
+    },
+    {
+      "name": "rocker_B",
+      "rel_path": "cad/ribcage/stl/rocker_B.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 139.4,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 12.0,
+      "footprint_y_mm": 76.5,
+      "height_z_mm": 11.0,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed (as exported per RIBCAGE.md \u00a73, support-free)"
+    },
+    {
+      "name": "cam_stack",
+      "rel_path": "cad/ribcage/stl/cam_stack.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 103.8,
+      "footprint_x_mm": 23.0,
+      "footprint_y_mm": 23.0,
+      "height_z_mm": 22.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (as exported per RIBCAGE.md \u00a73, support-free)"
+    }
+  ]
+}
