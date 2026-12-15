@@ -13,7 +13,7 @@ ZCUT = -2.0             # cut plane depth in source-at-130mm frame (keeps vessel
 MIRROR = True           # LAYOUT.md wants apex down-LEFT; anatomical anterior view has apex down-right
 WALL = 6.0              # hollow skin wall (mm)
 BOARD_C = (190.0, 240.0)  # LAYOUT.md heart centre (Y-down)
-# W15 ribcage (origin/w15-ribcage-devin cad/ribcage/scad): ACTIVE_RIB_YS = [46,20,-6,-32] (local Y-up) -> board y = 240 - Y;
+# W15 ribcage (cad/ribcage/scad/ribcage_params.scad on main): ACTIVE_RIB_YS = [46,20,-6,-32] (local Y-up) -> board y = 240 - Y;
 # ribs pivot at local x = -54 and arch rightward; Bezier/polyline tip U = 80/95/90/78 -> tip local x = U - 54.
 RIB_Y_BOARD = [194.0, 220.0, 246.0, 272.0]
 RIB_X_END = [26.0, 41.0, 36.0, 24.0]
@@ -85,7 +85,7 @@ def build():
                'footprint bbox centre, X right, Y DOWN (LAYOUT.md convention), Z forward off board (flange back = 0). '
                'board = LAYOUT.md Y-down board coords (heart centre (190,240)). STL files are exported Y-UP: '
                'stl_y = -local_y.', groove_depth_mm=GROOVE_D, groove_width_mm=GROOVE_W,
-               rib_source='origin/w15-ribcage-devin cad/ribcage/scad/ribcage_params.scad ACTIVE_RIB_YS=[46,20,-6,-32] (Y-up local) -> board y 194/220/246/272; tips from ribcage_parts.scad RIB1-4_PTS',
+               rib_source='cad/ribcage/scad/ribcage_params.scad ACTIVE_RIB_YS=[46,20,-6,-32] (Y-up local) -> board y 194/220/246/272; tips from cad/ribcage/scad/ribcage_parts.scad RIB1-4_PTS',
                mirrored_from_anatomical=MIRROR, grooves=[])
     from scipy.ndimage import map_coordinates
     for n, yb, yl, xl0, xl1 in lines:

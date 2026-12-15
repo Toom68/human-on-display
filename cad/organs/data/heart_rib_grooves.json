@@ -2,7 +2,7 @@
  "description": "Heart rib-groove centrelines (groove floor). local = heart master frame, origin at footprint bbox centre, X right, Y DOWN (LAYOUT.md convention), Z forward off board (flange back = 0). board = LAYOUT.md Y-down board coords (heart centre (190,240)). STL files are exported Y-UP: stl_y = -local_y.",
  "groove_depth_mm": 1.2,
  "groove_width_mm": 6.0,
- "rib_source": "origin/w15-ribcage-devin cad/ribcage/scad/ribcage_params.scad ACTIVE_RIB_YS=[46,20,-6,-32] (Y-up local) -> board y 194/220/246/272; tips from ribcage_parts.scad RIB1-4_PTS",
+ "rib_source": "cad/ribcage/scad/ribcage_params.scad ACTIVE_RIB_YS=[46,20,-6,-32] (Y-up local) -> board y 194/220/246/272; tips from cad/ribcage/scad/ribcage_parts.scad RIB1-4_PTS",
  "mirrored_from_anatomical": true,
  "grooves": [
   {

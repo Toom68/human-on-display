@@ -45,7 +45,8 @@ def sheet(files, out, title, views=('front', 'front-3/4', 'side', 'back'), color
             if r == 0: ax[r, c].set_title(v)
             if c == 0: ax[r, c].set_ylabel(os.path.basename(f).replace('.stl', ''), fontsize=7)
         ax[r, -1].text(0.98, 0.02, '%.0f x %.0f x %.0f mm' % tuple(m.extents), transform=ax[r, -1].transAxes, ha='right', fontsize=7)
-    fig.suptitle(title); fig.tight_layout()
+    fig.suptitle(title, y=0.995)
+    fig.tight_layout(rect=[0, 0, 1, max(0.92, 1.0 - 0.5 / (3.3 * len(ms)))])
     fig.savefig(out, dpi=90); plt.close(fig)
 
 

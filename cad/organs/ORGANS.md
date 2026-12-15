@@ -44,10 +44,12 @@ X = Y = 0. Board layout coordinates (`docs/LAYOUT.md`, top-left origin, Y down):
 - Organ ~130 mm tall, max protrusion 40.0 mm, flat back, 5 mm × 3 mm perimeter **flange lip** (the mould
   clamping land; also the glue land when mounting).
 - **4 rib-groove guides**, 1.2 mm deep × 6 mm wide, on the planes of the W15 active ribs
-  (`origin/w15-ribcage-devin` `cad/ribcage/scad/ribcage_params.scad`: `ACTIVE_RIB_YS = [46,20,-6,-32]` local Y-up →
-  board y **194 / 220 / 246 / 272**; each groove ends 2 mm short of that rib's Bézier tip from `ribcage_parts.scad`).
-  Centrelines (board + local XYZ, groove-floor Z): `data/heart_rib_grooves.json`. The grooves are visual/marker
-  guides; W15 keeps 4.5–6 mm rest clearance, so ribs do not sit in them. Re-run `build_heart.py` if W15 moves ribs.
+  (`cad/ribcage/scad/ribcage_params.scad`: `ACTIVE_RIB_YS = [46,20,-6,-32]` local Y-up →
+  board y **194 / 220 / 246 / 272**; each groove ends 2 mm short of that rib's Bézier tip from
+  `cad/ribcage/scad/ribcage_parts.scad`). Note: W26/R2 (`docs/LAYOUT.md`, `docs/REAL_MATERIALS.md`) uses bent 4–6 mm
+  mild-steel rod ribs on the W15 pivots at these same planes. Centrelines (board + local XYZ, groove-floor Z):
+  `data/heart_rib_grooves.json`. The grooves are visual/marker guides; W15 keeps 4.5–6 mm rest clearance, so ribs do
+  not sit in them. Re-run `build_heart.py` if W15 moves ribs.
 - Hollow: open back (36.5 cm² opening), 6 mm wall as requested. Back-fill or glue to a printed backer.
 - **Conflict:** `docs/FABRICATION.md` §1.6 specifies a 4–5 mm heart shell; W8b brief specifies 6 mm — 6 mm was built.
   A 6 mm shell is stiffer and less likely to tear at demould but compresses less under the W15 takeover pad
@@ -112,23 +114,26 @@ Common to every mould: open-face **cavity block** printed face-up (cavity = orga
 | Heart | block, lid_solid, lid_core_6mm | 125.6 × 171.2 × 43.9 | 14 |
 | Lung L small | block, lid_solid, lid_core2p5, lid_core3p0 | 112.8 × 162.0 × 30 | 14 |
 | Lung R big | block **split A_top/B_bottom**, lids split likewise (solid, core2p5, core3p0), 2 dowel pins | 162.8 × 101.2 × 34.0 | 14 + 2 ear bolts |
-| Flesh F1–F4 | lower + upper each | ≤ 125.7 × 109.8 × 16.4 | 4 each |
+| Flesh F1–F4 | lower + upper each | ≤ 125.7 × 109.8 × 16.4 | 10–12 each (F1: 12, F2: 12, F3: 10, F4: 12) |
 
 Lung R: the full block would be 134.8 × 202.4 mm (> 180 mm), so block and lids are split across the lung's waist into
 two sections joined by **bolted ears** (M4) and **2 printed dowel pins** (`*_dowel_pins_x2.stl`). Seal the split
-seam with a thin bead of modelling clay **only after the G1 test confirms it does not inhibit cure**, or with tape.
+seam with a thin bead of sulfur-free modelling clay **only after the G1 test confirms it does not inhibit cure**, or with tape.
 
-Hardware (count for one of each mould): M4 × 30–50 bolts + nuts + washers, roughly 14 per organ mould plus 2 ear
-bolts on Lung R and 4 per flesh mould; M3 bolts + nuts per lung flange (19 R, 14 L). Lengths depend on your
-stack — measure before buying. No listings verified here.
+Hardware (count for one of each mould): M4 × 30–50 bolts + nuts + washers — 14 per organ mould plus 2 ear
+bolts on Lung R, and 10–12 per flesh press mould (46 total if bolting all 4 flesh moulds simultaneously, or reuse
+12 across pours); M3 bolts + nuts per lung flange (19 R, 14 L). Lengths depend on your stack — measure before buying.
+No listings verified here.
 
 ## 5. Casting process (summary — the authoritative procedure is `docs/FABRICATION.md` §1)
 Silicone: **Ecoflex 00-30, Shore 00-30**, 1:1 by weight (FABRICATION §1). Allow +20 % for sprue/losses:
 heart hollow ~110 g, lung R 2.5 mm ~75 g, lung L 2.5 mm ~50 g, all four flesh patches ~40 g (density ≈1.07 g/cm³).
 
-1. Print moulds in PETG or PLA, 0.2 mm layers (0.16 mm for cavity blocks gives better surface), 3–4 walls, no supports,
-   cavity face-up. Seal/prime and apply release per FABRICATION §1.2; **run G1 (cure inhibition) on the exact
-   mould material + sealer + release.**
+1. Print moulds in PETG or PLA at **0.08–0.12 mm adaptive layers** for hero organ cavities (0.16–0.20 mm for lids/flesh
+   moulds), 3–4 walls, no supports, cavity face-up. **MANDATORY for hero organs (Heart + Lungs, W26/R2 `docs/FABRICATION.md` §1.2):**
+   never cast hero organs in un-smoothed FDM moulds — follow Path A (wet-sand 400→600, Timbermate + 2–3 coats Polycraft
+   Primer Filler, 24 h cure, wet-sand to zero layer lines, 2–3 mist coats Rust-Oleum Clear Ultra Matt, 24 h cure) or Path B
+   (sulfur-free clay-over-core), apply release, and **run G1 (cure inhibition) on the exact mould material + sealer + release.**
 2. Brush a thin print coat of mixed silicone into the cavity (kills bubbles in the lobule/pleura texture).
 3. Pour the bulk into the block to ~80 % full. Lower the lid (solid or core) onto the cone keys, bolt down evenly
    (cross pattern). Top up through the 7 mm sprue until silicone appears at **every** vent; tape vents as they flow.
@@ -144,7 +149,11 @@ Pigment targets (FABRICATION §1.3, silicone pigments only, < 2–3 wt %):
 | Lungs | ADIPOSE-A + extra white tip | frothy pale pink-yellow, translucent |
 | F1 web | MEMBRANE | pink-grey, see-through at ~1 mm |
 | F2–F4 | ADIPOSE-A / ADIPOSE-B | waxy translucent fat |
-| Lean path | untinted + external silicone paint (FABRICATION §1.8) | — |
+| Lean path | untinted + external silicone paint (`docs/FABRICATION.md` §1.8: acetoxy caulk + turps + lightfast **PV19** Permanent Alizarin Crimson & **PBr7** Burnt Umber) | — |
+
+Post-cast flesh finishing (W26/R2 `docs/FABRICATION.md` §1.6): stipple thinned acetoxy caulk over cast flesh margins with
+a torn natural sea sponge and pull fine fascia strands outward so edges dissolve organically onto adjacent metal/gears;
+matte-powder all organs except recessed wet crevices.
 
 ## 6. Layout (docs/LAYOUT.md, Y-down)
 | Organ | Board centre | Mounting |
