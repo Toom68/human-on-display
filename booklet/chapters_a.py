@@ -2,6 +2,8 @@
 
 from typing import Callable
 
+from booklet_data import load_gear_stats, load_print_stats
+
 
 def step_card(
     num: str,
@@ -35,7 +37,42 @@ def step_card(
 """
 
 
+TIER_LABELS = [
+    ("KEEP_FULL_STRENGTH", "Strong-structural (never lighten)", "Bearing carriers, motor brackets, drive gears, ribcage, pressurised hydraulics, bellows, eye mechanics. Print exactly as profiled — usually PETG 4+ walls, 25%+ infill."),
+    ("SHELL_MOULD_LIGHTNING", "Shell moulds (organ blocks/lids + flesh press moulds)", "Hollow casting tools: 2–3 walls over 10% Lightning. The cavity skin is solid; the bulk is air. Back them up during pours (see Ch 5)."),
+    ("THIN_SHELL_TILE", "Thin-shell layer-plate tiles", "Visible Plate 1/2 tiles kept after the W29 cut: 2 walls / 10% Gyroid."),
+    ("PASSIVE_GEAR_LIGHT", "Passive edge idlers", "Lightly loaded fill gears at the board edges: 3 walls / 20% Gyroid. Drive trains stay full strength."),
+    ("W29_MECHANISM", "W29 mechanisms", "Flywheel, needle valve, tumbling counter: print with the per-part profile in the inventory."),
+    ("STATIC_FOSSIL", "Static fossil gears", "Broken, flesh-jammed gears that never turn: light 2-wall shells."),
+]
+
+
+def _infill_rows(ps: dict) -> str:
+    out = []
+    known = {t for t, _, _ in TIER_LABELS}
+    for tier, label, note in TIER_LABELS:
+        t = ps["by_tier"].get(tier)
+        if not t:
+            continue
+        profs = ", ".join(pr for pr, _ in t["profiles"].most_common(3))
+        out.append(f'<tr><td><strong>{label}</strong><br/><code>{tier}</code></td><td class="num">{t["parts"]}</td><td class="num">{t["mass"]:.1f} g</td><td>{profs}</td><td>{note}</td></tr>')
+    rest = [(k, v) for k, v in ps["by_tier"].items() if k not in known]
+    if rest:
+        names = ", ".join(f"<code>{k}</code>" for k, _ in rest)
+        out.append(f'<tr><td><strong>Light trays, skirts, coupons, templates</strong><br/>{names}</td><td class="num">{sum(v["parts"] for _, v in rest)}</td><td class="num">{sum(v["mass"] for _, v in rest):.1f} g</td><td>per-part (see inventory)</td><td>Non-structural covers, catchments and jigs.</td></tr>')
+    return "\n      ".join(out)
+
+
 def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) -> str:
+    ps, gs = load_print_stats(), load_gear_stats()
+    n_plates, n_parts, mass_g = ps["total_plates"], ps["total_parts"], ps["total_mass_g"]
+    mat = ps["by_material"]
+    tr = gs["trains"]
+    n_gears, n_static = gs["total_gears"], tr.get("STATIC", 0)
+    n_active = tr["M1"] + tr["M2"] + tr["M3"] + tr["M4"]
+    fit_g = ps["by_subsystem"].get("fit_test_kit", 0.0)
+    tiles_kept = ps["tiles_kept"]["plate1"] + ps["tiles_kept"]["plate2"]
+    infill_rows = _infill_rows(ps)
     return f"""
 <!-- ==================== CHAPTER 0: WELCOME ==================== -->
 <section class="chapter first-chapter">
@@ -71,7 +108,7 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
     <div>
       <h2>How to Use This Booklet</h2>
       <ul>
-        <li><strong>Build in Phases:</strong> Start with <strong>Phase 0</strong> (Ch 1, ~A$50 A4 study piece) to prove every technique before printing 35 plates. <strong>Phase 1</strong> (Structure + Gears + Eyes + Firmware) already hangs and watches people on your wall without organs or liquid.</li>
+        <li><strong>Build in Phases:</strong> Start with <strong>Phase 0</strong> (Ch 1, ~A$50 A4 study piece) to prove every technique before printing all {n_plates} plates. <strong>Phase 1</strong> (Structure + Gears + Eyes + Firmware) already hangs and watches people on your wall without organs or liquid.</li>
         <li><strong>Check-off boxes (<code>☐</code>):</strong> Tick every step card in pencil as you finish it.</li>
         <li><strong>Honesty badges (<code>⚠ UNTESTED ON HARDWARE</code>):</strong> Every CAD file is digitally watertight and firmware compiles cleanly, <em>but physical assembly has not been built yet</em>. Never skip a blue <strong>TEST FIRST GATE</strong>.</li>
         <li><strong>Zero Woodwork:</strong> Bunnings cuts both 6 mm MDF boards to exact size on their panel saw.</li>
@@ -95,7 +132,7 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
     <table class="compact-table" style="margin:1mm 0 0 0;">
       <tr><th>Phase</th><th>Chapters</th><th>What You Have Running</th><th class="num">Est. AUD</th></tr>
       <tr><td><strong>Phase 0</strong></td><td>Ch 1</td><td>Complete A4 wall-hanging study piece (gears, eye, mini lung, blood, rust)</td><td class="num">~A$50–108</td></tr>
-      <tr><td><strong>Phase 1</strong></td><td>Ch 2–4, 7–9, 11</td><td>Full 914×610 mm frame, 65-gear field, 4 watching eyes, radar, firmware</td><td class="num">~A$350–420</td></tr>
+      <tr><td><strong>Phase 1</strong></td><td>Ch 2–4, 7–9, 11</td><td>Full 914×610 mm frame, {n_gears}-gear field, 4 watching eyes, radar, firmware</td><td class="num">~A$350–420</td></tr>
       <tr><td><strong>Phase 2</strong></td><td>Ch 5</td><td>Cast platinum-silicone Heart, Lungs, Flesh patches, Eyelid skins</td><td class="num">+~A$200</td></tr>
       <tr><td><strong>Phase 3</strong></td><td>Ch 6</td><td>Closed-loop Pipe Highway, peristaltic pump, aneurysm pulse chambers</td><td class="num">+~A$160–250</td></tr>
       <tr><td><strong>Phase 4</strong></td><td>Ch 10, 12</td><td>Restrained focal blood, chemical rust, clinical marks, tuning &amp; service</td><td class="num">+~A$80</td></tr>
@@ -203,7 +240,7 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
   <div class="ch-header">
     <div class="ch-num">Chapter 2 · Bambu Lab A1 Mini Setup &amp; Calibration</div>
     <h1>Printing Bible &amp; Fit-Test Kit</h1>
-    <p class="ch-lead">Before committing 2.4 kg of filament and ~199 hours across 35 build plates, print the 2-plate Fit-Test Kit (~45 g) to lock in your exact A1 Mini tolerances.</p>
+    <p class="ch-lead">Before committing <strong>{mass_g:,.1f} g</strong> of filament across <strong>{n_plates} build plates</strong> ({n_parts} printed part rows — the W29 lightweighted package: PLA+ {mat["PLA+"]["mass"]:,.1f} g · PETG {mat["PETG"]["mass"]:,.1f} g · TPU {mat["TPU 95A"]["mass"]:,.1f} g), print the Fit-Test Kit ({fit_g:.1f} g) to lock in your exact A1 Mini tolerances.</p>
   </div>
 
   <h2>2.1 Filament &amp; Bambu Studio Slicer Bible (0.4 mm Nozzle, No AMS)</h2>
@@ -219,6 +256,19 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
     <tr><td><strong>TPU Lung &amp; Voice Bellows</strong></td><td>TPU 95A</td><td>0.16 mm</td><td>2–3</td><td>0% / 100%</td><td>15–25 mm/s</td><td><strong>None.</strong> Dry spool 65 °C 4–6 h first! Max flow <strong>3.6 mm³/s</strong>; fan 20–30%; NO vase mode.</td></tr>
   </table>
 
+  <h2>2.2 W29 Infill Classes — Shell Moulds vs Strong-Structural</h2>
+  <p>W29 cut the package by giving every part an infill class (<code>lightweight_tier</code> in <code>print/inventory.csv</code>). The slicer profile per part is in the inventory columns <code>walls</code> / <code>infill_pct</code> / <code>infill_pattern</code>. <strong>Never apply a light profile to a strong-structural part.</strong></p>
+  <table class="tbl">
+    <thead><tr><th>Class</th><th class="num">Parts</th><th class="num">Mass</th><th>Typical profile</th><th>Why</th></tr></thead>
+    <tbody>
+      {infill_rows}
+    </tbody>
+  </table>
+  <div class="box box-warn">
+    <div class="box-title">HONEST STATUS — LIGHTWEIGHT PROFILES UNTESTED</div>
+    <p style="margin-bottom:0;">The masses are slicer-model estimates, not weighed prints. No shell mould or thin tile has been printed and loaded on hardware yet. Weigh your first plate of each class and compare.</p>
+  </div>
+
   <div class="box box-warn">
     <div class="box-title">BRISBANE HUMIDITY &amp; A1 MINI SAFETY RULES</div>
     <ul>
@@ -228,7 +278,7 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
     </ul>
   </div>
 
-  <h2>2.2 Mandatory Fit-Test Calibration Kit (<code>plate_01</code> &amp; <code>plate_02</code>)</h2>
+  <h2>2.3 Mandatory Fit-Test Calibration Kit (<code>plate_01</code> &amp; <code>plate_02</code>)</h2>
 
   {step_card(
     "2.1", "Print Fit-Test Plates Using Production Slicer Settings",
@@ -268,7 +318,7 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
   <div class="ch-header">
     <div class="ch-num">Chapter 3 · Phase 1 Build · Zero Builder Woodwork</div>
     <h1>Structure: Frame, Boards &amp; Layer Plates</h1>
-    <p class="ch-lead">Assemble the rigid 914 × 610 × 90 mm double-open stepped frame extension, store-cut 6 mm MDF boards, rear bearing carriers, and 48 custom layer-plate tiles.</p>
+    <p class="ch-lead">Assemble the rigid 914 × 610 × 90 mm double-open stepped frame extension, store-cut 6 mm MDF boards, rear bearing carriers, and {tiles_kept} kept thin-shell layer-plate tiles (W29 dropped {ps["tiles_eliminated"]} hidden tiles).</p>
   </div>
 
   <div class="fig-grid">
@@ -318,9 +368,10 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
 
   {step_card(
     "3.4", "Drop Main Board In From FRONT &amp; Bolt Layer Plates 1 &amp; 2",
-    "Main Board, 24× <code>plate1_r*_c*.stl</code> + <code>11.5 mm</code> standoffs, 24× <code>plate2_r*_c*.stl</code> + <code>8.0 mm</code> spacers, <code>plate_splice_key.stl</code>, M3×12 mm bolts",
+    "Main Board, " + f"{ps['tiles_kept']['plate1']}× <code>plate1_r*_c*.stl</code> + <code>11.5 mm</code> standoffs, {ps['tiles_kept']['plate2']}× <code>plate2_r*_c*.stl</code>" + " + <code>8.0 mm</code> spacers, <code>plate_splice_key.stl</code>, M3×12 mm bolts",
     '''<ol>
       <li>Lower the drilled Main Board straight into the <strong>front pocket</strong> of the perimeter frame until it seats on the <code>Z = 44.5 mm</code> ledge. Bolt from the front with M3×12 mm screws.</li>
+      <li><strong>W29 tile cut:</strong> Print only tiles marked <code>THIN_SHELL_TILE</code> in <code>print/inventory.csv</code>. Positions hidden under machinery, organs and <code>CP-1..3</code> stay open board (<code>ELIMINATED_HIDDEN_TILE</code>) — do not print them.</li>
       <li>Install Plate 1 tiles (<code>Z_board = 11.5–13.5 mm</code>) using <code>11.5 mm</code> standoffs and splice keys. Leave Plate 2 tiles (<code>Z_board = 21.5–23.5 mm</code>) loose until Plane 0 &amp; Plane 1 gears (Ch 4) are test-spun!</li>
     </ol>''',
     tools="M3 hex key"
@@ -346,23 +397,23 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
 <!-- ==================== CHAPTER 4: MACHINERY ==================== -->
 <section class="chapter">
   <div class="ch-header">
-    <div class="ch-num">Chapter 4 · Phase 1 Build · 65 Gears, Bellows &amp; Steel Ribcage</div>
+    <div class="ch-num">Chapter 4 · Phase 1 Build · {n_gears} Gears, Bellows &amp; Steel Ribcage</div>
     <h1>Machinery: Gear Field, Mechanisms &amp; Motors</h1>
-    <p class="ch-lead">Build the 3-plane 65-gear field (56 active, 1 escapement, 8 static/jammed), pinch-safety slip clutches, lung bellows crank, disengaged voice machine, and bent mild-steel ribcage.</p>
+    <p class="ch-lead">Build the 3-plane {n_gears}-gear W29 field ({n_active} active across trains M1–M4, 1 heart escape wheel, {n_static} static incl. 3 flesh-jammed fossil gears + the disengaged voice pulley), the 3 new W29 mechanisms (flywheel, tumbling counter, needle valve), pinch-safety slip clutches, lung bellows crank, disengaged voice machine, and bent mild-steel ribcage.</p>
   </div>
 
   <div class="fig">
     <img src="{img('cad/gears/layout/gear_layout_topview.png')}" alt="Top view gear layout"/>
-    <div class="fig-cap"><strong>Canonical 65-Gear Field (W5 + W23 Reconciled, Y-down):</strong> 42 verified involute meshes + 7 coaxial transfers across Plane 0 (Z=1.5–8.5), Plane 1 (Z=14.5–21.5), and Plane 2 (Z=26.5–31.5). Zero collisions with Plate 1/2, Ribcage, Bellows, or Pipe Highway.</div>
+    <div class="fig-cap"><strong>Canonical {n_gears}-Gear Field (W5 + W23 + W29 compression, Y-down):</strong> {gs["total_meshes"]} verified involute meshes + {gs["total_coaxials"]} coaxial transfers across Plane 0 (Z=1.5–8.5), Plane 1 (Z=14.5–21.5), and Plane 2 (Z=26.5–31.5). Zero collisions with Plate 1/2, Ribcage, Bellows, or Pipe Highway.</div>
   </div>
 
   <h2>4.1 Reconciled Motor &amp; Train Map (Fits 30 mm Rear Cavity)</h2>
   <table class="compact-table">
     <tr><th>Motor ID</th><th>Motor Type &amp; Depth</th><th>Canonical Shaft (X, Y)</th><th>Pinion STL</th><th>Role</th></tr>
-    <tr><td><strong>M1</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(289.1, 143.2)</code></td><td><code>pinion_28BYJ_m2.5_z12_n_t7</code></td><td>Big Drive <code>(308,195)</code> + 16 gears</td></tr>
-    <tr><td><strong>M2</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(469.6, 220.3)</code></td><td><code>pinion_28BYJ_m2.0_z14_n_t7</code></td><td>Upper-centre cluster (14 gears)</td></tr>
-    <tr><td><strong>M3</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(717.6, 189.6)</code></td><td><code>pinion_28BYJ_m2.0_z12_n_t7</code></td><td>REV4 Occluder + Cam Tapper (19 gears)</td></tr>
-    <tr><td><strong>M4</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(47.9, 110.0)</code></td><td><code>mech_worm_screw_m2.stl</code></td><td>Upper-left 20:1 worm cluster (5 gears)</td></tr>
+    <tr><td><strong>M1</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(289.1, 143.2)</code></td><td><code>pinion_28BYJ_m2.5_z12_n_t7</code></td><td>Heart, Big Drive <code>(308,195)</code>, left + bottom-left roots ({tr["M1"]} gears)</td></tr>
+    <tr><td><strong>M2</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(469.6, 220.3)</code></td><td><code>pinion_28BYJ_m2.0_z14_n_t7</code></td><td>Trapped eye, upper-centre band <code>Y=55..220</code> + Ø76 flywheel ({tr["M2"]} gears)</td></tr>
+    <tr><td><strong>M3</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(717.6, 189.6)</code></td><td><code>pinion_28BYJ_m2.0_z12_n_t7</code></td><td>REV4 occluder, upper-right, lower-centre/right, cam tapper + tumbling counter ({tr["M3"]} gears)</td></tr>
+    <tr><td><strong>M4</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(47.9, 110.0)</code></td><td><code>mech_worm_screw_m2.stl</code></td><td>Upper-left 20:1 worm cluster ({tr["M4"]} gears)</td></tr>
     <tr><td><strong>LUNGS</strong></td><td>12 V JGY-370 right-angle (≤27 mm)</td><td><code>(384.85, 280.0)</code></td><td><code>A05_motor_pinion_m2_15t_petg</code></td><td>Dedicated W9 Bellows Crank <code>(430,280)</code></td></tr>
   </table>
 
@@ -404,7 +455,7 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
     '''<ol>
       <li><strong>Leak-test <code>A01</code> TPU bellows first:</strong> cover the cuff with your palm and gently blow into the barb — check pleats with soapy water for pinholes. Seal any tiny pore with a smear of Sil-Poxy or flexible acrylic.</li>
       <li>Mount <code>A02</code> bellows frame directly on the Main Board at <code>(554, 280)</code> (NOT on Plate 1, to stay ≤79 mm deep!). Grease M4 guide rods with PTFE grease. Clamp <code>A01</code> cuffs with 16× M3×12 mm bolts.</li>
-      <li>Plumb <code>A08</code> Y-manifold: full-bore 6 mm tube to Big Lung <code>(710, 440)</code>, phase-lagged branch (M5 thumbscrew) to Small Lung <code>(400, 470)</code>, and decorative torn 10 mm trachea stub onto the solid-plugged 3rd barb. Stuff a 5 mm pinch of aquarium sponge into the Ø4 mm bleed vent to silence air hiss.</li>
+      <li>Plumb <code>A08</code> Y-manifold: full-bore 6 mm tube to Big Lung <code>(710, 440)</code>, phase-lagged branch (M5 thumbscrew) to Small Lung <code>(400, 470)</code>, and the routed torn 10 mm trachea onto the solid-plugged 3rd barb (route it in Step 4.8). Stuff a 5 mm pinch of aquarium sponge into the Ø4 mm bleed vent to silence air hiss.</li>
       <li><strong>Throat Voice Machine <code>(872, 260)</code> (W26 Art Direction):</strong> Omit the rounded <code>B01</code> tray — bolt <code>B02</code>, <code>B03</code>, and <code>B04</code> pulleys directly to weathered sheet-metal plate <code>CP-3</code> or the board. Drape a <strong>real black rubber O-ring (<code>RM-2</code>)</strong> loosely off the driven pulley (never print <code>B05</code>!). Mount <code>B06</code> throat collar + rear <code>B07</code> servo cam at <code>(855, 140)</code>.</li>
     </ol>''',
     tools="M3/M4/M5 hex keys, PTFE grease, mini hose clamps"
@@ -419,6 +470,57 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
       <li><strong>Spring-closes, cam-releases safety:</strong> Install 2× soft ballpoint-pen springs (<code>k ≈ 0.15 N/mm</code> — never stiff springs!) under the rocker levers. Zero the FS90MG at 1500 µs, fit the 2-stage <code>cam_stack</code>, and adjust follower M3 screws so ribs sit 5.5–7 mm clear at 0° (Rest), tighten at 90° (Tense), and gently touch the heart with ≤0.24 N spring force at 180° (Takeover).</li>
     </ol>''',
     tools="Bench vice, Ø80–100 mm pipe, hacksaw, ball-peen hammer, M3 hex key"
+  )}
+  {step_card(
+    "4.5", "W29 Ø76 mm Spoked Flywheel (Upper-Centre, Train M2)",
+    "<code>mech_flywheel_spoked_d76.stl</code> (plate <code>plate_w29_mech</code>), hub gear <code>M2_23_p1_fly_hub</code>, its shaft + 2× shaft collars",
+    '''<ol>
+      <li>Build Train M2 first and spin it by hand with the flywheel <strong>off</strong>.</li>
+      <li>Push the flywheel onto the <code>M2_23_p1_fly_hub</code> shaft on <strong>Plane 2</strong> at <code>(544.9, 77.0)</code> (coaxial transfer). Lock it with a shaft collar.</li>
+      <li>Check the Ø76 mm rim clears the top frame margin and its neighbours: rotate one full turn by hand. It must not rub.</li>
+      <li>Power M2 at low speed. If the stepper skips, the flywheel inertia is too high — run M2 slower or ramp up gently in firmware.</li>
+    </ol>''',
+    tools="Hex keys, feeler card"
+  )}
+
+  {step_card(
+    "4.6", "W29 3-Drum Tumbling Cycle Counter (Bottom-Centre, Train M3)",
+    "<code>mech_tumbling_counter_frame.stl</code> + 3× <code>mech_tumbling_counter_drum.stl</code> (plate <code>plate_w29_mech</code>), drive gear <code>M3_33_bc_s2</code>, a drum axle",
+    '''<ol>
+      <li>Thread the 3 drums onto the axle inside the frame. Each drum must spin freely by itself; sand the bores if they bind.</li>
+      <li>Mount the frame on <strong>Plane 2</strong> at <code>(556, 534)</code>, between Lung Small and Lung Big. Keep the 4 mm capillary <code>CAP-4</code> path clear under it.</li>
+      <li>Engage the first drum with <code>M3_33_bc_s2</code>. Turn the M3 train by hand: the right drum must step and carry to the next drum.</li>
+      <li>The carry action is untested. If the drums stall, run the counter as a single slowly turning drum.</li>
+    </ol>''',
+    tools="Fine sandpaper, hex keys"
+  )}
+
+  {step_card(
+    "4.7", "W29 Inline Needle Valve — Bench Assembly",
+    "<code>mech_needle_valve_body.stl</code> + <code>mech_needle_valve_knob.stl</code> (plate <code>plate_w29_mech</code>), PTFE tape",
+    '''<ol>
+      <li>Screw the knurled T-knob into the valve body by hand. It should turn smoothly from open to closed.</li>
+      <li>Bench-test it with water and a syringe on two short 4 mm silicone stubs: open = flows, closed = stops, no seep at the knob.</li>
+      <li>Set it aside. It is spliced into capillary <code>CAP-4</code> at <code>(312, 512)</code> in Step 6.6. <strong>It is a visual bleed valve only — it never goes in the live pump loop.</strong></li>
+    </ol>''',
+    tools="50 mL syringe, PTFE tape"
+  )}
+
+  <div class="box box-warn">
+    <div class="box-title">FOSSIL GEARS — STATIC, FLESH-JAMMED, NEVER DRIVEN</div>
+    <p style="margin-bottom:0;">Glue these in place broken and still: <code>STATIC_01_jammed_flesh</code> <code>(255, 395)</code> (Z=26), <code>STATIC_02_jammed_right</code> <code>(664, 234)</code> (Z=22), <code>STATIC_03_deep_ll</code> <code>(163, 537)</code> (Z=28, <code>gear_jammed_broken_m2.0_z28.stl</code>, crushed inside Flesh P-c). The 4th static part is the disengaged throat voice pulley. Fossil gears must not touch any moving gear: check with a feeler card before the flesh goes on.</p>
+  </div>
+
+  {step_card(
+    "4.8", "Route the Torn Trachea — Low Run, Dive Behind CP-3, 2 Board Clips",
+    "10 mm ID torn trachea hose from the <code>A08</code> plugged barb, 2× board clips (10 mm nylon P-clip + M3 screw), torn-end prop",
+    '''<ol>
+      <li>Start at the bellows <code>(570, 370)</code>. Run the hose <strong>low</strong> (Z ≈ 22–26 mm) and bend it gently to the right. No kinks: keep bends wider than a Ø60 mm can.</li>
+      <li>Fit <strong>board clip 1</strong> about 30% along the visible run and <strong>board clip 2</strong> about 62% along it. Screw them to the board, not to gears or tiles. The hose must not touch any moving gear.</li>
+      <li>Dive the hose <strong>behind the CP-3 plate</strong> at its left edge (<code>x = 745, y ≈ 320</code>). The hidden part runs behind the plate.</li>
+      <li>Let the torn end re-emerge at <code>(755, 368)</code> with the tear at <code>(760, 380)</code>, pointing toward the throat stub <code>(826, 424)</code> and throat <code>(855, 470)</code>. It is a dead, torn prop: it carries no air.</li>
+    </ol>''',
+    tools="Heat gun (low) for gentle bends, M3 screwdriver"
   )}
 </section>
 
@@ -445,13 +547,13 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
   </div>
 
   <div class="box box-warn">
-    <div class="box-title">HONEST STATUS — FULL-SIZE ORGAN MOULD STLs NOT YET IN CHECKOUT</div>
-    <p style="margin-bottom:0;">Only the Phase 0 mini-lung mould (<code>study-piece/cad/stl/membrane_master_mould.stl</code>) is currently in this repository; full-size Heart &amp; Lung mould STLs (W8) are not yet shipped in <code>print/plates/</code>. Until W8 moulds land, use <strong>Path B below</strong> (hand-sculpt full-size forms in sulfur-free Monster Clay over foam/PLA cores) or complete Phase 0 &amp; Phase 1 first.</p>
+    <div class="box-title">HONEST STATUS — W29 SHELL-PRINTED MOULDS, UNTESTED</div>
+    <p style="margin-bottom:0;">Full-size Heart &amp; Lung mould blocks/lids and the flesh press moulds are in the package (<code>plate_71</code>–<code>plate_86</code>, class <code>SHELL_MOULD_LIGHTNING</code>). They are <strong>shell-printed</strong> (2–3 walls over 10% Lightning infill), so they are light but can flex. Clamp them gently between flat boards, bed them in a tub of sand or rice during the pour, and seal the inside with primer before release agent. No full-size pour has been tested yet. <strong>Path B</strong> (hand-sculpted Monster Clay) is still a fallback.</p>
   </div>
 
   {step_card(
     "5.1", "Prepare Hero Moulds (Path A Printed W8 or Path B Clay) &amp; Pass Gate G1",
-    "Full-size Heart &amp; Lung moulds (<strong>Path A:</strong> W8 printed moulds when available; <strong>Path B available now:</strong> sulfur-free Monster Clay sculpted over foam/PLA core), Timbermate filler (<code>MAT-A13</code>), Polycraft Primer Filler (<code>MAT-A11</code>), 400/600 wet &amp; dry (<code>MAT-A12</code>), Rust-Oleum Ultra Matt Clear (<code>MAT-A10</code>), release (Ease Release 200 OR 1:3 Vaseline/turps)",
+    "Full-size Heart &amp; Lung moulds (<strong>Path A:</strong> shell-printed moulds <code>plate_71</code>–<code>plate_86</code>; <strong>Path B available now:</strong> sulfur-free Monster Clay sculpted over foam/PLA core), Timbermate filler (<code>MAT-A13</code>), Polycraft Primer Filler (<code>MAT-A11</code>), 400/600 wet &amp; dry (<code>MAT-A12</code>), Rust-Oleum Ultra Matt Clear (<code>MAT-A10</code>), release (Ease Release 200 OR 1:3 Vaseline/turps)",
     '''<ol>
       <li><strong>Path A (Printed Moulds):</strong> Wet-sand cavities 400→600 grit, fill seams with Timbermate, apply 2–3 coats of Primer Filler (cure 24 h), and wet-sand until zero layer lines show under raking light. <strong>Path B (Available Now):</strong> Sculpt half-relief Heart &amp; Lungs in sulfur-free Monster Clay (and make a scrap test pad of the exact same clay) — do <strong>not</strong> brush Ecoflex onto the full form until Gate G1 passes below!</li>
       <li>Mist 2–3 thin coats of Ultra Matt Clear sealer (cure 24 h), then apply whisper-thin release (15 min flash).</li>
@@ -512,7 +614,7 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
 
   {step_card(
     "6.1", "Print Watertight PETG Fluid Parts &amp; Cut Acrylic Mains Safely",
-    "<code>plate_30</code>–<code>plate_35</code> (PETG watertight settings: 0.16 mm, 5 walls, 100% infill, flow 1.02, random seams + TPU 95A gaskets), 12 mm OD × 10 mm ID clear acrylic tube, 4×6 mm clear silicone tube, 12×2 mm silicone O-rings, stainless mini jubilee clips (<code>RM-4</code>), blackened M3/M4 socket bolts (<code>RM-5</code>)",
+    "<code>plate_98</code>–<code>plate_104</code> (PETG watertight settings: 0.16 mm, 5 walls, 100% infill, flow 1.02, random seams + TPU 95A gaskets), 12 mm OD × 10 mm ID clear acrylic tube, 4×6 mm clear silicone tube, 12×2 mm silicone O-rings, stainless mini jubilee clips (<code>RM-4</code>), blackened M3/M4 socket bolts (<code>RM-5</code>)",
     '''<ol>
       <li><strong>Dry-fit threads first:</strong> Cycle every printed thread (<code>03_valve</code>, <code>04_bulkhead</code>, <code>05_fill_bleed</code>, <code>05_drain</code>) 3–4 times with a tiny smear of silicone grease.</li>
       <li><strong>Cut 12 mm acrylic pipe cleanly:</strong> Tape the cut line, saw gently in a mitre jig with a 32 TPI hacksaw, sand ends flat (240→400 grit), chamfer OD lightly, and flush swarf with <strong>plain water ONLY</strong> (<strong>NEVER use IPA or acetone on acrylic — it crazes and cracks!</strong>).</li>
@@ -554,6 +656,34 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
       <li><strong>Final Fill &amp; Bleed (Electronics OFF &amp; Covered):</strong> Syringe Thermaltake T1000 Red into the rear header reservoir while jogging the pump at 30–40% PWM in 5 s bursts (never run pump dry &gt;10 s). Close front bleed cap when solid red appears; tilt ±15° and tap acrylic gently to burp bubbles. Leave reservoir <strong>75% full (~10 mL air cushion)</strong> for Brisbane thermal expansion!</li>
     </ol>''',
     tools="Spirit level, 50 mL syringe, paper towels, M3/M4 hex keys"
+  )}
+
+  {step_card(
+    "6.5", "Dive the Pipe Highway Behind 4 Cover Points",
+    "Front mains from Step 6.4, 4× gentle 90° bends per dive, P-clips, blackened M3 bolts",
+    '''<p>W29 makes the 12 mm mains disappear four times so they look swallowed by the body. At each point both mains drop behind the cover and come back out on the far side:</p>
+    <ol>
+      <li><strong>Dive 1 — behind CP-1</strong>, <code>x ≈ 75–148</code>.</li>
+      <li><strong>Dive 2 — under Flesh P-d</strong>, <code>x ≈ 225–288</code>.</li>
+      <li><strong>Dive 3 — behind CP-2</strong>, <code>x ≈ 548–628</code>.</li>
+      <li><strong>Dive 4 — behind CP-3</strong>, <code>x ≈ 780–842</code>.</li>
+      <li>Fit the covers only after the 24 h leak test. Leave a finger-gap so you can feel every hidden joint for drips.</li>
+      <li>Don't put a clamp, tee or barb in a hidden section unless you can reach it with the cover off.</li>
+    </ol>''',
+    tools="Heat gun (low), Ø60 mm bending former, M3 hex key"
+  )}
+
+  {step_card(
+    "6.6", "Clip the 4 mm Capillary Web (CAP-1..4) &amp; Splice the Needle Valve",
+    "4 mm ID × 6 mm OD silicone tube, 4 mm barbs + tees, black nylon P-clips / stainless mini jubilee clips, needle valve from Step 4.7, dark-red static fill",
+    '''<ol>
+      <li>The capillaries are <strong>sealed, static-filled visual vessels</strong>. They are not part of the live pump loop, so they can't starve the series flow.</li>
+      <li>Fill each run on the bench with dark-red fluid, plug both ends and leave it on paper towels for 24 h. Any wet spot = redo the joint.</li>
+      <li>Lay <code>CAP-1</code>..<code>CAP-3</code> along the paths in <code>docs/LAYOUT.md</code>. Lay <code>CAP-4</code> along the bottom edge: <code>P-c</code> → needle valve <code>(312, 512)</code> → under Lung Small → past the tumbling counter <code>(556, 534)</code> (keep clear of the radar at <code>(457, 580)</code>) → Lung Big.</li>
+      <li>Clip every 80–120 mm with a P-clip screwed to the board or a standoff. Never clip to a gear, tile edge or moving part. Cinch every 4 mm barb with a mini jubilee clip.</li>
+      <li>Splice the needle valve into <code>CAP-4</code> on 4 mm barbs. <strong>Never put it in the 12 mm live loop — closing it there would dead-head the pump.</strong></li>
+    </ol>''',
+    tools="Side cutters, mini screwdriver, syringe, paper towels"
   )}
 </section>
 """
