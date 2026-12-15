@@ -52,8 +52,8 @@ organ relief P3=+30-45mm, rear cavity z=-9..-39mm behind board.
 - TRAIN A "heart train": ratchet (280,310) → cluster around (190-330, 300-430) → extends to center.
   Driven by 28BYJ stepper. Tick-synced.
 - TRAIN B "lung train": drive gear (300,180)r40 → (430,280)r30 → bellows crank. Driven by 37mm gearmotor.
-- TRAIN C "field train": center-right dense coverage (480-700, 200-450) incl occluding shutter-wheel drive *(Trapped-eye gear `(505, 250)` becomes passive idler/cover-plate pocket while Trapped eye is disabled)*. Driven by 28BYJ-48 stepper (per W22 brush-life decision).
-- TRAIN D "rogue slow": sparse upper gears (60-900, 60-180) slow independent. 28BYJ-48 stepper.
+- TRAIN C "field train": center-right dense coverage (480-700, 200-450) incl occluding shutter-wheel drive *(Trapped-eye gear `(505, 250)` becomes passive idler/cover-plate pocket while Trapped eye is disabled)*. Driven by **GA12-N20 DC gearmotor** via TB6612FNG (`docs/WIRING.md` §2 Option A, active firmware baseline; optional future upgrade to 28BYJ-48 + ULN2003 + MCP23017 per Option B / W22 once an MCP23017 stepper driver is added to `hal_esp32.h`).
+- TRAIN D "rogue slow": sparse upper gears (60-900, 60-180) slow independent. **GA12-N20 DC gearmotor** via TB6612FNG (Option A active firmware baseline; optional future 28BYJ-48 + MCP23017 upgrade per Option B / W22).
 - **Static & jammed gears (ZERO floating orphan gears):**
   - `STATIC_01 (255, 215)` and `STATIC_02 (720, 215)`: flesh-jammed with 3 stripped teeth + surgical wet blood (`BL-1`/`BL-2`).
   - **Orphan static gears (`STATIC_03..07`) DELETED as floating corner gears:** no decorative isolated gears glued onto empty board. If any static gear teeth are kept for visual density, they **must** be repositioned to either (a) sit **half-buried under cover plates `CP-1`, `CP-2`, or `CP-3`** (peeking out of an inspection cutout as part of a stalled sub-train), or (b) be **crushed inside flesh patches `P-b` or `P-c`** with stripped teeth and amber serous seepage.
