@@ -121,10 +121,22 @@ SHOTS = {
         "mode": "gallery",
         "cam": lambda: setup_camera(
             "Cam_ThroatCorner",
-            board_to_world(725, 325, 345),
-            board_to_world(815, 392, 24),
+            board_to_world(720, 310, 345),
+            board_to_world(812, 360, 24),
             lens=55.0,
             dof_fstop=4.5,
+        ),
+    },
+    "closeup_crossed": {
+        "out": RENDERS_ROOT / "closeups/06b_closeup_crossed_eye_shroud.png",
+        "res": (1600, 1200),
+        "mode": "gallery",
+        "cam": lambda: setup_camera(
+            "Cam_CrossedEye",
+            board_to_world(175, 185, 220),
+            board_to_world(118, 138, 24),
+            lens=60.0,
+            dof_fstop=3.8,
         ),
     },
     "lighting_red": {
