@@ -50,10 +50,10 @@ vert_segs     = 3;      // 3 * 148.67 mm = 446.0 mm (+ 2*82 = 610 mm)
 horiz_len     = (ext_w - 2 * corner_arm) / horiz_segs; // 150.0 mm
 vert_len      = (ext_h - 2 * corner_arm) / vert_segs;  // 148.667 mm
 
-// --- Dovetail & Fastener Parameters ---
+// --- Dovetail & Fastener Parameters (synced with build_frame_and_adapter.py) ---
 dt_len        = 10.0;   // Dovetail protrusion length (mm)
-dt_w_base     = 7.0;    // Dovetail neck width (mm)
-dt_w_tip      = 10.5;   // Dovetail tip width (mm)
+dt_w_base     = 5.6;    // Dovetail neck width (mm)
+dt_w_tip      = 7.8;    // Dovetail tip width (mm)
 dt_tol        = 0.25;   // Print clearance per side (mm)
 
 m3_clear      = 3.4;    // M3 clearance hole dia
@@ -82,11 +82,7 @@ module profile_2d() {
         [outer_shell_t, 0],                             // rear open pocket inner edge (898x594)
         [outer_shell_t, z_backing_top],                 // rear pocket top (Z=14.5)
         [wall_total_t, z_backing_top],                  // backing board stop ledge (10 mm wide)
-        [wall_total_t, z_backing_top + 6.0],            // lower ledge solid web (Z=20.5)
-        [outer_shell_t + 4.0, z_backing_top + 10.0],    // 45-deg chamfer into cavity
-        [outer_shell_t + 4.0, z_main_bot - 10.0],       // cavity inner wall (12 mm thick)
-        [wall_total_t, z_main_bot - 6.0],               // 45-deg chamfer up to main ledge
-        [wall_total_t, z_main_bot],                     // main board support ledge (Z=44.5, 10 mm wide)
+        [wall_total_t, z_main_bot],                     // solid 18 mm structural web (fully encloses dovetail & nut traps)
         [outer_shell_t, z_main_bot],                    // front open pocket bottom (898x594)
         [outer_shell_t, ext_depth],                     // front open pocket top (Z=75.0)
         [0, ext_depth]                                  // outer wall top (Z=75.0)
@@ -95,7 +91,7 @@ module profile_2d() {
 
 // Dovetail 2D shape in (X=protrusion, Y=across structural web)
 module dovetail_2d(tol = 0) {
-    yc = outer_shell_t + 4.5; // Y = 12.5 mm, centered inside middle structural web
+    yc = outer_shell_t + 5.0; // Y = 13.0 mm, centered inside solid 18 mm middle web (Y=9.1..16.9)
     polygon([
         [-eps,           yc - dt_w_base/2 - tol],
         [dt_len + tol,   yc - dt_w_tip/2  - tol],

@@ -125,16 +125,12 @@ def slot_y(x, y0, y1, d, h, z=0.0):
 
 
 def profile_2d_pts():
-    # (y_radial, z_height)
+    # (y_radial, z_height) — solid 18 mm middle structural web fully encloses dovetails & nut traps
     return [
         [0.0, 0.0],
         [OUTER_SHELL_T, 0.0],
         [OUTER_SHELL_T, Z_BACKING_TOP],
         [WALL_TOTAL_T, Z_BACKING_TOP],
-        [WALL_TOTAL_T, Z_BACKING_TOP + 6.0],
-        [OUTER_SHELL_T + 4.0, Z_BACKING_TOP + 10.0],
-        [OUTER_SHELL_T + 4.0, Z_MAIN_BOT - 10.0],
-        [WALL_TOTAL_T, Z_MAIN_BOT - 6.0],
         [WALL_TOTAL_T, Z_MAIN_BOT],
         [OUTER_SHELL_T, Z_MAIN_BOT],
         [OUTER_SHELL_T, EXT_DEPTH],
@@ -264,26 +260,31 @@ def build_retainer_clip():
 
 
 def build_adapter_straight():
-    cw, flange_l, flange_t, tab_t, tab_h = 26.0, 24.0, 4.0, 7.5, 15.0
-    body = m3d.Manifold.extrude(rrect_cs(flange_l, cw, 2.5), flange_t) + box(tab_t, cw - 4.0, tab_h, 8.2, 2.0, flange_t - EPS)
-    cuts = slot_x(9.0, 18.5, cw / 2.0, WOOD_CLEAR, flange_t + 1.0, -0.5) + cyl_x(M3_INSERT_D, 5.8, 8.2 - EPS, cw / 2.0, flange_t + 8.0)
+    # Recessed inside X=8.2..24.2 mm so Kmart frame rests DIRECTLY on Z=75.0 mm rim (exact 90.0 mm total!)
+    cw, flange_w, flange_t, tab_t, tab_h = 26.0, 16.0, 4.0, 7.5, 11.0
+    body = (
+        m3d.Manifold.extrude(rrect_cs(flange_w, cw, 2.0), flange_t).translate([8.2, 0.0, 0.0])
+        + box(tab_t, cw - 4.0, tab_h, 8.2, 2.0, flange_t - EPS)
+    )
+    cuts = slot_x(11.5, 20.5, cw / 2.0, WOOD_CLEAR, flange_t + 1.0, -0.5) + cyl_x(M3_INSERT_D, 5.8, 8.2 - EPS, cw / 2.0, 8.0)
     return body - cuts
 
 
 def build_adapter_corner():
-    arm, aw, bt, tab_t, tab_h = 58.0, 22.0, 4.5, 7.5, 15.0
-    diag = m3d.CrossSection([[[aw - 2, aw - 2], [arm - 14, aw - 2], [aw - 2, arm - 14]]])
-    base_cs = rrect_cs(arm, aw, 2.5) + rrect_cs(aw, arm, 2.5) + diag
+    # Recessed inside X>=8.2, Y>=8.2 mm so Kmart frame rests directly on Z=75.0 mm rim
+    arm, flange_w, bt, tab_t, tab_h = 58.0, 16.0, 4.0, 7.5, 11.0
+    diag = m3d.CrossSection([[[flange_w - 2, flange_w - 2], [arm - 20, flange_w - 2], [flange_w - 2, arm - 20]]])
+    base_cs = rrect_cs(arm - 8.2, flange_w, 2.0) + rrect_cs(flange_w, arm - 8.2, 2.0) + diag
     body = (
-        m3d.Manifold.extrude(base_cs, bt)
+        m3d.Manifold.extrude(base_cs, bt).translate([8.2, 8.2, 0.0])
         + box(22.0, tab_t, tab_h, 32.0, 8.2, bt - EPS)
         + box(tab_t, 22.0, tab_h, 8.2, 32.0, bt - EPS)
     )
     cuts = (
-        slot_x(24.0, 44.0, 13.5, WOOD_CLEAR, bt + 1.0, -0.5)
-        + slot_y(13.5, 24.0, 44.0, WOOD_CLEAR, bt + 1.0, -0.5)
-        + cyl_y(M3_INSERT_D, 5.8, 45.1, 8.2 - EPS, bt + 8.0)
-        + cyl_x(M3_INSERT_D, 5.8, 8.2 - EPS, 45.1, bt + 8.0)
+        slot_x(26.0, 46.0, 15.5, WOOD_CLEAR, bt + 1.0, -0.5)
+        + slot_y(15.5, 26.0, 46.0, WOOD_CLEAR, bt + 1.0, -0.5)
+        + cyl_y(M3_INSERT_D, 5.8, 45.1, 8.2 - EPS, 8.0)
+        + cyl_x(M3_INSERT_D, 5.8, 8.2 - EPS, 45.1, 8.0)
     )
     return body - cuts
 

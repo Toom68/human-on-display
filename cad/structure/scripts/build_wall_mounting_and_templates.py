@@ -42,10 +42,11 @@ def build_cleat_stl(is_wall=True):
 
 
 def build_tether_anchor():
-    w, d, t, lh = 34.0, 24.0, 5.0, 10.0
-    body = box(w, d, t) + box(10.0, 10.0, lh, w / 2 - 5.0, d / 2 - 5.0, t - EPS)
+    # Low-profile 7.7 mm height nests cleanly inside the 8.0 mm rear cleat recess!
+    w, d, t, lh = 34.0, 24.0, 2.2, 5.5
+    body = box(w, d, t) + box(14.0, 10.0, lh, w / 2 - 7.0, d / 2 - 5.0, t - EPS)
     cuts = [
-        cyl_x(4.5, 12.0, w / 2 - 6.0, d / 2, t + lh / 2),
+        cyl_x(3.0, 16.0, w / 2 - 8.0, d / 2, t + lh / 2),
         cyl_z(4.4, t + 2 * EPS, 6.5, d / 2, -EPS),
         cyl_z(4.4, t + 2 * EPS, w - 6.5, d / 2, -EPS),
     ]
@@ -57,27 +58,33 @@ def make_wall_drilling_template():
     svg_path = os.path.join(TMPL_DIR, "wall_drilling_template.svg")
     pdf_path = os.path.join(TMPL_DIR, "wall_drilling_template.pdf")
 
-    # Hangman 18" (457 mm) centred at X=457 mm, Y=70 mm from top edge of frame
+    # Verified primary: Bunnings Hangman 45KG (p0390342, A$20.96); optional 457 mm (18") bar spans 450 mm AU studs.
+    # Centered at X=457 mm, Y=70 mm (dead-center vertically on Fixed Upper Cleat Rail Y=12..122 mm!)
     bar_x0, bar_x1, bar_y = 457.0 - 228.5, 457.0 + 228.5, 70.0
     stud_xs = [232.0, 682.0]  # 450 mm AU standard stud spacing centred on X=457
-    aux_xs = [282.0, 382.0, 457.0, 532.0, 632.0]
-    tether_xs = [170.0, 744.0]
-    tether_y = 145.0
+    aux_xs = [305.0, 381.0, 457.0, 533.0, 609.0]  # 305 mm (12" p0390342) + hollow wall anchor span
+    # Safety tether anchors MUST sit on Fixed Upper Cleat Rail (Y=12..122 mm), flanking the cleat!
+    tether_xs = [160.0, 754.0]
+    tether_y = 70.0
 
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">',
         '<rect x="0" y="0" width="914" height="260" fill="#ffffff" stroke="#111" stroke-width="0.6"/>',
         '<text x="20" y="22" font-family="Helvetica,Arial" font-size="11" font-weight="bold">HUMAN ON DISPLAY (W24) — 1:1 WALL DRILLING TEMPLATE (COMMERCIAL ALUMINIUM CLEAT)</text>',
-        '<text x="20" y="36" font-family="Helvetica,Arial" font-size="7.5">PRIMARY MOUNT: Bunnings Hangman 18" Heavy Duty Aluminium Hanger (457 mm, 40 kg, p0440871, A$26.60) + MANDATORY 1.5 mm Steel Safety Tether</text>',
+        '<text x="20" y="36" font-family="Helvetica,Arial" font-size="7.5">PRIMARY MOUNT: Bunnings Hangman 45KG Aluminium Hanger (p0390342, A$20.96, verified) + Ramset Hollow Wall Anchors (p1160857) + MANDATORY 1.5 mm Steel Safety Tether</text>',
+        # Fixed Upper Cleat Rail reference zone (Y=12..122 mm)
+        '<rect x="12" y="12" width="890" height="110" fill="none" stroke="#888" stroke-dasharray="4,3" stroke-width="0.5"/>',
+        '<text x="18" y="118" font-family="Helvetica,Arial" font-size="6" fill="#666">FIXED UPPER CLEAT RAIL ZONE (Y=12..122 mm) — Both cleat and safety tether anchors bolt here (NOT on removable lower hatch Y=124..598 mm)</text>',
         # 100 mm calibration bar
         '<rect x="780" y="16" width="100" height="8" fill="none" stroke="#c00" stroke-width="0.6"/>',
         '<text x="782" y="34" font-family="Helvetica,Arial" font-size="6.5" fill="#c00">100.0 mm SCALE CHECK</text>',
         # Top edge line
         '<line x1="0" y1="0" x2="914" y2="0" stroke="#000" stroke-width="1.2"/>',
         '<line x1="457" y1="0" x2="457" y2="260" stroke="#06c" stroke-dasharray="6,4" stroke-width="0.5"/>',
-        # Aluminium cleat outline
-        f'<rect x="{bar_x0:.1f}" y="{bar_y-16:.1f}" width="457.0" height="32.0" fill="#eef6ff" stroke="#06c" stroke-width="0.8"/>',
-        f'<text x="457" y="{bar_y-20:.1f}" text-anchor="middle" font-family="Helvetica,Arial" font-size="7" fill="#06c">HANGMAN 18" ALUMINIUM WALL TRACK (457 mm wide, Y=70 mm below top of frame)</text>',
+        # Aluminium cleat outline (305 mm verified 12" inner + 457 mm 18" stud-span outer)
+        f'<rect x="{bar_x0:.1f}" y="{bar_y-16:.1f}" width="457.0" height="32.0" fill="#eef6ff" stroke="#06c" stroke-dasharray="4,2" stroke-width="0.7"/>',
+        f'<rect x="{457.0-152.5:.1f}" y="{bar_y-14:.1f}" width="305.0" height="28.0" fill="#dceeff" stroke="#06c" stroke-width="0.9"/>',
+        f'<text x="457" y="{bar_y-20:.1f}" text-anchor="middle" font-family="Helvetica,Arial" font-size="7" fill="#06c">HANGMAN ALUMINIUM WALL TRACK (305 mm p0390342 solid / 457 mm 18" dashed, Y=70 mm below top)</text>',
     ]
     for sx in stud_xs:
         lines.append(f'<circle cx="{sx:.1f}" cy="{bar_y:.1f}" r="5.0" fill="none" stroke="#c00" stroke-width="1.0"/>')
@@ -90,8 +97,8 @@ def make_wall_drilling_template():
         lines.append(f'<circle cx="{tx:.1f}" cy="{tether_y:.1f}" r="4.5" fill="none" stroke="#080" stroke-width="1.0"/>')
         lines.append(f'<line x1="{tx-8:.1f}" y1="{tether_y:.1f}" x2="{tx+8:.1f}" y2="{tether_y:.1f}" stroke="#080" stroke-width="0.6"/>')
         lines.append(f'<line x1="{tx:.1f}" y1="{tether_y-8:.1f}" x2="{tx:.1f}" y2="{tether_y+8:.1f}" stroke="#080" stroke-width="0.6"/>')
-        lines.append(f'<text x="{tx:.1f}" y="{tether_y+14:.1f}" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER ANCHOR (X={tx:.0f}, Y=145)</text>')
-    lines.append('<text x="20" y="242" font-family="Helvetica,Arial" font-size="6.8">AU STUD SPACING = 450 mm (X=232 &amp; X=682). If plasterboard-only, use 5x Ramset WallMate / SnapToggle M5 anchors across all blue holes. ALWAYS attach steel safety tether before releasing weight.</text>')
+        lines.append(f'<text x="{tx:.1f}" y="{tether_y+26:.1f}" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER (X={tx:.0f}, Y=70)</text>')
+    lines.append('<text x="20" y="242" font-family="Helvetica,Arial" font-size="6.8">AU STUD SPACING = 450 mm (X=232 &amp; X=682). Drive 10G x 50 mm screws into >=1 stud + Ramset Zinc Hollow Wall Anchors (p1160857) in plasterboard. ALWAYS clip steel safety tether before releasing weight.</text>')
     lines.append('</svg>')
     with open(svg_path, "w") as f:
         f.write("\n".join(lines))
@@ -99,10 +106,11 @@ def make_wall_drilling_template():
     # Companion PDF
     c = pdf_canvas.Canvas(pdf_path, pagesize=(W * mm, H * mm))
     c.setFont("Helvetica-Bold", 12)
-    c.drawString(20 * mm, (H - 18) * mm, "HUMAN ON DISPLAY (W24) — 1:1 WALL DRILLING TEMPLATE (HANGMAN 18\" ALUMINIUM CLEAT)")
+    c.drawString(20 * mm, (H - 18) * mm, "HUMAN ON DISPLAY (W24) — 1:1 WALL DRILLING TEMPLATE (COMMERCIAL ALUMINIUM CLEAT)")
     c.setFont("Helvetica", 8)
-    c.drawString(20 * mm, (H - 28) * mm, "Bunnings p0440871 (A$26.60) | 450 mm AU Stud Centres: X=232 & X=682 mm, Y=70 mm | Safety Tether: X=170 & X=744, Y=145 mm")
+    c.drawString(20 * mm, (H - 28) * mm, "Bunnings Hangman 45KG p0390342 (A$20.96, verified) | 450 mm AU Stud Centres: X=232 & X=682, Y=70 mm | Safety Tether on Fixed Rail: X=160 & X=754, Y=70 mm")
     c.rect(bar_x0 * mm, (H - bar_y - 16) * mm, 457 * mm, 32 * mm)
+    c.rect((457.0 - 152.5) * mm, (H - bar_y - 14) * mm, 305 * mm, 28 * mm)
     for sx in stud_xs:
         c.circle(sx * mm, (H - bar_y) * mm, 4 * mm)
     for tx in tether_xs:
@@ -165,9 +173,9 @@ def make_main_board_gear_drill_template():
     for g in gears["gears"]:
         gx = float(g["x"])
         gy = 610.0 - float(g["y"])
-        bore = float(g.get("bore_mm", 4.2))
+        bore = float(g.get("bore_dia") or g.get("bore_mm") or 4.2)
         gid = g["id"]
-        is_motor = "motor_pinion" in gid
+        is_motor = ("motor_pinion" in gid) or bool(g.get("motor_type"))
         col = "#c00" if (is_motor or bore >= 5.0) else "#06c"
         r = 6.0 if is_motor else (4.0 if bore >= 5.0 else 2.1)
         lines.append(f'<circle cx="{gx:.2f}" cy="{gy:.2f}" r="{r:.2f}" fill="none" stroke="{col}" stroke-width="0.6"/>')

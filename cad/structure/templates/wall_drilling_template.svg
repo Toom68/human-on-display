@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="914.0mm" height="260.0mm" viewBox="0 0 914.0 260.0">
 <rect x="0" y="0" width="914" height="260" fill="#ffffff" stroke="#111" stroke-width="0.6"/>
 <text x="20" y="22" font-family="Helvetica,Arial" font-size="11" font-weight="bold">HUMAN ON DISPLAY (W24) — 1:1 WALL DRILLING TEMPLATE (COMMERCIAL ALUMINIUM CLEAT)</text>
-<text x="20" y="36" font-family="Helvetica,Arial" font-size="7.5">PRIMARY MOUNT: Bunnings Hangman 18" Heavy Duty Aluminium Hanger (457 mm, 40 kg, p0440871, A$26.60) + MANDATORY 1.5 mm Steel Safety Tether</text>
+<text x="20" y="36" font-family="Helvetica,Arial" font-size="7.5">PRIMARY MOUNT: Bunnings Hangman 45KG Aluminium Hanger (p0390342, A$20.96, verified) + Ramset Hollow Wall Anchors (p1160857) + MANDATORY 1.5 mm Steel Safety Tether</text>
+<rect x="12" y="12" width="890" height="110" fill="none" stroke="#888" stroke-dasharray="4,3" stroke-width="0.5"/>
+<text x="18" y="118" font-family="Helvetica,Arial" font-size="6" fill="#666">FIXED UPPER CLEAT RAIL ZONE (Y=12..122 mm) — Both cleat and safety tether anchors bolt here (NOT on removable lower hatch Y=124..598 mm)</text>
 <rect x="780" y="16" width="100" height="8" fill="none" stroke="#c00" stroke-width="0.6"/>
 <text x="782" y="34" font-family="Helvetica,Arial" font-size="6.5" fill="#c00">100.0 mm SCALE CHECK</text>
 <line x1="0" y1="0" x2="914" y2="0" stroke="#000" stroke-width="1.2"/>
 <line x1="457" y1="0" x2="457" y2="260" stroke="#06c" stroke-dasharray="6,4" stroke-width="0.5"/>
-<rect x="228.5" y="54.0" width="457.0" height="32.0" fill="#eef6ff" stroke="#06c" stroke-width="0.8"/>
-<text x="457" y="50.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="7" fill="#06c">HANGMAN 18" ALUMINIUM WALL TRACK (457 mm wide, Y=70 mm below top of frame)</text>
+<rect x="228.5" y="54.0" width="457.0" height="32.0" fill="#eef6ff" stroke="#06c" stroke-dasharray="4,2" stroke-width="0.7"/>
+<rect x="304.5" y="56.0" width="305.0" height="28.0" fill="#dceeff" stroke="#06c" stroke-width="0.9"/>
+<text x="457" y="50.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="7" fill="#06c">HANGMAN ALUMINIUM WALL TRACK (305 mm p0390342 solid / 457 mm 18" dashed, Y=70 mm below top)</text>
 <circle cx="232.0" cy="70.0" r="5.0" fill="none" stroke="#c00" stroke-width="1.0"/>
 <line x1="223.0" y1="70.0" x2="241.0" y2="70.0" stroke="#c00" stroke-width="0.6"/>
 <line x1="232.0" y1="61.0" x2="232.0" y2="79.0" stroke="#c00" stroke-width="0.6"/>
@@ -16,18 +19,18 @@
 <line x1="673.0" y1="70.0" x2="691.0" y2="70.0" stroke="#c00" stroke-width="0.6"/>
 <line x1="682.0" y1="61.0" x2="682.0" y2="79.0" stroke="#c00" stroke-width="0.6"/>
 <text x="682.0" y="96.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#c00">STUD 10G x 50mm (X=682)</text>
-<circle cx="282.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
-<circle cx="382.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="305.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="381.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
 <circle cx="457.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
-<circle cx="532.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
-<circle cx="632.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
-<circle cx="170.0" cy="145.0" r="4.5" fill="none" stroke="#080" stroke-width="1.0"/>
-<line x1="162.0" y1="145.0" x2="178.0" y2="145.0" stroke="#080" stroke-width="0.6"/>
-<line x1="170.0" y1="137.0" x2="170.0" y2="153.0" stroke="#080" stroke-width="0.6"/>
-<text x="170.0" y="159.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER ANCHOR (X=170, Y=145)</text>
-<circle cx="744.0" cy="145.0" r="4.5" fill="none" stroke="#080" stroke-width="1.0"/>
-<line x1="736.0" y1="145.0" x2="752.0" y2="145.0" stroke="#080" stroke-width="0.6"/>
-<line x1="744.0" y1="137.0" x2="744.0" y2="153.0" stroke="#080" stroke-width="0.6"/>
-<text x="744.0" y="159.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER ANCHOR (X=744, Y=145)</text>
-<text x="20" y="242" font-family="Helvetica,Arial" font-size="6.8">AU STUD SPACING = 450 mm (X=232 &amp; X=682). If plasterboard-only, use 5x Ramset WallMate / SnapToggle M5 anchors across all blue holes. ALWAYS attach steel safety tether before releasing weight.</text>
+<circle cx="533.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="609.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="160.0" cy="70.0" r="4.5" fill="none" stroke="#080" stroke-width="1.0"/>
+<line x1="152.0" y1="70.0" x2="168.0" y2="70.0" stroke="#080" stroke-width="0.6"/>
+<line x1="160.0" y1="62.0" x2="160.0" y2="78.0" stroke="#080" stroke-width="0.6"/>
+<text x="160.0" y="96.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER (X=160, Y=70)</text>
+<circle cx="754.0" cy="70.0" r="4.5" fill="none" stroke="#080" stroke-width="1.0"/>
+<line x1="746.0" y1="70.0" x2="762.0" y2="70.0" stroke="#080" stroke-width="0.6"/>
+<line x1="754.0" y1="62.0" x2="754.0" y2="78.0" stroke="#080" stroke-width="0.6"/>
+<text x="754.0" y="96.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER (X=754, Y=70)</text>
+<text x="20" y="242" font-family="Helvetica,Arial" font-size="6.8">AU STUD SPACING = 450 mm (X=232 &amp; X=682). Drive 10G x 50 mm screws into >=1 stud + Ramset Zinc Hollow Wall Anchors (p1160857) in plasterboard. ALWAYS clip steel safety tether before releasing weight.</text>
 </svg>

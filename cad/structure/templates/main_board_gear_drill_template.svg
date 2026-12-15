@@ -199,9 +199,9 @@
 <text x="669.8" y="194.6" text-anchor="middle" font-family="Helvetica,Arial" font-size="5" fill="#e65100">motor_M3_field</text>
 <rect x="32.9" y="285.0" width="30.0" height="30.0" fill="#fff3e0" fill-opacity="0.4" stroke="#e65100" stroke-width="0.6"/>
 <text x="47.9" y="300.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="5" fill="#e65100">motor_M4_worm</text>
-<circle cx="300.00" cy="180.00" r="2.10" fill="none" stroke="#06c" stroke-width="0.6"/>
-<line x1="295.90" y1="180.00" x2="304.10" y2="180.00" stroke="#06c" stroke-width="0.35"/>
-<line x1="300.00" y1="175.90" x2="300.00" y2="184.10" stroke="#06c" stroke-width="0.35"/>
+<circle cx="300.00" cy="180.00" r="4.00" fill="none" stroke="#c00" stroke-width="0.6"/>
+<line x1="294.00" y1="180.00" x2="306.00" y2="180.00" stroke="#c00" stroke-width="0.35"/>
+<line x1="300.00" y1="174.00" x2="300.00" y2="186.00" stroke="#c00" stroke-width="0.35"/>
 <circle cx="317.04" cy="127.55" r="6.00" fill="none" stroke="#c00" stroke-width="0.6"/>
 <line x1="309.04" y1="127.55" x2="325.04" y2="127.55" stroke="#c00" stroke-width="0.35"/>
 <line x1="317.04" y1="119.55" x2="317.04" y2="135.55" stroke="#c00" stroke-width="0.35"/>
@@ -251,16 +251,16 @@
 <circle cx="280.00" cy="300.00" r="2.10" fill="none" stroke="#06c" stroke-width="0.6"/>
 <line x1="275.90" y1="300.00" x2="284.10" y2="300.00" stroke="#06c" stroke-width="0.35"/>
 <line x1="280.00" y1="295.90" x2="280.00" y2="304.10" stroke="#06c" stroke-width="0.35"/>
-<circle cx="430.00" cy="280.00" r="2.10" fill="none" stroke="#06c" stroke-width="0.6"/>
-<line x1="425.90" y1="280.00" x2="434.10" y2="280.00" stroke="#06c" stroke-width="0.35"/>
-<line x1="430.00" y1="275.90" x2="430.00" y2="284.10" stroke="#06c" stroke-width="0.35"/>
+<circle cx="430.00" cy="280.00" r="4.00" fill="none" stroke="#c00" stroke-width="0.6"/>
+<line x1="424.00" y1="280.00" x2="436.00" y2="280.00" stroke="#c00" stroke-width="0.35"/>
+<line x1="430.00" y1="274.00" x2="430.00" y2="286.00" stroke="#c00" stroke-width="0.35"/>
 <circle cx="401.62" cy="313.82" r="6.00" fill="none" stroke="#c00" stroke-width="0.6"/>
 <line x1="393.62" y1="313.82" x2="409.62" y2="313.82" stroke="#c00" stroke-width="0.35"/>
 <line x1="401.62" y1="305.82" x2="401.62" y2="321.82" stroke="#c00" stroke-width="0.35"/>
 <text x="409.6" y="316.8" font-family="Helvetica,Arial" font-size="5.5" font-weight="bold" fill="#c00">M2_00_motor_pinion (401.6,313.8)</text>
-<circle cx="505.00" cy="250.00" r="2.10" fill="none" stroke="#06c" stroke-width="0.6"/>
-<line x1="500.90" y1="250.00" x2="509.10" y2="250.00" stroke="#06c" stroke-width="0.35"/>
-<line x1="505.00" y1="245.90" x2="505.00" y2="254.10" stroke="#06c" stroke-width="0.35"/>
+<circle cx="505.00" cy="250.00" r="4.00" fill="none" stroke="#c00" stroke-width="0.6"/>
+<line x1="499.00" y1="250.00" x2="511.00" y2="250.00" stroke="#c00" stroke-width="0.35"/>
+<line x1="505.00" y1="244.00" x2="505.00" y2="256.00" stroke="#c00" stroke-width="0.35"/>
 <circle cx="457.38" cy="242.85" r="2.10" fill="none" stroke="#06c" stroke-width="0.6"/>
 <line x1="453.28" y1="242.85" x2="461.48" y2="242.85" stroke="#06c" stroke-width="0.35"/>
 <line x1="457.38" y1="238.75" x2="457.38" y2="246.95" stroke="#06c" stroke-width="0.35"/>

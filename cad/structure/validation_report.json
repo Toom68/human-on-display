@@ -8,7 +8,7 @@
   "stls": [
     {
       "file": "01_frame_extension/frame_corner.stl",
-      "faces": 1972,
+      "faces": 1944,
       "extents_mm": [
         92.0,
         82.0,
@@ -17,12 +17,12 @@
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 134.62,
+      "volume_cm3": 140.97,
       "PASS": true
     },
     {
       "file": "01_frame_extension/frame_horiz.stl",
-      "faces": 1924,
+      "faces": 1916,
       "extents_mm": [
         160.0,
         18.0,
@@ -31,12 +31,12 @@
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 121.82,
+      "volume_cm3": 133.71,
       "PASS": true
     },
     {
       "file": "01_frame_extension/frame_horiz_cable.stl",
-      "faces": 2228,
+      "faces": 2220,
       "extents_mm": [
         160.0,
         18.0,
@@ -45,12 +45,12 @@
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 120.06,
+      "volume_cm3": 131.81,
       "PASS": true
     },
     {
       "file": "01_frame_extension/frame_horiz_vent.stl",
-      "faces": 1984,
+      "faces": 1976,
       "extents_mm": [
         160.0,
         18.0,
@@ -59,7 +59,7 @@
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 117.01,
+      "volume_cm3": 126.5,
       "PASS": true
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "file": "01_frame_extension/frame_vert.stl",
-      "faces": 1924,
+      "faces": 1916,
       "extents_mm": [
         158.67,
         18.0,
@@ -87,7 +87,7 @@
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 120.73,
+      "volume_cm3": 132.51,
       "PASS": true
     },
     {
@@ -260,7 +260,7 @@
     },
     {
       "file": "02_layer_plates/plate1_r1_c1.stl",
-      "faces": 890,
+      "faces": 908,
       "extents_mm": [
         148.33,
         146.5,
@@ -269,7 +269,7 @@
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 23.6,
+      "volume_cm3": 23.58,
       "PASS": true
     },
     {
@@ -1160,12 +1160,12 @@
       "extents_mm": [
         34.0,
         24.0,
-        14.95
+        7.65
       ],
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 4.77,
+      "volume_cm3": 2.39,
       "PASS": true
     },
     {
@@ -1184,30 +1184,30 @@
     },
     {
       "file": "05_frame_adapter/frame_adapter_clip_corner.stl",
-      "faces": 792,
+      "faces": 800,
       "extents_mm": [
-        58.0,
-        58.0,
-        19.45
+        49.8,
+        49.8,
+        14.95
       ],
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 14.23,
+      "volume_cm3": 8.95,
       "PASS": true
     },
     {
       "file": "05_frame_adapter/frame_adapter_clip_straight.stl",
-      "faces": 440,
+      "faces": 428,
       "extents_mm": [
-        24.0,
+        16.0,
         26.0,
-        18.95
+        14.95
       ],
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 4.68,
+      "volume_cm3": 3.21,
       "PASS": true
     },
     {

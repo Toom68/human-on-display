@@ -36,46 +36,50 @@ module slot_x(x0, x1, y, d, h) {
 }
 
 // PART 1: Straight Radial-Lock Adapter Clip (qty 16)
-// X=0..24 mm: flat flange screwed to Kmart rear face (slot X=8..19 mm from outer edge)
-// X=8.2..16.2 mm, Z=-16..0: telescoping drop-tab inside 8mm extension rim with M3 insert at Z=-8 (Z_wall=67)
+// Recessed inside X=8.2..24.2 mm so Kmart frame rests DIRECTLY on Z=75.0 mm extension rim
+// (exact 90.0 mm total depth, zero +4 mm wedge!).
+// Printed flat with Kmart-contact face on Z=0; radial M3 insert at Z=8.0 mm (= Z_wall 67.0 mm).
 module frame_adapter_clip_straight() {
     cw = 26.0;
-    flange_l = 24.0;
+    flange_w = 16.0; // X=8.2..24.2 mm (clears 8.0 mm extension wall, hits 20-25 mm Kmart moulding)
     flange_t = 4.0;
     tab_t = 7.5;
-    tab_h = 15.0;
+    tab_h = 11.0;    // total depth Z=0..15.0 mm (Z_wall 75.0..60.0 mm)
     difference() {
         union() {
-            // Top flange (sits at Z_wall=75 mm against Kmart rear face)
-            linear_extrude(height = flange_t)
-                rrect_2d(flange_l, cw, r = 2.5);
+            // Recessed flange (flush with Kmart rear face at Z_wall=75 mm, inside 8 mm rim)
+            translate([8.2, 0, 0])
+                linear_extrude(height = flange_t)
+                    rrect_2d(flange_w, cw, r = 2.0);
             // Telescoping rear drop-tab (fits inside 8.0 mm extension outer wall)
             translate([8.2, 2.0, flange_t - eps])
                 cube([tab_t, cw - 4.0, tab_h]);
         }
-        // Screw slot into Kmart MDF moulding (X=8..19 mm from outer edge)
-        slot_x(9.0, 18.5, cw/2, wood_clear, flange_t + 1.0);
-        // Radial M3 heat-set insert bore on outer face of drop-tab (aligns with Z_wall=67)
-        translate([8.2 - eps, cw/2, flange_t + 8.0])
+        // Screw slot into Kmart MDF moulding (X=11.5..20.5 mm from outer edge)
+        slot_x(11.5, 20.5, cw/2, wood_clear, flange_t + 1.0);
+        // Radial M3 heat-set insert bore on outer face of drop-tab (Z=8.0 mm below Kmart face -> Z_wall=67.0)
+        translate([8.2 - eps, cw/2, 8.0])
             rotate([0, 90, 0])
                 cylinder(d = m3_insert_d, h = 5.8);
     }
 }
 
 // PART 2: Corner Gusset Radial-Lock Adapter Clip (qty 4)
+// Recessed inside X>=8.2, Y>=8.2 mm so Kmart frame rests directly on Z=75.0 mm rim.
 module frame_adapter_clip_corner() {
     arm = 58.0;
-    aw  = 22.0;
-    bt  = 4.5;
+    flange_w = 16.0; // 8.2..24.2 mm from outer edge
+    bt  = 4.0;
     tab_t = 7.5;
-    tab_h = 15.0;
+    tab_h = 11.0;    // total depth Z=0..15.0 mm (Z_wall 75.0..60.0 mm)
     difference() {
         union() {
+            translate([8.2, 8.2, 0])
             linear_extrude(height = bt) {
                 union() {
-                    rrect_2d(arm, aw, r = 2.5);
-                    rrect_2d(aw, arm, r = 2.5);
-                    polygon([[aw-2, aw-2], [arm-14, aw-2], [aw-2, arm-14]]);
+                    rrect_2d(arm - 8.2, flange_w, r = 2.0);
+                    rrect_2d(flange_w, arm - 8.2, r = 2.0);
+                    polygon([[flange_w-2, flange_w-2], [arm-20, flange_w-2], [flange_w-2, arm-20]]);
                 }
             }
             // Two telescoping drop-tabs inside the 8.0 mm corner outer walls
@@ -84,16 +88,16 @@ module frame_adapter_clip_corner() {
             translate([8.2, 32.0, bt - eps])
                 cube([tab_t, 22.0, tab_h]);
         }
-        // Screw slots into Kmart MDF miter legs (within 8..20 mm of outer edge)
-        slot_x(24.0, 44.0, 13.5, wood_clear, bt + 1.0);
-        translate([13.5, 24.0, 0])
+        // Screw slots into Kmart MDF miter legs (15.5 mm from outer edge, 26..46 mm along arm)
+        slot_x(26.0, 46.0, 15.5, wood_clear, bt + 1.0);
+        translate([15.5, 26.0, 0])
             rotate([0, 0, 90])
                 slot_x(0.0, 20.0, 0.0, wood_clear, bt + 1.0);
-        // Radial M3 heat-set inserts matching corner_segment Z=67 mm holes
-        translate([45.1, 8.2 - eps, bt + 8.0])
+        // Radial M3 heat-set inserts matching corner_segment Z_wall=67.0 mm (Z=8.0 below Kmart face)
+        translate([45.1, 8.2 - eps, 8.0])
             rotate([-90, 0, 0])
                 cylinder(d = m3_insert_d, h = 5.8);
-        translate([8.2 - eps, 45.1, bt + 8.0])
+        translate([8.2 - eps, 45.1, 8.0])
             rotate([0, 90, 0])
                 cylinder(d = m3_insert_d, h = 5.8);
     }

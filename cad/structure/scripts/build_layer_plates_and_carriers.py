@@ -93,14 +93,14 @@ def load_cutouts():
         gx = float(g["x"])
         gy = 610.0 - float(g["y"])
         plane = int(g["plane"])
-        bore = float(g.get("bore_mm", 4.2))
+        bore = float(g.get("bore_dia") or g.get("bore_mm") or 4.2)
         gid = g["id"]
-        if "motor_pinion" in gid:
+        if "motor_pinion" in gid or g.get("motor_type"):
             r = 6.5  # Ø13 mm motor shaft / hub clearance
         elif bore >= 20.0:
             r = 12.0
         elif bore >= 5.0:
-            r = 4.5  # Ø9 mm M8 / 608ZZ clearance
+            r = 4.5  # Ø9 mm M5/M8 / 608ZZ hub clearance
         else:
             r = 2.8  # Ø5.6 mm M4 shaft clearance
 
