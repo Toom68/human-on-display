@@ -1,0 +1,3 @@
+On it — reading the art direction/study-piece docs and CAD, then doing the A4 compression pass on branch w30-study-edition with frequent pushes.
+
+Heads-up: the existing W17 driven train physically overlaps itself (G3/G6 tips overlap ~20 mm, G3/G5 ~3.5 mm, G2/G4 ~0.7 mm at the angles in gear_train.scad). I'm keeping every W17 gear STL and every gear_dist centre distance, but re-angling the branches. That means a new carrier (v2, split into 2 lap-jointed pieces to fit the 180 mm bed). The old carrier/plate STLs stay in the repo, marked superseded.

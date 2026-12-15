@@ -1,0 +1,46 @@
+On it — reading the booklet generators and current design docs, then updating chapters, regenerating the PDF on branch w31-booklet-sync and pushing early.
+
+The booklet now matches the current W29 design. It's on branch [w31-booklet-sync](https://github.com/Toom68/humanondisplay/tree/w31-booklet-sync) (5 commits, head `b952b85`, all pushed, not merged). The rebuilt PDF is 33 pages, up from 30.
+
+**The print docs disagreed, so I used `print/inventory.csv` as the source and fixed `PRINTING.md` to match it:**
+- **Mass:** `PRINTING.md` said 2,870.6 g. The CSV totals 2,884.2 g, because commit `93168a3` kept `anchor_trapped_eye` printed after `PRINTING.md` was written. The gear row is now 305.1 g and PLA+ is 1,255 g.
+- **Tiles:** `PRINTING.md` listed 12 kept tiles. Two of them (`plate1_r4_c4`, `plate2_r4_c3`) aren't in the inventory, so it's 10 kept and 38 eliminated.
+- **Plates:** the CSV has 69 plates, not the ~82 in your brief. `print/PLATES.md` and `plates_summary.json` still say 104 plates / 5.74 kg, and the `.3mf` files are still the pre-W29 pack. I didn't regenerate the print package (out of scope); the booklet says so and tells builders to re-slice each plate with its per-part profile.
+
+**What changed in the booklet:**
+- **New helper:** <ref_file file="/home/ubuntu/repos/human-on-display/booklet/booklet_data.py"/> reads the numbers from `print/inventory.csv` and `gear_layout.json`, so they update when the data does.
+- **Ch 0 and Ch 2:** roadmap and print figures use the live numbers. New section 2.2 is a table of infill classes (strong-structural, shell moulds, thin tiles, passive idlers, mechanisms, fossil gears), with an untested warning.
+- **Ch 3:** 7 + 3 kept tiles, and a "don't print hidden tiles" step.
+- **Ch 4:** the 140-gear field with a per-train/zone table. New steps: 4.5 flywheel, 4.6 tumbling counter, 4.7 needle valve on the bench, 4.8 trachea routed low and diving behind CP-3, with 2 board clips. There's also a fossil-gear box.
+- **Ch 5:** the "moulds not yet in checkout" box is replaced by an untested warning for the shell-printed moulds on `plate_71`–`plate_86`.
+- **Ch 6:** plate references fixed. New 6.5 covers the 4 dive-behind points. New 6.6 covers clipping the sealed 4 mm capillary web and splicing the needle valve into the visual capillary line only (the bleed line), never the pump loop. The plumbing diagram now shows the dives D1–D4 and the capillary web.
+- **Ch 7, Ch 10, Appendix A:** eye plate references, the three fossil gears, and filament now 5 spools / A$159.
+- **Appendix B:** a 69-plate index built from the CSV. The per-plate time column is dropped because times haven't been re-estimated for the lighter profiles.
+- All 40 "UNTESTED ON HARDWARE" badges are kept.
+
+**Verification output:**
+```
+PDF pages: 33
+inventory.csv  : plates=69 mass=2,884.2 g  PLA+=1,255.0 PETG=1,550.2 TPU=79.0
+gear_layout.json: gears=140 meshes=116 coax=13 trains={'M1': 42, 'HEART': 1, 'M2': 27, 'M3': 49, 'M4': 17, 'STATIC': 4}
+PASS booklet: '69 build plates'
+PASS booklet: 'Master 69-Plate Print Index'
+PASS booklet: '2,884.2 g'
+PASS booklet: '140-gear' (Ch 4 header renders as '140 GEARS' via CSS uppercase)
+PASS booklet: '116 verified involute meshes'
+PASS PRINTING.md: '2,884.2 g (2.88 kg)'
+PASS PRINTING.md: 'all 69 plates'
+PASS no stale '65-gear' / '65 Gears' / '35 plates' / '2.4 kg' / '35-Plate' / '48 custom' / '8 static jammed'
+UNTESTED badges: 40
+```
+My first check for the header looked for '140 Gears' and failed only on capitalisation; a case-insensitive search finds '140 GEARS'.
+
+**Pages checked as PNG:**
+- **Page 6:** infill-class table renders correctly.
+- **Page 14:** steps 4.6–4.8 and the fossil-gear box render correctly.
+- **Page 17:** plumbing diagram shows the dives and the capillary web.
+- **Pages 19 and 31:** I also checked these; I fixed overflow in the diagram labels and in the Appendix B table, then rebuilt.
+
+**Not fixed (out of scope):** the eye positions in Ch 7 (for example Dominant at (600, 180)) don't match `docs/LAYOUT.md` (for example Crossed-Out at (110, 470)).File   assembly-booklet.pdf
+
+W31 EXITED

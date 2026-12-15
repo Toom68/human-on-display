@@ -52,7 +52,7 @@ def build_chapters_7_to_appendix(
   <div class="fig-grid">
     <div class="fig">
       <img src="{img('cad/eyes/renders/dominant_neutral.png')}" alt="Dominant eye neutral"/>
-      <div class="fig-cap"><strong>Dominant Eye <code>(600, 180)</code>:</strong> 3× FS90MG servos (pan, tilt, scissor-gear blink). Uses real 24 mm acrylic reborn doll eye (<code>RM-8</code>).</div>
+      <div class="fig-cap"><strong>Dominant Eye <code>(370, 140)</code>:</strong> 3× FS90MG servos (pan, tilt, scissor-gear blink). Uses real 24 mm acrylic reborn doll eye (<code>RM-8</code>).</div>
     </div>
     <div class="fig">
       <img src="{img('cad/eyes/renders/rev4_occluding_open.png')}" alt="REV4 occluding eye"/>
@@ -60,17 +60,17 @@ def build_chapters_7_to_appendix(
     </div>
     <div class="fig">
       <img src="{img('cad/eyes/renders/hidden_peeking.png')}" alt="Hidden eye peeking"/>
-      <div class="fig-cap"><strong>Hidden Eye <code>(105, 535)</code>:</strong> 1× FS90MG pivoting <code>hidden_swing_arm</code> reveal (<code>plate_68</code>); hides in dark hood when approached.</div>
+      <div class="fig-cap"><strong>Hidden Eye <code>(440, 330)</code>:</strong> 1× FS90MG pivoting <code>hidden_swing_arm</code> reveal (<code>plate_68</code>); hides in dark hood when approached.</div>
     </div>
   </div>
 
   <h2>7.1 Eye Roster &amp; Servo Assignments (4-Eye Default, Matches <code>hal.h</code>)</h2>
   <table class="compact-table">
     <tr><th>Eye</th><th>Board (X, Y)</th><th>Eyeball Optic (W26 Art Direction)</th><th>Servos</th><th>PCA9685 Ch (<code>hal.h</code>)</th><th>Personality</th></tr>
-    <tr><td><strong>Dominant</strong></td><td><code>(600, 180)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> (<code>RM-8</code>)</td><td>3× FS90MG</td><td><code>0</code> pan, <code>1</code> tilt, <code>2</code> lids</td><td>Silky-smooth tracking + natural blink</td></tr>
+    <tr><td><strong>Dominant</strong></td><td><code>(370, 140)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> (<code>RM-8</code>)</td><td>3× FS90MG</td><td><code>0</code> pan, <code>1</code> tilt, <code>2</code> lids</td><td>Silky-smooth tracking + natural blink</td></tr>
     <tr><td><strong>REV4</strong></td><td><code>(795, 330)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>3</code> pan (<code>4</code> tilt unused)</td><td>Laggy/jerky; Train M3 occluder sweeps across</td></tr>
-    <tr><td><strong>Crossed-Out</strong></td><td><code>(200, 185)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> + rusted staples</td><td>2× FS90MG</td><td><code>5</code> pan, <code>6</code> tilt</td><td>Tracks <strong>+9° off-target</strong> (never quite meets your gaze)</td></tr>
-    <tr><td><strong>Hidden</strong></td><td><code>(105, 535)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>8</code> reveal (<code>9</code> pan opt.)</td><td>Peeks out ONLY in deep idle when alone</td></tr>
+    <tr><td><strong>Crossed-Out</strong></td><td><code>(110, 470)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> + rusted staples</td><td>2× FS90MG</td><td><code>5</code> pan, <code>6</code> tilt</td><td>Tracks <strong>+9° off-target</strong> (never quite meets your gaze)</td></tr>
+    <tr><td><strong>Hidden</strong></td><td><code>(440, 330)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>8</code> reveal (<code>9</code> pan opt.)</td><td>Peeks out ONLY in deep idle when alone</td></tr>
     <tr><td><em>Trapped (opt.)</em></td><td><em>(470, 500)</em></td><td><em>Disabled by default (W26) — set <code>ENABLE_EYE_TRAPPED=0</code></em></td><td><em>0 (opt. 1)</em></td><td><em><code>7</code> pan (spare)</em></td><td><em>Half-buried in gears if enabled</em></td></tr>
   </table>
 
@@ -99,9 +99,9 @@ def build_chapters_7_to_appendix(
     "7.3", "Assemble Eye Gimbals, Eyelids, Occluder Gear &amp; Dress Sockets",
     "Eye gimbals &amp; rear mounts (<code>plate_68</code>–<code>plate_70</code>), M2/M3 bolts, 1.0 mm paperclip/music wire pushrods, cast Dominant eyelid skins (Step 5.3)",
     '''<ol>
-      <li><strong>Dominant Eye:</strong> Mount rear yaw/pitch servo yoke behind the Main Board at <code>(600, 180)</code>. Link upper &amp; lower eyelids via the scissor gear so CH2 opens/closes smoothly with <strong>0.8–1.0 mm clearance</strong> to the eyeball.</li>
+      <li><strong>Dominant Eye:</strong> Mount rear yaw/pitch servo yoke behind the Main Board at <code>(370, 140)</code>. Link upper &amp; lower eyelids via the scissor gear so CH2 opens/closes smoothly with <strong>0.8–1.0 mm clearance</strong> to the eyeball.</li>
       <li><strong>REV4 Eye:</strong> Bolt rear mount at <code>(795, 330)</code>. Mount <code>rev4_occluding_gear</code> on its <strong>offset hub (<code>ΔX = +26 mm</code>)</strong> via <code>rev4_gear_mount</code> on the right-hand M3 holes of <code>simple_housing</code> so open tooth gaps — never the central hub — sweep across the iris with ≥3 mm front clearance.</li>
-      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_68</code>) at <code>(105, 535)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth 86° swing-out and clean retraction into the shroud by hand before attaching servo horn (stock <code>eye_hidden.scad</code> has no built-in endstop; leave <code>reveal_endstop_enabled = false</code> unless you add an optional microswitch on <code>GPIO 7</code>).</li>
+      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_68</code>) at <code>(440, 330)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth 86° swing-out and clean retraction into the shroud by hand before attaching servo horn (stock <code>eye_hidden.scad</code> has no built-in endstop; leave <code>reveal_endstop_enabled = false</code> unless you add an optional microswitch on <code>GPIO 7</code>).</li>
       <li><strong>Socket Dressing (No Naked Plastic!):</strong> Wrap every eye cutout rim with torn adipose silicone membrane so eyeballs sit inside wet recessed sockets rather than exposed 3D-printed circles.</li>
     </ol>''',
     tools="M2/M3 hex keys, side cutters, silicone adhesive"
