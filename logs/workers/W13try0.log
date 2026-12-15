@@ -1,0 +1,10 @@
+On it — reading the project docs, BOM, and existing diagrams/renders to build the printable A4 LEGO-style assembly booklet (`booklet/assembly-booklet.pdf`).
+
+
+
+Created PR: [Add printable A4 LEGO-style assembly booklet and Python PDF pipeline (W13)](https://github.com/Toom68/human-on-display/pull/5)
+
+Built and verified the 30-page A4 printable LEGO-style assembly manual (`1.5 MB`, zero missing images, visually checked) and opened [PR #5](https://github.com/Toom68/human-on-display/pull/5).
+
+The PDF is attached for inline viewing, and the reproducible Python/WeasyPrint pipeline lives in <ref_file file="/home/ubuntu/repos/human-on-display/booklet/build_booklet.py"/> (`python3 booklet/build_booklet.py`). All 13 chapters (Welcome through Maintenance/Safety) plus the phased AUD BOM and 35-plate A1 Mini print index are included, with every physically untested step marked `⚠ UNTESTED ON HARDWARE` and reconciled against W23–W26 (`hal_esp32.h`, `docs/WIRING.md`, 4-eye default, Hangman 45 kg cleat + steel tethers, and Art Direction W26 restraint rules).File   assembly-booklet.pdf
+

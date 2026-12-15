@@ -1,0 +1,13 @@
+Starting W8b (Organ Masters + Moulds): I'll check the repo docs and create/push branch `w8b-organs` early, then source and build the heart, lung, and flesh masters, moulds, validation, and renders.
+
+`w8b-organs` is verified, synced with `main` (`d702bbc`), and pushed to `origin/w8b-organs` at `cb26bb8`.
+
+**What was already on `origin/w8b-organs` (`db517a2`) and verified:**
+- All 40 STLs under `cad/organs/stl/` pass watertight, winding, `manifold3d`, volume, and A1 Mini (`180 × 180 × 180 mm`) validation (<ref_file file="/home/ubuntu/repos/human-on-display/cad/organs/VALIDATION.md"/>): heart solid + 6 mm hollow masters with 4 rib-groove guides matching `cad/ribcage/scad/ribcage_params.scad` (`y = 194/220/246/272`, exported to <ref_file file="/home/ubuntu/repos/human-on-display/cad/organs/data/heart_rib_grooves.json"/>), right (150 mm) and left (110 mm) lung masters (solid + 2.5/3.0 mm airtight-capped inflatable shells) with barbed M3-nut-trap backing plates and clamp collars, flesh patches F1–F4 (5.93–9.96 cm³, 0.6 mm edges) with 2-part press moulds, and support-free cavity-block + swappable-lid moulds (Lung-R split with bolted ears + 2 dowel pins).
+
+**Updates made and pushed (`cb26bb8`):**
+- Merged `main` (W23–W26) into `w8b-organs` with zero conflicts.
+- Updated <ref_file file="/home/ubuntu/repos/human-on-display/cad/organs/ORGANS.md"/>: corrected flesh press-mould M4 bolt counts (10–12 each, not 4), updated ribcage references from `origin/w15-ribcage-devin` to `main`, and aligned casting/finishing with W26/R2 mandatory hero-organ mould smoothing, lightfast `PV19`/`PBr7` paint, and sponge-stipple/fascia flesh finishing (<ref_snippet file="/home/ubuntu/repos/human-on-display/cad/organs/ORGANS.md" lines="152-156" live="true"/>).
+- Fixed suptitle/header overlap in <ref_file file="/home/ubuntu/repos/human-on-display/cad/organs/src/render.py"/> and regenerated all multi-view sheets under `cad/organs/renders/`.
+
+Ready for Orchestrator merge into `main`.
