@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>HUMAN ON DISPLAY — Beginner Assembly Booklet</title>
+  <style>
+@page {
+  size: A4 portrait;
+  margin: 15mm 13mm 15mm 13mm;
+  @top-left {
+    content: "HUMAN ON DISPLAY — ASSEMBLY BOOKLET";
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.5pt;
+    font-weight: bold;
+    color: #475569;
+    letter-spacing: 0.4px;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 2mm;
+  }
+  @top-right {
+    content: string(chapter-title);
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #475569;
+    white-space: nowrap;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 2mm;
+  }
+  @bottom-left {
+    content: "Beginner Build Manual · Metric / AUD · Bambu Lab A1 Mini · Ink-Efficient A4";
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 7pt;
+    color: #64748b;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 2mm;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 7.5pt;
+    font-weight: bold;
+    color: #334155;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 2mm;
+  }
+}
+
+@page :first {
+  margin: 12mm 13mm 12mm 13mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.42;
+  color: #1e293b;
+  background: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cover / Welcome Page */
+.cover-band {
+  border: 2pt solid #1e293b;
+  border-radius: 5px;
+  padding: 10mm 8mm 8mm 8mm;
+  margin-bottom: 6mm;
+  background: #ffffff;
+}
+.cover-kicker {
+  font-size: 8.5pt;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 2mm;
+}
+.cover-title {
+  font-size: 24pt;
+  font-weight: bold;
+  color: #0f172a;
+  line-height: 1.1;
+  margin: 0 0 2.5mm 0;
+}
+.cover-subtitle {
+  font-size: 11.5pt;
+  color: #334155;
+  margin: 0 0 4mm 0;
+}
+.meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3mm;
+}
+.pill {
+  display: inline-block;
+  border: 1pt solid #334155;
+  border-radius: 3px;
+  padding: 1.5px 6px;
+  font-size: 7.8pt;
+  font-weight: bold;
+  color: #1e293b;
+  background: #f8fafc;
+}
+.pill-warn {
+  border-color: #b45309;
+  color: #92400e;
+  background: #fffbeb;
+}
+.pill-danger {
+  border-color: #991b1b;
+  color: #991b1b;
+  background: #fef2f2;
+}
+.pill-ok {
+  border-color: #15803d;
+  color: #166534;
+  background: #f0fdf4;
+}
+
+/* Chapter Headers */
+.chapter {
+  page-break-before: always;
+}
+.chapter.first-chapter {
+  page-break-before: auto;
+}
+.ch-header {
+  border-left: 5pt solid #1e293b;
+  border-bottom: 1.2pt solid #cbd5e1;
+  padding: 2mm 0 2.5mm 4mm;
+  margin-bottom: 4.5mm;
+}
+.ch-header h1 {
+  string-set: chapter-title content();
+  font-size: 15.5pt;
+  font-weight: bold;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.2;
+}
+.ch-num {
+  font-size: 8.5pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #475569;
+  margin-bottom: 1mm;
+}
+.ch-lead {
+  font-size: 9.2pt;
+  color: #334155;
+  margin: 1.5mm 0 0 0;
+}
+
+h2 {
+  font-size: 11.5pt;
+  font-weight: bold;
+  color: #0f172a;
+  margin: 4.5mm 0 2mm 0;
+  border-bottom: 0.6pt solid #e2e8f0;
+  padding-bottom: 1mm;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 9.8pt;
+  font-weight: bold;
+  color: #1e293b;
+  margin: 3mm 0 1.2mm 0;
+  page-break-after: avoid;
+}
+p {
+  margin: 0 0 2.5mm 0;
+}
+ul, ol {
+  margin: 1mm 0 2.5mm 0;
+  padding-left: 5.5mm;
+}
+li {
+  margin-bottom: 1mm;
+}
+code {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 8.1pt;
+  background: #f1f5f9;
+  padding: 0.5px 3px;
+  border-radius: 2px;
+  color: #0f172a;
+}
+
+/* LEGO Step Cards */
+.step-card {
+  border: 1.1pt solid #94a3b8;
+  border-radius: 4px;
+  margin-bottom: 3.8mm;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  border-bottom: 0.8pt solid #cbd5e1;
+  padding: 1.8mm 3mm;
+}
+.step-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-badge {
+  display: inline-block;
+  flex-shrink: 0;
+  background: #1e293b;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 8.2pt;
+  padding: 1.5px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+}
+.step-title {
+  font-size: 10pt;
+  font-weight: bold;
+  color: #0f172a;
+}
+.step-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.untested-tag {
+  display: inline-block;
+  border: 0.9pt solid #b45309;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 7.2pt;
+  font-weight: bold;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.check-box {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 1.2pt solid #1e293b;
+  border-radius: 2px;
+  background: #ffffff;
+  vertical-align: middle;
+}
+.parts-strip {
+  background: #ffffff;
+  border-bottom: 0.8pt dashed #cbd5e1;
+  padding: 1.5mm 3mm;
+  font-size: 8.1pt;
+  color: #334155;
+}
+.parts-label {
+  font-weight: bold;
+  color: #0f172a;
+  text-transform: uppercase;
+  font-size: 7.4pt;
+  letter-spacing: 0.4px;
+  margin-right: 4px;
+}
+.step-body {
+  padding: 2mm 3mm 2mm 3mm;
+}
+.step-body ol, .step-body ul {
+  margin: 0.5mm 0 1mm 0;
+}
+
+/* Callout Boxes */
+.box {
+  border: 1pt solid #64748b;
+  border-left: 4pt solid #334155;
+  border-radius: 3px;
+  padding: 2.2mm 3.2mm;
+  margin: 2.5mm 0 3.2mm 0;
+  background: #f8fafc;
+  break-inside: avoid;
+}
+.box-warn {
+  border-color: #d97706;
+  border-left-color: #b45309;
+  background: #fffbeb;
+}
+.box-danger {
+  border-color: #dc2626;
+  border-left-color: #991b1b;
+  background: #fef2f2;
+}
+.box-gate {
+  border-color: #0284c7;
+  border-left-color: #0369a1;
+  background: #f0f9ff;
+}
+.box-title {
+  font-weight: bold;
+  font-size: 8.8pt;
+  margin-bottom: 1mm;
+  color: #0f172a;
+}
+.box-danger .box-title { color: #991b1b; }
+.box-warn .box-title { color: #92400e; }
+.box-gate .box-title { color: #0369a1; }
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2mm 0 3.5mm 0;
+  font-size: 8pt;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: bold;
+  text-align: left;
+  padding: 1.6mm 2mm;
+  border: 0.6pt solid #94a3b8;
+}
+td {
+  padding: 1.4mm 2mm;
+  border: 0.5pt solid #cbd5e1;
+  vertical-align: top;
+}
+tr:nth-child(even) td {
+  background: #fafafa;
+}
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.compact-table {
+  font-size: 7.3pt;
+}
+.compact-table th, .compact-table td {
+  padding: 1mm 1.5mm;
+}
+
+/* Figures & Diagrams */
+.fig {
+  border: 0.8pt solid #cbd5e1;
+  border-radius: 4px;
+  padding: 2mm;
+  margin: 2.5mm 0 3.5mm 0;
+  background: #ffffff;
+  text-align: center;
+  break-inside: avoid;
+}
+.fig img {
+  max-width: 100%;
+  max-height: 112mm;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.fig-tall img {
+  max-height: 130mm;
+}
+.fig-grid {
+  display: flex;
+  gap: 3mm;
+  justify-content: space-between;
+  margin: 2.5mm 0 3.5mm 0;
+  break-inside: avoid;
+}
+.fig-grid .fig {
+  flex: 1;
+  margin: 0;
+}
+.fig-grid .fig img {
+  max-height: 58mm;
+}
+.fig-cap {
+  font-size: 7.8pt;
+  color: #475569;
+  margin-top: 1.5mm;
+  text-align: left;
+}
+
+/* Checklists */
+.checklist {
+  list-style: none;
+  padding-left: 0;
+}
+.checklist li {
+  margin-bottom: 1.5mm;
+  padding-left: 5mm;
+  text-indent: -5mm;
+}
+.two-col {
+  display: flex;
+  gap: 4mm;
+}
+.two-col > div {
+  flex: 1;
+}
+.small {
+  font-size: 8pt;
+  color: #475569;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== CHAPTER 0: WELCOME ==================== -->
+<section class="chapter first-chapter">
+  <div class="cover-band">
+    <div class="cover-kicker">HUMAN ON DISPLAY · INTERACTIVE BIOMECHANICAL ARTWORK</div>
+    <h1 class="cover-title">Beginner Assembly Booklet</h1>
+    <div class="cover-subtitle">LEGO-Simple Step-by-Step Build Manual · A4 Printable Edition</div>
+    <div class="meta-pills">
+      <span class="pill">914 × 610 × ~90 mm Landscape</span>
+      <span class="pill">Bambu Lab A1 Mini (180³ mm)</span>
+      <span class="pill">Metric · AUD · Brisbane AU</span>
+      <span class="pill pill-ok">Phase 0 &amp; Phase 1 Stand Alone</span>
+      <span class="pill pill-warn">⚠ Physical Steps Clearly Marked</span>
+    </div>
+  </div>
+
+  <div class="fig">
+    <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/renders__diagrams__09_annotated_composition_diagram.jpg" alt="Annotated composition diagram"/>
+    <div class="fig-cap"><strong>Master Composition Map (914 × 610 mm Landscape):</strong> Canonical origin <code>(0,0)</code> is top-left, <code>+X</code> right, <code>+Y</code> down (floor-ward), <code>+Z</code> forward from the Main Board front face.</div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h2>The Story in 5 Lines</h2>
+      <ol>
+        <li>You are building a wall-mounted machine organism that imitates human life without understanding it.</li>
+        <li>Its makers iteratively "corrected" it until it could no longer speak — leaving a silent, plated-shut throat, a torn trachea, a closed artery valve, and a small tarnished tag: <em>STOP TALKING</em>.</li>
+        <li>It is afraid of people: when someone walks up, it startle-freezes, then tenses — heart racing, ribcage tightening, lungs gasping, eyes locking on.</li>
+        <li>When alone, it recovers unevenly and idles with eyes wandering independently while a hidden eye peeks out from darkness.</li>
+        <li>Rarely, it suffers a "takeover attempt": a clamp squeezes the heart to a dead-even metronome before the heart fights back to irregular.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>How to Use This Booklet</h2>
+      <ul>
+        <li><strong>Build in Phases:</strong> Start with <strong>Phase 0</strong> (Ch 1, ~A$50 A4 study piece) to prove every technique before printing 35 plates. <strong>Phase 1</strong> (Structure + Gears + Eyes + Firmware) already hangs and watches people on your wall without organs or liquid.</li>
+        <li><strong>Check-off boxes (<code>☐</code>):</strong> Tick every step card in pencil as you finish it.</li>
+        <li><strong>Honesty badges (<code>⚠ UNTESTED ON HARDWARE</code>):</strong> Every CAD file is digitally watertight and firmware compiles cleanly, <em>but physical assembly has not been built yet</em>. Never skip a blue <strong>TEST FIRST GATE</strong>.</li>
+        <li><strong>Zero Woodwork:</strong> Bunnings cuts both 6 mm MDF boards to exact size on their panel saw.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box box-danger">
+    <div class="box-title">SAFETY SUMMARY — READ BEFORE PLUGGING ANYTHING IN</div>
+    <ul>
+      <li><strong>Certified Power Only (Australia):</strong> Use an external low-voltage 12 V 5 A brick (Mean Well <code>GST60A12-P1M</code>) — <strong>verify the Australian RCM mark</strong> on the physical label before buying. One wall plug, one 5 A blade fuse, one physical 16 A rocker OFF switch. Never touch 240 V mains wiring.</li>
+      <li><strong>Wall Mounting (10–14 kg Kinetic Load):</strong> <strong>NEVER hang the full piece on 3D-printed PLA/PETG French cleats</strong> (plastic creeps in Brisbane 35 °C summers). Use the Bunnings <strong>Hangman 45 kg Aluminium Cleat</strong> + mandatory <strong>1.5 mm stainless steel safety tethers</strong> bolted to the Fixed Upper Cleat Rail.</li>
+      <li><strong>Liquids &amp; Electronics Separation:</strong> Keep the pump and drip tray strictly in the <strong>lower-left wet bay</strong>, &gt;400 mm away from the upper-right dry electronics trays. Pass the <strong>24-hour dyed water bench test</strong> before ever pouring red coolant.</li>
+      <li><strong>Chemicals &amp; Workshop:</strong> Wear nitrile gloves (never latex near platinum silicone) and eye protection when spraying, rusting staples (vinegar + 3% H₂O₂ — never hydrochloric acid), or thinning acetoxy silicone with turpentine outdoors.</li>
+    </ul>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-title">HONEST BUDGET &amp; PHASE ROADMAP (AUD · See Appendix for Full BOM)</div>
+    <p style="margin-bottom:1mm;">Your original target was A$200–350, but verified Australian retail reality for the <em>full</em> vision is <strong>~A$970–1,095</strong>. Build in standalone phases so you can stop, enjoy, or expand at any milestone:</p>
+    <table class="compact-table" style="margin:1mm 0 0 0;">
+      <tr><th>Phase</th><th>Chapters</th><th>What You Have Running</th><th class="num">Est. AUD</th></tr>
+      <tr><td><strong>Phase 0</strong></td><td>Ch 1</td><td>Complete A4 wall-hanging study piece (gears, eye, mini lung, blood, rust)</td><td class="num">~A$50–108</td></tr>
+      <tr><td><strong>Phase 1</strong></td><td>Ch 2–4, 7–9, 11</td><td>Full 914×610 mm frame, 65-gear field, 4 watching eyes, radar, firmware</td><td class="num">~A$350–420</td></tr>
+      <tr><td><strong>Phase 2</strong></td><td>Ch 5</td><td>Cast platinum-silicone Heart, Lungs, Flesh patches, Eyelid skins</td><td class="num">+~A$200</td></tr>
+      <tr><td><strong>Phase 3</strong></td><td>Ch 6</td><td>Closed-loop Pipe Highway, peristaltic pump, aneurysm pulse chambers</td><td class="num">+~A$160–250</td></tr>
+      <tr><td><strong>Phase 4</strong></td><td>Ch 10, 12</td><td>Restrained focal blood, chemical rust, clinical marks, tuning &amp; service</td><td class="num">+~A$80</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== CHAPTER 1: PHASE 0 STUDY PIECE ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 1 · Standalone Starter Project (~A$50 Core)</div>
+    <h1>Phase 0: A4 Study Piece</h1>
+    <p class="ch-lead">Build this weekend-sized A4 miniature (297 × 210 × 65 mm) FIRST. It validates every risky skill — herringbone gears, quiet servos, platinum silicone casting, chemical rust, and blood finishes — and 100% of its electronics and consumables carry into the big piece.</p>
+  </div>
+
+  <div class="fig">
+    <img src="file:///home/ubuntu/repos/human-on-display/booklet/diagrams/phase0_study_layout.svg" alt="Phase 0 A4 study piece layout"/>
+    <div class="fig-cap"><strong>A4 Study Piece Architecture:</strong> 6 active herringbone gears + 1 static jammed gear off one 28BYJ-48 stepper, 1 pan/tilt eye, 1 cast silicone mini lung + flesh patch, powered from a 5 V ≥1 A USB charger.</div>
+  </div>
+
+  <h2>1.1 Phase 0 Shopping List (Verified AU Pricing)</h2>
+  <table class="compact-table">
+    <tr><th>Tier</th><th>Exact Part Name (BOM)</th><th>Qty</th><th>Supplier (Brisbane / AU)</th><th class="num">AUD</th></tr>
+    <tr><td>Core</td><td>IKEA FISKBO Frame 21×30 cm (Black foil-MDF)</td><td class="num">1</td><td>IKEA AU (Logan/North Lakes)</td><td class="num">$3.50</td></tr>
+    <tr><td>Core</td><td>Raspberry Pi Pico 2 WH (with headers) <em>(or ESP32-S3)</em></td><td class="num">1</td><td>Core Electronics</td><td class="num">$14.30</td></tr>
+    <tr><td>Core</td><td>Feetech FS90MG 2.2 kg Micro Servo (metal gear)</td><td class="num">1–2</td><td>Core Electronics</td><td class="num">$7.40</td></tr>
+    <tr><td>Core</td><td>28BYJ-48 5 V Geared Stepper + ULN2003 Driver</td><td class="num">1</td><td>Little Bird Electronics</td><td class="num">$6.34</td></tr>
+    <tr><td>Core</td><td>Polytek PlatSil Gel-00 200 g (platinum silicone trial)</td><td class="num">1</td><td>Barnes (Biggera Waters QLD)</td><td class="num">$22.00</td></tr>
+    <tr><td>Finish*</td><td>Selleys Clear Glass Silicone ($18.40), Oil &amp; Acrylic sets ($16), Tamiya X-27 ($3.99), 25 mm Cabochons ($3.16), Paslode Staples ($6.10), Vinegar ($1.80), 3% H₂O₂ ($5.49)</td><td class="num">1 set</td><td>Bunnings, Kmart, Officeworks, Chemist Warehouse</td><td class="num">$54.94</td></tr>
+  </table>
+  <p class="small"><strong>Core Subtotal: A$53.54</strong> (ex-shipping). *All Finish items carry straight into the big build — the only Phase-0-only spend is the A$3.50 A4 frame.</p>
+
+  <h2>1.2 Step-by-Step Phase 0 Build</h2>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 1.1</span>
+      <span class="step-title">Print the 45-Minute Gear Test Coupon First</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>study-piece/cad/stl/gear_test_coupon.stl</code>, <code>gear_G1_driver_16T.stl</code>, <code>gear_G4_idler_20T.stl</code> (PLA+ Black) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Bambu Lab A1 Mini, deburring tool
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Slice in Bambu Studio on A1 Mini: <strong>0.16 mm layers, 4 walls, 35% gyroid, Scarf Joint seams, 0.15 mm elephant-foot comp, 0 supports</strong>.</li>
+      <li>Drop G1 and G4 onto the coupon posts together (herringbone teeth interlock sideways). Flick one with your finger.</li>
+      <li><strong>PASS:</strong> Spins ≥1 full turn smoothly with a soft purr. If tight, set <code>XY Contour Comp = -0.04 mm</code> before printing Plate 1.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 1.2</span>
+      <span class="step-title">Print the 3 Study Piece Plates</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>plate_1_gears_and_eye.stl</code> (PLA+ 0.16 mm, ~4 h) · <code>plate_2_carrier_and_mould.stl</code> (PLA+ 0.12 mm adaptive, ~5 h) · <code>plate_3_box_pair_and_clamps.stl</code> ×2 (PLA+/PETG 0.20 mm, ~3 h each) · Optional: <code>mini_tpu_bellows.stl</code> (TPU 95A, 20 mm/s) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Bambu Lab A1 Mini, dish soap
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Wash the Textured PEI plate with warm dish soap first so small gears stay stuck.</li>
+      <li>Print <code>plate_3</code> twice so you get all 4 interlocking rear box corners (<code>2× quad_A + 2× quad_B</code>).</li>
+      <li>No TPU spool yet? Skip <code>mini_tpu_bellows.stl</code> and connect <code>mini_lung_crank_link.stl</code> directly to a soft foam puck behind the silicone lung dome, or use a 20 mL pharmacy syringe.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 1.3</span>
+      <span class="step-title">Rust 10–15 Galvanised Staples (Do Early — Takes 24 h)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Paslode 12×2.0 mm galvanised staples ×15, White Vinegar 100 mL, 3% H₂O₂ 80 mL, table salt 1 tsp, Rust-Oleum Ultra Matt Clear &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Glass jar, shallow dish, safety glasses, hairdryer
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Wash staples in dish soap. Submerge in <strong>100 mL white vinegar</strong> in an <strong>open</strong> glass jar for 12–24 h until fizzing stops (strips zinc). Rinse &amp; dry.</li>
+      <li>Mix <strong>80 mL 3% H₂O₂ + 20 mL vinegar + 1 tsp salt</strong> in a shallow dish. Dip staples 30–60 min until bright orange rust blooms.</li>
+      <li>Air-dry, blast 5 min with a hairdryer to halt rust, then seal with 2 light mists of Ultra Matt Clear (24 h dry).</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 1.4</span>
+      <span class="step-title">Run the Mandatory 10 g Cure-Inhibition Test → Cast Mini Lung &amp; Flesh</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>membrane_master_mould.stl</code>, Polytek PlatSil Gel-00 (200 g), Vaseline + turpentine (1:3), nitrile gloves &nbsp;|&nbsp; <span class="parts-label">Tools:</span> 0.1 g kitchen scale, nitrile gloves (NO latex!), disposable cups
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Wet-sand the mould cavity 400→600 grit, wash, dry, and wipe on a whisper-thin 1:3 Vaseline/turpentine release coat.</li>
+      <li><strong>TEST FIRST:</strong> Mix <strong>10 g</strong> PlatSil Gel-00 (5 g A + 5 g B — <strong>fast 6-minute pot life!</strong>) and pour into the Ø14 mm corner test well. Wait 45 min. Peel: must be 100% dry &amp; tack-free.</li>
+      <li>Once passed, pour ~85 g into the lung dome (swirl 2.5–3.5 mm hollow coat + fill the 9 mm flange) and flesh patch tray. Cure 2 h+, demould, and <strong>scrub off release with turps or 99% IPA</strong>.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 1.5</span>
+      <span class="step-title">Assemble Frame Box, Carrier Plate, Eye, and Wire USB 5 V Control</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> IKEA FISKBO frame, 4× box quadrants, M3×10/12 screws, 28BYJ-48 + ULN2003, FS90MG servo, Pico 2 WH, 5 V ≥1 A USB charger &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M3 hex key, jumper wires, USB cable, PC
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Slide the 4 rear box quadrants together via their dovetails and bolt M3 corners; glue/screw behind the A4 frame (discard perspex).</li>
+      <li>Mount 28BYJ-48 behind <code>gear_carrier_plate</code>, press G1 onto the shaft, drop G2–G6 onto their posts, and bolt G7 (jammed gear) to the board.</li>
+      <li>Clamp the cured silicone lung dome between <code>membrane_backplate</code> and <code>membrane_clamp_ring</code> (6× M3 bolts) and connect the crank link to G3.</li>
+      <li>Wire Pico 2 WH per diagram above: ULN2003 <code>IN1–IN4 → GP2–GP5</code>, FS90MG <code>PWM → GP14</code>, common 5 V VBUS &amp; GND. Upload <code>study-piece/firmware/study_piece_pico.py</code> (Thonny MicroPython) or <code>study_piece_esp32_nano.ino</code>.</li>
+    </ol>
+  </div>
+</div>
+
+
+  <div class="box box-gate">
+    <div class="box-title">PHASE 0 GREENLIGHT CHECKLIST — PASS ALL 5 BEFORE PRINTING FULL PIECE</div>
+    <ul class="checklist">
+      <li>☐ <strong>Quiet Gears:</strong> 6-gear branched train runs smoothly off 28BYJ-48 without clicking or stalling.</li>
+      <li>☐ <strong>Quiet Eye:</strong> FS90MG moves smoothly and goes dead silent (0 buzz) when PWM turns off at rest.</li>
+      <li>☐ <strong>Silicone &amp; Paint:</strong> PlatSil cured tack-free on your PLA; acetoxy + oil paint stretches without flaking.</li>
+      <li>☐ <strong>Breathing Heave:</strong> Mini lung dome inflates/heaves ~10–12 mm visibly per crank stroke.</li>
+      <li>☐ <strong>Rust &amp; Blood:</strong> Sealed rusted staples shed zero orange dust; dried matte + Tamiya X-27 wet blood looks convincing.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== CHAPTER 2: PRINTING BIBLE & FIT-TEST KIT ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 2 · Bambu Lab A1 Mini Setup &amp; Calibration</div>
+    <h1>Printing Bible &amp; Fit-Test Kit</h1>
+    <p class="ch-lead">Before committing 2.4 kg of filament and ~199 hours across 35 build plates, print the 2-plate Fit-Test Kit (~45 g) to lock in your exact A1 Mini tolerances.</p>
+  </div>
+
+  <h2>2.1 Filament &amp; Bambu Studio Slicer Bible (0.4 mm Nozzle, No AMS)</h2>
+  <p>Print everything in <strong>solid matte black</strong> (and matte white/ivory for secondary eyeballs). No AMS is required — all metallic, rust, and blood finishes are applied by hand.</p>
+
+  <table class="compact-table">
+    <tr><th>Part Group</th><th>Filament</th><th>Layer</th><th>Walls</th><th>Infill</th><th>Outer Speed</th><th>Supports &amp; Critical Tweaks</th></tr>
+    <tr><td><strong>Active Herringbone Gears</strong></td><td>PLA+</td><td>0.16 mm</td><td>4</td><td>35% Gyroid</td><td>60–80 mm/s</td><td><strong>None.</strong> Scarf Joint seam; Elephant-foot comp = <strong>0.15 mm</strong>; Y-accel ≤ 5,000 mm/s²; max 6 gears/plate.</td></tr>
+    <tr><td><strong>Worm Screw</strong></td><td>PLA+</td><td>0.12 mm</td><td>4</td><td>35% Gyroid</td><td>50 mm/s</td><td><strong>None.</strong> Print upright (Z-axis).</td></tr>
+    <tr><td><strong>Structural Plates, Brackets, Clamps</strong></td><td>PETG</td><td>0.20 mm</td><td>4</td><td>25% Gyroid</td><td>80 mm/s</td><td><strong>None</strong> (Tree on tees/valve only). Never Grid infill; bed 70 °C; <strong>cool &lt;30 °C</strong> before removing from PEI!</td></tr>
+    <tr><td><strong>Watertight Fluid Parts (Ch 6)</strong></td><td>PETG</td><td>0.16 mm</td><td><strong>5</strong></td><td><strong>100% Rect.</strong></td><td>60 mm/s</td><td>Flow ratio <strong>1.02</strong>; nozzle 245–255 °C; fan ≤30%; <strong>Random seams</strong>.</td></tr>
+    <tr><td><strong>Eye Balls &amp; Eyelids</strong></td><td>PLA+</td><td>0.12 mm</td><td>3</td><td>15% Gyroid</td><td>60 mm/s</td><td>Tree (build plate only) on lids/gimbal; orient visible dome UP.</td></tr>
+    <tr><td><strong>TPU Lung &amp; Voice Bellows</strong></td><td>TPU 95A</td><td>0.16 mm</td><td>2–3</td><td>0% / 100%</td><td>15–25 mm/s</td><td><strong>None.</strong> Dry spool 65 °C 4–6 h first! Max flow <strong>3.6 mm³/s</strong>; fan 20–30%; NO vase mode.</td></tr>
+  </table>
+
+  <div class="box box-warn">
+    <div class="box-title">BRISBANE HUMIDITY &amp; A1 MINI SAFETY RULES</div>
+    <ul>
+      <li><strong>Dry PETG &amp; TPU 95A:</strong> Brisbane humidity causes wet TPU to pop and leave pinhole leaks in bellows. Dry TPU at 65–70 °C for 4–6 h (or on the A1 Mini heated bed under a vented cardboard box) and store in a sealed tub with silica gel.</li>
+      <li><strong>Do NOT print <code>french_cleat_*.stl</code></strong> for hanging the full piece (excluded from plates), <strong>do NOT print <code>ASM_*.stl</code></strong> reference assemblies, and <strong>do NOT print <code>B05</code> rigid belt or <code>01_clamp_thumbscrew_m3</code></strong> (replaced by real rubber/metal).</li>
+      <li><strong>Tight-fit 174 mm Bellows Frame (<code>A02</code>/<code>A03</code>):</strong> Disable skirt/brim (or brim ≤ 2 mm) so the front purge line doesn't overlap.</li>
+    </ul>
+  </div>
+
+  <h2>2.2 Mandatory Fit-Test Calibration Kit (<code>plate_01</code> &amp; <code>plate_02</code>)</h2>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 2.1</span>
+      <span class="step-title">Print Fit-Test Plates Using Production Slicer Settings</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>print/plates/plate_01.3mf</code> (PLA+ gears, carrier, servo pockets) + <code>print/plates/plate_02.3mf</code> (PETG pipe clamps, heat-set insert block) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Bambu Lab A1 Mini, PLA+ Black, PETG Black
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Open <code>plate_01.3mf</code> (PLA+) and <code>plate_02.3mf</code> (PETG) in Bambu Studio with the exact settings from Table 2.1 above.</li>
+      <li>Wash the Textured PEI plate with warm water + dish soap before printing (IPA smears finger oils on bedslingers).</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 2.2</span>
+      <span class="step-title">Verify All 4 Fit-Test Blocks &amp; Record Your Offsets</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> 1× 608ZZ bearing, 1× MR105ZZ bearing, 1× FS90MG 9g servo, offcuts of 6 mm silicone &amp; 12 mm acrylic pipe, M3/M4/M5 brass heat-set inserts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Soldering iron, calipers, M3/M4/M5 bolts
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Gear Mesh &amp; Bearings:</strong> Slide each herringbone pair (<code>m1.50</code>, <code>m1.75</code>, <code>m2.00</code>) onto the carrier posts together. Must flick-spin ≥1 full turn silently. Press 608ZZ into <code>22.05 / 22.15 / 22.25</code> (target: firm thumb press, inner race spins freely). If tight, set <code>XY Contour Comp = -0.03 to -0.05 mm</code> or <code>XY Hole Comp = +0.05 mm</code>.</li>
+      <li><strong>Servo Pockets:</strong> Drop your FS90MG into <code>22.8 / 23.1 / 23.4 mm</code> slots with wire routed through the side relief. Ears must sit flush.</li>
+      <li><strong>Pipe Clamps (PETG):</strong> Snap 6 mm silicone tube into <code>5.8/6.0/6.2</code> and 12 mm rigid acrylic into <code>12.0/12.2/12.4</code>. Must grip firmly without cracking acrylic.</li>
+      <li><strong>Heat-Set Inserts:</strong> Set soldering iron to <strong>205 °C (PLA+)</strong> or <strong>240 °C (PETG)</strong>. Press M3/M4/M5 brass inserts straight down until flush; cool 30 s; thread bolt &amp; tug.</li>
+    </ol>
+  </div>
+</div>
+
+
+  <div class="box box-gate">
+    <div class="box-title">PRINTABLE CALIBRATION SIGN-OFF (FILL IN BEFORE BATCH PRINTING!)</div>
+    <ul class="checklist">
+      <li>☐ Gear mesh passes free-spin test &nbsp;|&nbsp; Winning XY Contour Comp: <code>_______ mm</code></li>
+      <li>☐ Winning 608ZZ bore: <code>22.____ mm</code> &nbsp;|&nbsp; MR105ZZ bore: <code>10.____ mm</code> &nbsp;|&nbsp; XY Hole Comp: <code>_______ mm</code></li>
+      <li>☐ Winning 9g servo pocket: <code>______ mm</code> &nbsp;|&nbsp; Winning 12 mm acrylic pipe clamp: <code>12.____ mm</code></li>
+      <li>☐ Winning heat-set insert bores: M3 → <code>____</code> &nbsp;|&nbsp; M4 → <code>____</code> &nbsp;|&nbsp; M5 → <code>____</code></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== CHAPTER 3: STRUCTURE ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 3 · Phase 1 Build · Zero Builder Woodwork</div>
+    <h1>Structure: Frame, Boards &amp; Layer Plates</h1>
+    <p class="ch-lead">Assemble the rigid 914 × 610 × 90 mm double-open stepped frame extension, store-cut 6 mm MDF boards, rear bearing carriers, and 48 custom layer-plate tiles.</p>
+  </div>
+
+  <div class="fig-grid">
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__structure__06_drawings__exploded_assembly.jpg" alt="Exploded structure assembly"/>
+      <div class="fig-cap"><strong>Exploded Assembly (W24):</strong> Front Kmart frame → Layer Plates 2 &amp; 1 → Main Board → 30 mm Rear Cavity → Split Backing Board → Hangman 45 kg Cleat.</div>
+    </div>
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__structure__06_drawings__cross_section_z_stack.jpg" alt="Compressed Z-depth stack"/>
+      <div class="fig-cap"><strong>Compressed Z-Stack:</strong> Wall <code>Z=0</code> → 8 mm Cleat Recess → 6 mm Backing → 30 mm Cavity → 6 mm Main Board (<code>Z_wall=51.0 mm</code>) → 90.0 mm Frame Face.</div>
+    </div>
+  </div>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 3.1</span>
+      <span class="step-title">Get Two 6 mm MDF Boards Store-Cut at Bunnings (Zero Woodwork)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> 2× 6 mm MDF or structural ply sheets cut to <strong>890 × 586 × 6 mm</strong> (1 board left whole = Main Board; 2nd board ripped horizontally into <strong>890 × 110 mm</strong> Fixed Upper Cleat Rail + <strong>890 × 474 mm</strong> Removable Lower Service Hatch) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Pencil, tape measure
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Take these exact metric cut dimensions to the Bunnings Panel Saw counter. The frame pocket is <code>898 × 594 mm</code>, giving 4 mm clearance per side to absorb ±2 mm store saw tolerance.</li>
+      <li>Label the front face of the Main Board <code>TOP-LEFT (0,0)</code> in pencil so you never flip Y-up vs Y-down.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 3.2</span>
+      <span class="step-title">Assemble the Perimeter Frame Extension First (Fixes R1-B1)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>plate_03</code>–<code>plate_04</code> multi-copies: 4× <code>frame_corner.stl</code>, <code>frame_horiz*.stl</code> (incl. cable &amp; vent segments), <code>frame_vert.stl</code>, M3×5 brass heat-set inserts, M3×16 mm bolts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Soldering iron, M3 hex key, flat floor space
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Dry-fit one corner + one straight dovetail joint first. Press M3 heat-set inserts into all perimeter joint bosses and board-ledge bosses.</li>
+      <li>Assemble the full <code>914 × 610 × 75 mm</code> perimeter shell flat on the floor. Place the cable-entry segment at the <strong>bottom-right</strong> and vent segments along top/bottom.</li>
+      <li>Lock all dovetails with M3×16 mm bolts (plus thick CA glue or epoxy if desired).</li>
+      <li><strong>Art-Direction Upgrade (W26):</strong> Wrap the outside 75 mm perimeter in continuous matte-black aluminium angle/flat bar (<code>RM-7</code>) or matte-black bookcloth/vinyl to hide all 20 printed segment seams.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 3.3</span>
+      <span class="step-title">Drill Main Board Using 1:1 Template &amp; Mount Rear Bearing Carriers</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Main Board (<code>890 × 586 × 6 mm</code>), printed 1:1 <code>cad/structure/templates/main_board_gear_drill_template.pdf</code>, <code>bearing_carrier_*.stl</code> (PETG), rear motor brackets, <code>electronics_tray_logic.stl</code>, <code>electronics_tray_power.stl</code> &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Cordless drill, 3–14 mm bits, tape, M3/M4 bolts
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Print <code>main_board_gear_drill_template.pdf</code> at <strong>100% scale (No Scaling)</strong>, verify the 100 mm scale bar with a ruler, and tape it squarely onto the Main Board front face.</li>
+      <li>Centre-punch and drill motor shaft pass-throughs, eye cutouts, bulkhead holes (lower-left wet bay <code>150, 460</code>), and organ pass-throughs.</li>
+      <li><strong>Critical Trick:</strong> Mount printed <code>bearing_carrier_*</code> blocks on the <strong>REAR face</strong> of the Main Board (inside the 30 mm cavity) with gear shafts poking forward through oversized clearance holes — this gives A1 Mini ±0.05 mm gear-mesh accuracy with zero precision hand-drilling!</li>
+      <li>Mount the two drip-shielded electronics trays in the <strong>upper-right dry bay</strong> (<code>760, 195</code> &amp; <code>585, 195</code>) and 3× <code>cable_raceway_140mm.stl</code> along <code>Y = 550 mm</code>.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 3.4</span>
+      <span class="step-title">Drop Main Board In From FRONT &amp; Bolt Layer Plates 1 &amp; 2</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Main Board, 24× <code>plate1_r*_c*.stl</code> + <code>11.5 mm</code> standoffs, 24× <code>plate2_r*_c*.stl</code> + <code>8.0 mm</code> spacers, <code>plate_splice_key.stl</code>, M3×12 mm bolts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M3 hex key
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Lower the drilled Main Board straight into the <strong>front pocket</strong> of the perimeter frame until it seats on the <code>Z = 44.5 mm</code> ledge. Bolt from the front with M3×12 mm screws.</li>
+      <li>Install Plate 1 tiles (<code>Z_board = 11.5–13.5 mm</code>) using <code>11.5 mm</code> standoffs and splice keys. Leave Plate 2 tiles (<code>Z_board = 21.5–23.5 mm</code>) loose until Plane 0 &amp; Plane 1 gears (Ch 4) are test-spun!</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 3.5</span>
+      <span class="step-title">Attach Kmart Frame Externally &amp; Slip On Service Feet</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Kmart 61×91.5 cm Poster Frame (matte-black recommended; discard perspex), 4× <code>frame_adapter_clip_corner.stl</code>, 8× <code>frame_adapter_clip_straight.stl</code>, 4× <code>frame_service_foot.stl</code>, blackened M3×12 mm countersunk bolts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Screwdriver, M3 hex key
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>On the bench, screw the 4 corner + 8 straight adapter clips into the rear MDF lip of the Kmart frame.</li>
+      <li>Lower the Kmart frame onto the <code>Z = 75 mm</code> extension rim and lock from the <strong>outside</strong> with flush blackened M3×12 mm bolts at <code>Z = 67 mm</code>.</li>
+      <li><strong>Before ever flipping the artwork face-down:</strong> slip all 4× <code>frame_service_foot.stl</code> (32 mm tall bumpers) onto the frame corners so proud organs/ribs never touch the workbench!</li>
+    </ol>
+  </div>
+</div>
+
+
+  <div class="box box-warn">
+    <div class="box-title">HONEST Z-DEPTH CHECK (90 mm TARGET vs PROUD ORGANS)</div>
+    <p style="margin-bottom:0;">All machinery, gears, bellows, eyes, voice machine, and Plate-1 pipes sit strictly <strong>≤ 84.5 mm</strong> off the wall. Only the sculpted front organs protrude slightly past the glassless 90 mm frame face: Throat <strong>93 mm (+3 mm)</strong>, inflated Lungs <strong>90–96 mm (+6 mm)</strong>, Heart <strong>95.5 mm (+5.5 mm)</strong>, and Ribcage crown <strong>102 mm (+12 mm)</strong>. <strong>Recommended Option A:</strong> accept this intentional bas-relief protrusion (zero CAD rework; protected by <code>frame_service_foot</code> during servicing). Alternative Option B: recess organ backplates 6 mm into Main Board cutouts.</p>
+  </div>
+</section>
+
+<!-- ==================== CHAPTER 4: MACHINERY ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 4 · Phase 1 Build · 65 Gears, Bellows &amp; Steel Ribcage</div>
+    <h1>Machinery: Gear Field, Mechanisms &amp; Motors</h1>
+    <p class="ch-lead">Build the 3-plane 65-gear field (56 active, 1 escapement, 8 static/jammed), pinch-safety slip clutches, lung bellows crank, disengaged voice machine, and bent mild-steel ribcage.</p>
+  </div>
+
+  <div class="fig">
+    <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__gears__layout__gear_layout_topview.jpg" alt="Top view gear layout"/>
+    <div class="fig-cap"><strong>Canonical 65-Gear Field (W5 + W23 Reconciled, Y-down):</strong> 42 verified involute meshes + 7 coaxial transfers across Plane 0 (Z=1.5–8.5), Plane 1 (Z=14.5–21.5), and Plane 2 (Z=26.5–31.5). Zero collisions with Plate 1/2, Ribcage, Bellows, or Pipe Highway.</div>
+  </div>
+
+  <h2>4.1 Reconciled Motor &amp; Train Map (Fits 30 mm Rear Cavity)</h2>
+  <table class="compact-table">
+    <tr><th>Motor ID</th><th>Motor Type &amp; Depth</th><th>Canonical Shaft (X, Y)</th><th>Pinion STL</th><th>Role</th></tr>
+    <tr><td><strong>M1</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(289.1, 143.2)</code></td><td><code>pinion_28BYJ_m2.5_z12_n_t7</code></td><td>Big Drive <code>(308,195)</code> + 16 gears</td></tr>
+    <tr><td><strong>M2</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(469.6, 220.3)</code></td><td><code>pinion_28BYJ_m2.0_z14_n_t7</code></td><td>Upper-centre cluster (14 gears)</td></tr>
+    <tr><td><strong>M3</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(717.6, 189.6)</code></td><td><code>pinion_28BYJ_m2.0_z12_n_t7</code></td><td>REV4 Occluder + Cam Tapper (19 gears)</td></tr>
+    <tr><td><strong>M4</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(47.9, 110.0)</code></td><td><code>mech_worm_screw_m2.stl</code></td><td>Upper-left 20:1 worm cluster (5 gears)</td></tr>
+    <tr><td><strong>LUNGS</strong></td><td>12 V JGY-370 right-angle (≤27 mm)</td><td><code>(384.85, 280.0)</code></td><td><code>A05_motor_pinion_m2_15t_petg</code></td><td>Dedicated W9 Bellows Crank <code>(430,280)</code></td></tr>
+  </table>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 4.1</span>
+      <span class="step-title">Mount the 4× 28BYJ-48 Steppers &amp; Assemble One Sub-Train at a Time</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> 4× 28BYJ-48 steppers, <code>motor_bracket_28byj48.stl</code> + 2 mm TPU isolation washers, 608ZZ / 624ZZ bearings, M4/M5 shafts, <code>spacer_p0/p1/p2_*.stl</code>, <code>plate_14</code>–<code>plate_22</code> gears &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M3/M4 hex keys, 608ZZ bearings
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Mount each 28BYJ-48 in the rear cavity on <code>motor_bracket_28byj48.stl</code> with thin TPU/rubber washers so motor hum never resonates through the 6 mm MDF board.</li>
+      <li>Build <strong>one sub-train at a time</strong> (M1, then M2, M3, M4). Match alternating herringbone helix hands (<code>_p</code> meshes ONLY with <code>_n</code>!).</li>
+      <li>Flick each sub-train by hand before moving to the next plane: it must coast smoothly with zero tight spots. <strong>Paint gears FIRST (Ch 10), lubricate teeth with Super Lube PTFE grease LAST!</strong></li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 4.2</span>
+      <span class="step-title">Install the 3 Pinch-Safety Friction Slip Clutches (R3-B9)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>slip_clutch_flange_m4.stl</code> ×2, <code>slip_clutch_flange_6mmD.stl</code> ×1, <code>slip_clutch_tpu_pad_24mm.stl</code> ×6, <code>slip_clutch_spring_cap_m4.stl</code> ×3, 7 mm OD M4 compression springs ×3, M4 nyloc nuts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> 7 mm spanner, M4 hex key
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Install a slip clutch on the 3 highest-torque/exposed hubs: <strong><code>M1_01_big_drive</code></strong>, <strong><code>M3_01_rev4_occluder</code></strong>, and <strong><code>W9_A04_crank_gear</code></strong>.</li>
+      <li>Sandwich each gear web between two 2 mm TPU pads (or craft felt), seat the compression spring inside the spring cap, and tighten the M4 nyloc nut until the gear drives normally (~0.15–0.35 N·m) yet <strong>slips safely when stopped by a bare finger</strong>.</li>
+    </ol>
+  </div>
+</div>
+
+
+  <div class="fig-grid">
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__pneumatics__renders__ASM_lung_drive_views.jpg" alt="Lung drive bellows assembly"/>
+      <div class="fig-cap"><strong>Lung Bellows Drive (W9):</strong> 12 V motor → <code>A05</code> 15T → <code>A04</code> 30T crank → walking beam <code>A06</code> → 7-pleat TPU bellows <code>A01</code> (122 mL stroke) → <code>A08</code> Y-manifold.</div>
+    </div>
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__ribcage__renders__pose_01_rest_front34.jpg" alt="Heart ribcage assembly"/>
+      <div class="fig-cap"><strong>Heart Ribcage (W15 + RM-1):</strong> Keep W15 pivot, 2-stage cam &amp; TPU shoe CAD; replace plastic rib arms with cold-bent 6.3 mm mild steel rod (<code>RM-1</code>).</div>
+    </div>
+  </div>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 4.3</span>
+      <span class="step-title">Assemble Lung Bellows Drive (A01–A10) &amp; Disconnected Voice Machine</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>plate_26</code>–<code>plate_29</code> (<code>A01</code> TPU bellows, <code>A02–A10</code> PETG, <code>B02–B04</code>, <code>B06–B07</code>), 2× M4×140 mm smooth stainless guide rods, 6 mm &amp; 10 mm silicone tubing, real black rubber O-ring (<code>RM-2</code>, Ø55×3 mm), 1× FS90MG throat servo &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M3/M4/M5 hex keys, PTFE grease, mini hose clamps
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Leak-test <code>A01</code> TPU bellows first:</strong> cover the cuff with your palm and gently blow into the barb — check pleats with soapy water for pinholes. Seal any tiny pore with a smear of Sil-Poxy or flexible acrylic.</li>
+      <li>Mount <code>A02</code> bellows frame directly on the Main Board at <code>(554, 280)</code> (NOT on Plate 1, to stay ≤79 mm deep!). Grease M4 guide rods with PTFE grease. Clamp <code>A01</code> cuffs with 16× M3×12 mm bolts.</li>
+      <li>Plumb <code>A08</code> Y-manifold: full-bore 6 mm tube to Big Lung <code>(710, 440)</code>, phase-lagged branch (M5 thumbscrew) to Small Lung <code>(400, 470)</code>, and decorative torn 10 mm trachea stub onto the solid-plugged 3rd barb. Stuff a 5 mm pinch of aquarium sponge into the Ø4 mm bleed vent to silence air hiss.</li>
+      <li><strong>Throat Voice Machine <code>(872, 260)</code> (W26 Art Direction):</strong> Omit the rounded <code>B01</code> tray — bolt <code>B02</code>, <code>B03</code>, and <code>B04</code> pulleys directly to weathered sheet-metal plate <code>CP-3</code> or the board. Drape a <strong>real black rubber O-ring (<code>RM-2</code>)</strong> loosely off the driven pulley (never print <code>B05</code>!). Mount <code>B06</code> throat collar + rear <code>B07</code> servo cam at <code>(855, 140)</code>.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 4.4</span>
+      <span class="step-title">Assemble Auxiliary Mechanisms &amp; Bent-Steel Heart Ribcage</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Escapement (<code>280,310</code>), Cam-Tapper (<code>663,489</code>), 20:1 Worm (<code>75,110</code>), Real Steel Jack Chain (<code>RM-3</code>) or printed chain, W15 Ribcage hub/cam/shoe parts + 6.3 mm mild steel rod (<code>RM-1</code>) + 2× ballpoint-pen springs + 1× FS90MG &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Bench vice, Ø80–100 mm pipe, hacksaw, ball-peen hammer, M3 hex key
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Install the Heart Escapement at <code>(280, 310)</code>, Cam-Tapper at <code>(663.2, 488.6)</code> (positioned to tap Flesh P-b), 20:1 Worm Drive at <code>(75, 110)</code>, and Chain Run at <code>X=665..801, Y=542..552</code> (if using real Bunnings 2 mm jack chain <code>RM-3</code>, run it over smooth grooved idler pulleys, not 8 mm toothed sprockets).</li>
+      <li><strong>Ribcage (W15 + Real Steel <code>RM-1</code>):</strong> Print <code>test_coupon_tolerances.stl</code> first. Heat-set M3 inserts into <code>spine_plate</code>, <code>rocker_B</code>, <code>comb_R5_R7</code>, and <code>sternum_rail</code>. Cold-bend 4× curved ribs (R4–R7) from <strong>6.3 mm mild steel round bar</strong> around a Ø80–100 mm pipe in a vice (peen lightly with a hammer for forged texture) and clamp into the W15 pivot stubs. Mount the printed PETG saddle + <code>clamp_shoe_TPU</code> onto steel Rib R4.</li>
+      <li><strong>Spring-closes, cam-releases safety:</strong> Install 2× soft ballpoint-pen springs (<code>k ≈ 0.15 N/mm</code> — never stiff springs!) under the rocker levers. Zero the FS90MG at 1500 µs, fit the 2-stage <code>cam_stack</code>, and adjust follower M3 screws so ribs sit 5.5–7 mm clear at 0° (Rest), tighten at 90° (Tense), and gently touch the heart with ≤0.24 N spring force at 180° (Takeover).</li>
+    </ol>
+  </div>
+</div>
+
+</section>
+
+<!-- ==================== CHAPTER 5: ORGANS ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 5 · Phase 2 Build · Platinum Silicone Casting</div>
+    <h1>Organs: Moulds, Silicone Casting &amp; Flesh</h1>
+    <p class="ch-lead">Cast the half-relief Heart, two breathing Lungs, adipose flesh patches, and Dominant eyelid skin in Shore 00-30 platinum silicone (Ecoflex 00-30) with zero vacuum chamber required.</p>
+  </div>
+
+  <div class="fig">
+    <img src="file:///home/ubuntu/repos/human-on-display/booklet/diagrams/organ_casting_steps.svg" alt="Silicone casting workflow"/>
+    <div class="fig-cap"><strong>4-Stage Casting Pipeline:</strong> Mandatory mould smoothing + Gate G1 cure test → 1A:1B box-pour &amp; thin-stream pour → Demould &amp; degrease → Acetoxy/oil paint + anti-dust matte powdering.</div>
+  </div>
+
+  <div class="box box-danger">
+    <div class="box-title">THREE NON-NEGOTIABLE SILICONE RULES</div>
+    <ol>
+      <li><strong>NO LATEX GLOVES &amp; NO SULFUR CLAY:</strong> Sulfur permanently poisons platinum silicone (stays gooey forever). Wear <strong>nitrile gloves</strong> only.</li>
+      <li><strong>HERO MOULDS MUST BE SMOOTH:</strong> Ecoflex 00-30 copies 0.08 mm 3D-printer layer lines microscopically. Never cast the Heart or Lungs in raw un-sanded FDM moulds.</li>
+      <li><strong>TIGHT SILICONE BUDGET:</strong> One 0.91 kg Ecoflex 00-30 kit (<code>MAT-A1</code>, A$65.78) is ~870 g consumed (~40 g margin). Use acetoxy caulk (<code>MAT-A3</code>) for flesh webs and blood — not Ecoflex.</li>
+    </ol>
+  </div>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 5.1</span>
+      <span class="step-title">Smooth, Prime, Seal Hero Moulds &amp; Pass Gate G1 (Cure Test)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Printed Heart &amp; Lung moulds (0.08–0.12 mm adaptive PLA/PETG), Timbermate filler (<code>MAT-A13</code>), Polycraft Primer Filler (<code>MAT-A11</code>), 400/600 wet &amp; dry (<code>MAT-A12</code>), Rust-Oleum Ultra Matt Clear (<code>MAT-A10</code>), release (Ease Release 200 OR 1:3 Vaseline/turps) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Nitrile gloves, 0.1 g scale, wet-sanding sponge
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Wet-sand mould cavities 400→600 grit. Fill seams with Timbermate, apply 2–3 coats of Primer Filler (cure 24 h), and wet-sand until zero layer lines show under raking light. <em>(Alt Path B: sculpt over an undersized PLA core with sulfur-free Monster Clay.)</em></li>
+      <li>Mist 2–3 thin coats of Ultra Matt Clear sealer (cure 24 h), then apply whisper-thin release (15 min flash).</li>
+      <li><strong>GATE G1 (MANDATORY):</strong> Mix <strong>10 g Ecoflex 00-30</strong> (5 g A + 5 g B) and smear onto a scrap of the exact primed/sealed/released mould. Wait <strong>4 h</strong>. Peel: must be 100% dry and non-sticky. If tacky, re-seal with clear acrylic, dry 24 h, and re-test.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 5.2</span>
+      <span class="step-title">Cast Hollow Lungs (2.0 mm Wall) &amp; Heart (4–5 mm Shell)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Ecoflex 00-30 (<code>MAT-A1</code>), Barnes silicone pigments (<code>MAT-A2</code>, &lt;2% wt — or cast untinted &amp; paint externally) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> 0.1 g scale, chip brushes, curved nail scissors, 50 mL syringe
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Tint Part B only</strong> (per 100 g): <em>Lungs/Adipose</em> = 1 toothpick-tip yellow + 1 tip flesh/white + ½ tip red-brown; <em>Heart</em> = 2 tips red + 1 tip umber + ¼ tip blue; <em>Throat (Ischaemic)</em> = 1 tip flesh + ½ tip blue + ½ tip yellow.</li>
+      <li>Weigh 1A:1B, stir slowly 3 min (no whipping), <strong>box-pour</strong> into a clean second cup, stir 1 min, rest 2 min &amp; tap cup 20× to raise bubbles.</li>
+      <li><strong>Hollow shells (slush/brush):</strong> Brush 3–4 coats of 20–30 g each, 20–30 min apart. Target <strong>2.0 mm front wall</strong> on Lungs (with 5–6 mm clamping flange) and <strong>4–5 mm shell</strong> on Heart (brush 3–4 thin strips of yellow Adipose-B fat into the wet heart print coat along coronary grooves). Cure overnight (12–16 h).</li>
+      <li><strong>Demould &amp; Strip Release:</strong> Peel slowly with soapy water, trim flash with curved nail scissors, and <strong>scrub every cast with turpentine or 99% IPA</strong> (dry 1 h) — skipping this makes paint peel!</li>
+      <li><strong>GATE G2 (Lung Inflation):</strong> Clamp each lung into its backplate and pump with a 50 mL syringe or bellows. <strong>PASS:</strong> ~15 mm forward rise, no thin-spot ballooning, returns flat in &lt;1 s.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 5.3</span>
+      <span class="step-title">Cast Flesh Sheets (Sponge-Stipple + Fascia) &amp; Eyelid Skins</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Ecoflex 00-30, Selleys Clear Glass Silicone (<code>MAT-A3</code>), Diggers Turpentine (<code>MAT-A4</code>), Winsor &amp; Newton Winton Oil <code>PV19</code> + <code>PBr7</code> + <code>MAT-A5</code>, matte powder/cornflour &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Torn sea sponge, baking paper, makeup brush, outdoor ventilation
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Flesh Sheets (NO foil creases!):</strong> Pour 3–6 mm Adipose-A/B onto flat baking paper/tile, cure overnight, and <strong>tear</strong> (never cut) margins. Stipple 1:1 thinned acetoxy caulk over the surface with a torn sea sponge for fatty lobules; while tacky (5–15 min), pull fine fascia strands off the torn edges with a soapy toothpick.</li>
+      <li><strong>Dominant Eyelid Skins:</strong> Pour 15 g translucent MEMBRANE silicone into a 1.0 mm shim frame on glass; cure overnight; bond over the printed Dominant lid shells with acetoxy caulk pushed through the anchor holes (0.8–1.0 mm gap to eyeball; run <strong>Gate G3</strong> 50-blink test).</li>
+      <li><strong>Silicone Paint &amp; Anti-Dust (Gate G4):</strong> Mix 10 mL Selleys Clear Glass Silicone + 10–15 mL turpentine + pea-size oil paint (<code>PV19</code> Permanent Alizarin Crimson + <code>PBr7</code> Burnt Umber — never acrylics on silicone!). Stipple 3–6 translucent layers, cure 24 h, stretch-test offcut 50% ×20.</li>
+      <li><strong>Brisbane Anti-Dust Rule:</strong> Dust ALL broad cured silicone faces with matte powder or cornflour using a soft dry brush so they never turn into fuzzy lint magnets. Apply clear 1:1 acetoxy wet glaze <strong>strictly inside deep crevices and grooves</strong>.</li>
+    </ol>
+  </div>
+</div>
+
+</section>
+
+<!-- ==================== CHAPTER 6: PLUMBING ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 6 · Phase 3 Build · Closed-Loop Circulation</div>
+    <h1>Plumbing: Pipe Highway, Pump &amp; Leak Test</h1>
+    <p class="ch-lead">Plumb the pure-series blood loop: paired 12 mm rigid acrylic mains, 4 mm silicone vessels, two R2 compliant aneurysm pulse chambers, 42 mL rear header reservoir, drip gutter, and mandatory 24-hour leak test.</p>
+  </div>
+
+  <div class="fig">
+    <img src="file:///home/ubuntu/repos/human-on-display/booklet/diagrams/plumbing_series_loop.svg" alt="Series plumbing loop schematic"/>
+    <div class="fig-cap"><strong>Pure-Series Hydraulic Loop (W11 + W23):</strong> Never branch parallel 4 mm tubes off a 10 mm ID main (they starve). Header reservoir sits on the <strong>return side</strong> upstream of the pump so arterial pulsing stays sharp.</div>
+  </div>
+
+  <div class="fig-grid">
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__hydraulics__renders__sheet_1_clamps_junctions.jpg" alt="Pipe clamps and junctions"/>
+      <div class="fig-cap"><strong>Pipe Highway Clamps &amp; Detour Tees:</strong> <code>02_junction_tee_detour</code> has an internal septum forcing 100% series flow through organs.</div>
+    </div>
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__hydraulics__renders__sheet_4_pulse_chambers_and_guide.jpg" alt="Pulse chambers and return guide"/>
+      <div class="fig-cap"><strong>R2 Aneurysm Pulse Chambers &amp; Anti-Kink Guide:</strong> Inline at Heart Splice <code>(215,342)</code> &amp; Lung Splice <code>(585,480)</code>; cast Ecoflex 00-30 dome swells 3–5× more than TPU.</div>
+    </div>
+  </div>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 6.1</span>
+      <span class="step-title">Print Watertight PETG Fluid Parts &amp; Cut Acrylic Mains Safely</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>plate_30</code>–<code>plate_35</code> (PETG watertight settings: 0.16 mm, 5 walls, 100% infill, flow 1.02, random seams + TPU 95A gaskets), 12 mm OD × 10 mm ID clear acrylic tube, 4×6 mm clear silicone tube, 12×2 mm silicone O-rings, stainless mini jubilee clips (<code>RM-4</code>), blackened M3/M4 socket bolts (<code>RM-5</code>) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> 32 TPI hacksaw, mitre jig, silicone grease, 7 mm nut driver
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Dry-fit threads first:</strong> Cycle every printed thread (<code>03_valve</code>, <code>04_bulkhead</code>, <code>05_fill_bleed</code>, <code>05_drain</code>) 3–4 times with a tiny smear of silicone grease.</li>
+      <li><strong>Cut 12 mm acrylic pipe cleanly:</strong> Tape the cut line, saw gently in a mitre jig with a 32 TPI hacksaw, sand ends flat (240→400 grit), chamfer OD lightly, and flush swarf with <strong>plain water ONLY</strong> (<strong>NEVER use IPA or acetone on acrylic — it crazes and cracks!</strong>).</li>
+      <li>Warm 4 mm silicone tube tips in 60 °C tap water for 10 s, push over all 3 barb tiers, and tighten stainless mini jubilee clips to <strong>hose-indent + ¼ turn max</strong> (over-torquing cracks PETG barbs!).</li>
+      <li><em>Zero-Printed-Wetted-Parts Fallback:</em> If any printed junction weeps during Step 6.3, swap in off-the-shelf Pope 10 mm vinyl sleeves + brass 10→4 mm barbed reducers hidden inside the printed clamps.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 6.2</span>
+      <span class="step-title">Assemble Throat Valve (Prop Only), Header Reservoir &amp; Pulse Chambers</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>03_valve_*</code> (at <code>715,290</code>), <code>05_reservoir_*</code> (42 mL), <code>07_pulse_*</code> ×2 (at <code>215,342</code> &amp; <code>585,480</code>), <code>07_return_bend_guide_petg</code> (<code>875,378</code>) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M3 hex key, silicone grease
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Throat Valve Safety Rule:</strong> A peristaltic pump is positive-displacement — <strong>NEVER close a valve in series on the live loop!</strong> Mount <code>03_valve</code> ONLY on the dead-end decorative throat branch (or pre-filled sealed dark stub) turned CLOSED.</li>
+      <li>Assemble the 42 mL <code>05_reservoir_body</code> with its TPU gasket and 6× M3×12 mm lid bolts (cross-pattern).</li>
+      <li>Assemble both R2 Pulse Chambers: cast the compliant dome in leftover Ecoflex 00-30 using <code>07_pulse_mold_outer/core</code> (recommended — 3–5× bigger visible pulse) OR drop in printed <code>07_pulse_bulb_tpu</code>, and bolt down <code>07_pulse_clamp_ring_petg</code> (4× M3).</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 6.3</span>
+      <span class="step-title">MANDATORY 24-Hour Dyed Water + 0.3 Bar Bench Pressure Test</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Assembled loop on workbench, white paper towels, 300 mL water + 5 drops blue/green food dye, 50 mL syringe, 12 V power supply &nbsp;|&nbsp; <span class="parts-label">Tools:</span> White paper towels, 50 mL syringe, catch cup
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>NEVER fill an untested loop with red coolant inside the frame!</strong> Lay the entire loop flat on dry white paper towels on your bench.</li>
+      <li>Fill with 300 mL blue/green dyed water via <code>05_fill_bleed_body</code>. Cap tightly and leave <strong>24 hours</strong>. Inspect every towel under bright light for ANY coloured spot.</li>
+      <li><strong>0.3 bar Syringe Proof Test:</strong> Attach a 50 mL syringe to the fill port, compress air ~20–25% (~0.3 bar max — never exceed 0.5 bar!), and hold 15 min. Zero drips allowed.</li>
+      <li><strong>4-Hour Dynamic Pump Run:</strong> Run the Kamoer pump at max fear-state speed for 4 hours on the bench. Verify zero weeping, zero tube walk-off, and quiet operation. Drain, flush with distilled water, and drain completely.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 6.4</span>
+      <span class="step-title">Mount Wet Bay, Pipe Highway, Drip Gutter &amp; Final Fill / Bleed</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Tested loop, 2× <code>04_bulkhead_*</code>, <code>04_pump_cradle</code> + 4× TPU grommets, <code>06_pump_drip_tray</code> (27 mm), <code>01_clamp_*</code>, 4× <code>06_drip_gutter_segment</code>, <code>06_drip_sump_window</code> + dry white cellulose sponge, Thermaltake T1000 Red coolant &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Spirit level, 50 mL syringe, paper towels, M3/M4 hex keys
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Rear Wet Bay (Lower-Left <code>150, 460</code>):</strong> Install bulkheads with TPU gaskets on both faces of MDF. Mount <code>04_pump_cradle</code> on 4× TPU grommets (snug only — don't crush!) over the MDF recess slot, with <code>06_pump_drip_tray</code> underneath (27 mm splash shield facing electronics).</li>
+      <li><strong>Front Highway &amp; Drip Gutter:</strong> Bolt <code>01_clamp_dual_base</code> dead-level every 100–150 mm along <code>Y=365 / 391</code> (use blackened M3 socket bolts <code>RM-5</code>, not printed thumbscrews). Snap the right-end U-loop into <code>07_return_bend_guide_petg</code>. Mount the 4× sloped drip gutter segments (<code>X=160..760</code>) draining into <code>06_drip_sump_window</code> at <code>(185, 480)</code> loaded with a <strong>bone-dry white sponge</strong>.</li>
+      <li><strong>Final Fill &amp; Bleed (Electronics OFF &amp; Covered):</strong> Syringe Thermaltake T1000 Red into the rear header reservoir while jogging the pump at 30–40% PWM in 5 s bursts (never run pump dry &gt;10 s). Close front bleed cap when solid red appears; tilt ±15° and tap acrylic gently to burp bubbles. Leave reservoir <strong>75% full (~10 mL air cushion)</strong> for Brisbane thermal expansion!</li>
+    </ol>
+  </div>
+</div>
+
+</section>
+
+<!-- ==================== CHAPTER 7: EYES ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 7 · Phase 1 Build · 4-Eye Recommended Composition</div>
+    <h1>Eyes: Mechanics, Real Doll Eyes &amp; Sockets</h1>
+    <p class="ch-lead">Assemble the 4 recommended eyes — Dominant (24 mm reborn doll eye + silicone lids), REV4 (cloudy + occluding gear), Crossed-Out (24 mm doll eye + rusted staples), and Hidden (peeks only when alone). Trapped Eye is disabled by default per Art Direction W26.</p>
+  </div>
+
+  <div class="fig-grid">
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__eyes__renders__dominant_neutral.jpg" alt="Dominant eye neutral"/>
+      <div class="fig-cap"><strong>Dominant Eye <code>(600, 180)</code>:</strong> 3× FS90MG servos (pan, tilt, scissor-gear blink). Uses real 24 mm acrylic reborn doll eye (<code>RM-8</code>).</div>
+    </div>
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__eyes__renders__rev4_occluding_open.jpg" alt="REV4 occluding eye"/>
+      <div class="fig-cap"><strong>REV4 Older Eye <code>(710, 125)</code>:</strong> 1× FS90MG pan-only behind 6-tooth wide occluder gear driven passively by Train M3.</div>
+    </div>
+    <div class="fig">
+      <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__eyes__renders__hidden_peeking.jpg" alt="Hidden eye peeking"/>
+      <div class="fig-cap"><strong>Hidden Eye <code>(105, 535)</code>:</strong> 1× FS90MG rack-and-pinion drawer (20 mm travel); hides in dark hood when approached.</div>
+    </div>
+  </div>
+
+  <h2>7.1 Eye Roster &amp; Servo Assignments (4-Eye Default, 7 Servos)</h2>
+  <table class="compact-table">
+    <tr><th>Eye</th><th>Board (X, Y)</th><th>Eyeball Optic (W26 Art Direction)</th><th>Servos</th><th>PCA9685 Ch</th><th>Personality</th></tr>
+    <tr><td><strong>Dominant</strong></td><td><code>(600, 180)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> (<code>RM-8</code>)</td><td>3× FS90MG</td><td><code>0, 1, 2</code></td><td>Silky-smooth tracking + natural blink</td></tr>
+    <tr><td><strong>REV4</strong></td><td><code>(710, 125)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>3</code></td><td>Laggy/jerky; wide gear tooth sweeps across</td></tr>
+    <tr><td><strong>Crossed-Out</strong></td><td><code>(200, 185)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> + rusted staples</td><td>2× FS90MG</td><td><code>4, 5</code></td><td>Tracks <strong>+9° off-target</strong> (never quite meets your gaze)</td></tr>
+    <tr><td><strong>Hidden</strong></td><td><code>(105, 535)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>7</code></td><td>Peeks out ONLY in deep idle when alone</td></tr>
+    <tr><td><em>Trapped (opt.)</em></td><td><em>(470, 500)</em></td><td><em>Disabled by default (W26) — set <code>ENABLE_EYE_TRAPPED=0</code></em></td><td><em>0 (opt. 1)</em></td><td><em>6 (spare)</em></td><td><em>Half-buried in gears if enabled</em></td></tr>
+  </table>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 7.1</span>
+      <span class="step-title">Center Every FS90MG Servo at 1500 µs BEFORE Attaching Any Horn!</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> 7× Feetech FS90MG servos, PCA9685 or servo tester, small Phillips screwdriver &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Phillips #0 screwdriver, masking tape, fine pen
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Never force a servo horn by hand!</strong> Power each FS90MG at 5 V and command <code>1500 µs</code> (90° neutral) using the firmware test mode or a $5 servo tester.</li>
+      <li>Label each servo cable with masking tape (<code>CH0 DOM-PAN</code> … <code>CH7 HID-SLIDE</code>) before bolting it into its printed mount.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 7.2</span>
+      <span class="step-title">Fit Real 24 mm Doll Eyes (Dominant &amp; Crossed-Out) &amp; 10 mm Cabochons (REV4 &amp; Hidden)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> 2× 24 mm acrylic half-round reborn doll eyes (<code>RM-8</code>, dark brown/hazel), 2× 10 mm clear glass cabochons + commercial macro iris prints (<code>assets/iris/</code>), UV resin or clear acrylic medium, <code>plate_23</code>–<code>plate_25</code> eye parts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Epoxy/silicone, 1200-grit paper, needle-nose pliers
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Dominant &amp; Crossed-Out:</strong> Seat each 24 mm acrylic reborn doll eye flush into its printed eyeball adapter cup with a drop of clear silicone or 2-part epoxy.</li>
+      <li><strong>Crossed-Out Trauma Dressing:</strong> Score an X across the silicone socket membrane (keep clear of the moving eyeball gap!), push <strong>pre-rusted &amp; clear-sealed</strong> Paslode staples (Step 1.3) cleanly through the silicone edges into the socket flange, and add dark dried blood strictly at staple puncture holes.</li>
+      <li><strong>REV4 &amp; Hidden:</strong> Print <code>assets/iris/</code> at 1200 DPI on glossy photo paper, glue behind 10 mm glass cabochons with clear acrylic medium (zero bubbles). For REV4, lightly scuff the glass edge with 1200-grit sandpaper for a milky cataract cloud.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 7.3</span>
+      <span class="step-title">Assemble Eye Gimbals, Eyelids, Occluder Gear &amp; Dress Sockets</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Eye gimbals &amp; rear mounts (<code>plate_23</code>–<code>plate_25</code>), M2/M3 bolts, 1.0 mm paperclip/music wire pushrods, cast Dominant eyelid skins (Step 5.3) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M2/M3 hex keys, side cutters, silicone adhesive
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Dominant Eye:</strong> Mount rear yaw/pitch servo yoke behind the Main Board at <code>(600, 180)</code>. Link upper &amp; lower eyelids via the scissor gear so CH2 opens/closes smoothly with <strong>0.8–1.0 mm clearance</strong> to the eyeball.</li>
+      <li><strong>REV4 Eye:</strong> Bolt rear mount at <code>(710, 125)</code>. Verify the 6-tooth wide occluder gear driven by Train M3 clears the eyeball front by ≥3 mm as teeth sweep past.</li>
+      <li><strong>Hidden Eye:</strong> Assemble the rack-and-pinion sled at <code>(105, 535)</code> inside its matte-black shadow hood. Check 20 mm smooth travel by hand before attaching servo horn.</li>
+      <li><strong>Socket Dressing (No Naked Plastic!):</strong> Wrap every eye cutout rim with torn adipose silicone membrane so eyeballs sit inside wet recessed sockets rather than exposed 3D-printed circles.</li>
+    </ol>
+  </div>
+</div>
+
+</section>
+
+<!-- ==================== CHAPTER 8: WIRING ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 8 · Phase 1 Build · Reconciled ESP32-S3 Architecture</div>
+    <h1>Wiring: Power, Radar, Servos &amp; Motors</h1>
+    <p class="ch-lead">Wire the single 12 V 5 A RCM-marked power supply, 5 A fuse, physical OFF switch, three XL4015 buck converters, ESP32-S3, HLK-LD2450 mmWave radar, PCA9685 servo driver, and motor drivers inside the upper-right dry bay.</p>
+  </div>
+
+  <div class="fig fig-tall">
+    <img src="file:///home/ubuntu/repos/human-on-display/booklet/diagrams/wiring_master.svg" alt="Master wiring schematic"/>
+    <div class="fig-cap"><strong>Master Reconciled Wiring Diagram (<code>docs/WIRING.md</code> + <code>firmware/human_on_display/hal_esp32.h</code>):</strong> One 12 V 5 A supply feeds a 5 A fuse + 16 A rocker OFF switch, then splits to 12 V motors and three XL4015 bucks (5.50 V Eyes, 6.00 V Utility Servos, 5.10 V Logic/Radar) with a single Wago Star Ground bus.</div>
+  </div>
+
+  <div class="box box-danger">
+    <div class="box-title">THREE CRITICAL WIRING WARNINGS — DO NOT SKIP!</div>
+    <ol>
+      <li><strong>DO NOT MIX PIN TABLES:</strong> <code>docs/FIRMWARE.md</code> has an older classic-ESP32 fallback using GPIO 21/22/25/26/27. <strong>IGNORE IT!</strong> Always wire to the reconciled <strong>ESP32-S3 table below</strong> (matches <code>docs/WIRING.md</code> and <code>firmware/human_on_display/hal_esp32.h</code> — avoids strapping pins 0/3/45/46, USB 19/20, and flash 26–37!).</li>
+      <li><strong>PCA9685 LOGIC VCC = 3.3 V ONLY:</strong> Power PCA9685 <code>VCC</code> strictly from the ESP32-S3 <code>3V3</code> pin — NEVER 5 V (5 V I²C back-feeds and damages ESP32-S3 GPIO 8/9!).</li>
+      <li><strong>PRE-SET ALL 3 XL4015 BUCKS WITH A MULTIMETER BEFORE CONNECTING ANY BOARD:</strong> Buck A = <strong>5.50 V</strong> (Eye Servos), Buck B = <strong>6.00 V</strong> (Ribcage/Throat Servos), Buck C = <strong>5.10 V</strong> (ESP32-S3 via 1N5819 diode + Radar).</li>
+    </ol>
+  </div>
+
+  <h2>8.1 Authoritative ESP32-S3 Pinout Table (<code>firmware/human_on_display/hal_esp32.h</code>)</h2>
+  <table class="compact-table">
+    <tr><th>ESP32-S3 Pin</th><th>Connected To</th><th>Function / Protection</th></tr>
+    <tr><td><code>GPIO 8 / 9</code></td><td>PCA9685 <code>SDA / SCL</code> (<code>0x40</code>)</td><td>400 kHz I²C bus (+ optional MCP23017 <code>0x20</code> for 28BYJ-48 steppers)</td></tr>
+    <tr><td><code>GPIO 21 / 47</code></td><td>PCA9685 <code>OE</code> / Servo P-MOSFET</td><td><code>OE</code> active-LOW (10 kΩ pull-up); <code>GPIO 47</code> HIGH = servo rails ON</td></tr>
+    <tr><td><code>GPIO 17 / 18</code></td><td>HLK-LD2450 <code>RX / TX</code> (cross!)</td><td>UART2 256000 baud; <strong>ESP TX (17) → Radar RX; ESP RX (18) → Radar TX</strong></td></tr>
+    <tr><td><code>GPIO 10–14</code></td><td>Motor <code>PWM[0..4]</code> (20 kHz)</td><td>5 ultrasonic PWM channels → TB6612FNG (Lungs, Pump, Gear Trains)</td></tr>
+    <tr><td><code>GPIO 38–42</code></td><td>Motor <code>DIR[0..4]</code></td><td>Unidirectional <code>AIN1</code> (<code>AIN2</code> tied to GND); shared <code>STBY = GPIO 15</code> (10 kΩ pull-down)</td></tr>
+    <tr><td><code>GPIO 16 / 7</code></td><td>Heart Pulse / Reveal Endstop</td><td><code>GPIO 16</code> heartbeat escapement tick; <code>GPIO 7</code> Hidden-Eye microswitch (<code>INPUT_PULLUP</code>)</td></tr>
+    <tr><td><code>GPIO 4, 5, 6</code></td><td>ADC1 Safety Monitors</td><td><code>4</code> = 12 V divider (47k/10k), <code>5</code> = 6 V divider (10k/10k), <code>6</code> = drip-tray leak strip (100k pull-up)</td></tr>
+    <tr><td><code>GPIO 2 / 1</code></td><td>Test Button / Status LED</td><td><code>GPIO 2</code> active-LOW bench test button; <code>GPIO 1</code> → 330 Ω status LED</td></tr>
+  </table>
+  <p class="small"><strong>Note on Stepper vs DC Gear Drivers:</strong> Use TB6612FNG #1 for the 12 V Lung Crank &amp; Kamoer Pump. For the 4× 28BYJ-48 gear steppers (Option B), drive 4× ULN2003 boards via one I²C MCP23017 expander (<code>0x20</code>) off Buck C (5.10 V); or use 3× TB6612FNG for DC gearmotors (Option A). See <code>docs/WIRING.md §4</code>.</p>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 8.1</span>
+      <span class="step-title">Pre-Set All 3 XL4015 Buck Converters on the Bench</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Mean Well GST60A12-P1M 12 V 5 A PSU (verify RCM mark!), DC barrel jack, 5 A inline blade fuse, 16 A panel rocker OFF switch, 3× XL4015 buck converters, 2× 2200 µF ≥10 V caps + 470 µF 16 V cap, 1N5819 diode, 18 AWG red/black wire, Wago 221-415 lever nuts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Digital multimeter, small flat screwdriver, wire strippers
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Wire <code>12 V+ → 5 A Fuse → 16 A Rocker Switch → 12 V+ Wago Bus</code>, and <code>12 V GND → Star Ground Wago Bus</code>.</li>
+      <li>Connect all three XL4015 buck inputs to the 12 V buses and flip the rocker switch ON.</li>
+      <li>Probe each buck output with a digital multimeter and adjust its brass screw: <strong>Buck A = 5.50 V</strong> (Eye Servos), <strong>Buck B = 6.00 V</strong> (Utility Servos), <strong>Buck C = 5.10 V</strong> (ESP32-S3 + Radar). Label all three, then flip rocker OFF.</li>
+      <li>Fit <strong>2200 µF ≥10 V capacitors</strong> on Buck A &amp; Buck B outputs and <strong>470 µF 16 V</strong> on the 12 V motor VM rail (watch polarity: white stripe = GND!) to eliminate servo brownouts.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 8.2</span>
+      <span class="step-title">Mount Electronics in Upper-Right Dry Bay &amp; Wire Signal Buses</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> ESP32-S3-DevKitC-1, PCA9685, TB6612FNG / ULN2003 + MCP23017, Hi-Link HLK-LD2450 24 GHz radar + 4-pin 1.25 mm JST cable, 22 AWG hookup wire, 3× <code>cable_raceway_140mm</code> &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Wire strippers, M2.5/M3 hex keys, zip ties
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Screw ESP32-S3, PCA9685, and motor drivers into the upper-right <code>electronics_tray_logic</code> &amp; <code>electronics_tray_power</code> trays (&gt;400 mm away from lower-left wet bay).</li>
+      <li>Wire PCA9685 <code>VCC</code> to ESP32-S3 <code>3V3</code> (NEVER 5 V!), I²C (<code>GPIO 8/9</code>), motor PWM/DIR/STBY pins per Table 8.1, and <strong>verify every board shares the Star Ground Wago bus</strong>.</li>
+      <li><strong>Mount HLK-LD2450 Radar at <code>(457, 580)</code>:</strong> Seat behind the 6 mm MDF bottom-centre window facing forward (foil-shield rear of module only). Keep a <strong>Ø70 mm circle</strong> in front of <code>(457, 580)</code> 100% free of metal, graphite paint, silicone, blood, and markers!</li>
+      <li>Route all servo/motor cables cleanly through <code>cable_raceway_140mm</code> along <code>Y = 550 mm</code>; leave zero loose loops near moving gears or wet bay.</li>
+    </ol>
+  </div>
+</div>
+
+</section>
+
+<!-- ==================== CHAPTER 9: FIRMWARE ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 9 · Phase 1 Build · Zero-Crash State Machine</div>
+    <h1>Firmware: Flash, Configure &amp; Test Modes</h1>
+    <p class="ch-lead">Upload the compiled C++ firmware onto your ESP32-S3, verify the mmWave radar sees you walk past, and test every subsystem one by one before enabling full autonomous behaviour.</p>
+  </div>
+
+  <div class="box box-gate">
+    <div class="box-title">SOFTWARE VALIDATION STATUS</div>
+    <p style="margin-bottom:0;">✓ <strong>Digitally Verified:</strong> All 20 native unit tests pass (<code>pio test -e native</code>) and the ESP32-S3 binary compiles cleanly (4.6% RAM, 10.9% Flash). <strong>⚠ Untested on Hardware:</strong> First live boot with physical servos, motors, and Rd-03D radar.</p>
+  </div>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 9.1</span>
+      <span class="step-title">Install PlatformIO &amp; Flash Firmware via USB-C</span>
+    </div>
+    <div class="step-right">
+      <span class="pill pill-ok">✓ DIGITALLY VERIFIED</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> ESP32-S3 DevKitC-1, USB-C data cable, computer with VS Code + PlatformIO (or CLI <code>pip install platformio</code>) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> PC/Mac/Linux, USB-C data cable
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>UNPLUG the 12 V wall brick first</strong> (or turn the rocker switch OFF) so motors cannot spin while flashing.</li>
+      <li>Plug USB-C into the ESP32-S3's native USB port and open a terminal in <code>firmware/</code>.</li>
+      <li>Verify unit tests pass: <code>pio test -e native</code> (expect <code>20 passed</code>).</li>
+      <li>Build and upload to ESP32-S3: <code>pio run -e esp32s3 -t upload</code>.</li>
+      <li>Open the serial monitor at 115200 baud: <code>pio device monitor -b 115200</code>. You should see the startup banner and <code>state=IDLE</code>.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 9.2</span>
+      <span class="step-title">Check <code>config.h</code> Flags &amp; Run Interactive Test Modes</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Serial Monitor (115200 baud), <code>firmware/include/config.h</code> &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Serial Monitor, hand on 16 A OFF switch
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Confirm <code>ENABLE_EYE_TRAPPED</code> is set to <code>0</code> in <code>firmware/include/config.h</code> (4-eye default) and <code>ENABLE_HEART_MOTOR / ENABLE_PUMP</code> match what you have installed in your current phase.</li>
+      <li>Turn the 12 V rocker switch ON with one hand ready on the switch. Type <code>help</code> in the Serial Monitor and run each isolated test in order:
+        <ul>
+          <li><code>test eyes</code> — sweeps each eye smoothly through pan/tilt/blink; verify zero binding!</li>
+          <li><code>test ribcage</code> — cycles 0° Rest → 90° Tense → 180° Takeover; verify ribs never pinch heart!</li>
+          <li><code>test lungs</code> — pulses lung bellows; verify smooth ~15 mm rise.</li>
+          <li><code>test gears</code> — runs each gear sub-train; listen for clicks or stalled slip clutches.</li>
+          <li><code>test pump</code> — (Phase 3 only, after 24 h leak test!) primes pump at 35% PWM.</li>
+          <li><code>test radar</code> — walk from 3 m to 0.5 m in front of <code>(457, 580)</code>; watch live <code>(X, Y, dist)</code> coordinates print.</li>
+        </ul>
+      </li>
+      <li><strong>Test Simulated vs Real Faults:</strong> Type <code>state tense</code> (eyes lock on, lungs quicken, ribcage tightens), <code>state takeover</code> (metronomic 1.0 Hz beat → fights back), and <code>state deep_idle</code> (alone &gt;15 min: Hidden Eye peeks out).</li>
+    </ol>
+  </div>
+</div>
+
+</section>
+
+<!-- ==================== CHAPTER 10: BLOOD, RUST & AGING ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 10 · Phase 4 Finishing · Art Direction W26 Restraint Rules</div>
+    <h1>Blood, Rust, Aging &amp; Clinical Marks</h1>
+    <p class="ch-lead">Transform 3D-printed matte-black parts into quiet, uncanny museum-grade dread. Subtraction beats maximalism: keep 70% of the piece dry, dark, and oil-stained so the 4–5 surgical blood focal zones hit hard.</p>
+  </div>
+
+  <div class="fig">
+    <img src="file:///home/ubuntu/repos/human-on-display/booklet/diagrams/focal_blood_and_marks_map.svg" alt="Focal blood zones and clinical marks map"/>
+    <div class="fig-cap"><strong>Art Direction W26 Restraint Map:</strong> Blood strictly in 5 focal zones; exactly 4 clinical paint-marker notes; real tarnished brass <code>STOP TALKING</code> tag; Ø70 mm Radar Keep-Out at <code>(457, 580)</code> completely bare!</div>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-title">FIVE HARD ART-DIRECTION RESTRAINT RULES (NEVER VIOLATE)</div>
+    <ol>
+      <li><strong>Paint FIRST, Grease LAST:</strong> Never let oil, acrylic, or blood touch meshing gear teeth, bearing bores, servo horns, or M4 guide rods. Apply PTFE grease ONLY after all paint is 100% dry.</li>
+      <li><strong>No "Halloween Splatter":</strong> Restrict blood strictly to the 5 surgical focal zones on the map above. Everywhere else uses dark machine oil, warm iron rust, and faint amber serous seepage.</li>
+      <li><strong>No Fake Painted Metal Where Real Metal Belongs:</strong> Anchor printed gears beside real steel ribs (<code>RM-1</code>), real stainless jubilee clips (<code>RM-4</code>), blackened socket bolts (<code>RM-5</code>), and tarnished brass tag (<code>RM-6</code>).</li>
+      <li><strong>Exactly 4 Clinical Marks:</strong> Only <code>V1</code>, <code>Ø4.0 x2 →</code>, <code>REV 4</code>, and <code>CLOSED</code> (white industrial paint marker, lightly knocked back with a dry rag). Never add horror slogans or tallies.</li>
+      <li><strong>Keep Radar Window Bare:</strong> Zero metallic paint, graphite, silicone, or blood inside the Ø70 mm circle around <code>(457, 580)</code>!</li>
+    </ol>
+  </div>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 10.1</span>
+      <span class="step-title">Age the Frame &amp; Metallic Dry-Brush the Printed Gear Field</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Kmart frame (black version OR oak-look + Feast Watson gel stain — test hidden corner first!), matte black primer, graphite powder or dry-brushed gunmetal acrylic, Burnt Umber + Black oil wash, Rust-Oleum Ultra Matt Clear &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Stiff stencil brush, soft rags, 600-grit paper
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Frame:</strong> If using the black Kmart frame, scuff edges gently with 600-grit paper and rub a whisper of Burnt Umber oil into inner corners. If darkening the wood-look foil MDF, test gel stain on the back first (regular wood stain will NOT soak into foil!).</li>
+      <li><strong>Printed Gears &amp; Plates:</strong> Dry-brush outer gear rims lightly with dark gunmetal/graphite (keep teeth valleys dark black). Dab warm Burnt Sienna + Burnt Umber rust washes into recessed plate corners and bolt heads.</li>
+      <li>Seal painted plastic &amp; metal parts with 2 mist coats of <strong>Ultra Matt Clear</strong> so plastic shine disappears completely.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 10.2</span>
+      <span class="step-title">Apply Permanent Focal Blood (5 Zones Only) &amp; Mount Equipment Tag</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Tamiya X-27 Clear Red + X-19 Smoke (10:1–10:3) for wet/recent blood, Selleys Clear Glass Silicone + <code>PV19</code>/<code>PBr7</code> oil paint for thick clotted blood, white Posca/industrial paint marker, tarnished brass/aluminium <code>STOP TALKING</code> tag (42×14 mm, <code>RM-6</code>) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Fine detail brushes, toothpicks, scrap test card, M2 screws
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Zone 1 (Crossed-Out Eye):</strong> Dark matte-brown clotted blood at the rusted staple puncture holes only, plus 1–2 tiny gravity tear runs down the lower socket.</li>
+      <li><strong>Zone 2 (Heart-to-Ribcage &amp; Valve):</strong> Subtle dark venous pooling in the lower ribcage cradle and seam under the CLOSED throat valve.</li>
+      <li><strong>Zone 3 (Flesh-Jammed Gears):</strong> Press torn silicone flesh directly into the 8 static jammed gear teeth; glaze strictly inside the jammed crevices with Tamiya X-27 + X-19 so only the "freshly chewed" jam glistens wet.</li>
+      <li><strong>Zone 4 (Torn Trachea) &amp; Zone 5 (Centrifugal Arc):</strong> Dark red-brown rim around the torn trachea end, and a subtle fine arc of droplets flung tangentially off ONE active gear near a flesh seam (using a flicked stiff brush on a test card first!).</li>
+      <li><strong>4 Clinical Marks &amp; Plaque:</strong> Practice on scrap metal first, then write the 4 marks cleanly in steady clinical block lettering (see map above). Rivet/screw the small tarnished <code>STOP TALKING</code> tag at the bottom-right frame lip <code>(840, 560)</code>.</li>
+    </ol>
+  </div>
+</div>
+
+</section>
+
+<!-- ==================== CHAPTER 11: WALL HANGING & FIRST POWER-ON ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 11 · Exhibition-Grade Mounting &amp; Commissioning</div>
+    <h1>Wall Hanging, First Power-On &amp; Tuning</h1>
+    <p class="ch-lead">Hang the 10–14 kg kinetic artwork safely on real wall studs using the Hangman 45 kg Aluminium Cleat + dual stainless safety tethers, then run your structured first power-on and room tuning.</p>
+  </div>
+
+  <div class="fig">
+    <img src="file:///home/ubuntu/repos/human-on-display/booklet/diagrams/wall_mount_tether.svg" alt="Wall mount and safety tether diagram"/>
+    <div class="fig-cap"><strong>Zero-Plastic-Creep Wall Mount (W24):</strong> 45 kg aluminium French cleat engages 2 wall studs (450 mm AU centres); two 1.5 mm stainless steel safety tethers bolt directly to the Fixed Upper Cleat Rail.</div>
+  </div>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 11.1</span>
+      <span class="step-title">Mount the Hangman 45 kg Cleat &amp; Dual Stainless Safety Tethers</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Hangman 45 kg Aluminium French Cleat (Bunnings), 2× <code>1.5 mm</code> 316 stainless steel wire rope tethers + thimbles/ferrules + eye-bolts + rated M4 quick-links, <code>cad/structure/templates/wall_drilling_template.pdf</code>, 8G×65 mm timber stud screws (or M6 masonry anchors) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Stud finder, spirit level, cordless drill, helper (2-person lift!)
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Bolt the artwork-side aluminium cleat rail to the <strong>Fixed Upper Cleat Rail</strong> (<code>890 × 110 mm</code> top strip of Backing Board) using 6× M5×25 mm bolts + penny washers through into the frame extension. Install two M5 eye-bolts beside it for the safety tethers.</li>
+      <li>Locate <strong>two timber wall studs</strong> (Australian standard 450 mm or 600 mm centres) using a stud finder. Tape <code>wall_drilling_template.pdf</code> (100% scale, levelled with a spirit level) onto the wall.</li>
+      <li>Drive 8G×65 mm screws through the wall-side aluminium cleat into the studs (or M6 Ramset masonry anchors into brick/concrete — <strong>NEVER use plain plasterboard plugs!</strong>).</li>
+      <li><strong>Two-Person Lift:</strong> Clip both stainless safety tethers to the wall anchor points first, then lower the artwork straight down until the aluminium cleat seats fully. Check that the cable exits cleanly out the bottom-right notch.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 11.2</span>
+      <span class="step-title">Structured First Power-On &amp; Room Acoustic / Radar Tuning</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Mounted artwork, 12 V 5 A RCM power brick, smartphone decibel meter app (free), laptop for USB serial tuning &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Smartphone dB app, laptop (optional)
+  </div>
+  <div class="step-body">
+    <ol>
+      <li><strong>Dry Visual Check:</strong> Confirm lower-left drip sump sponge is bone dry, all gears clear the Kmart frame lip, and the 16 A rocker switch is OFF.</li>
+      <li>Plug in the single 12 V wall brick and flip the 16 A rocker switch ON. Wait 3 s for boot.</li>
+      <li><strong>Walk-Up Test:</strong> Stand 2.5 m away, wait for <code>IDLE</code> (eyes wandering independently), then walk slowly to 0.7 m. Confirm: (a) brief <strong>startle-freeze</strong>, (b) eyes lock onto your horizontal position (Crossed-Out ~9° off), (c) lungs heave faster, (d) ribcage tightens smoothly.</li>
+      <li><strong>Acoustic Check (Hard Requirement):</strong> Stand 1.5 m away in a quiet room. Target ≤ 35 dBA soft mechanical purr. If a servo buzzes at rest, verify firmware detaches PWM after settling; if a motor hums, loosen its bracket ¼ turn so TPU washers isolate vibration.</li>
+      <li><strong>Room Habituation &amp; Sleep Tuning:</strong> Adjust <code>RADAR_MAX_RANGE_MM</code> (e.g. 2200 mm for a bedroom so walking past the doorway doesn't trigger it) and <code>NIGHT_SLEEP_QUIET</code> in <code>firmware/include/config.h</code> if hanging in a sleeping room.</li>
+    </ol>
+  </div>
+</div>
+
+</section>
+
+<!-- ==================== CHAPTER 12: MAINTENANCE, TROUBLESHOOTING & SAFETY ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Chapter 12 · Living With the Piece</div>
+    <h1>Maintenance, Troubleshooting &amp; Safety</h1>
+    <p class="ch-lead">How to service the rear cavity without touching the wall cleat, distinguish deliberate artistic malfunction from real hardware faults, and keep the closed liquid loop healthy for years.</p>
+  </div>
+
+  <h2>12.1 Routine Maintenance Schedule</h2>
+  <table class="compact-table">
+    <tr><th>Interval</th><th>Task</th><th>How To Do It</th></tr>
+    <tr><td><strong>Monthly</strong></td><td>Inspect drip sump sponge</td><td>Look into <code>06_drip_sump_window</code> at <code>(185, 480)</code>. Must be bone-dry white. Any pink tint → switch OFF immediately and inspect clamps!</td></tr>
+    <tr><td><strong>Every 3–6 mo</strong></td><td>Check header reservoir level</td><td>Slip 4× <code>frame_service_foot</code> onto corners, lay face-down, unscrew <strong>Lower Service Hatch</strong> (<code>890×474 mm</code> — wall cleat stays untouched!). Top up distilled water if level drops &gt;15%.</td></tr>
+    <tr><td><strong>Every 6–12 mo</strong></td><td>Dust silicone &amp; re-grease gears</td><td>Dust broad silicone organs with a soft dry makeup brush + tiny pinch of cornflour. Dab fresh Super Lube PTFE grease on worm screw &amp; M4 bellows guide rods.</td></tr>
+    <tr><td><strong>Every 12 mo</strong></td><td>Inspect Kamoer peristaltic tube</td><td>Check the silicone squeeze tube inside the Kamoer pump head for flattening/cracks; swap spare 10 cm PharMed/silicone tube before it splits.</td></tr>
+  </table>
+
+  <h2>12.2 Troubleshooting: Real Fault vs Artistic Simulated Malfunction</h2>
+  <table class="compact-table">
+    <tr><th>Symptom</th><th>Artistic (Intentional!) or Real Fault?</th><th>Action</th></tr>
+    <tr><td>Crossed-Out eye aims ~9° off your face</td><td><strong>INTENTIONAL</strong> (rejected revision)</td><td>Leave as designed!</td></tr>
+    <tr><td>REV4 eye moves jerky/laggy; gear covers it</td><td><strong>INTENTIONAL</strong> (older revision)</td><td>Leave as designed!</td></tr>
+    <tr><td>Throat belt slipped off; valve CLOSED</td><td><strong>INTENTIONAL</strong> ("STOP TALKING" story)</td><td>Never re-tension belt or open live valve!</td></tr>
+    <tr><td>Heart beats metronome-regular for 8 s</td><td><strong>INTENTIONAL</strong> (rare <code>TAKEOVER</code> state)</td><td>Wait 10 s — heart will fight back to irregular.</td></tr>
+    <tr><td>Hidden eye never appears while you watch</td><td><strong>INTENTIONAL</strong> (only peeks in <code>DEEP_IDLE</code>)</td><td>Leave room &gt;15 min or run <code>state deep_idle</code>.</td></tr>
+    <tr><td><strong>ESP32 reboots when eyes move together</strong></td><td><strong>REAL FAULT</strong> (5 V brownout)</td><td>Verify Buck #2 = 5.00 V, 1000 µF cap fitted on PCA9685 V+, and Buck #1/#2 are separate.</td></tr>
+    <tr><td><strong>Loud servo buzz when stationary</strong></td><td><strong>REAL FAULT</strong> (mechanical bind)</td><td>Power OFF! Check lid/gimbal clearance; re-zero horn at 1500 µs; check firmware PWM detach.</td></tr>
+    <tr><td><strong>Radar triggers with empty room / never sees you</strong></td><td><strong>REAL FAULT</strong> (interference or swapped UART)</td><td>Check Ø70 mm keep-out at <code>(457,580)</code> is metal-free; verify TX↔RX cross on GPIO 17/18.</td></tr>
+    <tr><td><strong>Pink tint on drip sump sponge</strong></td><td><strong>REAL FAULT</strong> (hydraulic weep)</td><td>Switch OFF immediately! Lay on service feet, tighten jubilee clip ¼ turn or replace O-ring.</td></tr>
+    <tr><td><strong>Gear clicks or stops while motor turns</strong></td><td><strong>REAL FAULT</strong> (mesh bind or loose slip clutch)</td><td>Check for stray paint/glue on teeth; tighten M4 nyloc on slip clutch ⅛ turn.</td></tr>
+  </table>
+
+  <div class="box box-danger">
+    <div class="box-title">EMERGENCY &amp; UNATTENDED OPERATION SAFETY RULES</div>
+    <ul>
+      <li><strong>Single Kill Switch:</strong> Flip the 16 A panel rocker switch OFF (or unplug the single 12 V wall brick) to cut 100% of power immediately.</li>
+      <li><strong>Unattended Running:</strong> Unplug when leaving home for multi-day trips, especially after first installing Phase 3 liquid plumbing until 30 days of dry-sponge operation are logged.</li>
+      <li><strong>Pinch Safety:</strong> Keep fingers away from active gears; verify all 3 slip clutches slip easily under finger pressure whenever re-assembling the gear field.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== APPENDIX: CONSOLIDATED BOM & PLATE INDEX ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Appendix A · Consolidated Phased BOM (AUD · Brisbane / AU Suppliers)</div>
+    <h1>Master Bill of Materials</h1>
+    <p class="ch-lead">Every part and tool referenced in this booklet, tagged by Phase (<code>P0</code>–<code>P4</code>). Prices are verified AUD retail from <code>docs/BUDGET.md</code> and <code>docs/REAL_MATERIALS.md</code>; anything not yet live-checked is explicitly marked <code>UNVERIFIED</code>.</p>
+  </div>
+
+  <table class="compact-table">
+    <tr><th>Phase</th><th>Exact BOM Part Name</th><th>Qty</th><th>Supplier (AU)</th><th class="num">Est. AUD</th><th>Status</th></tr>
+    <tr><td><code>P0</code></td><td>IKEA FISKBO Frame 21×30 cm Black</td><td class="num">1</td><td>IKEA AU</td><td class="num">$3.50</td><td>Verified</td></tr>
+    <tr><td><code>P0</code></td><td>Raspberry Pi Pico 2 WH (Phase 0)</td><td class="num">1</td><td>Core Electronics</td><td class="num">$14.30</td><td>Verified</td></tr>
+    <tr><td><code>P0</code></td><td>Polytek PlatSil Gel-00 200 g trial kit</td><td class="num">1</td><td>Barnes (QLD)</td><td class="num">$22.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>Kmart Large Poster Frame 61×91.5 cm (Black or Wood-look)</td><td class="num">1</td><td>Kmart AU</td><td class="num">$20.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>6 mm MDF sheets cut to 890×586 mm (×2; 2nd ripped 110+474)</td><td class="num">2</td><td>Bunnings (Panel Saw)</td><td class="num">$24.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>Hangman 45 kg Aluminium French Cleat + stud screws</td><td class="num">1</td><td>Bunnings</td><td class="num">$24.90</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>1.5 mm 316 Stainless Wire Rope + thimbles/ferrules/eye-bolts</td><td class="num">1 set</td><td>Bunnings</td><td class="num">$18.00</td><td>Est.</td></tr>
+    <tr><td><code>P1</code></td><td>Filament: PLA+ Black (1 kg), PETG Black (2 kg), TPU 95A (0.25–0.5 kg)</td><td class="num">3.5 kg</td><td>Siddament / 3DFillies AU</td><td class="num">$95.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>ESP32-S3 DevKitC-1 (or WROOM-1)</td><td class="num">1</td><td>Core Electronics</td><td class="num">$19.50</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>Hi-Link HLK-LD2450 24 GHz mmWave Radar + 1.25 mm JST cable</td><td class="num">1</td><td>AliExpress / Core AU</td><td class="num">$14.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>PCA9685 16-Ch 12-bit I²C PWM Servo Driver</td><td class="num">1</td><td>Core Electronics</td><td class="num">$12.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>Mean Well GST60A12-P1M 12 V 5 A PSU (<strong>VERIFY RCM MARK</strong>)</td><td class="num">1</td><td>Altronics / Element14 AU</td><td class="num">$49.00</td><td>Verify RCM</td></tr>
+    <tr><td><code>P1</code></td><td>XL4015 5 A Buck Converters (×3) + 5 A Fuse + 16 A Rocker + Wagos + 2200 µF Caps</td><td class="num">1 set</td><td>Jaycar / Altronics</td><td class="num">$36.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>Feetech FS90MG 9g Metal-Gear Micro Servos (7 eyes + 1 rib + 1 throat)</td><td class="num">9</td><td>Core Electronics</td><td class="num">$66.60</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>28BYJ-48 5 V Steppers + ULN2003 (×4) + 3× TB6612FNG (Option A)</td><td class="num">1 set</td><td>Little Bird / Core</td><td class="num">$48.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>12 V JGY-370 Right-Angle Worm Motor (≤27 mm depth, Lung Bellows)</td><td class="num">1</td><td>AliExpress / eBay AU</td><td class="num">$22.00</td><td>UNVERIFIED</td></tr>
+    <tr><td><code>P1</code></td><td>608ZZ / 624ZZ / MR105ZZ bearings + M2/M3/M4/M5 blackened bolts + inserts + Super Lube PTFE</td><td class="num">1 kit</td><td>Bunnings / Amazon AU</td><td class="num">$55.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>Real Metal &amp; Rubber Anchor Kit: 6.3 mm mild steel rod (<code>RM-1</code>), Ø55×3 mm O-ring (<code>RM-2</code>), 2 mm steel jack chain (<code>RM-3</code>), 24 mm acrylic reborn doll eyes ×2 (<code>RM-8</code>), 10 mm glass cabochons</td><td class="num">1 set</td><td>Bunnings / Amazon AU / AliExpress</td><td class="num">$48.00</td><td>Verified</td></tr>
+    <tr><td><code>P2</code></td><td>Smooth-On Ecoflex 00-30 Trial Kit (0.91 kg, <code>MAT-A1</code>) + Barnes Silicone Pigments (<code>MAT-A2</code>)</td><td class="num">1 kit</td><td>Barnes (Biggera Waters QLD)</td><td class="num">$105.00</td><td>Verified</td></tr>
+    <tr><td><code>P2</code></td><td>Mould Prep: Timbermate, Polycraft Primer Filler, 400/600 Wet&amp;Dry, Ultra Matt Clear, Ease Release 200 (or Vaseline/turps)</td><td class="num">1 set</td><td>Bunnings / Supercheap</td><td class="num">$65.00</td><td>Verified</td></tr>
+    <tr><td><code>P2</code></td><td>Selleys Clear Glass Silicone (<code>MAT-A3</code>), Diggers Turpentine (<code>MAT-A4</code>), W&amp;N Oil Paint (<code>PV19</code>, <code>PBr7</code>)</td><td class="num">1 set</td><td>Bunnings / Eckersley's</td><td class="num">$52.00</td><td>Verified</td></tr>
+    <tr><td><code>P3</code></td><td>Kamoer KFS / KLP 12 V Peristaltic Pump (quiet, ≤27 mm or recessed)</td><td class="num">1</td><td>AliExpress / eBay AU</td><td class="num">$45.00</td><td>UNVERIFIED</td></tr>
+    <tr><td><code>P3</code></td><td>12 mm OD × 10 mm ID Clear Acrylic Tube (2 m) + 4×6 mm Silicone Tube (3 m) + 12×2 mm O-rings + Stainless Mini Jubilee Clips (<code>RM-4</code>)</td><td class="num">1 set</td><td>Bunnings / Acrylics Online / eBay AU</td><td class="num">$58.00</td><td>Verified</td></tr>
+    <tr><td><code>P3</code></td><td>Thermaltake T1000 Pure Clear/Red PC Coolant (1 L, biocide-treated)</td><td class="num">1 L</td><td>PCCaseGear / Scorptec AU</td><td class="num">$35.00</td><td>Verified</td></tr>
+    <tr><td><code>P4</code></td><td>Paslode 12×2 mm Galvanised Staples, White Vinegar, 3% H₂O₂, Tamiya X-27 + X-19, White Paint Marker, Brass <code>STOP TALKING</code> tag (<code>RM-6</code>)</td><td class="num">1 set</td><td>Bunnings / Hobbyrama / Chemist Warehouse</td><td class="num">$48.00</td><td>Verified</td></tr>
+  </table>
+  <p class="small"><strong>Note on Total Cost:</strong> Full vision sums to ~A$970–1,095 including shipping &amp; consumables (see <code>docs/BUDGET.md</code> for live URLs and lean-trim options). Building Phase 0 first costs ~A$54 core; Phase 1 standalone costs ~A$350–420.</p>
+</section>
+
+<!-- ==================== APPENDIX B: 35-PLATE PRINT INDEX ==================== -->
+<section class="chapter">
+  <div class="ch-header">
+    <div class="ch-num">Appendix B · Bambu Lab A1 Mini (180 × 180 × 180 mm)</div>
+    <h1>Master 35-Plate Print Index</h1>
+    <p class="ch-lead">Generated directly from <code>print/plates/plates_summary.json</code>. Tick each plate off in pencil as it comes off your Textured PEI bed. Print <code>plate_01</code> &amp; <code>plate_02</code> FIRST!</p>
+  </div>
+
+  <p class="small"><strong>Totals (Bambu Lab A1 Mini (180x180x180mm, 0.4mm nozzle)):</strong> 35 plates · 159 STLs · 198h 38m · 2417.7 g (800.2 m) — PLA+: 940 g (13 plates) · PETG: 1402 g (19 plates) · TPU 95A: 75 g (3 plates).</p>
+
+  <table class="compact-table">
+    <tr>
+      <th>Plate</th>
+      <th>Build Phase</th>
+      <th>Material</th>
+      <th class="num">Parts</th>
+      <th class="num">Profile</th>
+      <th class="num">Est. Time</th>
+      <th class="num">Filament</th>
+      <th style="text-align:center;">Done</th>
+    </tr>
+    <tr><td><code>plate_01</code></td><td>Phase 0 — Fit-Test Calibration Kit</td><td><strong>PLA+</strong></td><td class='num'>4</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>7h 37m</td><td class='num'>86.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_02</code></td><td>Phase 0 — Fit-Test Calibration Kit</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>9h 09m</td><td class='num'>108.2 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_03</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PLA+</strong></td><td class='num'>5</td><td class='num'>0.20 mm / 3w / 15%</td><td class='num'>14h 34m</td><td class='num'>297.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_04</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 3w / 15%</td><td class='num'>3h 28m</td><td class='num'>72.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_05</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>2h 52m</td><td class='num'>54.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_06</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>2h 50m</td><td class='num'>54.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_07</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>2h 00m</td><td class='num'>41.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_08</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 3w / 15%</td><td class='num'>3h 38m</td><td class='num'>79.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_09</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>4</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>3h 28m</td><td class='num'>56.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_10</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>2h 09m</td><td class='num'>43.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_11</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>3h 54m</td><td class='num'>82.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_12</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>7</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>6h 07m</td><td class='num'>83.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_13</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>TPU 95A</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 3w / 20%</td><td class='num'>30m</td><td class='num'>4.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_14</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>5h 57m</td><td class='num'>67.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_15</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>6h 05m</td><td class='num'>60.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_16</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>8h 26m</td><td class='num'>63.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_17</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>8h 49m</td><td class='num'>50.0 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_18</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>3h 15m</td><td class='num'>30.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_19</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>2h 34m</td><td class='num'>25.2 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_20</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>2h 55m</td><td class='num'>15.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_21</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>16m</td><td class='num'>1.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_22</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>2h 19m</td><td class='num'>15.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_23</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PLA+</strong></td><td class='num'>10</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>14h 05m</td><td class='num'>90.2 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_24</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PLA+</strong></td><td class='num'>9</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>9h 48m</td><td class='num'>79.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_25</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>13m</td><td class='num'>1.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_26</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>7</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>13h 48m</td><td class='num'>173.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_27</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>10h 23m</td><td class='num'>114.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_28</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>2</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>2h 02m</td><td class='num'>22.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_29</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>TPU 95A</strong></td><td class='num'>3</td><td class='num'>0.16 mm / 3w / 20%</td><td class='num'>9h 56m</td><td class='num'>59.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_30</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>4</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>5h 32m</td><td class='num'>120.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_31</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>5</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>9h 36m</td><td class='num'>135.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_32</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>7</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>10h 13m</td><td class='num'>125.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_33</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>10</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>7h 27m</td><td class='num'>78.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_34</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>1h 29m</td><td class='num'>10.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_35</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>TPU 95A</strong></td><td class='num'>8</td><td class='num'>0.20 mm / 3w / 20%</td><td class='num'>1h 20m</td><td class='num'>10.9 g</td><td style='text-align:center;'>☐</td></tr>
+  </table>
+
+  <div class="box box-gate">
+    <div class="box-title">EXCLUDED FILES — DO NOT PRINT THESE</div>
+    <p style="margin-bottom:0;"><code>french_cleat_*.stl</code> (replaced by Hangman 45 kg Aluminium Cleat), <code>ASM_*.stl</code> (reference-only full assemblies), <code>B05</code> rigid throat belt (replaced by real Ø55×3 mm rubber O-ring), and <code>01_clamp_thumbscrew_m3</code> (replaced by blackened M3 socket bolts). Note: perimeter frame segments (<code>plate_03</code>–<code>plate_04</code>) and layer-plate tile copies require printing multiple copies per <code>print/PLATES.md</code>.</p>
+  </div>
+</section>
+
+</body>
+</html>

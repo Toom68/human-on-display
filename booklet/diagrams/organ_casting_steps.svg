@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect width="840" height="240" fill="#ffffff"/>
+  <text x="16" y="22" font-size="13.5" font-weight="bold" fill="#1a1d21">SILICONE ORGAN CASTING WORKFLOW (Ecoflex 00-30 · Degassing-Free Beginner Method)</text>
+
+  <!-- Step 1 -->
+  <rect x="16" y="36" width="194" height="190" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <rect x="16" y="36" width="194" height="26" rx="6" fill="#1e293b"/>
+  <text x="113" y="53" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">1. SMOOTH + GATE G1</text>
+  <rect x="44" y="76" width="138" height="44" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M 54 108 Q 113 80 172 108" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
+  <circle cx="164" cy="90" r="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="113" y="138" font-size="8.8" font-weight="bold" text-anchor="middle" fill="#1e293b">Hero Moulds MUST Be Smooth!</text>
+  <text x="26" y="154" font-size="8.2" fill="#334155">• Primer-filler + wet-sand 400→600</text>
+  <text x="26" y="168" font-size="8.2" fill="#334155">• Seal 2–3× Ultra Matt Clear (24 h)</text>
+  <text x="26" y="182" font-size="8.2" fill="#334155">• Release: 1:3 Vaseline/turps thin</text>
+  <text x="26" y="198" font-size="8.2" font-weight="bold" fill="#991b1b">• G1: 10 g scrap test (4 h tack-free)</text>
+  <text x="26" y="214" font-size="8.0" fill="#991b1b">  NO latex gloves! Nitrile ONLY.</text>
+
+  <!-- Arrow 1->2 -->
+  <polygon points="222,130 212,123 212,137" fill="#334155"/>
+
+  <!-- Step 2 -->
+  <rect x="226" y="36" width="194" height="190" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <rect x="226" y="36" width="194" height="26" rx="6" fill="#0369a1"/>
+  <text x="323" y="53" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">2. MIX &amp; THIN-STREAM</text>
+  <!-- Two cups pouring -->
+  <polygon points="256,82 288,82 282,116 262,116" fill="#ffffff" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="272" y="103" font-size="9" font-weight="bold" text-anchor="middle" fill="#0369a1">1A</text>
+  <polygon points="300,82 332,82 326,116 306,116" fill="#fef2f2" stroke="#991b1b" stroke-width="1.5"/>
+  <text x="316" y="103" font-size="9" font-weight="bold" text-anchor="middle" fill="#991b1b">1B+Pig</text>
+  <line x1="340" y1="98" x2="362" y2="98" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 374 78 L 374 114" stroke="#dc2626" stroke-width="2" stroke-dasharray="2,1"/>
+  <text x="386" y="99" font-size="7.5" fill="#475569">25 cm</text>
+  <text x="323" y="138" font-size="8.8" font-weight="bold" text-anchor="middle" fill="#1e293b">1A : 1B · Pot Life 45 min</text>
+  <text x="236" y="154" font-size="8.2" fill="#334155">• Tint Part B (&lt;2% silicone pigment)</text>
+  <text x="236" y="168" font-size="8.2" fill="#334155">• Stir 3 min → Box-pour → Stir 1 min</text>
+  <text x="236" y="182" font-size="8.2" fill="#334155">• Brush 0.5 mm print coat (10 min)</text>
+  <text x="236" y="198" font-size="8.2" fill="#334155">• Thin-stream pour from 20–30 cm</text>
+  <text x="236" y="214" font-size="8.0" fill="#475569">• Hollow lungs: 2.0 mm (3–4 coats)</text>
+
+  <!-- Arrow 2->3 -->
+  <polygon points="432,130 422,123 422,137" fill="#334155"/>
+
+  <!-- Step 3 -->
+  <rect x="436" y="36" width="194" height="190" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <rect x="436" y="36" width="194" height="26" rx="6" fill="#b45309"/>
+  <text x="533" y="53" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">3. DEMOULD &amp; DEGREASE</text>
+  <ellipse cx="533" cy="98" rx="46" ry="20" fill="#fee2e2" stroke="#991b1b" stroke-width="1.8"/>
+  <text x="533" y="102" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#991b1b">Lung / Heart Shell</text>
+  <text x="533" y="138" font-size="8.8" font-weight="bold" text-anchor="middle" fill="#1e293b">Cure 4 h Min (Overnight Best)</text>
+  <text x="446" y="154" font-size="8.2" fill="#334155">• Peel slowly at low angle (soapy H₂O)</text>
+  <text x="446" y="168" font-size="8.2" fill="#334155">• Trim flash with curved nail scissors</text>
+  <text x="446" y="182" font-size="8.2" font-weight="bold" fill="#991b1b">• NON-NEGOTIABLE: Scrub release</text>
+  <text x="446" y="196" font-size="8.2" font-weight="bold" fill="#991b1b">  off with turps or 99% IPA! Dry 1 h.</text>
+  <text x="446" y="214" font-size="8.0" fill="#0369a1">• G2: Syringe test = 15 mm rise</text>
+
+  <!-- Arrow 3->4 -->
+  <polygon points="642,130 632,123 632,137" fill="#334155"/>
+
+  <!-- Step 4 -->
+  <rect x="646" y="36" width="178" height="190" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <rect x="646" y="36" width="178" height="26" rx="6" fill="#991b1b"/>
+  <text x="735" y="53" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#ffffff">4. PAINT &amp; ANTI-DUST</text>
+  <rect x="676" y="76" width="118" height="44" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="735" y="94" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#92400e">Acetoxy + Turps 1:1</text>
+  <text x="735" y="109" font-size="8" text-anchor="middle" fill="#78350f">+ PV19 / PBr7 Oil Paint</text>
+  <text x="735" y="138" font-size="8.8" font-weight="bold" text-anchor="middle" fill="#1e293b">Stop Brisbane Lint Pickup!</text>
+  <text x="656" y="154" font-size="8.2" fill="#334155">• Stipple 3–6 thin layers (24 h)</text>
+  <text x="656" y="168" font-size="8.2" fill="#334155">• G4: Stretch test 50% ×20</text>
+  <text x="656" y="182" font-size="8.2" font-weight="bold" fill="#1e293b">• Matte-powder ALL broad faces</text>
+  <text x="656" y="196" font-size="8.2" fill="#334155">  (matting powder or cornflour)</text>
+  <text x="656" y="214" font-size="8.0" fill="#991b1b">• Wet gloss ONLY in crevices!</text>
+</svg>
