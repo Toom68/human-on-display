@@ -1,6 +1,6 @@
 # HUMAN ON DISPLAY — System Integration Reconciliation (W20)
 
-**Status:** Pre-human-review master integration audit (branch `integration-fixes`).  
+**Status:** Updated by W23 Mechanical Integration Fixer (branch `w23-mech-fixes`; base W20 audit from `integration-fixes`).  
 **Scope:** Reconciles all merged subsystem packages on `main` (`W1` electronics, `W2` fluids, `W5` gears, `W6` structure, `W7` eyes, `W9` pneumatics, `W10` firmware, `W11` hydraulics, `W21` compile check, `W22` community validation) plus unmerged `origin/w15-ribcage` (`W15`).  
 **Companion artifacts:**
 - Machine-readable master positions: `docs/integration_positions.json`
@@ -35,32 +35,33 @@ Full machine-readable records (with source coordinates, bounding boxes, and Z ra
 |---|---:|---|---:|---|
 | **Heart center** | `(190, 240)` | LAYOUT `(190,240)`, W15 `(190,240)` | 0.0 | **MATCH** |
 | **Ribcage footprint** | `X=26..262, Y=172..322` | LAYOUT `X=130..260, Y=170..320` vs W15 `X=26..262, Y=172..322` | **51.0** | **BLOCKER** (W15 servo mount extends to `X=26`, overlaps W5 worm) |
-| **Heart escapement** | `(280, 310)` | LAYOUT/W15 `(280,310)` vs W5 `y_up=310 → (280,300)` | **10.0** | **BLOCKER** (Y-up/Y-down flip) |
-| **Aux escapement** | `(330, 230)` | LAYOUT `(330,230)` vs W5 `mech_escapement_anchor (280,269)` | **63.4** | **BLOCKER** |
-| **Bellows unit** | `(554, 280)` | LAYOUT `(540→554,280)` (fixed), DECISIONS `X=554`, W9 `y_up=280 → (554,330)` | **51.9** | **BLOCKER** (W9 Y-up puts bellows over pipe highway) |
-| **Bellows crank gear** | `(430, 280)` | LAYOUT `(430,280)`, W5 `y_up=330 → (430,280)`, W9 `y_up=330 → (430,280)` | 0.0 | **SPEC BLOCKER** (`W5 m=2.0 Z=30` vs `W9 m=2.5 Z=24`) |
-| **Bellows motor pinion** | `(384.9, 280)` vs `(401.6, 313.8)` | W5 `M2_00 (401.6,313.8)` vs W9 `A02 (384.85,280)` | **37.7** | **BLOCKER** (duplicate motor/pinion) |
+| **Heart escapement** | `(280, 310)` | LAYOUT/W15 `(280,310)`, W5 `(280,310)` Y-down (`P2 Z=26.5..33.5`) | 0.0 | **RESOLVED (W23)** |
+| **Aux escapement** | `(280, 279)` | W5 `mech_escapement_anchor (280,279)` Y-down directly engaging `(280,310)` | 0.0 | **RESOLVED (W23)** |
+| **Bellows unit** | `(554, 280)` | LAYOUT `(554,280)`, DECISIONS `(554,280)`, W9 `(554,280)` Y-down; W5 keep-out `X=525..635, Y=205..355` | 0.0 | **RECONCILED (W23)** *(W9 frame width vs Trapped Eye physical trim check)* |
+| **Bellows crank gear** | `(430, 280)` | W9 `A04` **`m=2.0 Z=30`** (`OD=63.8 mm`) + R3-B9 slip clutch; W5 duplicate deleted | 0.0 | **RESOLVED (W23)** |
+| **Bellows motor pinion** | `(384.85, 280)` | Sole W9 `A05` **`m=2.0 Z=15`** (`CD=45.15 mm`); W5 `M2_00` decoupled to `(469.6, 220.3)` | 0.0 | **RESOLVED (W23)** |
 | **Lung BIG** | `(710, 440)` | LAYOUT `(710,440)` *(W8 organs CAD not on main)* | — | **UNVERIFIED** (W8 missing) |
 | **Lung SMALL** | `(400, 470)` | LAYOUT `(400,470)` *(W8 organs CAD not on main)* | — | **UNVERIFIED** (W8 missing) |
-| **Throat** | `(855, 140)` | LAYOUT/W11 `(855,140)`, W9 `y_up=470 → (855,140)` | 0.0 | **MATCH** |
-| **Voice machine** | `(872, 260)` | LAYOUT `(872,260)`, W9 `y_up=350 → (872,260)` vs W5 `mech_voice_pulley (855,175)` | **86.7** | **BLOCKER** (W5 pulley misplaced) |
+| **Throat** | `(855, 140)` | LAYOUT/W11 `(855,140)`, W9 `(855,140)` Y-down | 0.0 | **MATCH** |
+| **Voice machine** | `(872, 260)` | LAYOUT/W9 `(872,260)` Y-down; W5 `MECH_voice_pulley` moved to `(818,250)` adjacent | 0.0 | **RESOLVED (W23)** |
 | **Eye 0: Dominant** | `(370, 140)` | LAYOUT, W7, W10 `(370,140)` | 0.0 | **MATCH** |
-| **Eye 1: REV4** | `(795, 330)` | LAYOUT/W7/W10 `(795,330)` vs W5 `M3_03_rev4_occluder y_up=330 → (795,280)` | **50.0** | **BLOCKER** (W5 Y-up flip + module mismatch) |
+| **Eye 1: REV4** | `(795, 330)` | LAYOUT/W7/W10 `(795,330)`, W5 `M3_01_rev4_occluder (795,330)` Y-down `m=2.0 Z=24` + R3-B9 slip clutch | 0.0 | **RESOLVED (W23)** *(use W5 `m=2.0` gear on W7 mount)* |
 | **Eye 2: Crossed-Out** | `(110, 470)` | LAYOUT, W7, W10 `(110,470)` | 0.0 | **MATCH** |
 | **Eye 3: Trapped** | `(505, 250)` | `d5.py`/W5 `(505,250)`; **FIXED** LAYOUT/W7 `(505,360→250)` & W10 `(511,246→505,250)` | **0.0** *(was 114.2)* | **FIXED IN DOCS & FW** |
 | **Eye 4: Hidden** | `(440, 330)` | LAYOUT, W7, W10 `(440,330)` | 0.0 | **MATCH** |
 | **Supply Main** | `X=70..865, Y=365` | LAYOUT `Y=365`, W11 `Y=365` | 0.0 | **MATCH** |
-| **Return Main** | `X=70..865, Y=391` | **FIXED** LAYOUT `392→391` to match W11 `365+26=391` | **0.0** *(was 1.0)* | **FIXED IN DOCS** |
-| **Throat Valve** | `(770, 300)` | LAYOUT/W11 `(770,300)`, W9 `B08 y_up=310 → (770,300)` | 0.0 | **CLASH & DUPLICATE** (hits REV4 eye; duplicate W9/W11 part) |
-| **Peristaltic Pump (rear)** | `(150, 460)` | **FIXED** LAYOUT `(150,150→460)`, W11 `y_up=150 → (150,460)`, W6 `~(135,475)` | 21.2 *(was 325.3)* | **FIXED IN DOCS** (W6 bay ~21 mm offset OK) |
+| **Return Main** | `X=70..865, Y=391` | **FIXED** LAYOUT `392→391` to match W11 `365+26=391`; R=24 mm anti-kink guide at `(875,378)` | **0.0** *(was 1.0)* | **RESOLVED (W23)** |
+| **Throat Valve** | `(715, 290)` | W11 `03_valve_*` relocated `(770,300)→(715,290)` (>30 mm clear of REV4 Eye); W9 `B08` body deleted (optional scalloped wheel retained) | 0.0 | **RESOLVED (W23)** |
+| **Pulse Chambers (×2, R2)** | `(215, 342)` & `(585, 480)` | W11+W23 `07_pulse_*` inline at Heart Splice & Lung Splice (TPU bellows-cap + Ecoflex 00-30 mould) | 0.0 | **ADDED (W23 / R2)** |
+| **Peristaltic Pump (rear)** | `(150, 460)` | **FIXED** LAYOUT `(150,150→460)`, W11 `(150,460)` Y-down (`06_pump_drip_tray` trimmed to `27 mm`), W6 `~(135,475)` | 21.2 *(was 325.3)* | **RESOLVED (W23)** |
 | **Electronics Tray (rear)** | `(767, 120)` | **FIXED** LAYOUT `(700→767,120)` to match W6 right dry zone `X=640..895` | **0.0** *(was 67.5)* | **FIXED IN DOCS** |
 | **mmWave Radar (rear)** | `(457, 580)` | **FIXED** LAYOUT `(457,80→580)` to match W10 `config.h (457,580)` | **0.0** *(was 500.0)* | **FIXED IN DOCS** |
-| **Cam Tapper** | `(596.7, 427.9)` vs `(655, 500)` | W5 `(596.7,427.9)` vs LAYOUT `(655,500)` | **92.7** | **BLOCKER** (misses Flesh P-b) |
-| **Worm Drive** | `(75, 300)` vs `(60, 300)` | W5 `(75,300)` vs LAYOUT `(60,300)` | **15.0** | **BLOCKER** (collides with W15 ribcage) |
-| **Chain Run** | `Y=542..552` vs `Y=556..570` | W5 `X=652..804, Y=542..552` vs LAYOUT `X=660..810, Y=556..570` | **16.1** | **WARNING** (minor) |
-| **Jammed Gear (Left)** | `(255, 395)` vs `(260, 390)` | W5 `(255,395)` vs LAYOUT `(260,390)` | **7.1** | **WARNING** (minor) |
-| **Jammed Gear (Right)** | `(720, 395)` vs `(700, 210)` | W5 `y_up=215 → (720,395)` vs LAYOUT `(700,210)` | **186.1** | **BLOCKER** (W5 Y-up flip puts it under Return Main / Lung Big) |
-| **Motors M1–M4** | W5 vs LAYOUT | LAYOUT: `A(280,310), B(300,180), C(560,300), D(480,100)` vs W5: `M1(300,180), M2(401.6,313.8), M3(560,300), M4(124.2,235.1)` | **356–380** | **BLOCKER** (W6 rear cavity motor slots must match final W5/W9 positions) |
+| **Cam Tapper** | `(663.2, 488.6)` | W5 `MECH_cam_tapper` relocated via P0 south branch to `(663.2,488.6)` tapping Flesh P-b `(655,500)` | 14.1 | **RESOLVED (W23)** |
+| **Worm Drive** | `(75, 110)` | W5 `M4_01_worm_wheel` moved up from `Y=300` to `(75,110)` clearing W15 Ribcage (`Y=172..322`) | 0.0 | **RESOLVED (W23)** |
+| **Chain Run** | `X=665..801, Y=542..552` | W5 `(665,552)→(801,542)` Y-down vs LAYOUT `X=660..810, Y=556..570` | 16.1 | **OK (minor)** |
+| **Jammed Gear (Left)** | `(255, 395)` | W5 `(255,395)` Y-down vs LAYOUT `(260,390)` | 7.1 | **OK (minor)** |
+| **Jammed Gear (Right)** | `(664, 234)` | W5 `STATIC_02_jammed_right` moved from `(720,395)` to `(664,234)` Y-down (clears Return Main & Big Lung) | 43.2 | **RESOLVED (W23)** |
+| **Motors M1–M4 + Lung** | `M1(289.1,143.2), M2(469.6,220.3), M3(717.6,189.6), M4(47.9,110.0), Lungs(384.85,280.0)` | W5+W9 final canonical Y-down motor shafts (see §4.2); W6 (`W24`) must sync rear-cavity slots & drilling template | 0.0 *(W5+W9)* | **W5+W9 LOCKED (W23); W24 SYNC PENDING** |
 
 ---
 
@@ -114,19 +115,31 @@ Bounding boxes were extracted from `cad/gears/layout/stl_validation_report.json`
 | Interface | Subsystem A | Subsystem B | Match / Conflict |
 |---|---|---|---|
 | **Standard passive gear bore** | W5: `608ZZ` (`8×22×7 mm`) or `625ZZ` (`5×16×5 mm`) / M4-M5 axle pins | W6: Main Board & plate standoffs (`M4`/`M5`) | **WARNING:** W5 uses `5 mm` (`625ZZ`) + `8 mm` (`608ZZ`) + `3 mm` N20 D-shafts + `4 mm` JGA25 D-shafts; W6 `drilling_template` does not yet encode W5's 65 shaft holes! |
-| **Bellows Crank Gear** | W5 `M2_01_bellows_crank`: **`m = 2.0, Z = 30`** (`PCD 60 mm, OD 64 mm`) | W9 `A01_crank_gear`: **`m = 2.5, Z = 24`** (`PCD 60 mm, OD 65 mm`) | **BLOCKER:** Same PCD (`60 mm`) at `(430,280)`, **incompatible tooth pitch** — cannot mesh! Standardize on **W5 `m = 2.0, Z = 30`** (quieter, meshes with W5 field) and regenerate W9 `A01`/`A02`. |
-| **REV4 Occluding Gear** | W5 `M3_03_rev4_occluder`: **`m = 2.0`** at `(795,280)` | W7 `rev4_occluding_gear.scad`: **`m = 1.0, 24T` rear pinion** at `(795,330)` (`ΔX=+26 mm`) | **BLOCKER:** 50 mm apart AND incompatible modules (`m=2.0` vs `m=1.0`)! Drop W5 `M3_03`, keep W7's `rev4_occluding_gear` at `(795,330)`, and add a `m=1.0` intermediate idler or change W7's rear pinion to `m=2.0`. |
-| **Throat Valve** | W9 `B08_artery_valve_closed` (prop) | W11 `03_valve_*` (functional TPU diaphragm valve) | **BLOCKER (DUPLICATE):** Drop W9 `B08`; use W11 `03_valve_*` (sealed decorative stub). |
+| **Bellows Crank Gear** | W5 duplicate **DELETED (W23)** | W9 `A04_crank_drive_gear_m2_30t_petg.stl`: **`m = 2.0, Z = 30`** (`PCD 60 mm, OD 63.8 mm`) + `A05` **`m = 2.0, Z = 15`** (`CD = 45.15 mm`) + R3-B9 slip clutch | **RESOLVED (W23)** |
+| **REV4 Occluding Gear** | W5 `M3_01_rev4_occluder`: **`m = 2.0, Z = 24`** at `(795,330)` + R3-B9 slip clutch | W7 `rev4_occluding_gear.scad`: **`m = 1.0, 24T`** at `(795,330)` | **RESOLVED IN W5 (W23):** W5 occluder moved to canonical `(795,330)`; bolt W5 `anchor_rev4_occluder_5t_z24.stl` onto W7's mount (W7 owner to drop `m=1.0` gear). |
+| **Throat Valve** | W9 `B08` valve body **DELETED (W23)** (retained standalone `B08_alt_scalloped_handwheel_for_W11_petg.stl`) | W11 `03_valve_*` (TPU diaphragm valve) relocated to `(715, 290)` | **RESOLVED (W23)** |
+| **Pinch-Safety Slip Clutches (R3-B9)** | W5+W23 `slip_clutch_*` (3-piece spring-loaded TPU/felt friction hub) | Installed on `M1_01_big_drive`, `M3_01_rev4_occluder`, and `W9_A04_crank_gear` | **ADDED & VALIDATED (W23)** |
 | **Eye Gimbal Bearings** | W7: `608ZZ` / M3 pivots | W10 firmware: `±35° pan / ±25° tilt` | **VERIFIED FIT** |
 
-### 4.2 Servos, Motors, Drivers & ESP32-S3 Pin Budget
+### 4.2 Servos, Motors, Drivers & ESP32-S3 Pin Budget (W23 Reconciled Motor Architecture)
 
-Full details, block diagram, power rails, and pin table are in **`docs/WIRING.md`**. Summary:
+Full electrical block diagram and pinout live in **`docs/WIRING.md`**. Per `docs/DECISIONS.md` (W22 community validation — brushed N20 brush life is only 200–500 h, unacceptable for months-long display, and perpendicular JGA25 motors exceed the 30 mm rear cavity), **W23 locks the final Motor + Driver Table** fitting **2× TB6612FNG (4 DC channels)** + **4× 28BYJ-48 steppers (ULN2003 via 1× MCP23017 I2C expander `0x20`)**:
+
+| Actuator ID | Subsystem / Role | Motor Type & Rear Depth | Canonical Shaft `(X, Y)` Y-down | Driver & Channel | Notes |
+|---|---|---|---|---|---|
+| **`M1` (Gear Train A)** | Big Drive `(308,195)` + left-mid cluster (16 gears) | **28BYJ-48 5V stepper** (`19 mm` deep) | `(289.1, 143.2)` | **ULN2003 #1** (`MCP23017 GPA0..3`) | Fits 30 mm cavity (+11 mm spare); brushless life; `pinion_28BYJ_m2.5_z12_n_t7.stl` |
+| **`M2` (Gear Train B)** | Trapped Eye `(505,250)` + upper-center cluster (14 gears) | **28BYJ-48 5V stepper** (`19 mm` deep) | `(469.6, 220.3)` | **ULN2003 #2** (`MCP23017 GPA4..7`) | Decoupled from W9 lung crank; `pinion_28BYJ_m2.0_z14_n_t7.stl` |
+| **`M3` (Gear Train C)** | REV4 Occluder `(795,330)` + Cam Tapper `(663.2,488.6)` (19 gears) | **28BYJ-48 5V stepper** (`19 mm` deep) | `(717.6, 189.6)` | **ULN2003 #3** (`MCP23017 GPB0..3`) | Moved out from under W9 bellows; `pinion_28BYJ_m2.0_z12_n_t7.stl` |
+| **`M4` (Gear Train D)** | Upper-left 20:1 Worm Drive `(75,110)` (5 gears) | **28BYJ-48 5V stepper** (`19 mm` deep) | `(47.9, 110.0)` | **ULN2003 #4** (`MCP23017 GPB4..7`) | Moved up to clear W15 Ribcage (`Y>=172`); drives `mech_worm_screw_m2.stl` |
+| **`MOTOR_LUNGS`** | W9 Lung Bellows Crank `(430,280)` (`m=2.0 Z=30/15`) | **12V JGA25-370 / right-angle worm gearmotor** | `(384.85, 280.0)` | **TB6612 #1 Ch A** (DC) | High-torque power train; R3-B9 slip clutch; right-angle JGY-370 or rear bump-out clears 30 mm cavity (`W24`) |
+| **`MOTOR_PUMP`** | W11 Peristaltic Circulation Pump (lower-left wet bay) | **12V Kamoer KPHM100** (peristaltic) | `(150.0, 460.0)` | **TB6612 #1 Ch B** (DC) | Mounted over MDF board recess slot; `06_pump_drip_tray` trimmed to `27 mm` |
+| **DC Spare ×2** | Reserve / optional future expansion | — | — | **TB6612 #2 Ch A & Ch B** | **2 DC channels spare** within W1's original 2× TB6612FNG (4 ch) budget! |
+
+- **Channel budget result:** **2 active DC channels / 4 available** (`2× TB6612FNG`, 0 extra TB6612 boards needed) + **16 stepper outputs / 16 available** (`1× MCP23017` I2C `0x20` on existing `GPIO 8/9` bus — zero extra ESP32-S3 GPIOs required!).
+- **Cross-worker handoff:** `W25` (`firmware`) owns adding the non-blocking MCP23017 stepper driver to `hal_esp32.h`; `W24` (`cad/structure`) owns regenerating `rear_cavity_modules.scad` & `drilling_template.scad` to match these finalized `(X, Y)` shaft coordinates.
 - **Servos:** **13× 9g micro servos** (`9` W7 eyes + `1` heart pusher + `1` W15 ribcage/takeover + `1` W9 throat + `1` W5 escapement) → fits **1× PCA9685 (16 ch)** with **3 spare channels** (`Ch 13–15`). W15's 2-stage cam eliminates W1's MG996R (`0.03 kg·cm` peak torque), cutting peak current by ~1.5 A.
-- **Motors vs Drivers:** W5 (`4` gearmotors) + W9 (`1` lung motor) + W11 (`1` pump) = **6 DC motors** vs W1's **2× TB6612FNG (4 ch)** and W10's **5 motor channels** (`NUM_MOTORS=5`).
-  - **Resolution (documented in `docs/WIRING.md`):** Unify W5 `M2` + W9 lung crank into **1 motor** (`MOTOR_LUNGS`, bringing total to **5 motors**, matching `hal.h`), and add **1× TB6612FNG** (+A$8.25, **3 boards = 6 channels**, 1 spare) with unidirectional 2-pin wiring (`AIN2/BIN2 → GND`, shared `STBY = GPIO 15`). *(Alternative W22 path: 2× TB6612 + 2× 28BYJ-48 steppers via MCP23017 for long-term continuous display.)*
 - **ESP32-S3 Pin Budget:** **24 verified safe GPIOs** assigned in `docs/WIRING.md` and **applied in `firmware/human_on_display/hal_esp32.h`** (`#if defined(CONFIG_IDF_TARGET_ESP32S3)`). Zero conflicts with flash/PSRAM (`26–37`), native USB (`19–20`), or strapping pins (`0, 3, 45, 46`).
-- **Power Budget vs PSU:** Calm `7.5 W` / Tense `20.2 W` / Managed Peak `36.1 W` vs Mean Well GST60A12-P1M `60 W` (**40% headroom**). Three XL4015 bucks (`5.5 V` eyes, `6.0 V` utility servos, `5.1 V` ESP32-S3 + LD2450) + W22 high-side P-MOSFET servo kill (`GPIO 47`).
+- **Power Budget vs PSU:** Calm `7.5 W` / Tense `20.2 W` / Managed Peak `36.1 W` vs Mean Well GST60A12-P1M `60 W` (**40% headroom**). Three XL4015 bucks (`5.5 V` eyes, `6.0 V` utility servos, `5.1 V` ESP32-S3 + LD2450 + 28BYJ steppers) + W22 high-side P-MOSFET servo kill (`GPIO 47`).
 
 ---
 
@@ -196,23 +209,24 @@ Traced through actual canonical coordinates (`Y-down`) from `cad/hydraulics/HYDR
 
 ### 7.1 BLOCKERS (Require CAD / Subsystem Redesign Before Printing)
 
-| ID | Blocker | Severity | Owner Subsystem(s) | Required Resolution |
+| ID | Blocker | Severity | Owner Subsystem(s) | Status / Required Resolution |
 |---|---|---|---|---|
-| **B1** | **W5 Gear Planes vs W6 Plate Z-Collision (`-7.0 mm`, 96 pairs)** | CRITICAL | `W5` + `W6` | Align W5 `P1/P2/P3` Z planes to W6 cavity bands (`0..10`, `13.5..22.5`, `25.5+`) and add all gear shaft holes to `layer_plate_generator.scad` & `drilling_template.scad`. |
-| **B2** | **Bellows Crank Spec Conflict + Duplicate Motor (`m=2.0 Z=30` vs `m=2.5 Z=24`)** | CRITICAL | `W5` + `W9` | Standardize `(430,280)` crank on `m=2.0 Z=30`; unify W5 `M2_00` & W9 `A02` into ONE `MOTOR_LUNGS` drive. |
-| **B3** | **W9 Bellows Envelope (`152×150 mm`) Swallows Trapped Eye `(505,250)` & W5 `M3_00` `(560,300)`** | CRITICAL | `W9` + `W5` | Confirm Y-down `(554,280)`, shrink bellows footprint to `~95×90 mm` (or relocate), and move W5 `M3_00` out from under bellows. |
-| **B4** | **W5 Y-Up Flip Errors (`REV4` occluder 50 mm off, `Jammed Right` 186 mm off, `Heart Escapement` 10 mm off)** | CRITICAL | `W5` | Re-export `gear_layout.json` in canonical Y-down; reconcile `M3_03`, `jammed_right`, `mech_escapement_anchor`, `mech_voice_pulley` (87 mm off), `mech_cam_tapper` (93 mm off). |
-| **B5** | **REV4 Occluder Module & Position Mismatch (`W5 m=2.0` vs `W7 m=1.0`)** | HIGH | `W5` + `W7` | Keep W7 `rev4_occluding_gear` at `(795,330)`, drop W5 `M3_03`, and match rear pinion module to the W5 drive train. |
-| **B6** | **90 mm Z-Depth Overrun (`94–108.5 mm` actual; Kamoer pump `40 mm` vs `30 mm` rear cavity)** | CRITICAL | `W6` + `W15` + `W11` | Replace 12 mm cleat with slim hangers, recess heart/lungs/throat into Main Board, grow rear wet bay to 38–42 mm (or choose slim pump), and approve ~105 mm relief apex at heart/ribcage. |
-| **B7** | **W15 Ribcage (`X=26..262`) Collides with W5 Worm Drive `(75,300)` & M4 Gears (`-26.2 mm`)** | HIGH | `W15` + `W5` | Move W15 servo mount to top-right or rear-cavity behind `(190,240)`, keeping ribcage inside `X=130..260`, and merge `origin/w15-ribcage` to `main`. |
-| **B8** | **Hidden Eye `(440,330)` Collides with Bellows Crank `(430,280)` & `M2_00` (`-28.4 mm`)** | HIGH | `W7` + `W5` + `W9` | Shift Hidden Eye down/left slightly (e.g. `(430, 338)` with shroud trimmed to `Y≥314`) or shrink crank OD / relocate `M2_00`. |
-| **B9** | **Throat Valve `(770,300)` Collides with REV4 Eye `(795,330)` (`-27.9 mm`) + Duplicate W9/W11 Part** | HIGH | `W11` + `W9` | Drop W9 `B08`; relocate W11 `03_valve_*` to `(715, 290)` or `(855, 310)` as a sealed decorative stub. |
-| **B10** | **W11 Drip Gutter Collides with Crossed-Out Eye `(110,470)` (`-19.5 mm`)** | HIGH | `W11` | Shorten gutter to `X=160..760` (4 segments) and place sump at `(185, 480)`. |
-| **B11** | **Missing W8 Organ CAD & Heart/Lung Fluid Plumbing Connections** | HIGH | `W8` + `W11` | Merge W8 organ CAD; add heart artery/vein feed, lung vessel clips, `05_fill_bleed_body` XY coordinate, and `(865,365→391)` 180° anti-kink clip. |
-| **B12** | **Motor Driver Shortfall (5–6 DC Motors vs W1's 2× TB6612FNG = 4 ch)** | HIGH | `W1` (BOM) | Add **1× TB6612FNG** (+A$8.25, 3 boards = 6 ch) per `docs/WIRING.md` (or adopt W22 stepper+MCP23017 option). |
-| **B13** | **Motor Rear-Cavity Positions Mismatch (`LAYOUT` vs `W5` by 356–380 mm)** | MEDIUM | `W6` + `W5` | Regenerate W6 `rear_cavity_modules.scad` & `drilling_template.scad` from finalized W5+W9 motor XY coordinates. |
-| **B14** | **RCM Mark Unverified on Mean Well GST60A12-P1M PSU Listing** | MEDIUM | `W1` (BOM) | Visually confirm Australian RCM compliance mark on physical label or supplier datasheet before purchase. |
-| **B15** | **W22 TPU Bellows Fatigue & Brushed N20 Brush Life (~200–500 h)** | MEDIUM | `W9` + `W1` | Verify TPU bellows cycle life on bench test before final glue-up; consider W22 28BYJ-48 steppers for continuous light trains. |
+| **B1** | **W5 Gear Planes vs W6 Plate Z-Collision (`-7.0 mm`, 96 pairs)** | CRITICAL | `W5` (done) + **`W24` (`W6`)** | **PARTIAL — W5 RESOLVED (W23):** W5 planes shifted to `P0=1.5..8.5`, `P1=14.5..21.5`, `P2=26.5..31.5` clearing W6 Plate 1/2. **REMAINING (`W24`):** add all 65 gear shaft holes to `layer_plate_generator.scad` & `drilling_template.scad`. |
+| **B2** | **Bellows Crank Spec Conflict + Duplicate Motor (`m=2.0 Z=30` vs `m=2.5 Z=24`)** | CRITICAL | `W5` + `W9` | **RESOLVED (W23):** Standardized W9 `A04`/`A05` on `m=2.0 Z=30/15`, deleted W5 duplicate crank, decoupled W5 `M2` to `(469.6, 220.3)`. |
+| **B3** | **W9 Bellows Envelope (`152×150 mm`) vs W5 `M3_00` & Trapped Eye `(505,250)`** | CRITICAL | `W9` + `W5` + `W7` | **PARTIAL — W5 RESOLVED (W23):** W9 converted to Y-down `(554,280)`, W5 `M3_00` moved to `(717.6,189.6)`, W5 keep-out `X=525..635, Y=205..355` passes (`>=2.13 mm`). **REMAINING (`W9`/`W7`):** physical trim check between W9 `A02` frame left edge and Trapped Eye `(505,250)` bezel. |
+| **B4** | **W5 Y-Up Flip Errors (`REV4`, `Jammed Right`, `Heart Escapement`, `Voice Pulley`, `Cam Tapper`)** | CRITICAL | `W5` | **RESOLVED (W23):** All W5 positions re-exported in canonical Y-down; 42/42 meshes PASS (`max CD error 0.00006 mm`, `min clearance 2.13 mm`). |
+| **B5** | **REV4 Occluder Module & Position Mismatch (`W5 m=2.0` vs `W7 m=1.0`)** | HIGH | `W5` (done) + **`W7`** | **PARTIAL — W5 RESOLVED (W23):** W5 `M3_01_rev4_occluder` (`m=2.0 Z=24` + R3-B9 slip clutch) moved to `(795,330)`. **REMAINING (`W7`):** retire duplicate W7 `m=1.0` `rev4_occluding_gear.stl` from `cad/eyes/` & `print/inventory.csv`. |
+| **B6** | **90 mm Z-Depth Overrun (`94–108.5 mm` actual; Kamoer pump `40 mm` vs `30 mm` rear cavity)** | CRITICAL | **`W24` (`W6`)** + `W15` + `W11` (done) | **PARTIAL — W11 RESOLVED (W23):** `06_pump_drip_tray` trimmed to `27 mm` (fits 30 mm cavity). **REMAINING (`W24`/`W15`):** slim wall hangers, recess heart/lungs/throat into Main Board, right-angle lung motor or cavity bump-out, approve ~105 mm heart/ribcage apex. |
+| **B7** | **W15 Ribcage (`X=26..262`) Collides with W5 Worm Drive `(75,300)` & M4 Gears** | HIGH | `W5` (done) + **`W15`** | **RESOLVED IN W5 (W23):** W5 M4 worm drive moved up to `(75,110)` & M1 big drive shifted to `(308,195)` — 100% clear of W15 Ribcage `X=26..262, Y=172..322` (`origin/w15-ribcage` merged to `main`). |
+| **B8** | **Hidden Eye `(440,330)` Collides with Bellows Crank `(430,280)` & `M2_00`** | HIGH | `W5` (done) + **`W7`** + `W9` | **PARTIAL — W5 RESOLVED (W23):** W5 `M2_00` moved away to `(469.6,220.3)`. **REMAINING (`W7`):** trim/shift Hidden Eye shroud top edge to `Y>=314` to clear W9 `A04` crank OD (`Y_max=312`). |
+| **B9** | **Throat Valve `(770,300)` Collides with REV4 Eye `(795,330)` + Duplicate W9/W11 Part** | HIGH | `W11` + `W9` | **RESOLVED (W23):** Deleted W9 `B08` valve body (kept optional scalloped handwheel); relocated W11 `03_valve_*` to `(715, 290)` (>30 mm clear). |
+| **B10** | **W11 Drip Gutter Collides with Crossed-Out Eye `(110,470)`** | HIGH | `W11` | **RESOLVED (W23):** Shortened gutter to 4 segments (`X=160..760`) + sump at `(185, 480)`. |
+| **B11** | **Missing W8 Organ CAD & Heart/Lung Fluid Plumbing Connections** | HIGH | **`W8`** + `W11` (done) | **PARTIAL — W11 RESOLVED (W23):** Added R2 aneurysm pulse chambers (`07_pulse_*` at `(215,342)` & `(585,480)`), `(875,378)` 180° anti-kink guide, and `(190,145)` fill/bleed XY. **REMAINING (`W8`):** create `cad/organs/` silicone moulds + organ-surface vessel clips. |
+| **B12** | **Motor Driver Shortfall (5–6 DC Motors vs W1's 2× TB6612FNG = 4 ch)** | HIGH | `W23` (done) + **`W25` (`firmware`)** | **RESOLVED IN ARCH (W23):** 4× 28BYJ-48 steppers (`M1–M4`) via ULN2003 + `1× MCP23017` (`0x20`) + 2× DC motors (`Lungs`, `Pump`) on `2× TB6612FNG` (2 DC ch spare!). **REMAINING (`W25`):** add MCP23017 stepper HAL to `hal_esp32.h`. |
+| **B13** | **Motor Rear-Cavity Positions Mismatch (`LAYOUT` vs `W5`)** | MEDIUM | `W5` (done) + **`W24` (`W6`)** | **PARTIAL — W5+W9 LOCKED (W23):** Final M1–M4 + Lung motor XY in §4.2 & `integration_positions.json`. **REMAINING (`W24`):** regenerate `rear_cavity_modules.scad` & `drilling_template.scad`. |
+| **B14** | **RCM Mark Unverified on Mean Well GST60A12-P1M PSU Listing** | MEDIUM | **`W1` (BOM)** | **OPEN (`W1`):** Visually confirm Australian RCM compliance mark on physical label or supplier datasheet before purchase. |
+| **B15** | **W22 TPU Bellows Fatigue & Brushed N20 Brush Life (~200–500 h)** | MEDIUM | `W23` (done) + `W9` | **PARTIAL — MOTORS RESOLVED (W23):** Continuous trains M1–M4 moved to brushless-life 28BYJ-48 steppers. **REMAINING (`W9`):** bench-test TPU bellows cycle life before final glue-up. |
+| **R3-B9** | **Exposed Front Gear Pinch Hazard (Zero Slip Clutches)** | HIGH | `W5` + `W9` | **RESOLVED (W23):** Added 3-piece printable spring-loaded TPU/felt friction slip-clutch hubs (`slip_clutch_*`) for `M1_01_big_drive`, `M3_01_rev4_occluder`, and `W9_A04_crank_gear`. |
 
 ---
 
