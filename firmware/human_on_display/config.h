@@ -10,7 +10,7 @@ namespace hod {
 // ============================================================================
 
 constexpr uint32_t CONFIG_MAGIC   = 0x484F4431u; // "HOD1"
-constexpr uint16_t CONFIG_VERSION = 1;
+constexpr uint16_t CONFIG_VERSION = 2;           // bumped for reconciled Trapped Eye (505,250)
 
 struct ServoCal {
     uint16_t min_us;
