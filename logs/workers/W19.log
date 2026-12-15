@@ -5,4 +5,19 @@ W19 is finished: <ref_file file="/home/ubuntu/repos/human-on-display/docs/FABRIC
 The manual covers all 8 sections you asked for. It has 10 test-first checks and a blood map with 14 numbered sites. The shopping list points to the MAT lines in `research/materials.md`, plus three new listings I checked in the browser today:
 - **10 mm clear glass dome cabochons:** A$4.76 per 100. I took the price from Beads on Kelly Street's related-items list, so the direct product link isn't confirmed.
 - **POSCA PC-3M black marker:** A$6.50 at Officeworks.
-- **Uni PX-20 white marker:** A$7.00
+- **Uni PX-20 white marker:** A$7.00 at Officeworks.
+
+Bunnings blocked automated checks, so household items like gloves, IPA, scales and PVA are UNVERIFIED.
+
+**Conflicts for the Orchestrator to resolve (listed in §0):**
+- **Y-axis direction:** `LAYOUT.md`'s header says Y runs up, but its own labels read as Y down (the throat at (855,140) is called "upper-right"). Blood runs are written as distances toward the floor until this is fixed.
+- **Eye size:** the 25 mm cabochon and iris decision doesn't fit W7's 24 mm eyeball with its 11 mm iris well; a 25 mm iris leaves no white of the eye. The manual uses a 10 mm iris print under a 10 mm cabochon. The other option is widening the well to about 12.4 mm for the listed 12 mm cabochon.
+- **Radar vs flesh patch:** the radar at (457,80) overlaps the top-centre flesh patch (x 330–450). I set a 70 mm keep-out circle, so the patch has to stop at x ≤ 415.
+- **Graphite:** `materials.md` recommends graphite on gears; `mechanical.md` says avoid it. The manual allows it only sealed on faces that don't touch other parts, never on teeth, and at least 100 mm from the radar or open electronics.
+- **Lung wall thickness:** the two documents give 2.5–3.5 mm and 1.5–2.0 mm. The manual casts 2.0 mm and checks for the 15 mm inflation.
+- **Positions:** the cam-tapper, chain run and voice pulley are in different places in `GEARMAP.md` and `LAYOUT.md`. The maps use the GEARMAP positions.
+- **Silicone:** one 0.91 kg Ecoflex kit leaves only about 40 g spare, so a failed organ cast means buying a second kit.
+
+These finishes add about A$18 to the materials list, on top of a full-build budget that's already over the envelope.File   FABRICATION.md
+
+W19 EXITED code 0
