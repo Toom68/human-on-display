@@ -1,7 +1,7 @@
 {
   "worker": "W24",
-  "total_stls": 88,
-  "stls_passed": 88,
+  "total_stls": 79,
+  "stls_passed": 79,
   "total_3mfs": 4,
   "3mfs_passed": 4,
   "all_passed": true,
@@ -497,48 +497,6 @@
       "PASS": true
     },
     {
-      "file": "02_layer_plates/plate1_tile_A_heart.stl",
-      "faces": 5060,
-      "extents_mm": [
-        158.0,
-        158.0,
-        5.5
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 65.87,
-      "PASS": true
-    },
-    {
-      "file": "02_layer_plates/plate1_tile_B_eyes_center.stl",
-      "faces": 5052,
-      "extents_mm": [
-        158.0,
-        158.0,
-        5.5
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 64.63,
-      "PASS": true
-    },
-    {
-      "file": "02_layer_plates/plate1_tile_C_lungs_right.stl",
-      "faces": 4800,
-      "extents_mm": [
-        150.0,
-        158.0,
-        5.5
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 59.18,
-      "PASS": true
-    },
-    {
       "file": "02_layer_plates/plate2_r0_c0.stl",
       "faces": 816,
       "extents_mm": [
@@ -875,34 +833,6 @@
       "PASS": true
     },
     {
-      "file": "02_layer_plates/plate2_tile_A_front_left.stl",
-      "faces": 3556,
-      "extents_mm": [
-        158.0,
-        158.0,
-        4.5
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 46.7,
-      "PASS": true
-    },
-    {
-      "file": "02_layer_plates/plate2_tile_B_front_right.stl",
-      "faces": 4412,
-      "extents_mm": [
-        150.0,
-        150.0,
-        4.5
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 48.53,
-      "PASS": true
-    },
-    {
       "file": "02_layer_plates/plate_splice_key.stl",
       "faces": 500,
       "extents_mm": [
@@ -928,34 +858,6 @@
       "watertight": true,
       "winding_ok": true,
       "volume_cm3": 4.73,
-      "PASS": true
-    },
-    {
-      "file": "02_layer_plates/standoff_10mm.stl",
-      "faces": 456,
-      "extents_mm": [
-        15.0,
-        15.0,
-        10.0
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 1.31,
-      "PASS": true
-    },
-    {
-      "file": "02_layer_plates/standoff_20mm.stl",
-      "faces": 456,
-      "extents_mm": [
-        15.0,
-        15.0,
-        20.0
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 2.27,
       "PASS": true
     },
     {
@@ -1102,56 +1004,28 @@
       "file": "04_wall_mounting/french_cleat_board.stl",
       "faces": 456,
       "extents_mm": [
-        175.0,
         7.5,
-        44.0
+        44.0,
+        175.0
       ],
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
       "volume_cm3": 50.02,
-      "PASS": true
-    },
-    {
-      "file": "04_wall_mounting/french_cleat_piece_section.stl",
-      "faces": 860,
-      "extents_mm": [
-        158.0,
-        10.0,
-        48.0
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 63.32,
       "PASS": true
     },
     {
       "file": "04_wall_mounting/french_cleat_wall.stl",
       "faces": 456,
       "extents_mm": [
-        175.0,
         7.5,
-        44.0
+        44.0,
+        175.0
       ],
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
       "volume_cm3": 50.02,
-      "PASS": true
-    },
-    {
-      "file": "04_wall_mounting/french_cleat_wall_section.stl",
-      "faces": 1292,
-      "extents_mm": [
-        158.0,
-        10.0,
-        48.0
-      ],
-      "fits_a1_mini": true,
-      "watertight": true,
-      "winding_ok": true,
-      "volume_cm3": 63.31,
       "PASS": true
     },
     {
@@ -1170,16 +1044,16 @@
     },
     {
       "file": "04_wall_mounting/wall_spacer_pad.stl",
-      "faces": 432,
+      "faces": 304,
       "extents_mm": [
         32.0,
         32.0,
-        10.0
+        7.5
       ],
       "fits_a1_mini": true,
       "watertight": true,
       "winding_ok": true,
-      "volume_cm3": 7.71,
+      "volume_cm3": 7.44,
       "PASS": true
     },
     {
@@ -1254,11 +1128,11 @@
     },
     {
       "file": "04_wall_mounting/wall_mounting_kit.3mf",
-      "submeshes": 4,
+      "submeshes": 6,
       "extents_mm": [
-        175.0,
-        56.5,
-        44.0
+        159.0,
+        83.0,
+        175.0
       ],
       "fits_a1_mini": true,
       "all_watertight": true,

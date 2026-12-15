@@ -16,15 +16,18 @@
 //       + 20 mm steel fender washers.
 //
 //   SECONDARY / BACKUP / STUDY-PIECE ONLY:
-//     - french_cleat_wall.stl & french_cleat_board.stl (PETG) are retained ONLY
-//       as backup / light study-piece mounts (PRINT ON SIDE so layer lines run in
-//       pull-out plane per W22!). DO NOT use as sole primary mount for the full build.
+//     - french_cleat_wall.stl & french_cleat_board.stl (PETG, oriented ON SIDE
+//       with bevel profile in XY plane per W22 COMMUNITY_VALIDATION.md so pull-out
+//       never loads Z-layers) are retained ONLY as backup / light study-piece mounts.
+//       DO NOT use as sole primary mount for the full build.
 //
 //   MANDATORY SAFETY TETHER:
 //     - safety_tether_anchor.stl (qty 2, PETG 100% infill, 7.7 mm low-profile height
 //       so it nests inside the 8.0 mm rear cleat recess!): bolted to the FIXED upper
 //       backing rail at X=160 & X=754 mm, Y=70 mm (Y=12..122 mm rail, NEVER on the
 //       removable lower hatch!) with M4 bolts + 20 mm steel fender washers.
+//   VIBRATION-ISOLATING PLUMB BUMPERS:
+//     - wall_spacer_pad.stl (qty 2, TPU 95A, 7.5 mm thick to match 8.0 mm recess).
 // ============================================================================
 
 $fn = 36;

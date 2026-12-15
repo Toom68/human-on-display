@@ -243,17 +243,25 @@ def build_standoff_pack():
 
 
 def main():
-    # Remove old 5 representative placeholder STLs so the directory holds the clean full 6x4 set
+    # Remove stale W6 placeholder plate tiles and old 10/20 mm standoffs (replaced by 6x4 set + 11.5/8.0 mm spacer pack)
     for old_name in [
         "plate1_tile_generic.stl",
         "plate1_tile_eye.stl",
         "plate1_tile_heart.stl",
         "plate1_tile_bellows.stl",
         "plate2_tile_window.stl",
+        "plate1_tile_A_heart.stl",
+        "plate1_tile_B_eyes_center.stl",
+        "plate1_tile_C_lungs_right.stl",
+        "plate2_tile_A_front_left.stl",
+        "plate2_tile_B_front_right.stl",
+        "standoff_10mm.stl",
+        "standoff_20mm.stl",
     ]:
         p = os.path.join(BASE, "02_layer_plates", old_name)
         if os.path.exists(p):
             os.remove(p)
+            print("Removed stale W6 file:", p)
 
     p1_cuts, p2_cuts = load_cutouts()
 

@@ -2,7 +2,7 @@
 
 **Owner:** Worker W24 (Structure + Depth Fixer, updating W6 baseline)  
 **Coordinate Convention:** Canonical **Y-down** (`X = 0..914 mm` left-to-right, `Y = 0..610 mm` top-to-bottom, `Z_board = 0` at Main Board front face, `+Z` forward toward viewer; wall-referenced `Z_wall = Z_board + 51.0 mm`).  
-**Validation Status:** **88/88 STLs** and **4/4 `.3mf` print-plate bundles** verified watertight, consistent winding, positive volume, and **≤ 180 × 180 × 180 mm** (Bambu Lab A1 Mini) in `validation_report.json`.
+**Validation Status:** **79/79 STLs** (stale W6 placeholder tiles/cleats/standoffs removed) and **4/4 `.3mf` print-plate bundles** verified watertight, consistent winding, positive volume, and **≤ 180 × 180 × 180 mm** (Bambu Lab A1 Mini) in `validation_report.json`.
 
 ---
 
@@ -63,7 +63,7 @@ All **machinery-only, bellows, voice-machine, eye, and Plate-1 pipe regions fit 
    - **Fixed Upper Cleat Rail:** `890 × 110 × 6 mm` (`Y = 12..122 mm`)
    - **Removable Lower Service Hatch:** `890 × 474 × 6 mm` (`Y = 124..598 mm`)
 2. **Assemble Perimeter Frame Extension first:** Press M3 heat-set inserts into all `01_frame_extension/` segments, join dovetails, and lock with M3 × 16 mm joint bolts (`914 × 610 × 75 mm` rigid shell).
-3. **Prepare & drill Main Board on bench:** Tape `templates/main_board_gear_drill_template.svg` (1:1) to the `890 × 586 mm` Main Board. Drill motor/eye/organ pass-throughs, mount **printed bearing-carrier blocks** (`02_layer_plates/bearing_carrier_*.stl`), rear motor brackets, split electronics trays, and W11 pump cradle.
+3. **Prepare & drill Main Board on bench:** Tape `templates/main_board_gear_drill_template.svg` (1:1) to the `890 × 586 mm` Main Board. Drill motor/eye/organ pass-throughs, mount **printed bearing-carrier blocks** (`02_layer_plates/bearing_carrier_*.stl`) on the **REAR face of the 6 mm Main Board** (inside the 30 mm cavity, `Z_board = -15.5..-6.0 mm`, shaft protruding forward through an oversized clearance hole — zero Z-collision with Plane 0 gears at `Z_board = +4..+11 mm` and zero precision hand-drilling!), plus rear motor brackets, split electronics trays, and W11 pump cradle.
 4. **Drop Main Board in from FRONT:** Lower the `890 × 586 mm` Main Board straight into the `898 × 594 mm` front pocket (`4 mm/side` clearance absorbs ±2 mm Bunnings cut tolerance!) until it seats on the `Z = 44.5 mm` ledge. Bolt from the front with M3 × 12 mm screws into the ledge inserts.
 5. **Install Layer Plates & Front Machinery:** Mount the 24× Plate 1 tiles (`11.5 mm` standoffs), W5 gears, 24× Plate 2 tiles (`8.0 mm` spacers), Pipe Highway, eyes, bellows, lungs, heart, and ribcage.
 6. **Attach Kmart Frame (Externally Locked):** On the bench, screw the 4× corner + 8× straight `05_frame_adapter/` clips into the rear MDF face of the Kmart frame (`8–20 mm` slot hits actual ~22 mm Kmart moulding). Lower the Kmart frame onto `Z = 75 mm` and lock from the **outside** with flush matte-black M3 × 12 mm countersunk bolts at `Z = 67 mm`.
@@ -80,8 +80,8 @@ All **machinery-only, bellows, voice-machine, eye, and Plate-1 pipe regions fit 
 | **M2 Bellows / Lung Crank** (12V JGY-370 right-angle OR horizontal JGA25) | `(401.6, 313.8)` / `(384.9, 280.0)` | `motor_bracket_jgy370_rightangle.stl` (recommended) or `motor_bracket_25mm.stl` | **≤ 27.5 mm** — lies completely flat; JGY-370 shaft exits perpendicularly straight through Main Board! |
 | **M3 Field / REV4** (28BYJ-48 or N20) | `(669.8, 194.6)` | `motor_bracket_28byj48.stl` or `motor_bracket_n20.stl` | **19 mm** (28BYJ-48) or **26 mm** (N20) — fits with TPU isolation pad. |
 | **Optional 37 mm Class Gearmotor** (e.g. Altronics J0064) | Any flat zone | `motor_bracket_37mm_horiz.stl` | Cut **`38 × 68 mm` recess slot** in 6 mm Main Board; motor sinks 6 mm into board → **`29.5 mm`** in cavity! |
-| **Logic & Servo Tray (Dry Zone, Upper-Right)** | `(765, 115)` | `electronics_tray_logic.stl` (`169 × 110 × 16 mm`) | Fits `69 × 25.4 mm` ESP32-S3-DevKitC-1 + PCA9685 + P-MOSFET + `4.5 mm` drip dam. |
-| **Power & Drivers Tray (Dry Zone, Upper-Mid-Right)** | `(590, 115)` | `electronics_tray_power.stl` (`169 × 110 × 16 mm`) | Fits 3× XL4015 bucks + 3× TB6612/ULN2003 + 5 A blade fuse + WAGO 221 star bus. |
+| **Logic & Servo Tray (Dry Zone, Upper-Right)** | `(760, 195)` | `electronics_tray_logic.stl` (`169 × 110 × 16 mm`) | Fits `69 × 25.4 mm` ESP32-S3-DevKitC-1 + PCA9685 + P-MOSFET + `4.5 mm` drip dam; **100% inside removable service hatch (`Y = 140..250 mm`)**. |
+| **Power & Drivers Tray (Dry Zone, Upper-Mid-Right)** | `(585, 195)` | `electronics_tray_power.stl` (`169 × 110 × 16 mm`) | Fits 3× XL4015 bucks + 3× TB6612/ULN2003 + 5 A blade fuse + WAGO 221 star bus; **100% inside removable service hatch (`Y = 140..250 mm`)**. |
 | **Peristaltic Pump (Wet Zone, Lower-Left)** | `(150, 460)` | **W11 `04_pump_cradle.stl` + `06_pump_drip_tray.stl`** | W6 duplicate deleted; physically separated `> 400 mm` below/left of dry electronics! |
 | **Cable Raceways** | `Y = 550 mm` lower bus | `cable_raceway_140mm.stl` (qty 3, `14 mm` tall) | Runs clear of pump wet bay (`X = 65..220`) and all motors. |
 
@@ -93,7 +93,7 @@ All **machinery-only, bellows, voice-machine, eye, and Plate-1 pipe regions fit 
   - Verified listing (`research/mechanical.md`, 2026-12-16): `https://www.bunnings.com.au/hangman-45kg-picture-mirror-picture-hanger_p0390342` — **A$20.96**.
   - Plasterboard wall anchors between studs: **Ramset Hollow Wall Anchor Zinc 8–13 mm (4-Pack)** — `https://www.bunnings.com.au/ramset-hollow-wall-anchor-zinc-8-13mm-4-pack_p1160857` — **A$6.96** (32 kg rated, verified 2026-12-16). Solid brick alternative: **Ramset 7 × 35 mm Green Wall Plugs (25-Pack)** — `https://www.bunnings.com.au/ramset-7-x-35mm-green-wall-plugs-25-pack_p2260645` — **A$2.99** (verified 2026-12-16).
   - Optional wider bar (457 mm / 18" spanning 450 mm AU timber stud centres): **UNVERIFIED** in-store variant — check Bunnings aisle before buying.
-- **SECONDARY / BACKUP / STUDY-PIECE ONLY:** `04_wall_mounting/french_cleat_wall.stl` & `french_cleat_board.stl` (PETG, `7.5 mm` thick — **MUST print on side** so pull-out runs in XY layer plane, never flat on mounting face per W22). Do NOT use as sole primary mount for the full ~10–14 kg vibrating liquid-bearing artwork.
+- **SECONDARY / BACKUP / STUDY-PIECE ONLY:** `04_wall_mounting/french_cleat_wall.stl` & `french_cleat_board.stl` (PETG, `7.5 mm` thick, **oriented ON SIDE** with bevel profile in XY print plane per W22 `COMMUNITY_VALIDATION.md` so pull-out never loads Z-layers). Do NOT use as sole primary mount for the full ~10–14 kg vibrating liquid-bearing artwork. Glue 2× `wall_spacer_pad.stl` (`7.5 mm` TPU 95A) to the bottom-left and bottom-right rear corners for plumb hanging and vibration isolation.
 - **MANDATORY STEEL SAFETY TETHER:**
   1. Bolt **2× `safety_tether_anchor.stl`** (PETG 100% infill, `7.7 mm` low-profile height nests inside the `8.0 mm` rear recess) directly to the **Fixed Upper Cleat Rail** (`Y = 12..122 mm`) at **`X = 160 mm` and `X = 754 mm`, `Y = 70 mm`** (flanking the aluminium cleat — NEVER on the removable lower service hatch!) using M4 × 20 mm bolts + 20 mm steel fender washers on the cavity side.
   2. Install 2× matching wall eye-screws / masonry anchors into the wall per `templates/wall_drilling_template.svg` (`X = 160, 754 mm`, `Y = 70 mm`).
