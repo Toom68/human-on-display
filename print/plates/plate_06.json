@@ -13,7 +13,7 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 218.1,
+    "time_minutes": 218.2,
     "time_formatted": "3h 38m",
     "filament_grams": 67.3,
     "filament_meters": 22.05,

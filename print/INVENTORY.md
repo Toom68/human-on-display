@@ -191,7 +191,7 @@
 | `cad/hydraulics/stl/06_drip_sponge_carrier.stl` | `local/main` | plate_98 | 75.0×39.0×24.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/hydraulics/stl/06_drip_sump_window.stl` | `local/main` | plate_100 | 92.0×73.4×54.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/hydraulics/stl/06_pump_drip_tray.stl` | `local/main` | plate_98 | 145.9×74.0×27.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/07_pulse_bulb_tpu.stl` | `local/main` | plate_103 | 26.0×26.0×16.7 | OK | PASS | TPU 95A | 0.16mm / 2w / 0% | None |
+| `cad/hydraulics/stl/07_pulse_bulb_tpu.stl` | `local/main` | plate_104 | 26.0×26.0×16.7 | OK | PASS | TPU 95A | 0.16mm / 2w / 0% | None |
 | `cad/hydraulics/stl/07_pulse_clamp_ring_petg.stl` | `local/main` | plate_101 | 28.0×28.0×4.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/hydraulics/stl/07_pulse_housing_petg.stl` | `local/main` | plate_101 | 68.8×46.0×12.55 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/hydraulics/stl/07_pulse_mold_core_petg.stl` | `local/main` | plate_101 | 39.0×39.0×21.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |

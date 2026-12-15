@@ -34,7 +34,7 @@ No AMS is needed — print everything in **solid matte black** (or neutral grey/
 |---|---|---|---|---|
 | **PLA+ (Black)** | eSUN PLA+ 1 kg (~A$27, Amazon AU) | **3 spools** *(2,333 g / 29 plates)* | **Fit-test gears**, **all active & static gears**, **slip-clutch flanges/caps**, **eye housings/gimbals/eyeballs/eyelids**, **frame depth extension segments**, **hero organ & flesh silicone moulds**, **ribcage drive cover** | Highest stiffness, crispest involute herringbone teeth, easiest to wet-sand/fill/prime for zero-layer-line silicone organ moulds, easiest to paint. |
 | **PETG (Black)** | eSUN HS PETG 1 kg (~A$33, Amazon AU) | **4 spools** *(3,305 g / 69 plates)* | **All 48 custom layer-plate tiles (`plate1_*`, `plate2_*`)**, **bearing carriers**, **motor brackets & split electronics trays**, **standoffs, splice keys & frame adapter clips**, **ribcage spine/rocker/comb/cam/mount**, **lung backing plates & clamp collars**, **pipe-highway clamps, junctions & pulse chambers**, **lung bellows frame/platen/manifold** | Higher heat deflection (~70–75 °C vs PLA's ~55 °C) near warm motors/servos; ductile enough for snap-in C-clamps and Brisbane summer stability without cracking. |
-| **TPU 95A** | eSUN TPU 95A 1 kg (~A$39, Amazon AU) | **1 spool** *(76 g / 5 plates)* | **Lung accordion bellows (`A01`)**, **throat mini bellows (`B02`)**, **aneurysm pulse bulbs (`07_pulse_bulb_tpu`)**, **slip-clutch friction pads**, **ribcage `clamp_shoe_TPU`**, **pipe gaskets/seals/diaphragms**, **motor vibration-isolation grommets**, **rear wall bumper pads** | Silent elastomeric flexing, acoustic isolation so the MDF board doesn't act as a loudspeaker, high fatigue life at low pressure (~3 kPa). |
+| **TPU 95A** | eSUN TPU 95A 1 kg (~A$39, Amazon AU) | **1 spool** *(79 g / 6 plates)* | **Lung accordion bellows (`A01`)**, **throat mini bellows (`B02`)**, **aneurysm pulse bulbs (`07_pulse_bulb_tpu`)**, **slip-clutch friction pads**, **ribcage `clamp_shoe_TPU`**, **pipe gaskets/seals/diaphragms**, **motor vibration-isolation grommets**, **rear wall bumper pads** | Silent elastomeric flexing, acoustic isolation so the MDF board doesn't act as a loudspeaker, high fatigue life at low pressure (~3 kPa). |
 
 > **Brisbane Humidity Warning:** PETG and especially **TPU 95A** absorb moisture rapidly in Brisbane humidity, causing popping, stringing, and pinhole leaks in bellows. Store spools in a sealed tub with silica gel and dry TPU at **65–70 °C for 4–6 hours** (or on the A1 Mini bed at 70 °C under a vented cardboard box) before printing bellows.
 
@@ -42,7 +42,7 @@ No AMS is needed — print everything in **solid matte black** (or neutral grey/
 
 ## 3. Recommended Print Order (Smart Scheduling Around Large Organ Moulds)
 
-Never print 103 plates blind. Print in **assembly phases** and test-fit each phase before moving on. **Critical scheduling shift (W27):** the W8b hero organ moulds (`plate_71`–`plate_78`) are **14–28 hours per plate** AND require **2–3 days of sanding, filler-primer curing, matte sealing, and Gate G1/G2 silicone testing** (`docs/FABRICATION.md` §1.2). Interleave them early as overnight/weekend prints alongside Phase 1–2 instead of waiting until Phase 4!
+Never print 104 plates blind. Print in **assembly phases** and test-fit each phase before moving on. **Critical scheduling shift (W27):** the W8b hero organ moulds (`plate_71`–`plate_78`) are **14–28 hours per plate** AND require **2–3 days of sanding, filler-primer curing, matte sealing, and Gate G1/G2 silicone testing** (`docs/FABRICATION.md` §1.2). Interleave them early as overnight/weekend prints alongside Phase 1–2 instead of waiting until Phase 4!
 
 1. **Phase 0 — Fit-Test Calibration Kit (`plate_01` PLA+, `plate_02` PETG):**
    - Print **FIRST**. Follow `print/fit_test_kit/FIT_TEST_INSTRUCTIONS.md`.
@@ -63,7 +63,7 @@ Never print 103 plates blind. Print in **assembly phases** and test-fit each pha
    - **Ribcage PETG + TPU (`plate_87`–`plate_92`):** Print `test_coupon_tolerances` (`plate_87`) first to verify M3 rod & insert clearances, then `spine_plate`, `rocker_B`, `comb_R5_R7`, `cam_stack`, and `clamp_shoe_TPU` (`plate_92`). Bend ribs R4–R7 from 6.3 mm mild steel rod (`RM-1`).
 7. **Phase 5 — Lung Pneumatics & Throat Voice (`plate_93`–`plate_97`):**
    - Note tight-fit solo plates `plate_93` (`A02` base frame) and `plate_94` (`A03` moving platen). Print the TPU bellows (`plate_97`: `A01` + `B02`) from freshly dried TPU, then **water/bubble-test for pinholes** before assembling the crank frame. Use a real Ø55×3 mm black rubber O-ring instead of deleted `B05`.
-8. **Phase 6 — Liquid Circulation, Pulse Chambers & Pipe Highway (`plate_98`–`plate_103`):**
+8. **Phase 6 — Liquid Circulation, Pulse Chambers & Pipe Highway (`plate_98`–`plate_104`):**
    - Print 1× dual clamp + 1× junction + 1× `07_pulse_housing_petg` first and test-fit your actual acrylic/silicone tubing before batch-printing all highway clamps. Use blackened M3/M4 socket bolts (`RM-5`) instead of excluded thumbscrews.
 
 ---

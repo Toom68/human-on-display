@@ -7,7 +7,7 @@
 
 ## 1. Before vs. After Totals (1-of-Each Unique Printable STL)
 
-All estimates generated via **headless PrusaSlicer 2.4.0** (103/103 plates, zero volumetric fallbacks) with Bambu Lab A1 Mini conservative speeds/flow caps.
+All estimates generated via **headless PrusaSlicer 2.4.0** (104/104 plates, zero volumetric fallbacks) with Bambu Lab A1 Mini conservative speeds/flow caps.
 
 | Metric | Before (W12) | After (W27) | Delta |
 |---|---:|---:|---:|
@@ -15,17 +15,17 @@ All estimates generated via **headless PrusaSlicer 2.4.0** (103/103 plates, zero
 | **Printable plate-eligible STLs** | 154 | **241** | +87 |
 | **Excluded STLs (documented)** | 5 | **48** | +43 |
 | **Watertight / Manifold** | 159 / 159 | **289 / 289** | 100% PASS |
-| **Total A1 Mini build plates** | 35 | **103** | **+68** |
-| **Total est. print time** | 198h 38m (198.6 h) | **427h 18m (427.3 h)** | +228h 40m |
-| **Total est. filament** | 2,417.7 g (2.42 kg) | **5,713.8 g (5.71 kg)** | +3,296.1 g |
+| **Total A1 Mini build plates** | 35 | **104** | **+69** |
+| **Total est. print time** | 198h 38m (198.6 h) | **427h 31m (427.5 h)** | +228h 53m |
+| **Total est. filament** | 2,417.7 g (2.42 kg) | **5,717.3 g (5.72 kg)** | +3,299.6 g |
 | **PLA+ (plates / parts / g / spools)** | 13 / 72 / 940.4 g / 2 | **29 / 92 / 2,333.2 g / 3** | +16 pl, +1,392.8 g, +1 spool |
 | **PETG (plates / parts / g / spools)** | 19 / 70 / 1,402.3 g / 2 | **69 / 135 / 3,305.1 g / 4** | +50 pl, +1,902.8 g, +2 spools |
-| **TPU 95A (plates / parts / g / spools)** | 3 / 12 / 75.0 g / 1 | **5 / 14 / 75.5 g / 1** | +2 pl, +0.5 g, 0 spools |
+| **TPU 95A (plates / parts / g / spools)** | 3 / 12 / 75.0 g / 1 | **6 / 14 / 79.0 g / 1** | +3 pl, +4.0 g, 0 spools |
 
-### Primary Drivers of Plate Count Growth (35 → 103)
+### Primary Drivers of Plate Count Growth (35 → 104)
 1. **W24 Structure (`+44 plates`):** Replaced 5 placeholder layer-plate tiles with all **48 custom tiles** (`plate1_r0_c0..plate2_r3_c5`, each 148.3 × 146.5 mm → 1 per A1 Mini plate), plus 5 bearing carriers, split `electronics_tray_logic`/`power`, and 4 frame adapter parts.
 2. **W8b Organs + W15 Ribcage (`+22 plates`, Phase 4 `plate_71`–`plate_92`):** Previously 0 plates; now includes Heart mould, Small Lung L mould, split Big Lung R mould, 4× two-part flesh press moulds (F1–F4), PETG lung backing plates & clamp collars, and canonical W15 ribcage mechanics (`spine_plate`, `rocker_B`, `comb_R5_R7`, `cam_stack`, `clamp_shoe_TPU`, etc.).
-3. **Bugfix in `print_pipeline.py` packer (`+3 plates`):** Fixed a pre-existing shelf-packing bug where tight-fit parts (>172 mm, e.g. `A02_bellows_base_frame_petg`, `A03_bellows_moving_platen_petg`, `lung_R_big_clamp_collar`) were centered on the bed without marking the plate full, causing subsequent parts to overlap them. Tight-fit parts now sit cleanly solo on `plate_88`, `plate_93`, and `plate_94` (0 overlaps verified across all 103 plates).
+3. **Bugfix in `print_pipeline.py` packer & TPU profile isolation (`+4 plates`):** Fixed a pre-existing shelf-packing bug where tight-fit parts (>172 mm, e.g. `A02_bellows_base_frame_petg`, `A03_bellows_moving_platen_petg`, `lung_R_big_clamp_collar`) were centered on the bed without marking the plate full, causing subsequent parts to overlap them (now solo on `plate_88`, `plate_93`, `plate_94`), and separated thin-wall 0%-infill `07_pulse_bulb_tpu` onto its own plate (`plate_104`) so Phase 6 gasket settings never override it (0 overlaps verified across all 104 plates).
 
 ---
 
@@ -33,12 +33,12 @@ All estimates generated via **headless PrusaSlicer 2.4.0** (103/103 plates, zero
 
 Per W27 instructions, `booklet/` was **not modified**. However, the regenerated print package changes plate numbering and totals **significantly**, so `booklet/` now has stale references that should be refreshed if/when the booklet is rebuilt:
 
-1. **Appendix A (`booklet/chapters_b.py`):** Dynamically reads `print/plates/plates_summary.json`! Simply re-running `python3 booklet/build_booklet.py` will automatically update Appendix A's plate table and totals from **35 plates / 159 STLs / 198h 38m / 2,417.7 g** to **103 plates / 289 STLs / 427h 18m / 5,713.8 g**.
+1. **Appendix A (`booklet/chapters_b.py`):** Dynamically reads `print/plates/plates_summary.json`! Simply re-running `python3 booklet/build_booklet.py` will automatically update Appendix A's plate table and totals from **35 plates / 159 STLs / 198h 38m / 2,417.7 g** to **104 plates / 289 STLs / 427h 31m / 5,717.3 g**.
 2. **Hard-coded plate number citations in `booklet/chapters_a.py` and `booklet/chapters_b.py` (need manual update before rebuilding PDF):**
-   - `chapters_a.py:74`: says `"before printing 35 plates"` → now **103 plates** (1-of-each unique STL).
+   - `chapters_a.py:74`: says `"before printing 35 plates"` → now **104 plates** (1-of-each unique STL).
    - `chapters_a.py:403`: cites `plate_26`–`plate_29` for Phase 5 Pneumatics → now **`plate_93`–`plate_97`**.
    - `chapters_a.py:449`: says `"full-size Heart & Lung mould STLs (W8) are not yet shipped in print/plates/"` → **now shipped in `plate_71`–`plate_86`** (plus PETG lung backing/collars & ribcage in `plate_87`–`plate_92`).
-   - `chapters_a.py:515`: cites `plate_30`–`plate_35` for Phase 6 Hydraulics → now **`plate_98`–`plate_103`**.
+   - `chapters_a.py:515`: cites `plate_30`–`plate_35` for Phase 6 Hydraulics → now **`plate_98`–`plate_104`**.
    - `chapters_b.py:64,90,101,105`: cites `plate_23`–`plate_25` for Phase 3 Eyes → now **`plate_68`–`plate_70`** (`hidden_swing_arm.stl` is on `plate_68`).
    - `chapters_b.py:417`: exclusion callout lists `french_cleat_*`, `ASM_*`, `B05`, `01_clamp_thumbscrew_m3` — can be expanded to also mention `B01`, printed rib arms `rib_R4..R7`, `mech_chain_link_8mm`/`mech_sprocket_12t_p8`, silicone `*_master*.stl` refs, and superseded alt-branch ribcage STLs.
 
@@ -48,7 +48,7 @@ Per W27 instructions, `booklet/` was **not modified**. However, the regenerated 
 
 - **STL Mesh Integrity:** `289 / 289` watertight & consistent winding (`trimesh`).
 - **A1 Mini 180 × 180 × 180 mm Bed Fit:** `241 / 241` printable parts fit within 180 mm cube (the only >180 mm STL in the repo is the excluded reference assembly `ASM_lung_drive_complete.stl` at 273.0 × 252.7 × 31.0 mm).
-- **Plate Bounds & Overlap Verification:** `103 / 103` plates pass strict `[0, 180]` XY/Z bounds check, `0` pairwise part overlaps, `103 / 103` valid `.3mf` Core archives (`3D/3dmodel.model`), `103 / 103` `.svg` & `.json` exports, `103 / 103` headless `prusa-slicer` estimates.
+- **Plate Bounds & Overlap Verification:** `104 / 104` plates pass strict `[0, 180]` XY/Z bounds check, `0` pairwise part overlaps, `104 / 104` valid `.3mf` Core archives (`3D/3dmodel.model`), `104 / 104` `.svg` & `.json` exports, `104 / 104` headless `prusa-slicer` estimates.
 
 ---
 

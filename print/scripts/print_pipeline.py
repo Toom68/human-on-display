@@ -942,7 +942,8 @@ def main() -> int:
         rec = inspect_stl(abs_p, rel_p, branch)
         records.append(rec)
 
-    # Group plate-eligible parts by (phase_num, material)
+    # Group plate-eligible parts by (phase_num, material); sub-group TPU by slicer profile
+    # so thin-wall 0%-infill parts (e.g. 07_pulse_bulb_tpu) never inherit gasket walls/infill
     plates: List[BuildPlate] = []
     next_pnum = 1
     for pnum, pname in PHASE_ORDER:
@@ -950,9 +951,19 @@ def main() -> int:
             group = [r for r in records if r.plate_eligible and r.phase_num == pnum and r.material == mat]
             if not group:
                 continue
-            new_plates = pack_group_into_plates(group, next_pnum, pnum, pname, mat)
-            plates.extend(new_plates)
-            next_pnum += len(new_plates)
+            if mat == "TPU 95A":
+                subgroups = {}
+                for r in group:
+                    key = (r.layer_height, r.walls, r.infill_pct)
+                    subgroups.setdefault(key, []).append(r)
+                for key in sorted(subgroups.keys(), reverse=True):
+                    new_plates = pack_group_into_plates(subgroups[key], next_pnum, pnum, pname, mat)
+                    plates.extend(new_plates)
+                    next_pnum += len(new_plates)
+            else:
+                new_plates = pack_group_into_plates(group, next_pnum, pnum, pname, mat)
+                plates.extend(new_plates)
+                next_pnum += len(new_plates)
 
     print(f"[W27] Packed into {len(plates)} A1 Mini build plates. Exporting 3MF + slicing...")
 
