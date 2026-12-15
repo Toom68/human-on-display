@@ -39,36 +39,62 @@ organ relief P3=+30-45mm, rear cavity z=-9..-39mm behind board.
 | **CP-2** | `(465–635, 195–415)` | Stepped cutaway shroud on P2 standoffs (`z≈+32–34 mm` over bare pipe run), ragged vertical slot `~80 × 110 mm` + notched relief around `(520, 365)` junction | **Recesses the 273 mm bellows housing** (showing only black pleated diaphragm + steel crank rod); forms shadow lip over Hidden eye `(440, 330)`; **physically bridges/swallows the bare Pipe Highway** at `x ≈ 550–620` (clearing the `(520, 365)` lung-big junction block, which extends to `z≈+36 mm`, and the `(650, 392)` return junction) |
 | **CP-3** | `(745–895, 245–385)` | Oxidised steel aperture plate, bevelled Ø30 mm circular cutout at `(795, 330)` | **Buries REV4 square PLA bezel** behind shutter wheel; direct metal backing for throat voice pulleys/reed box (replaces `B01` tray); half-buries right-edge static gear |
 
-## Pipe highway (series loop — partially swallowed)
+## Pipe highway (series loop — W29 integrated vascular system, NOT two bars cutting the canvas)
 - Supply main: rigid clear 12mm OD horizontal at y≈365, x from 70 to 865, P2 plane front (lightly frosted near clamps with 0000 steel wool + grime to break gaming-PC gloss).
 - Return main: parallel at y≈391 (26mm dual-rail spacing per W11; **smoked/dark-tinted** sleeve or darker return tube to differentiate from supply).
-- **Partial swallowing (2 crossings, clearing all junction blocks):** (1) flesh web/patch (`P-d` / `P-c` bridge at `x ≈ 220–285`, clearing the `(300, 365)` junction) grows over and clamps across both bare mains; (2) dark steel cover plate `CP-2` overlaps/clamps across both bare mains at `x ≈ 550–620` (notched clear of the `(520, 365)` lung-big junction block, whose body extends ±12 mm to `z≈+36 mm`) so the highway does not cleanly bisect the canvas into upper/lower shelves.
-- Pump (rear cavity behind ~(150,460) lower-left wet zone with board slot): pump → heart visual feed (+ optional soft silicone pulse chamber) → supply main →
-  series detours: tee-flange (300,365) down to lung-small zone; tee-flange (520,365) to lung-big zone;
-  throat branch valve at (770,365)→(770,300) CLOSED; end of supply main loops into return main at x≈865; return main drains back to pump inlet.
-- Junction flanges at (300,365), (520,365), (650,392), (430,392), valve at (770,300). Real stainless jubilee clips + brass barbs + blackened socket screws (`docs/REAL_MATERIALS.md`).
+- **Interrupted routing — 4 dives behind cover plates & flesh (re-emerging, never continuous-visible):**
+  1. `x ≈ 68–138`: both mains dive behind **`CP-1`** lower lip & left-edge flesh compression collar (pinning tubing under steel plate).
+  2. `x ≈ 235–290`: **`P-d`** flesh web + fascia bridge grows directly OVER both mains (`STATIC_01` crushed beneath).
+  3. `x ≈ 548–625`: **`CP-2`** stepped cutaway steel shroud bridges/swallows both bare mains (notched clear of `(520, 365)` junction block).
+  4. `x ≈ 745–815`: **`CP-3`** lower steel flange + right-side flesh tendon swallows both mains before they re-emerge into the right-end U-turn bend at `x ≈ 865`.
+- **Visible branch events (W11 junction tees + stainless jubilee clips + aged brass barbs):**
+  - Heart feed/return: `(155, 365)` + `(190, 391)` via pulse bulb into heart base splices.
+  - Small Lung detour: tee-flange `(300, 365)` → `(400, 470)` → return `(430, 391)`.
+  - Big Lung detour: tee-flange `(520, 365)` → `(710, 440)` → return `(650, 391)`.
+  - Upper-center vascular feed: branch off `(450, 365)` climbing behind `CP-2` toward Dominant Eye `(370, 140)` & `P-a`.
+  - Lower-left flesh/machine branch: branch off `(175, 391)` → **W29 Inline Needle Valve `(225, 542)`** → `P-c` & Crossed-Out Eye collar.
+  - Throat valve branch: `(715, 290)` turned **CLOSED** (prop stub; never restrict live series loop).
+  - Lower-right flesh/machine branch: `(770, 391)` → `P-b` / cam-tapper / bottom-right return.
+- **4 mm silicone capillary vessel network (W29):** thin 4 mm ID / 6 mm OD clear silicone capillary runs (filled with aged dark red/venous fluid or tinted static visual loops) web outward from the mains and organ bases across the **entire board**:
+  - **Bottom-edge return arc:** runs along `y ≈ 550–590` from `P-c` `(80, 565)` → needle valve `(225, 542)` → under small lung `(370, 555)` → skirting above/around radar keep-out `(457, 580)` → tumbling counter `(588, 542)` → `P-b` `(680, 535)` → bottom-right corner `(845, 565)` → rising into return main `(865, 391)`.
+  - **Left-edge ascending capillaries:** hug `x ≈ 30–65` from `P-c` `(65, 540)` behind `CP-1` up past ribcage spine `(35, 240)` into upper-left worm cluster `(75, 110)` & `P-e`.
+  - **Top-edge capillary arc:** arches across `y ≈ 40–95` from `P-e` `(120, 65)` → above heart `(230, 85)` → `P-a` / Dominant Eye `(370, 75)` → under/around flywheel `(555, 85)` → top-right M3 gears `(740, 75)` → severed throat stub `(845, 145)`.
+- Pump (rear cavity behind `(150, 460)` lower-left wet zone with board slot). Real stainless jubilee clips + brass barbs + blackened socket screws (`docs/REAL_MATERIALS.md`).
 
-## Gear sub-trains (3 parallel, per W4 topology) & Static Gear Rule
-- TRAIN A "heart train": ratchet (280,310) → cluster around (190-330, 300-430) → extends to center.
-  Driven by 28BYJ stepper. Tick-synced.
-- TRAIN B "lung train": drive gear (300,180)r40 → (430,280)r30 → bellows crank. Driven by 37mm gearmotor.
-- TRAIN C "field train": center-right dense coverage (480-700, 200-450) incl occluding shutter-wheel drive *(Trapped-eye gear `(505, 250)` becomes passive idler/cover-plate pocket while Trapped eye is disabled)*. Driven by **GA12-N20 DC gearmotor** via TB6612FNG (`docs/WIRING.md` §2 Option A, active firmware baseline; optional future upgrade to 28BYJ-48 + ULN2003 + MCP23017 per Option B / W22 once an MCP23017 stepper driver is added to `hal_esp32.h`).
-- TRAIN D "rogue slow": sparse upper gears (60-900, 60-180) slow independent. **GA12-N20 DC gearmotor** via TB6612FNG (Option A active firmware baseline; optional future 28BYJ-48 + MCP23017 upgrade per Option B / W22).
-- **Static & jammed gears (ZERO floating orphan gears):**
-  - `STATIC_01 (255, 215)` and `STATIC_02 (720, 215)`: flesh-jammed with 3 stripped teeth + surgical wet blood (`BL-1`/`BL-2`).
-  - **Orphan static gears (`STATIC_03..07`) DELETED as floating corner gears:** no decorative isolated gears glued onto empty board. If any static gear teeth are kept for visual density, they **must** be repositioned to either (a) sit **half-buried under cover plates `CP-1`, `CP-2`, or `CP-3`** (peeking out of an inspection cutout as part of a stalled sub-train), or (b) be **crushed inside flesh patches `P-b` or `P-c`** with stripped teeth and amber serous seepage.
+## Gear sub-trains (W29 Compression Pass: 113 gears, 92 verified meshes) & Static Fossil Rule
+- **TRAIN M1 "heart + bottom-left/center root"** (34 gears): big drive `(308, 195)` m=2.5 Z=32 + upper-left root reaching `y≈45` + **Plane 0 south root diving behind Pipe Highway** into bottom-left (`x=50..290, y=350..565`) and bottom-center (`x=290..440, y=490..565`, clear of radar `(457, 580)`). Driven by 28BYJ-48 stepper + slip clutch.
+- **TRAIN M2 "upper-center + flywheel root"** (23 gears): trapped-eye ring `(505, 250)` → upper-center root reaching `y≈36–65` across `x=425..620` + coaxial **Ø62 mm Spoked Flywheel `(554.7, 84.7)`** on Plane 2. Driven by 28BYJ-48 stepper.
+- **TRAIN M3 "right + lower-center/right root"** (36 gears): REV4 occluder `(795, 330)` → upper-right root reaching `y≈55` & crowding throat + Plane 0 south root driving **Cam-Tapper `(663.2, 488.6)`**, **3-Digit Tumbling Counter `(588.5, 542.5)`**, and bottom-right corner root reaching `x≈885, y≈565`. Driven by 28BYJ-48 stepper.
+- **TRAIN M4 "top-left worm root"** (11 gears): 20:1 worm drive `(75, 110)` extending into top-left corner `(45, 55)` and eastward along top edge `(x=100..260, y=40..105)` on Planes 0 & 1. Driven by 28BYJ-48 stepper.
+- **Static & jammed fossils (ZERO floating orphan gears):**
+  - `STATIC_01_jammed_flesh (255, 395)`: crushed in `P-d` flesh web swallowing Pipe Highway, 3 stripped teeth + surgical focal blood.
+  - `STATIC_02_jammed_right (664, 234)`: flesh-jammed beside M3, 3 stripped teeth + surgical focal blood.
+  - `STATIC_03_fossil_bl (68, 558)`: crushed inside `P-c` bottom-left flesh spill pressing against left/bottom frame rebate, 3 stripped teeth.
+  - `STATIC_04_fossil_cp1 (62, 345)`: stalled broken-train fossil half-buried under `CP-1` left edge, 3 stripped teeth.
 
-## Flesh patches (sponge-stippled + pulled fascia strands; matte powdered except recessed wet crevices)
+## Flesh patches (W29 Compression Spread — sponge-stippled + pulled fascia strands; matte powdered except recessed wet crevices)
 | patch | zone | notes |
 |---|---|---|
-| P-a | (330-450, 60-160) top-center | membrane web w/ holes; clear of bottom-centre radar `(457, 580)` |
-| P-b | (600-700, 440-545) lower-right | over gears near lung big; may crush a static gear |
-| P-c | (70-180, 510-595) bottom-left corner | merges with Crossed-Out eye X-stapled shroud; spills toward frame rebate |
-| P-d | webs heart→ratchet→pipes (`x≈240–310`) | thin veins + fascia strands partially swallowing Pipe Highway |
+| **P-a** | `(310–470, 35–165)` top-center | extended membrane web w/ holes pressing toward top frame edge; surrounds Dominant Eye collar |
+| **P-b** | `(590–725, 435–565)` lower-right | over gears near lung big; tapped by cam-tapper `(663, 489)`; tendons reach toward chain & bottom-right edge |
+| **P-c** | `(15–220, 480–605)` bottom-left corner | **extended corner spill** merging with Crossed-Out Eye X-stapled shroud; crushes `STATIC_03_fossil_bl`; presses hard against left & bottom inner frame walls |
+| **P-d** | `(220–315, 290–420)` heart→ratchet→pipes | thin veins + fascia strands swallowing both Pipe Highway mains over `STATIC_01` |
+| **P-e** | `(20–150, 20–160)` top-left corner *(W29)* | thin translucent fascia web bridging M4 worm drive & ribcage top corner, pressing against top-left frame rebate |
+| **P-f** | `(285–525, 495–595)` bottom-center *(W29)* | vascular membrane web bridging small lung & lower M1/M3 gears, notched clear of Rd-03D radar window `(457, 580)` |
 
-## Little mechanisms
-escapement (330,230) | cam-tapper (655,500) tapping flesh P-b (amber serous bruise) | worm drive vertical (60,300) |
-**real steel jack/roller chain run** (660-810,556-570, `docs/REAL_MATERIALS.md`) | twitch cable (480,300)→flesh P-a edge
+## Little mechanisms (W5 + W29 complete set)
+escapement `(280, 310)` | cam-tapper `(663.2, 488.6)` tapping flesh P-b | worm drive `(47.9, 110.0)` |
+**real steel jack/roller chain run** `(665–801, 542–552, docs/REAL_MATERIALS.md)` | twitch cable `(480, 300)`→flesh P-a edge |
+**W29 upper-zone spoked flywheel** `(554.7, 84.7)` (Ø62 mm, Plane 2 on M2) |
+**W29 inline capillary needle valve** `(225.0, 542.0)` (Plane 2, lower-left capillary branch) |
+**W29 3-digit mechanical tumbling counter** `(588.5, 542.5)` (Plane 2, pawl-indexed off M3)
+
+## Frame Pressure Points (W29 Compression Thesis — the body does NOT fit)
+At 4 deliberate perimeter points, machinery, flesh, and tubing press directly against or crowd the inner matte-black frame rebate (`15 mm` inner wall) so the frame reads as **containment**, not display:
+1. **FP-1 — Bottom-Left Corner `(15–130, 510–605)`:** `P-c` adipose/membrane spill, crushed gear `STATIC_03_fossil_bl`, and 4 mm capillary loop physically bulge against the left and bottom inner frame walls.
+2. **FP-2 — Left Mid-Edge `(15–75, 175–385)`:** W15 ribcage spine (`x=26`), `CP-1` patinated steel plate + half-buried `STATIC_04_fossil_cp1`, and left-edge ascending capillaries pinned under steel against the left frame wall.
+3. **FP-3 — Top Edge `(320–610, 15–85)`:** `P-a` membrane tendons, top-row M1/M2 gears (`y≈36–45`), and the Ø62 mm spoked flywheel `(554.7, 84.7)` crowd the upper frame rebate.
+4. **FP-4 — Right Edge `(840–905, 115–565)`:** Exiled throat (`855, 140`), W9 voice rig (`872..914`), Pipe Highway 180° U-turn (`865`), and lower-right gear `M3_36_lr_frame_e` (`x≈865`) strain against the right frame wall.
 
 ## Dark inlets (cavities between layer plates, ultra-matte black)
 (440,330)r~70 hidden eye (under `CP-2` lip) | (880,300) throat depths | (490,120) top-center | (200,540) bottom-left
