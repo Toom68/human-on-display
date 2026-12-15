@@ -973,17 +973,17 @@ class SceneBuilder:
         # Eyeball shifted behind the stapled fleshy shroud, staring visibly OFF-target!
         self._build_eyeball("EyeCrossed", (cx, cy, 19.5), 13.5, self.mats["iris_crossed"], look_euler=(-0.22, -0.26, 0.0))
 
-        # 4 high-res fleshy silicone membrane flaps meeting in an X-incision partially sutured shut!
+        # 4 fleshy silicone quadrant lobes separated by TWO FULL-WIDTH DIAGONAL (+/-45 deg) X-INCISIONS!
         flap_specs = [
-            (cx, cy + 16.0, 29.0, (24.0, 11.5, 7.5), (0.22, 0.0, 0.0)),   # top flap
-            (cx, cy - 16.0, 29.0, (24.0, 11.5, 7.5), (-0.22, 0.0, 0.0)),  # bottom flap
-            (cx - 17.0, cy, 28.5, (12.0, 22.0, 7.5), (0.0, -0.22, 0.0)),  # left flap
-            (cx + 17.0, cy, 28.5, (12.0, 22.0, 7.5), (0.0, 0.22, 0.0)),   # right flap
+            (cx, cy + 15.5, 29.0, (19.0, 10.8, 7.6), (0.24, 0.0, 0.0)),   # top quadrant lobe
+            (cx, cy - 15.5, 29.0, (19.0, 10.8, 7.6), (-0.24, 0.0, 0.0)),  # bottom quadrant lobe
+            (cx - 15.5, cy, 28.8, (10.8, 19.0, 7.6), (0.0, -0.24, 0.0)),  # left quadrant lobe
+            (cx + 15.5, cy, 28.8, (10.8, 19.0, 7.6), (0.0, 0.24, 0.0)),   # right quadrant lobe
         ]
         for fi, (fx, fy, fz, fsc, frot) in enumerate(flap_specs):
             self._make_organic_blob(
                 f"EyeCrossed_ShroudFlap_{fi}", (fx, fy, fz), fsc,
-                self.mats["eyelid_flesh"], rot=frot, subdiv=4, disp_amp=1.1, disp_freq=0.11,
+                self.mats["eyelid_flesh"], rot=frot, subdiv=4, disp_amp=1.0, disp_freq=0.11,
             )
         # Outer torn flesh surround completely hiding the 58x58 housing
         self._make_organic_blob(
@@ -991,26 +991,52 @@ class SceneBuilder:
             self.mats["gunky_flesh"], subdiv=4, disp_amp=2.2, disp_freq=0.08,
         )
 
-        # Real rusted steel staples spanning the X-incision + surgical wet blood at staple punctures!
+        # Full-width diagonal X-incision wound clefts spanning the entire eye shroud (-25mm..+25mm)
+        for ci, ang in enumerate((math.pi * 0.25, -math.pi * 0.25)):
+            ca, sa = math.cos(ang), math.sin(ang)
+            # Two halves of each full-width slash meeting at the central eye aperture, plus thin corneal scar line
+            for side_name, r0, r1 in (("Neg", -25.5, -5.2), ("Pos", 5.2, 25.5)):
+                cut_pts = [
+                    (cx + r0 * ca, cy + r0 * sa, 24.5 + 10.2 * math.cos(r0 / 26.0 * 1.15)),
+                    (cx + 0.5 * (r0 + r1) * ca, cy + 0.5 * (r0 + r1) * sa, 34.8),
+                    (cx + r1 * ca, cy + r1 * sa, 33.4),
+                ]
+                self._make_tube_curve(
+                    f"EyeCrossed_XCutCleft_{ci}_{side_name}", cut_pts, radius=1.55,
+                    mat=self.mats["blood_dried"], res=14, bevel_res=6,
+                )
+            # Fine dark dried-blood slash line crossing right over the eye opening to complete the full X
+            cross_pts = [
+                (cx - 12.0 * ca, cy - 12.0 * sa, 33.0),
+                (cx, cy, 33.8),
+                (cx + 12.0 * ca, cy + 12.0 * sa, 33.0),
+            ]
+            self._make_tube_curve(
+                f"EyeCrossed_XCutCenter_{ci}", cross_pts, radius=0.55,
+                mat=self.mats["blood_dried"], res=12, bevel_res=6,
+            )
+
+        # Real rusted steel staples bridging perpendicularly across both full-width X-incisions + puncture blood!
         for ang in (math.pi * 0.25, -math.pi * 0.25):
-            for off in (-9.5, 9.5):
+            for off in (-16.0, -9.0, 9.0, 16.0):
                 sx = cx + off * math.cos(ang)
                 sy = cy + off * math.sin(ang)
-                # Wire staple bridge + two bent legs
+                sz = 36.2 if abs(off) < 12.0 else 35.5
+                # Wire staple bridge perpendicular to the cut (box Y-axis spans across cut along ang + 90 deg)
                 self._make_box(
-                    f"EyeStapleBridge_{ang:.2f}_{off:.1f}", (1.2, 7.8, 1.3),
-                    (sx, sy, 35.8), self.mats["rusted_staple"], rot=(0, 0, ang), bevel=0.2,
+                    f"EyeStapleBridge_{ang:.2f}_{off:.1f}", (1.15, 7.6, 1.25),
+                    (sx, sy, sz), self.mats["rusted_staple"], rot=(0, 0, ang), bevel=0.2,
                 )
-                for side in (-3.4, 3.4):
+                for side in (-3.3, 3.3):
                     px = sx - side * math.sin(ang)
                     py = sy + side * math.cos(ang)
                     self._make_cyl(
-                        f"EyeStapleLeg_{ang:.2f}_{off:.1f}_{side:.1f}", 0.6, 3.5,
-                        (px, py, 34.2), self.mats["rusted_staple"], segs=8,
+                        f"EyeStapleLeg_{ang:.2f}_{off:.1f}_{side:.1f}", 0.58, 3.6,
+                        (px, py, sz - 1.6), self.mats["rusted_staple"], segs=8,
                     )
                     self._make_cyl(
-                        f"StapleBlood_{ang:.2f}_{off:.1f}_{side:.1f}", 1.6, 0.9,
-                        (px, py, 34.0), self.mats["blood_fresh"], segs=10,
+                        f"StapleBlood_{ang:.2f}_{off:.1f}_{side:.1f}", 1.5, 0.9,
+                        (px, py, sz - 1.8), self.mats["blood_fresh"], segs=10,
                     )
 
         # (d) HIDDEN EYE — (440, 280): recessed deep inside matte-black shadow cavity behind CP-2 lip!
