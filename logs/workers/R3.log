@@ -1,0 +1,11 @@
+I will inspect the `Toom68/human-on-display` repository to perform a cross-system mechatronics and integration review, then push `REVIEW_R3.md` to branch `review-r3`.
+
+Pushed the R3 systems/mechatronics integration review to branch `review-r3` (`d90384c`): <ref_file file="/home/ubuntu/repos/human-on-display/REVIEW_R3.md" live="true"/>.
+
+**Verdict:** Hold full-build printing and purchasing until 9 blockers and 8 major cross-worker conflicts are reconciled (Phase 0 A4 study piece is unaffected). Top blockers:
+- **30 mm rear cavity impossibility:** JGA25-370 / 37 mm gearmotors (54–80 mm) cannot mount perpendicularly as W5/W9 assume; W6's horizontal bracket has no right-angle drive.
+- **Z-stack collisions & 90 mm overrun:** W5 gear planes intersect W6 Plate 1/Plate 2; W7 eyes (39.5 mm deep) crash 3.5 mm into the rear backing board; W11 `06_pump_drip_tray` is 36 mm in a 30 mm cavity; W15 ribcage (`108.5 mm`) and W11 pipe highway (`109.5 mm`) exceed 90 mm.
+- **Y-axis & duplicate-part conflicts:** Y-down and Y-up are mixed inside W5/W9 tables and `LAYOUT.md` (radar at top, pump at upper-left); duplicate incompatible parts exist at the REV4 occluder (`m=2.0` vs `m=1.0`), bellows crank (`m=2.0` 30T vs `m=2.5` 24T), throat valve, voice pulley, and pump mount.
+- **Firmware-hardware mismatches:** `hal_esp32.h` uses classic ESP32 pins (including SPI-flash GPIOs on ESP32-S3), Phase/Enable instead of TB6612FNG, zero 28BYJ-48 stepper support, 4-way heart/ratchet conflict (`cad/organs/` missing, `origin/w15-ribcage` unmerged), `SERVO_RIBCAGE` capped at 60° vs W15's 180° cam, unwired reveal endstop fault, and no leak/voltage/MOSFET-kill interlocks.
+- **Safety & load path:** Estimated mass (~12.8–14.2 kg) hangs via the removable rear backing board on printed M3 retainer clips, frame extension is PLA+ in `PRINTING.md`, and exposed front gears lack mandatory slip clutches.
+R3 EXITED code 0

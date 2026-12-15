@@ -305,6 +305,8 @@ Design for a **15 kg working load** with a **3× safety factor (45 kg hardware r
 
 ## 9. BOM COSTED (Mechanical & Mounting Scope)
 
+> **W26 / R2 Material-Truth Addendum:** See **`docs/REAL_MATERIALS.md`** for the costed AU real-metal & real-rubber upgrades replacing plastic-on-plastic hero parts: bent 6.3 mm mild steel ribcage rods (keeping W15 pivot/servo CAD), real black rubber O-ring for the slipped throat belt (replacing rigid printed `B05`), real steel jack chain (`Pinnacle 2 mm`, A$4.55), blackened M3/M4 socket-head cap screws (replacing stainless button-heads & printed PETG thumbscrews), 2–3 sheet-metal cover plates (`CP-1..CP-3`), and matte-black aluminium perimeter trim.
+
 ### A. Standard Verified AU Retail Mechanical BOM
 
 | Item | Spec | Qty | Unit Price (AUD) | Total (AUD) | Supplier | URL | Evidence Date |

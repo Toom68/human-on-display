@@ -1,0 +1,54 @@
+Starting W20 system integration reconciliation: I'll inspect the repo layout, CAD docs/STL validations, firmware pins, and electronics docs, then run the position, collision, depth, interface, electrical, and pipe audits on branch `integration-fixes`.
+
+Created PR: [W20: System integration reconciliation, wiring spec, and safe fixes](https://github.com/Toom68/human-on-display/pull/3)
+
+W20 system integration reconciliation is complete and pushed on branch `integration-fixes`: [PR #3](https://github.com/Toom68/human-on-display/pull/3).
+
+Deliverables: <ref_snippet file="/home/ubuntu/repos/human-on-display/docs/INTEGRATION.md" lines="1-245" live="true"/>, <ref_snippet file="/home/ubuntu/repos/human-on-display/docs/WIRING.md" lines="1-163" live="true"/>, and <ref_file file="/home/ubuntu/repos/human-on-display/docs/integration_positions.json"/>.
+
+**Verdict:** Do not start full-board printing yet — **15 cross-subsystem BLOCKERS** remain across CAD/BOM packages (8 safe fixes applied, 8 interfaces verified clean). Shell verification passed (`6/6` C++17 firmware test suites + JSON validation; no UI surface).
+
+### BLOCKERS (15 — Require Subsystem Redesign / BOM Action)
+
+| ID | Blocker | Owner | Required Action |
+|---|---|---|---|
+| **B1** | W5 `P2` gear plane (`z=10..17`) collides with W6 Plate 1 (`z=10..13.5`) (`-7.0 mm`, 96 pairs) | `W5` + `W6` | Align W5 Z planes to W6 bands (`0..10`, `13.5..22.5`, `25.5+`); add all gear shaft holes to `layer_plate_generator.scad` & `drilling_template.scad` |
+| **B2** | Bellows crank spec conflict (`W5 m=2.0 Z=30` vs `W9 m=2.5 Z=24`) + duplicate motor | `W5` + `W9` | Standardize `(430,280)` on `m=2.0 Z=30`; unify W5 `M2_00` & W9 `A02` into one `MOTOR_LUNGS` |
+| **B3** | W9 bellows (`152×150 mm`) swallows Trapped Eye `(505,250)` (`-29.5 mm`) & W5 `M3_00` `(560,300)` (`-34 mm`) | `W9` + `W5` | Confirm Y-down `(554,280)`, shrink bellows to `~95×90 mm`, relocate W5 `M3_00` |
+| **B4** | W5 Y-up flip errors (`REV4` 50 mm off, `Jammed Right` 186 mm off, `Heart Escapement` 10 mm, `Voice Pulley` 87 mm, `Cam Tapper` 93 mm) | `W5` | Re-export `gear_layout.json` in canonical Y-down and reposition misplaced mechanisms |
+| **B5** | REV4 occluder module/position conflict (`W5 m=2.0` at `(795,280)` vs `W7 m=1.0` at `(795,330)`) | `W5` + `W7` | Drop W5 `M3_03`, keep W7 `rev4_occluding_gear`, match drive pinion module |
+| **B6** | 90 mm Z-depth overrun (`94–108.5 mm` front; Kamoer pump `40 mm` vs `30 mm` rear cavity) | `W6` + `W15` + `W11` | Replace 12 mm cleat with slim hangers, recess organs into Main Board, grow rear wet bay to `38–42 mm`, approve ~105 mm heart/ribcage apex |
+| **B7** | W15 ribcage servo bracket (`X=26..262`) hits W5 worm drive `(75,300)` & M4 gears (`-26.2 mm`) | `W15` + `W5` | Move W15 servo mount inside `X=130..260` (or rear cavity) and merge `origin/w15-ribcage` |
+| **B8** | Hidden Eye `(440,330)` collides with Bellows Crank `(430,280)` & `M2_00` (`-28.4 mm`) | `W7` + `W5` + `W9` | Shift Hidden Eye to `(430,338)` / trim shroud or relocate `M2_00` |
+| **B9** | Throat valve `(770,300)` collides with REV4 Eye `(795,330)` (`-27.9 mm`) + duplicate W9 `B08` / W11 `03_valve` | `W11` + `W9` | Drop W9 `B08`; move W11 `03_valve_*` to `(715,290)` or `(855,310)` as sealed decorative stub |
+| **B10** | W11 drip gutter (`Y=420..463`) collides with Crossed-Out Eye `(110,470)` (`-19.5 mm`) | `W11` | Shorten gutter to `X=160..760` (4 segments), sump at `(185,480)` |
+| **B11** | Missing W8 organ CAD & plumbing connections (heart feed, lung vessel clips, `05_fill_bleed` XY, `(865,365→391)` anti-kink guide) | `W8` + `W11` | Merge W8 CAD and add heart/lung routing clips, fill-bleed coordinate, and 180° curved guide |
+| **B12** | Motor driver shortfall (5–6 DC motors vs W1's 2× TB6612FNG = 4 ch) | `W1` (BOM) | Add 1× TB6612FNG (+A$8.25, 3 boards = 6 ch) per `docs/WIRING.md` (or W22 stepper + MCP23017) |
+| **B13** | Rear motor mounts mismatch (`LAYOUT` vs `W5` by 356–380 mm) | `W6` + `W5` | Regenerate `rear_cavity_modules.scad` & `drilling_template.scad` from final motor XY |
+| **B14** | RCM mark unverified on Mean Well GST60A12-P1M listing | `W1` (BOM) | Verify physical RCM mark before purchase |
+| **B15** | W22 TPU bellows fatigue & brushed N20 brush life (~200–500 h) | `W9` + `W1` | Bench-test TPU cycle life; consider 28BYJ-48 steppers for continuous trains |
+
+### FIXES-APPLIED (8 — On Branch `integration-fixes`)
+
+| # | File(s) | Fix |
+|---|---|---|
+| **F1** | <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/hal_esp32.h"/> | Added `#if defined(CONFIG_IDF_TARGET_ESP32S3)` with 24 safe ESP32-S3 GPIOs + fail-safe boot init for `PCA_OE_PIN`, `MOTOR_STBY_PIN`, `SERVO_PWR_EN_PIN` |
+| **F2** | <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/config.h"/> | Reconciled Trapped Eye `{511, 246}` → `{505, 250}` |
+| **F3** | <ref_file file="/home/ubuntu/repos/human-on-display/docs/LAYOUT.md"/>, <ref_file file="/home/ubuntu/repos/human-on-display/docs/layout.json"/> | Fixed Trapped Eye `(505,360→250)`, Radar `(457,80→580)`, Pump `(150,150→460)`, Bellows `(540→554,280)`, Return Main `392→391`, Electronics Tray `(700→767,120)` |
+| **F4** | <ref_file file="/home/ubuntu/repos/human-on-display/cad/eyes/EYES.md"/> | Fixed Trapped Eye position `(505,360→250)` |
+| **F5** | <ref_file file="/home/ubuntu/repos/human-on-display/firmware/COMPILE.md"/> | Updated ESP32-S3 pinout caveat to reflect reconciled `hal_esp32.h` |
+| **F6–F8** | `docs/WIRING.md`, `docs/integration_positions.json`, `docs/INTEGRATION.md` | Created unified wiring spec, canonical 31-component JSON, and master integration reference |
+
+### VERIFIED-FITS (8)
+
+| Interface | Verified Detail |
+|---|---|
+| **Board dimensions** | `914 × 610 mm` landscape across all subsystems |
+| **A1 Mini print envelope** | All merged STL validation JSONs pass `≤ 180×180×180 mm` |
+| **Core XY anchors** | Heart `(190,240)`, Throat `(855,140)`, all 5 eyes, Supply `Y=365` / Return `Y=391`, Radar `(457,580)` |
+| **Eye module Z-depth** | All 5 W7 eyes `≤ 39.5 mm` (`~77–81 mm` wall-to-front with rear recess) |
+| **PCA9685 capacity** | 13× 9g servos fit 1× 16-ch PCA9685 (`3` spare; zero MG996R needed per W15) |
+| **PSU headroom** | `36.1 W` managed peak (`7.5 W` calm) vs `60 W` PSU (`40%` margin) |
+| **Firmware & JSON tests** | `6/6` C++17 host test suites passed (`-Wall -Wextra -Werror`); JSON validated |
+| **Wet/dry rear split** | Pump/reservoir lower-left `(150,460)`, electronics upper-right `(767,120)` |
+W20 EXITED code 0

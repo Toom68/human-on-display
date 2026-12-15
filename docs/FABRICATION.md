@@ -9,15 +9,9 @@ optional row), `docs/DESIGN_PROPOSAL.md`, `docs/LAYOUT.md`, `cad/gears/GEARMAP.m
 `cad/pneumatics/PNEUMATICS.md`, `cad/hydraulics/HYDRAULICS.md`, `research/electronics.md`, `research/mechanical.md`.
 New listings verified by W19 in the browser on 2026-12-16 are cited as **FAB-#** with URLs (§10).
 
-**Coordinates:** board coordinates in mm, origin **bottom-left** of the 914 × 610 face (per `docs/LAYOUT.md`).
-(read the Y-axis caveat below). Where `LAYOUT.md` and the W5 gear CAD disagree, the CAD position (`GEARMAP.md`) is used
-and the drift is flagged.
+**Coordinates:** board coordinates in mm, origin **top-left** of the 914 × 610 face, X right, Y **down** (reconciled in `docs/LAYOUT.md` 2026-12-16; gravity/"floor-ward" = increasing Y). Where `cad/gears/GEARMAP.md` uses Y-up, convert via `y_layout = 610 - y_gearmap`. This manual also gives every gravity run as a distance **"floor-ward" (FW)** — toward the floor with the piece hanging — so there is zero ambiguity during painting.
 
-**Gravity direction (conflict #7):** `LAYOUT.md`'s header says origin bottom-left, **Y up**, but its own labels read
-as **Y down** (throat (855,140) "exiled upper-right"; P-c (70–180, 510–595) "bottom-left corner"; (490,120)
-"top-center"). `STRUCTURE.md` notes the sketch SVG uses Y-down (`Y_cad = 610 − Y_svg`). Until this is reconciled,
-this manual gives every blood run as a distance **"floor-ward" (FW)** — toward the floor with the piece hanging —
-and never as a +y/−y value. Coordinates here only locate a *source*.
+**Art-direction baseline (W26 / R2):** This manual implements the restraint and material-truth directives from `REVIEW_R2.md` and `docs/ART_DIRECTION.md`: real 24 mm reborn eyes + photo-lab macro irises (buried sockets), ~65% blood reduction replaced by oil/rust/amber serous seepage, mandatory hero-organ mould smoothing, lightfast PV19/PBr7 pigments, solvent-safe X-27 darkening, 3–4 clinical marker notes only, tarnished equipment-tag plaque, and 4 eyes as the recommended default (Trapped eye cut; user confirms in morning). Real metal and rubber parts are listed in `docs/REAL_MATERIALS.md`.
 
 ## 0. Honesty register — read before buying anything
 
@@ -33,11 +27,10 @@ UNVERIFIED, so work in the coolest part of the day and always run the gate tests
 
 **Integration conflicts found while writing this (Orchestrator please resolve):**
 
-1. **Eye cabochon size.** `docs/DECISIONS.md` says eyes use a *25 mm* cabochon over a 25 mm iris print
-   (`assets/iris/`). The W7 eyeball (`cad/eyes/scad/eye_params.scad`) is Ø24 mm with an **Ø11 mm × 1.8 mm iris
-   well**. A 25 mm iris on a 24 mm ball leaves no sclera (reads as an alien eye, not a human one). This manual uses
-   the CAD as-is: **iris print scaled to Ø10 mm under a 10 mm glass dome cabochon** in the 11 mm well (FAB-3, verified,
-   A$4.76/100). 25 mm cabochons (MAT-A19) are re-used only for the hidden eye "full-face" variant (§6.3, optional).
+1. **Eye realism & cabochon size (RESOLVED — W26/R2).** Procedural irises (`assets/iris/gen_iris.py`) are **deprecated**.
+   **Dominant** and **Crossed-Out** use real **24 mm acrylic reborn doll eyes** (`MAT-A18`, A$13.20/pair) adapted into the
+   W7 eyeball cup. **REV4** and **Hidden** (plus Trapped only if re-enabled) use **commercial photo-lab macro human iris
+   prints** scaled to **Ø10.0 mm** under a **10 mm glass dome cabochon** (`FAB-3`, A$4.76/100) in the W7 Ø11 mm iris well (§6).
 2. **Lung wall thickness.** `materials.md` §1.3 says 2.5–3.5 mm front wall; `PNEUMATICS.md` says 1.5–2.0 mm to keep
    pressure < 3.5 kPa. Pressure scales roughly linearly with wall thickness. This manual casts **2.0 mm nominal**
    and gates on a measured 15 mm inflation (§1.6).
@@ -45,9 +38,9 @@ UNVERIFIED, so work in the coolest part of the day and always run the gate tests
    graphite (conductive dust, contaminates blood/flesh paint). Resolution here: graphite is **buffed into a sealed
    finish on non-contact faces only**, never loose on teeth, never within 100 mm of the radar or any open electronics
    (§3.1).
-4. **Radar window vs top-centre flesh patch.** Radar sits behind the board at **(457, 80)** (`LAYOUT.md`); the
-   top-centre flesh patch spans x 330–450. With the keep-out in §7.4 (Ø70 mm → x 422–492), the patch must stop at
-   **x ≤ 415** within 35 mm of the radar's y-coordinate.
+4. **Radar window (RECONCILED).** Radar sits behind the board at **(457, 580)** centre-bottom (`LAYOUT.md`). Keep a
+   **Ø70 mm keep-out circle** (`x 422–492, y 545–610`) free of metal, graphite, silicone, blood, and markers (§7.4).
+   The top-centre flesh patch P-a `(330–450, 60–160)` is clear of the bottom-centre radar.
 5. **Position drift.** Cam-tapper: GEARMAP `(596.7, 182.1)` vs LAYOUT `(655, 500)`. Chain run: GEARMAP
    `(665,58)→(801,68)` vs LAYOUT `(660–810, 556–570)`. Voice pulley: GEARMAP `(855, 435)`. Maps below use GEARMAP.
 6. **Silicone budget is tight.** `materials.md` estimates ~870 g of the 0.91 kg Ecoflex kit (MAT-A1) is consumed.
@@ -70,16 +63,26 @@ UNVERIFIED, so work in the coolest part of the day and always run the gate tests
 5. Level surface; check the mould sits level with a phone spirit-level app.
 
 ### 1.2 Mould preparation from printed masters / printed moulds
-Print organ moulds/masters in PLA or PETG at **0.08–0.12 mm adaptive layers** (lean path from `materials.md` lean
-cut, item 2), 3–4 walls.
+Print organ moulds/masters in PLA or PETG at **0.08–0.12 mm adaptive layers**, 3–4 walls.
 
-1. **Sand:** wet-sand all cavity surfaces 400 → 600 grit (MAT-A12). Keep layer lines on *skin* areas you want
-   textured; remove them on smooth membrane areas.
-2. **Fill (optional, not lean):** steps and seams with Timbermate (MAT-A13), dry 30–60 min (UNVERIFIED for thin
-   skims), re-sand 400. Then 2 light coats Polycraft Primer Filler (MAT-A11), 15–20 min flash between coats
-   (UNVERIFIED — follow can), dry 24 h, wet-sand 600.
-3. **Seal (if primer/filler used, or if the inhibition test fails):** 2–3 thin mist coats of Rust-Oleum Clear Ultra
-   Matt (MAT-A10) or clear acrylic, **dry 24 h** (`materials.md` §1.4).
+> **MANDATORY FOR HERO ORGANS (Heart + Lungs):** **Never cast hero silicone organs in un-smoothed FDM moulds.**
+> Ecoflex 00-30 reproduces **0.08 mm FDM stair-stepping and fingerprints with microscopic fidelity**; a wet-glazed
+> silicone heart or lung showing faint topographic 3D-printer rings instantly breaks the illusion (`REVIEW_R2.md` P1-3).
+> Choose **Path A** (primer-filler + wet-sand + sealer) or **Path B** (sulfur-free clay-over-core) for Heart and Lungs.
+
+**Path A — Primer-filler + wet-sand + sealer (MANDATORY default for printed moulds):**
+1. **Sand:** wet-sand all cavity surfaces 400 → 600 grit (MAT-A12) to knock down primary stair-stepping.
+2. **Fill & prime (MANDATORY on hero organs):** fill steps/seams with Timbermate (MAT-A13, dry 30–60 min, re-sand 400),
+   then apply **2–3 light coats of Polycraft Primer Filler (MAT-A11)**, 15–20 min flash between coats (follow can),
+   cure **24 h**, and wet-sand 400 → 600 until zero layer lines remain under raking light.
+3. **Seal (MANDATORY):** 2–3 thin mist coats of Rust-Oleum Clear Ultra Matt (MAT-A10) or clear acrylic, **dry 24 h**
+   (`materials.md` §1.4), then pass **Gate G1** (cure inhibition test) before pouring Ecoflex.
+
+**Path B — Clay-over-core alternative (higher organic realism):**
+- Print a rough undersized PLA core (2–3 mm smaller than final surface), then hand-sculpt the final 2–3 mm of organic
+  texture (adipose lobules, coronary grooves, visceral pleura) in **sulfur-free** Monster Clay or sulfur-free oil clay
+  before pulling a silicone/plaster mould. *(Never use sulfur-containing clay — it permanently inhibits platinum Ecoflex cure.)*
+
 4. **Undercut check:** cured silicone mechanically locks into FDM lines and undercuts. Any undercut > ~1 mm
    (UNVERIFIED threshold) on a rigid printed mould will tear the cast on demould — split the mould or fill it.
 5. **Release:** either
@@ -176,10 +179,17 @@ cured shell (`materials.md` §1.4 bond method 2).
    (one around the base, one diagonally down the front). They cure as yellow fat tracks under the red.
 4. External finish: §1.8 heart glaze.
 
-**Flesh sheets (patches, packing):**
-1. Pour ADIPOSE-A/B **3–6 mm** thick onto crumpled-then-flattened foil or baking paper on a tray (`materials.md`
-   §1.3); vary thickness by tilting.
-2. Cure overnight, tear (don't cut) edges for organic margins. Used in §4.
+**Flesh sheets (patches, collars, packing) — Sponge-stipple + fascia strand method:**
+*(Replaces the old crumpled-foil method, which left sharp geometric paper-crease facets that read as silicone poured on foil.)*
+1. Cast **ADIPOSE-A/B** **3–6 mm** thick onto a **smooth, flat** sheet of baking paper or glossy tile on a level tray;
+   vary thickness organically by tilting slightly and feathering the edges thin.
+2. Cure overnight, then **tear** (never scissor-cut) margins for irregular organic edges.
+3. **Sponge-stipple texture:** mix thinned acetoxy caulk (Selleys Clear Glass MAT-A3 + turps 1 : 1, lightly tinted
+   ADIPOSE-A) and **stipple over the flat cast surface with a torn natural sea sponge** (or coarse ripped open-cell foam)
+   to build irregular fatty lobules and porous membrane texture.
+4. **Fascia strands:** while the stippled caulk is tacky (5–15 min), touch a **soapy toothpick** or gloved fingertip
+   into the caulk at the torn perimeter and **pull fine glistening fascia strands** outward so the edges dissolve
+   organically onto the surrounding metal/board once mounted (§4, §7.2).
 
 ### 1.7 Eyelid skin membranes (dominant eye only)
 Approach (recommended in `materials.md` §6.2 / `EYES.md`): rigid printed lid shells + thin silicone skin.
@@ -199,8 +209,10 @@ Approach (recommended in `materials.md` §6.2 / `EYES.md`): rigid printed lid sh
 > eyeball, no servo buzz at closed position (**never overdrive closed**, `EYES.md`). Rubbing → trim skin at margin.
 
 ### 1.8 Silicone surface paint (external colour, all organs)
-Recipe (`materials.md` §1.5): **Selleys Clear Glass Silicone** (MAT-A3, 100 % acetoxy) + **artist oil paint**
-(MAT-A5) + **Diggers Low Odour Turpentine** (MAT-A4).
+Recipe (`materials.md` §1.5 + W22/R2 lightfastness upgrade): **Selleys Clear Glass Silicone** (MAT-A3, 100 % acetoxy) +
+**artist-grade oil paint** — specifically **Permanent Alizarin Crimson (PV19, FAB-4)** and **Burnt Umber (PBr7, FAB-5)**
+for all blood/vascular/shadow glazes (student dye-lake crimsons fade to candy pink under indoor light), supplemented by
+MAT-A5 for white/ochre/blue-violet accents + **Diggers Low Odour Turpentine** (MAT-A4).
 
 | Ingredient | Base glaze (per batch) |
 |---|---|
@@ -210,14 +222,14 @@ Recipe (`materials.md` §1.5): **Selleys Clear Glass Silicone** (MAT-A3, 100 % a
 
 1. Stir caulk + turps to thin-cream consistency; add oil paint; stir 1 min. Usable **~10–20 min** (UNVERIFIED —
    it skins as acetic acid evaporates); mix small.
-2. **Stipple** with torn makeup sponge or stiff brush in **translucent layers**; build 3–6 layers, **30–60 min between**.
+2. **Stipple** with torn natural sea sponge or stiff brush in **translucent layers**; build 3–6 layers, **30–60 min between**.
 3. Full cure **24 h** before handling/flexing.
 
-| Organ | Layer sequence (oil colours from MAT-A5 set) |
+| Organ | Layer sequence (PV19 + PBr7 primary; MAT-A5 for ochre/white/blue accents) |
 |---|---|
-| Adipose flesh | yellow ochre + white wash → burnt sienna mottling in pits → crimson capillary flecks (fine liner) → clear wet glaze on crests |
-| Heart | crimson + burnt umber deep wash in grooves → crimson + touch white on raised fibres → yellow ochre fat tracks → blue-violet thin veins → surgical marker lines in black acetoxy paint, fine brush (markers do not bond to silicone) |
-| Lungs | pink (crimson + white) mottle → blue-grey bruising in lobule pits → very sparse black specks |
+| Adipose flesh | yellow ochre + white wash → PBr7 burnt umber mottling in pits → sparse PV19 capillary flecks (fine liner) → amber serous seepage (§2.2 B4) at metal collars → matte powder (§4.4) |
+| Heart | PV19 + PBr7 deep oxblood wash in grooves → PV19 + touch white on raised fibres → yellow ochre fat tracks → blue-violet thin veins → surgical marker lines in black acetoxy paint, fine brush (markers do not bond to silicone) |
+| Lungs | muted pink (PV19 + white + touch PBr7) mottle → blue-grey bruising in lobule pits → very sparse black specks → matte powder except recessed creases |
 | Throat tissue | ISCHAEMIC base + grey-violet wash → yellow-green at edges (sallow) → *no* wet glaze (dry, starved) |
 
 > **`TEST FIRST` — G4 Paint bond:** paint a cured offcut (e.g. G1 test patch). After 24 h, stretch it 50 % twenty
@@ -229,53 +241,71 @@ delaminate on flexing organs), petroleum jelly / mineral oil / glycerin / KY as 
 
 ---
 
-## 2. Blood system
+## 2. Blood, Oil, Rust & Serous Seepage System
+
+> **Restraint rule (W26 / `REVIEW_R2.md` P1-2):** Cut blood coverage by **~65%** vs early drafts. Fourteen blood zones
+> painted with student acrylics reads as Spirit Halloween ketchup. Real biomechanical horror is far more unsettling
+> when blood is **restricted to 4–5 surgical focal zones** (mostly dead oxblood-sepia/black-brown), with **fresh wet
+> glossy red limited to 2–3 points only** (`STATIC_01`, `STATIC_02`, and deep inside the stapled X-eye slit), while the
+> broader machine is stained with **dark machine oil/grease, dry oxidized rust, and translucent amber-yellow serous
+> seepage**.
 
 ### 2.1 Physics rules (apply to every drop)
 1. **Gravity:** runs go **floor-ward**, straight on vertical faces, deflect around bolt heads/edges, stop and
    **bead/pool at the first horizontal ledge, seam or underside lip**. Paint every run with the board **upright on the
    wall or propped vertical** — never flat on the bench.
 2. **Centrifugal spatter:** from a rotating gear, drops leave the **rim tangentially** in the direction of rotation.
-   Spatter lands on surfaces *beside/beyond* the gear, never on the gear's own tooth flanks. Drops elongate along the
-   flight path with the **tail pointing back toward the source**; density falls off with distance (dense 0–40 mm,
-   sparse to ~120 mm).
-3. **Age:** old = black-brown, matte, cracked, thin-edged stains; mid = brick/brown-red; fresh = translucent red,
-   glossy. Proportion **~80 % matte dried, ~20 % selective wet** (`materials.md` §3.3).
+   Use **dark machine oil/grease** (`B4-oil`) for gear-train spatter — not blood — except where a gear is directly
+   adjacent to a fresh jam site. Drops elongate along the flight path with the **tail pointing back toward the source**.
+3. **Age:** old = black-brown, matte, cracked, thin-edged stains; mid = deep oxblood-sepia; fresh = translucent dark
+   crimson, glossy. Proportion across the 4–5 focal blood zones: **~85 % matte dried/old, ~15 % surgical wet gloss**.
 4. **Contact surfaces clean** (`GEARMAP.md` §6.2): meshing tooth flanks, shaft bores, bearing seats, worm thread,
    chain and sprocket teeth, eyeball surfaces, lid travel paths, ribcage sliding joints, clamp/servo horns.
-   Moving machines fling blood *off* these — a clean contact band on a bloody gear is the realism tell.
-5. **Wiped/handled** zones are cleaner smears: service screws, the valve wheel rim, the plaque edge.
+5. **Wiped/handled** zones are cleaner smears: service screws, the throat valve wheel rim, the equipment tag edge.
 
-### 2.2 Recipes (from `materials.md` §3; do not use syrup/food blood — mould + insects in Brisbane)
-**B1 — Matte dried blood (rigid surfaces: PLA, MDF, steel)** — Kmart acrylics (MAT-A6)
+### 2.2 Recipes (lightfast PV19 + PBr7; solvent-safe X-27; do not use syrup/food blood — mould + insects in Brisbane)
+**B1 — Matte dried blood (rigid surfaces: PLA, MDF, steel)**
+Use artist-grade **Permanent Alizarin Crimson (PV19, FAB-4)** + **Burnt Umber (PBr7, FAB-5)** thinned with turps (oil
+wash on matte-sealed rigid parts, 48 h dry) **or** Kmart acrylics (MAT-A6) heavily darkened with PBr7/umber + black so
+it reads deep oxblood-sepia (never bright student crimson, which fades to candy pink under indoor light).
 
-| Variant | Crimson : burnt umber : black (by drops) | Water | Use |
+| Variant | Crimson (PV19) : Burnt Umber (PBr7) : Black | Thinner | Use |
 |---|---|---|---|
-| B1-base (research ratio) | **4 : 2 : 1** | — | mid-age stains |
-| B1-run | 4 : 2 : 1 | + 1 part per 1 part paint | gravity runs |
-| B1-spatter | 4 : 2 : 1 | + 1.5 parts per 1 part paint | flicked spatter |
-| B1-old (derived, test) | 2 : 3 : 2 | none | black-brown crust/pools |
-| B1-pool | 4 : 2 : 1 undiluted, thick | none | pools in seams |
+| B1-base | **3 : 3 : 1** | — | mid-age oxblood stains |
+| B1-run | 3 : 3 : 1 | + 1 part thinner/water | gravity runs |
+| B1-old | **1 : 4 : 2** | none | black-brown crust/pools |
+| B1-pool | 2 : 3 : 2 undiluted, thick | none | pools in seams |
 
-Touch-dry **15–30 min**, full dry **24 h** (UNVERIFIED for Anko; thick pools longer). **Cracked old blood
-(PLAUSIBLE — TEST FIRST):** standard craft-crackle — brush PVA glue (FAB-U5, UNVERIFIED), wait until tacky
-(~10–20 min), paint B1-old over it in one stroke, dry with hairdryer warm; cracks open as it shrinks.
+Touch-dry **15–30 min** (acrylic) or **24–48 h** (oil). **Cracked old blood (PLAUSIBLE — TEST FIRST):** brush PVA glue
+(FAB-U5), wait until tacky (~10–20 min), paint acrylic B1-old over it in one stroke, dry warm with hairdryer.
 
-**B2 — Wet-gloss fresh blood (rigid, static surfaces only)** — Tamiya X-27 Clear Red (MAT-A7)
-1. Lay B1-base underneath first (X-27 is translucent; on its own it looks like candy).
-2. Apply X-27 straight; for darker fresh, add **1 drop black acrylic per ~2 mL** X-27 (PLAUSIBLE; test).
-3. Build **2–3 coats, 30 min apart** (UNVERIFIED), dome it on the last coat. Cure **24 h**.
-4. Optional thick clots: Reeves Gloss Gel Medium (MAT-B:Reeves) + B1-base 3 : 1, dabbed, cures glossy (static only).
+**B2 — Wet-gloss fresh blood (rigid, static focal sites ONLY: `STATIC_01`, `STATIC_02`)** — Tamiya X-27 Clear Red (MAT-A7)
+1. Lay matte B1-base / B1-old underneath first (X-27 is translucent; on its own it looks like candy).
+2. **CHEMISTRY RULE (CRITICAL):** Tamiya X-27 is an **alcohol-solvent acrylic**. **NEVER add water-based acrylic
+   (e.g., Kmart craft paint) into X-27** — it curdles and gums immediately.
+3. To darken X-27 toward believable venous red, add **1–2 drops of Tamiya X-19 Smoke (FAB-6)**, **Tamiya X-1 Black
+   (FAB-7)**, or **black/brown alcohol ink** per ~2 mL X-27 (solvent-compatible; test on G5).
+4. Build **2–3 coats, 30 min apart**, dome it on the last coat. Cure **24 h**.
+5. Optional thick clots: Reeves Gloss Gel Medium (MAT-B:Reeves) + acrylic B1-old 3 : 1, dabbed (static only).
 
-**B3 — Flexible silicone blood (on silicone organs/flesh)** — acetoxy caulk + oil paint
-| | Fresh (B3-F) | Old (B3-O) |
+**B3 — Flexible silicone blood (on silicone organs/flesh)** — acetoxy caulk + **PV19 + PBr7** oil paint
+| | Fresh (B3-F — surgical focal points only) | Old (B3-O) |
 |---|---|---|
 | Selleys Clear Glass Silicone (MAT-A3) | 10 mL | 10 mL |
 | Turpentine (MAT-A4) | 10 mL (1 : 1, thicker/glossier) | 15 mL (1.5 : 1) |
-| Alizarin crimson / crimson oil | pea (~0.5 mL) | ½ pea |
-| Burnt umber oil | ¼ pea | ½ pea |
-| Black oil | toothpick tip | 2 tips |
-| Finish | leave glossy | after 24 h dust with cornflour (FAB-U4) to kill gloss |
+| **Permanent Alizarin Crimson (PV19, FAB-4)** | pea (~0.5 mL) | ½ pea |
+| **Burnt Umber (PBr7, FAB-5)** | ½ pea | ¾ pea |
+| Black oil (MAT-A5) | 1 toothpick tip | 2–3 tips |
+| Finish | leave glossy (recessed/focal only) | after 24 h dust thoroughly with matte powder/cornflour (§4.4) |
+
+**B4 — Non-blood industrial & biological fluids (primary weathering across the rest of the board):**
+- **B4-oil (Machine grease/oil):** Burnt umber (PBr7) + black 2 : 1 thinned 1 : 3 with turps (or acrylic + gloss gel
+  5 : 1 for greasy sheen). Apply around bearings, escapement, gear train spatter arcs, chain run, and valve stem.
+- **B4-rust (Dry rust scale):** Real chemical rust (§3.2) on steel parts; Dirty Down Rust Effect (MAT-B) or matte
+  burnt sienna + umber stipple at rivets, plate seams, and pipe clamps.
+- **B4-serous (Translucent amber-yellow serous seepage):** Selleys Clear Glass Silicone (MAT-A3) 10 mL + turps 10 mL +
+  **½ toothpick tip yellow ochre + ¼ tip PBr7 burnt umber**. Dab sparingly at flesh-to-metal collars, lung flange
+  margins, and cam-tapper contact bruise. Reads as unsettling biological exudate without Halloween gore.
 
 (`materials.md` §3.2 base recipe; ratios are W19's starting points — **TEST FIRST** with G4.)
 
@@ -304,26 +334,25 @@ water + proof test) **before** any blood near tubes.
 8. **Pass 5 — de-blood:** remove masks; wipe any contact surface with turps-damp cotton bud (B1/B3) or water (wet B1).
 9. Run the full machine 30 min; inspect for paint on teeth, rubbing, squeaks. Re-clean.
 
-### 2.4 Blood map (board coordinates, mm)
+### 2.4 Focal blood map — 5 surgical zones (~65% reduction vs v1)
 | ID | Site | Source → run → pool | Age | Recipe |
 |---|---|---|---|---|
-| BL-1 | **STATIC_01 jammed gear (255,215)** beside heart | wet clots at flesh/tooth junctions; runs 40–50 mm FW to the nearest ribcage rail/ledge; drip off it, pool at next ledge | **fresh** core, mid runs | B2 + B3-F, B1-run, B1-pool |
-| BL-2 | **STATIC_02 jammed gear (720,215)** | fresh at stripped teeth; 2 runs 40–60 mm FW; no spatter (static gear) | fresh/mid | B2 + B3-F, B1-run |
-| BL-3 | **Crossed-out eye (110,470)** X cuts + staples | old crust at each staple puncture; 2–3 thin runs 30–60 mm FW from the floor-ward ends of the cuts; pool on the nearest layer-plate edge (or soak into flesh patch P-c if it lies FW of the eye once conflict #7 is resolved) | **old** (rejected long ago) | B1-old crackle, B1-run |
-| BL-4 | **Throat (855,140)** plated shut | old dark rings around plate rivets; one tear-line of mid blood 60–80 mm FW from the plate seam; pool at first ledge | old/mid | B1-old, B1-run, B1-pool |
-| BL-5 | **Trachea tear (760,230)** | dried dark blood at both torn ends, short runs down 15–30 mm | old | B1-old |
-| BL-6 | **Throat branch valve (770,300)** | almost clean (administrative act) — a single old dried drip from the valve stem, wiped rim | old | B1-old, wipe |
-| BL-7 | **Heart (190,240)** | organ itself glossy but not bloody; B3-O at the base vessels where they turn into pipes; apex drip FW → pool on the lowest rib mount | mid | B3-O, B1-pool |
-| BL-8 | **Escapement (280,310)** + escapement (330,230) | spatter arcs tangential from escape wheel rim, heaviest toward the heart side; anchor pallets **clean** | mid | B1-spatter |
-| BL-9 | **M1 big drive (300,430) + (190,360) cluster** | spatter arcs onto board between gears; no gear-tooth paint | mid/old | B1-spatter |
-| BL-10 | **Cam-tapper (596.7,182.1) on flesh patch** | small fresh wet spot exactly where the follower taps flesh (bruise + B3-F); follower tip itself **clean** | fresh | B3-F |
-| BL-11 | **Supply main flange collars (y≈365)** | drips from the floor-side of 2–3 collars only (not all), runs 40–60 mm FW | mid | B1-run |
-| BL-12 | **Lower-right flesh patch (600–700, 440–545)** | seepage pooled at the patch's lower margin | mid | B3-O |
-| BL-13 | **Frame inner bottom rail** (floor-side lip) | 3–4 small pools where runs end; smeared one wiped | old | B1-pool |
-| BL-14 | **Chain run (665,58)→(801,68)** | chain and sprockets **clean**; thin spatter band on board directly below/beside run | mid | B1-spatter |
+| BL-1 | **STATIC_01 jammed gear (255, 215)** beside heart | **surgical wet-gloss focal #1:** dark clots packed at flesh/stripped-tooth junctions; 1–2 short runs 30–40 mm FW to nearest ledge | **fresh** recessed core, old dried runs | B2 (X-27 + X-19) + B3-F, B1-old |
+| BL-2 | **STATIC_02 jammed gear (720, 215)** | **surgical wet-gloss focal #2:** fresh at stripped teeth + packed adipose; 1–2 short runs 30–50 mm FW; no spatter | **fresh** recessed core, old runs | B2 (X-27 + X-19) + B3-F, B1-old |
+| BL-3 | **Crossed-out eye (110, 470)** X-stapled silicone shroud | **surgical wet-gloss focal #3:** old black-brown crust at each staple puncture; **selective wet B3-F strictly deep inside the stapled X-slit**; 1–2 faint thin dried runs 25–45 mm FW | **old** crust + deep slit wet | B3-O, B1-old crackle, B3-F (slit only) |
+| BL-4 | **Selective throat & torn trachea (855, 140) / (760, 230)** | old matte dark dried blood strictly at both torn trachea ends (short 15–25 mm crust) + one faint old seam stain at the throat plate; **throat valve (770, 300) stays clean / oil-wiped** (administrative act, no gore) | **old** matte only | B1-old, B3-O |
+| BL-5 | **Heart base vessel splices (190, 240)** | subtle old dried `B3-O` rings where organic base vessels clamp into rigid hardware; heart body itself is tissue-coloured + amber serous sheen in grooves, **not drenched in blood** | **old** subtle | B3-O + B4-serous |
 
-**Zero-blood zones:** dominant eye and lids (370,140); hidden eye aperture (440,330); radar keep-out (§7.4); plaque
-lettering (600–755, 568–594) — grime only; all moving tooth flanks.
+**Replaced with Machine Oil, Rust & Serous Seepage (formerly BL-6..BL-14 — NO BLOOD HERE):**
+| Former zone | Replacement finish |
+|---|---|
+| Escapement `(280, 310)` & `(330, 230)`, M1 drive cluster, gear trains | **B4-oil** dark machine grease spatter + clean worn tooth flanks |
+| Cam-tapper `(596.7, 182.1)` on flesh patch P-b | **B4-serous** amber exudate + subtle blue-umber bruise (no bright red) |
+| Pipe highway flange collars (`y≈365/391`) & throat valve `(770, 300)` | **B4-rust** scale at bolts + **B4-oil** grime; wiped clean rim on valve wheel |
+| Flesh patch margins (`P-a`, `P-b`, `P-c`) & flesh-to-metal collars | **B4-serous** translucent amber seepage + matte powdered adipose |
+| Chain run `(665, 58)→(801, 68)` & frame inner bottom rail | **B4-oil** dark grease & dust patina only — **zero blood pools on the frame** |
+
+**Zero-blood zones:** dominant eye and lids `(370, 140)`; hidden eye aperture `(440, 330)`; radar keep-out `(457, 580)` (§7.4); equipment tag lettering (`STOP TALKING`) — oil/grime only; all moving tooth flanks; frame rails.
 
 ---
 
@@ -371,9 +400,25 @@ substitute hydrochloric/muriatic acid (beginner-unsafe, `materials.md`).
 > **`TEST FIRST` — G6:** run 3 staples first. PASS = even rust colour after seal, no orange transfer onto a white
 > tissue rubbed firmly.
 
-**Staple fitting into the crossed-out eye (PLAUSIBLE):** the "X cuts" are sculpted into the printed eye shell/lid
-area, not the eyeball. Bend staples with pliers to span the cut (legs 3–4 mm), push legs into pre-drilled Ø1.0 mm
-holes in the printed part (drill by hand pin-vice — UNVERIFIED tool), lock with a dot of acetoxy caulk. Then BL-3.
+**Staple fitting — Crossed-Out Eye X-stapled silicone shroud (replaces rigid PLA bezel stapling):**
+*(Never glue decorative staples onto a rigid plastic ring around an exposed eyeball — it pulls the punch.)*
+1. Sculpt/cast a **fleshy silicone eyelid/membrane shroud** (ADIPOSE-A/MEMBRANE, 2.5–3.5 mm thick, sponge-stippled per
+   §1.6) sized to dome completely over the buried W7 eye housing at `(110, 470)` with ≥ 2 mm clearance over the
+   24 mm reborn eyeball's full pan/tilt sweep.
+2. Cut a deliberate **X-incision** across the centre of the silicone shroud with sharp small scissors, leaving an
+   irregular 6–9 mm central aperture so the moving eyeball is glimpsed *behind* the slit.
+3. Bend 6–8 sealed rusted steel staples (§3.2) with pliers into U-bridges spanning each arm of the X-incision (legs
+   4–5 mm). Pierce the silicone flaps ~4 mm back from the cut edges and fold/clinch the staple legs flat on the **rear**
+   of the shroud, then coat the rear clinched ends with a smooth blob of acetoxy caulk so metal never scratches the
+   reborn eyeball.
+4. Suture the flaps **partially shut** (not sealed solid) so the 24 mm reborn eye shifts behind the stapled gap,
+   staring slightly off-target through the slit. Finish punctures with `BL-3` (old crust at holes, wet `B3-F` strictly
+   deep inside the cut).
+
+*Real metal note:* For the bent 4–6 mm mild-steel ribcage rods, sheet-metal cover plates, real steel chain, and
+blackened socket-head fasteners, see **`docs/REAL_MATERIALS.md`**. Uncoated mild steel rod (e.g., Bunnings 6.3 mm
+round bar) can skip step 2 (vinegar zinc strip) and go straight into degrease → heat-blue / H₂O₂ rust bath → matte
+clear seal.
 
 ### 3.3 Printed "metal" brackets, flange collars, plates (cannot rust)
 1. Base: matte black (MAT-A9), graphite buff edges (as §3.1).
@@ -424,92 +469,152 @@ Real metal wears bright where it contacts. On printed parts:
 
 Patches over **moving** gear areas must sit on a printed standoff/cover plate ≥ 3 mm clear of the gear face.
 
-### 4.4 Wet-gloss sealing
-1. Final clear glaze: acetoxy caulk + turps **1 : 1**, no pigment, brushed on **crests, seams, jam-site flesh** only.
-2. Cure 24 h. Dust **matte** areas lightly with cornflour on a dry brush (`materials.md` §1.6) for wet-vs-matte
-   contrast; leave glazed crests un-powdered.
-3. Expect slight dust grab for the first days; the recessed frame helps.
+### 4.4 Anti-dust strategy & selective wet-gloss sealing
+Unprotected acetoxy-glazed silicone grabs airborne lint and becomes a **grey fuzzy dust magnet** within 3 weeks in a
+Brisbane room (`REVIEW_R2.md` P1-3).
+
+1. **Matte-powder everything by default:** once external silicone paint (§1.8) cures 24 h, thoroughly dust **all
+   exposed organ and flesh surfaces** with **matte silicone matting powder** (or fine cornflour, FAB-U4) using a soft
+   dry makeup brush, then blow off excess. This kills residual surface tack and eliminates lint pickup.
+2. **Restrict wet gloss strictly to recessed accents:** brush clear acetoxy glaze (MAT-A3 + turps **1 : 1**, no
+   pigment) **only** inside deep crevices, coronary grooves, the lower eyelid tear-line, and the 2–3 surgical jam/slit
+   focal points where lint will not coat the broad organ face. Cure 24 h.
+3. **Maintenance:** dust lightly with a soft dry camera blower/brush every few months; never wipe silicone with
+   microfibre or alcohol.
 
 ---
 
-## 5. Frame finishing (Kmart foil-MDF frame)
+## 5. Frame & perimeter finishing (continuous matte-black shadow box)
 
+**Primary direction (W26 / `REVIEW_R2.md` P1-1):** **Drop the fake wood-grain paper foil** — gel-staining printed
+paper foil on a thin 15 mm poster frame bolted to 20 segmented 3D-printed PLA extension blocks reads as a dorm poster
+frame glued to a plastic tub from off-axis. Instead:
+1. Use the **matte-black** Kmart 61 × 91.5 cm frame (or a salvaged real-timber thrift-store frame painted/stained dark).
+2. **Hide all 20 printed extension seams:** wrap the 75 mm side perimeter in a **continuous strip of matte-black
+   powder-coated aluminium angle / flat bar** (Bunnings `Metal Mate`, see `docs/REAL_MATERIALS.md`, zero woodwork —
+   hacksaw mitre or butt-joint corners) **or** a single continuous wrap of **matte-black bookcloth / architectural
+   vinyl** bonded smoothly over the assembled PLA extension.
+3. Age the inner rebate lightly with dilute grime wash (§3.4) — **no blood pools on the frame rails**.
+
+### 5.1 Legacy fallback — Gel stain on wood-look foil (only if keeping the wood-look Kmart frame)
 The "wood" is printed paper/foil over MDF — stain cannot penetrate (`AGENTS.md`, `materials.md` §5).
 
-> **`TEST FIRST` — G7 Frame stain (do this first in the build: it needs 48–72 h per coat):**
+> **`TEST FIRST` — G7 Frame stain (do this first if using foil frame: needs 48–72 h per coat):**
 > On the **rear edge** of the frame (or a hidden 50 mm length): full scuff → gel stain → wipe → cure → matte clear →
 > marker test (§8.4). Score after 72 h with a fingernail and a strip of masking tape pressed and ripped off.
-> PASS = no lifting. FAIL → use the acrylic fallback (§5.2) or the black frame.
+> PASS = no lifting. FAIL → switch to the matte-black frame (primary direction above) or acrylic fallback (§5.2).
 
-### 5.1 Gel stain (Bondall Monocel Antique Walnut, MAT-A14)
 1. Remove backing/perspex (perspex discarded). Clean with warm soapy water, dry 1 h.
 2. Degrease with methylated spirits or IPA on a lint-free cloth (FAB-U3, UNVERIFIED listing).
 3. **Micro-scuff** with 600 grit (MAT-A12) or grey Scotch-Brite — light strokes **along the grain print**; stop when
    gloss is dull. **Do not sand through the foil** (thin; MDF fuzz shows instantly). Go even lighter on edges/corners.
 4. Tack off dust with a slightly damp cloth, dry 30 min.
-5. Stir stain; apply an **ultra-thin** coat with a rag along the length of each rail, **one rail at a time**.
+5. Stir stain (Bondall Monocel Antique Walnut, MAT-A14); apply an **ultra-thin** coat with a rag along each rail.
 6. **Wipe back** after **3–5 min** (UNVERIFIED) with a clean rag along the grain — leave more in corners/mitres.
 7. Cure **48–72 h** in Brisbane humidity (`materials.md`). Must not be tacky.
 8. Second coat only if darker needed, same method, another 48–72 h.
-9. Seal: **2 light mists** Rust-Oleum Clear Ultra Matt (MAT-A10), 15 min apart (UNVERIFIED), dry 24 h.
+9. Seal: **2 light mists** Rust-Oleum Clear Ultra Matt (MAT-A10), 15 min apart, dry 24 h.
 
 ### 5.2 Lean fallback (acrylic glaze)
 Kmart burnt umber + black **3 : 1 + 2 parts water**, brushed thin and wiped along the grain while wet; 2–3 layers,
 1 h between; seal as above (`materials.md` §5).
 
 ### 5.3 Aging edges
-1. Before sealing: very lightly darken mitres and the **bottom rail** with an extra wipe of stain (grime collects low).
-2. After sealing: grime wash (§3.4) in the inner lip; BL-13 pools on inner bottom rail only.
-3. Do **not** distress by sanding/denting (exposes MDF). "Handled" wear: rub a fingertip of graphite on the outer top
-   corners, then re-mist matte clear.
-4. Rear printed depth extension: matte black (MAT-A9), no weathering (not visible).
+1. Lightly darken inner mitres with grime wash (§3.4); **zero blood on the frame**.
+2. Do **not** distress MDF by sanding/denting (exposes raw fuzz). "Handled" wear: rub a fingertip of graphite on outer
+   edges, then re-mist matte clear.
 
 ---
 
-## 6. Eyes
+## 6. Eyes — Hybrid Realism & Buried Sockets
 
-Geometry: W7 Ø24 mm printed eyeball, Ø11 × 1.8 mm iris well (`cad/eyes`). Iris art: `assets/iris/` (5 variants).
-Per conflict #1, each iris is **printed at Ø10.0 mm** and capped by a **10 mm glass dome cabochon** (FAB-3).
+> **Eye count (recommended default — user confirms in morning):** **4 eyes** — **Dominant**, **REV4**,
+> **Crossed-Out**, and **Hidden**. The **Trapped** eye `(505, 250)` is **cut by default** (matches original 3–4 eye
+> brief, eliminates bellows/gear clashes, reduces visual clutter, saves ~A$30 + 1–2 servos). Firmware keeps Trapped
+> eye code intact and disables it in config (`docs/FIRMWARE.md`). If the user re-enables Trapped in the morning, use
+> the §6.2 photo-lab macro iris procedure with a dark brown/amber human iris photo.
+>
+> **`assets/iris/gen_iris.py` is SCRAPPED.** Procedural crypts generated floating geometric artifacts and pie-chart
+> masks (`REVIEW_R2.md` P0-1). Never use home-inkjet procedural irises on this piece.
 
-### 6.1 Eyeball base & sclera
-1. Sand eyeball 400 → 800 (MAT-A12) (`EYES.md`).
-2. Prime/paint **off-white/ivory**: Kmart white + tiny yellow ochre + tiny burnt umber (≈ 20 : 1 : ½). Pure white looks
-   fake. 2 thin coats, 30 min between.
-3. **Sclera tint:** thin wash of crimson + white (pinkish) concentrated toward the corners (left/right of iris), dry.
-4. **Bloodshot veins:** crimson thinned 1 : 1 with water on a 000 liner brush (FAB-U7, UNVERIFIED); veins start at the
-   corners and branch toward the iris, never touch it. Dominant: 4–6 fine veins. REV4: more, browner. Crossed-out:
-   heavy, plus a dark B1-old stain at the lower edge. Hidden: very few (it's protected).
-5. Dry 1 h.
+### 6.1 Hero eyes (Dominant + Crossed-Out) — Real 24 mm Acrylic Reborn Doll Eyes
+Buy **1 pair of 24 mm round acrylic reborn doll eyes (`MAT-A18`, A$13.20/pair, Aussie Reborn Supplies)** — real
+multi-layer optical corneal depth, fibrous iris detail, and natural sclera. This single A$13 spend is the highest-ROI
+realism upgrade in the build.
 
-### 6.2 Iris print behind cabochon
-1. Print each `assets/iris/*.png` at **exactly 10.0 mm diameter** on photo paper, laser or inkjet (gloss) — use a
-   document with the image placed at 10 mm; print a ruler line beside it to verify scale with calipers.
-2. Cut out with a 10 mm punch or sharp scissors.
-3. Seal inkjet prints first: 1 light mist matte clear (MAT-A10) to stop ink bleeding into the glue, dry 30 min.
-4. Glue the print **face-up to the flat back of the cabochon** with a thin, bubble-free layer of clear glue
-   (PVA dries clear; Mod Podge-type — FAB-U5, UNVERIFIED). Press out bubbles from centre outward, dry **2 h**.
-5. Paint the back of the print black (blocks sclera paint showing through).
-6. Seat the cabochon in the 11 mm well on a ring of acetoxy caulk; the 0.5 mm gap reads as the dark limbal ring —
-   fill it with black/umber acrylic. Dome should stand **~1–2.5 mm proud** (real corneal bulge); measure — the 10 mm
-   cabochon's height is UNVERIFIED (the 12 mm version is listed 4 mm thick).
+1. **Adapt the W7 gimbal cup:** the W7 eyeball is Ø24 mm (`cad/eyes/scad/eye_params.scad`). Print the W7 eyeball
+   rear hemisphere/cup truncated to seat the flat/hollow back of the 24 mm reborn eye so the front corneal apex sits at
+   the exact gimbal centre radius (12 mm from pivot). Bond with a bead of clear acetoxy caulk or 2-part epoxy on the
+   rear mounting flange only (**never** get solvent/cyanoacrylate near the acrylic corneal front — CA fumes fog acrylic).
+2. **Subtle sclera aging (optional):** reborn eyes already have natural off-white sclera. For **Crossed-Out**, add 3–5
+   whisper-thin crimson/umber veins (`PV19 + PBr7` on a 000 liner) at the outer margin only, staying well off the
+   corneal dome. Leave **Dominant** clean and startlingly human.
 
-> **`TEST FIRST` — G8:** make one complete eye. View it at 1.5 m under room light: PASS = reads as an eye, not a
-> sticker. Check the cabochon clears the lid skin and REV4 occluder sweep.
+### 6.2 Secondary eyes (REV4, Hidden — and Trapped if re-enabled) — Commercial Photo-Lab Macro Iris Prints
+1. **Source real human iris photographs:** download **CC0 / public-domain macro photographs of real human irises**
+   (e.g., Wikimedia Commons / Unsplash / Pexels macro eye photography — varied natural colours, **not** identical teal):
+   - **REV4 `(795, 330)`:** washed-out blue-grey human iris (will be further clouded with cataract wash).
+   - **Hidden `(440, 330)`:** pale, watery grey-blue human iris (eerie, light-starved).
+   - *(Optional, if Trapped re-enabled):* dark brown / amber human iris.
+2. **Prepare print sheet (exact prep):**
+   - Create a **6 × 4" (152.4 × 101.6 mm)** canvas at **600 DPI** (`3600 × 2400 px`, sRGB) in GIMP/Photoshop/Python.
+   - Crop each macro iris tightly to the limbal ring (keep the dark outer limbal border) and place **3 size brackets
+     per eye**: **Ø9.8 mm**, **Ø10.0 mm**, and **Ø10.2 mm** (4 copies of each for spares — easily fits on one 6×4" sheet).
+   - Draw a crisp **50.0 mm calibration ruler bar** along the bottom edge so you can verify zero auto-scaling.
+3. **Print at a commercial photo lab:** upload/bring the 6×4" JPG to an **Officeworks photo kiosk (FAB-8, A$0.15/sheet)**
+   or Kmart photo kiosk. Select **Gloss or Lustre**, **"Do not crop / Fit with border"** (so the kiosk does not zoom
+   the sheet). Commercial silver-halide/dye-sub photo prints are dramatically sharper and far more lightfast than home
+   inkjet.
+4. **Verify & dome under 10 mm glass cabochon (`FAB-3`):**
+   - Measure the 50.0 mm calibration bar with calipers; pick the bracket circle that measures **10.0 mm**.
+   - Punch cleanly with a 10 mm leather/craft punch or sharp curved nail scissors.
+   - Bond the photo **face-up to the flat back of a 10 mm clear glass dome cabochon (`FAB-3`)** with a thin,
+     bubble-free coat of clear-drying PVA / Mod Podge (FAB-U5), pressing bubbles outward from centre. Dry **2 h**.
+   - Paint the paper backing opaque black (prevents sclera bleed-through).
+5. **Eyeball sclera & seating:**
+   - Sand W7 Ø24 mm printed eyeball 400 → 800 grit; paint **ivory off-white** (white + yellow ochre + burnt umber ≈
+     20 : 1 : ½, never pure white), 2 thin coats. Add subtle corner pink wash and 4–6 fine bloodshot veins (000 liner).
+   - Seat the domed cabochon into the W7 Ø11 mm × 1.8 mm iris well on a thin ring of acetoxy caulk; fill the 0.5 mm
+     perimeter gap with dark umber/black acrylic as a deep limbal ring.
 
-### 6.3 Per-eye treatments
-| Eye | Position | Treatment |
-|---|---|---|
-| Dominant | (370,140) | iris `dominant`; glass cornea; **no marker note**; lids §1.7; tear-line of clear acetoxy gloss at lower lid margin |
-| REV4 | (795,330) | iris `rev4`; **clouding:** 1 mist matte clear on the cabochon, then thin white + touch yellow wash stippled, wiped off centre; build 2–3 times until pupil is dim but visible (`EYES.md`). Test on a spare cabochon. |
-| Crossed-out | (110,470) | iris `crossed`; X cuts + rusted staples (§3.2); B1-old crust; glossy B2 only *inside* one cut |
-| Trapped | (505,360) | iris `trapped`; grime wash around socket; no bloodshot (dim, in shade) |
-| Hidden | (440,330) | iris `hidden`; cleanest, wettest eye (it hides); optional variant: 25 mm cabochon (MAT-A19) as full-front face with a 10 mm iris printed centred on a 25 mm off-white sclera disc — only if the hidden-eye mechanism is rebuilt around it |
+> **`TEST FIRST` — G8:** assemble one complete eye and view at 1.5 m under room light. PASS = reads as a wet human
+> eye with corneal depth, not a flat sticker. Verify dome clearance against lid skin and REV4 shutter wheel sweep.
 
-The reborn acrylic eyes (MAT-A18) are an alternative for dominant/crossed-out, but their fit to the W7 gimbal is
-UNVERIFIED; this manual assumes the printed eyeball.
+### 6.3 "Bury every square faceplate" — Socket-dressing procedures (MANDATORY)
+**No 60 × 60 mm 4-bolt square PLA bezel (`cad/eyes/`) may ever be visible from the front.** Square project-box lids
+with four corner screws scream "Arduino classroom kit" (`REVIEW_R2.md` P0-1). Dress every eye socket so the eye
+emerges from a wound, housing, or shadow cavity:
 
-### 6.4 Eye lubrication
-Silicone/PTFE grease only at gimbal pivots, wiped off visible surfaces (`EYES.md`). Nothing on lid skin.
+1. **Dominant eye `(370, 140)` — Torn silicone flesh collar:**
+   - Mount the W7 bezel recessed 4–6 mm behind the front machinery plane.
+   - Cast/drape an **irregular torn ADIPOSE-A/MEMBRANE flesh collar** (sponge-stippled + pulled fascia strands, §1.6)
+     completely over all four corners and screw heads of the 60 × 60 mm bezel, leaving only the curved opening for the
+     silicone-skinned eyelids (§1.7) to open and blink cleanly (verify ≥ 1.0 mm clearance across full lid travel, Gate G3).
+   - Dab **B4-serous** amber seepage in the fold where flesh meets the dark machinery plate; **zero blood** on Dominant.
+2. **REV4 eye `(795, 330)` — Recessed oxidised sheet-metal aperture + industrial shutter wheel:**
+   - Hide the square PLA bezel behind a **real oxidised steel/aluminium aperture plate** (`docs/REAL_MATERIALS.md`)
+     with a rough, bevelled circular inspection cutout (~Ø28–30 mm) and **blackened M3/M4 socket-head cap screws**.
+   - Mount the redesigned **asymmetric spoked/slotted industrial shutter wheel** (replacing the 5-paddle plastic ninja
+     star in `rev4_occluding_gear.scad`, finished dark weathered steel) rotating intermittently across the aperture.
+3. **Crossed-Out eye `(110, 470)` — X-stapled silicone shroud:**
+   - Completely bury the 60 × 60 mm bezel under the sculpted **X-stapled silicone membrane shroud** (§3.2) whose torn
+     outer edges dissolve via pulled fascia strands into adjacent flesh patch `P-c` and dark metal.
+4. **Hidden eye `(440, 330)` — Deep black shadow cavity:**
+   - Recess behind an overlapping dark steel cover plate (`CP-2`, `docs/LAYOUT.md`) with a ragged shadow inlet; paint
+     cavity walls ultra-matte black (`MAT-A9`) so the eye vanishes completely into darkness when retracted and only
+     glints wetly when peeking out into an empty room.
+
+### 6.4 Per-eye treatment summary
+| Eye | Position | Hardware / Iris | Socket Dressing & Finish |
+|---|---|---|---|
+| **Dominant** | `(370, 140)` | **24 mm reborn acrylic eye (`MAT-A18`)** | Buried under torn silicone flesh collar; silicone-skinned eyelids (§1.7); clear acetoxy tear-line at lower lid; **zero blood, zero marker note** |
+| **REV4** | `(795, 330)` | **Photo-lab macro human iris** (washed-out blue-grey) + 10 mm glass dome (`FAB-3`) | Buried behind oxidised sheet-metal aperture + asymmetric industrial shutter wheel; **cataract clouding:** 1 mist matte clear on dome + stippled white/yellow wash wiped off pupil centre (test on spare); `REV 4` clinical mark nearby |
+| **Crossed-Out** | `(110, 470)` | **24 mm reborn acrylic eye (`MAT-A18`)** | Buried under **X-stapled fleshy silicone shroud** (§3.2) with 6–8 real rusted steel staples spanning the X-cut; tracks slightly off-target behind the slit; `BL-3` old crust + deep slit wet `B3-F` |
+| **Hidden** | `(440, 330)` | **Photo-lab macro human iris** (pale watery grey-blue) + 10 mm glass dome (`FAB-3`) | Deep matte-black shadow cavity behind cover plate `CP-2`; cleanest, wettest eye; snaps back on entry |
+| *(Trapped — CUT by default)* | *(505, 250)* | *(Disabled in config; user confirms in morning. If re-enabled: photo-lab dark brown/amber macro iris + 10 mm dome, buried in gear/plate cutout.)* | *(—)* |
+
+### 6.5 Eye lubrication
+Silicone/PTFE grease only at gimbal pivots, wiped off visible surfaces (`EYES.md`). Nothing on lid skin or reborn acrylic domes.
 
 ---
 
@@ -542,7 +647,7 @@ Silicone/PTFE grease only at gimbal pivots, wiped off visible surfaces (`EYES.md
 ### 7.4 Do NOT touch
 | Area | Rule |
 |---|---|
-| **Radar window** — sensor behind board at **(457,80)** | **Ø70 mm keep-out circle** on every layer in front of it: no silicone, no metal/graphite/metallic paint, no blood, no flesh, no marker. Only the plain board/front cover material proven by test. The exact cover material compatibility is UNVERIFIED (`electronics.md`). |
+| **Radar window** — sensor behind board at **(457, 580)** | **Ø70 mm keep-out circle** (`x 422–492, y 545–610`) on every layer in front of it: no silicone, no metal/graphite/metallic paint, no blood, no flesh, no marker. Only the plain board/front cover material proven by test. The exact cover material compatibility is UNVERIFIED (`electronics.md`). |
 | Gear tooth flanks, bores, bearing seats | bare + lubricated only |
 | Worm thread, chain links, sprockets | bare + lubricated |
 | Eyeball surfaces & lid travel envelope | no blood/gloss/caulk beyond §6 |
@@ -550,7 +655,7 @@ Silicone/PTFE grease only at gimbal pivots, wiped off visible surfaces (`EYES.md
 | Lung inflation envelope | nothing rigid within 18 mm in front |
 | Fluid barbs, clips, fill/drain ports | clean (service + leak spotting) |
 | Rigid acrylic mains | no paint/solvent |
-| Plaque lettering "STOP TALKING" | readable; grime in engraving only |
+| Equipment tag `STOP TALKING` | tarnished/grimed but legible on close inspection; no blood |
 
 > **`TEST FIRST` — G9 Radar after finishing:** with all front layers and finishes fitted, re-run the radar position
 > test (walk 0.5–3 m, left/centre/right). PASS = same tracking as before finishing. FAIL → strip anything in the keep-out.
@@ -563,36 +668,38 @@ Silicone/PTFE grease only at gimbal pivots, wiped off visible surfaces (`EYES.md
 
 ---
 
-## 8. Maker-notes placement guide
+## 8. Maker-notes & equipment tag placement guide
 
-Wording of any non-technical line is **NOT decided** (`AGENTS.md`). Slots below give placement and style; text in
-`[brackets]` is a placeholder.
+> **Anti-literalism rule (W26 / `REVIEW_R2.md` P0-2):** Kill the 155 mm bright silver trophy plaque and cut the 10
+> video-game marker notes down to **4 strictly clinical, indifferent shop marks**. Real technicians do not write
+> prison tally marks, cheeky `"v2?"` notes, or edgy horror slogans on equipment they maintain.
 
-### 8.1 Style rules
-1. One hand: block capitals, single stroke, **3–6 mm cap height**, slight baseline drift, no decoration.
-2. Content is clinical: revision numbers, dimensions in mm with Ø, arrows, tallies, ticks/crosses. At most **1–2**
-   "harder" lines anywhere on the piece.
-3. Black marker on bare/rusted/light metal; **white** marker on dark gunmetal/black plastic.
-4. Arrows: single line, open "V" head, pointing at an empty hole/mount.
-5. Notes go on metal/plastic only — **never on silicone** (won't bond; heart surgical lines are paint, §1.8).
-6. Notes are written **before** the final matte clear (§7.5 step 2) and then lightly grimed so they look old.
-   The newest eye has **no** notes.
+### 8.1 Equipment tag ("STOP TALKING") — Discovered, not announced
+- **Format:** Small (**60–80 mm × 18–24 mm**), **tarnished, oil-stained stamped brass or stamped aluminium industrial
+  equipment tag** (or crookedly riveted metal Dymo/steel label) reading `STOP TALKING` in utilitarian stamped capitals.
+- **Placement:** Mounted **near the severed throat `(815–885, 195–220)`** or **tucked into the inner frame rebate**,
+  partially dulled with `B4-oil` grime wash and fine steel-wool scuffing — so the viewer *discovers* it on a second
+  look rather than being hit over the head with a title plate from 3 metres away.
 
-### 8.2 Positions
-| ID | Content (placeholder) | Position | Substrate |
+### 8.2 Marker-note style rules
+1. One hand: cold, clinical block capitals, single stroke, **3–6 mm cap height**, slight baseline drift, zero theatrics.
+2. **Strictly 4 clinical marks total** — no tally marks, no `"v2?"`, no edgy/narrative "hard lines". Let the torn
+   trachea, shut valve, and silent straining throat do the talking.
+3. Black marker on bare/rusted/light metal; **white** marker on dark gunmetal/blackened steel.
+4. Notes go on metal/plastic only — **never on silicone** (heart surgical lines are paint, §1.8).
+5. Write **before** the final matte clear (§7.5 step 2) and lightly grime so they look old. The dominant eye has **no** notes.
+
+### 8.3 Positions (4 clinical marks only)
+| ID | Content | Position | Substrate |
 |---|---|---|---|
-| MN-1 | `V1` | heart rib strut, ribcage zone (130–260, 170–320), on the visible strut face (exact point per ribcage CAD, W15) | gunmetal → white |
-| MN-2 | dimension e.g. `Ø[x]` + arrow to empty rib mount | (130,160) heart-area drill note | backplate |
-| MN-3 | dashed marker lines showing planned ribs | between empty rib mounts, ribcage zone | backplate |
-| MN-4 | `REV 4` | REV4 eye bezel/bracket, FW side of eye (795,330) | gunmetal → white |
-| MN-5 | `REV[n]` struck through | crossed-out eye bracket, FW side of eye (110,470) | rusted plate → black |
-| MN-6 | tally marks | (470,420) | plate |
-| MN-7 | `v2?` | (230,540) | plate |
-| MN-8 | `REV2` on flange collars (`fluids.md`) | 1–2 collars on mains y≈365 | gunmetal → white |
-| MN-9 | tick/cross by the throat valve | (770,300) | plate |
-| MN-10 | [hard line 1 — TBD] | Orchestrator/user to place | — |
+| MN-1 | `V1` | heart rib strut, ribcage zone `(130–260, 170–320)`, on the visible bent steel rod/strut face | darkened steel → white |
+| MN-2 | `Ø4.0 x2 →` | `(130, 160)` heart-area backplate, open-V arrow pointing to empty planned rib mount holes | dark plate → white |
+| MN-3 | `REV 4` | REV4 eye sheet-metal aperture plate `(770, 355)` | oxidised steel → white |
+| MN-4 | `CLOSED` *(or stamped inspection mark)* | beside throat artery valve `(770, 300)` | metal bracket/plate → white or black |
 
-Nothing within the radar keep-out (§7.4) or on the dominant eye module.
+*(Deleted per R2 P0-2: tally marks `|||| |||`, `"v2?"`, `[hard line 1]`, redundant flange-collar `REV2` notes, and
+struck-through `REV[n]`.)*
+Nothing within the radar keep-out `(457, 580)` (§7.4) or on the dominant eye module.
 
 ### 8.3 Marker products (verified 2026-12-16, Officeworks — see §10)
 - Black: **POSCA PC-3M Black** (FAB-1, A$6.50).
@@ -632,44 +739,46 @@ avoids DG freight (`materials.md`).
 **A. Silicone & casting**
 - MAT-A1 Ecoflex 00-30 0.91 kg — A$65.78 — https://roweadvanced.com.au/smooth-on-products — all organs (§1)
 - MAT-A2 Barnes silicone pigment — A$22.00 — https://www.barnes.com.au/product-category/moulding/silicone-rubber/additives-pigments/ — intrinsic colour (§1.3) *(lean: drop)*
-- MAT-A11 Polycraft Primer Filler — A$21.99 — https://www.supercheapauto.com.au/paint-panel/paint-panel-preparation/primer — moulds (§1.2) *(lean: drop)*
-- MAT-A13 Timbermate 250 g — A$10.29 — https://www.bunnings.com.au/timbermate-250g-white-wood-filler_p1560677 — mould seams *(lean: drop)*
-- MAT-A12 Rocket 400/600 wet & dry — A$7.29 — https://www.bunnings.com.au/rocket-400-600-wet-dry-sanding-sheets-6-pack_p0528064 — moulds, frame scuff, eyes
+- MAT-A11 Polycraft Primer Filler — A$21.99 — https://www.supercheapauto.com.au/paint-panel/paint-panel-preparation/primer — **MANDATORY** for hero organ FDM moulds (§1.2, unless sculpting clay-over-core)
+- MAT-A13 Timbermate 250 g — A$10.29 — https://www.bunnings.com.au/timbermate-250g-white-wood-filler_p1560677 — hero mould seams (§1.2)
+- MAT-A12 Rocket 400/600 wet & dry — A$7.29 — https://www.bunnings.com.au/rocket-400-600-wet-dry-sanding-sheets-6-pack_p0528064 — moulds, eyes
 - MAT-B Ease Release 200 — A$28.92 — https://roweadvanced.com.au/ease-release-200 — optional (lean: petroleum jelly + turps)
 - MAT-B Sil-Poxy 14 g — A$34.65 — https://roweadvanced.com.au/sil-poxy — optional repairs/eyelids
 
-**B. Silicone paint, flexible blood, wet gloss, flesh webs**
-- MAT-A3 Selleys Clear Glass Silicone 310 g — A$18.40 — https://www.bunnings.com.au/selleys-310g-clear-glass-silicone-sealant_p1234951 — §1.8, B3, §4
+**B. Silicone paint, lightfast PV19/PBr7 pigments, flexible blood, serous seepage, flesh webs**
+- MAT-A3 Selleys Clear Glass Silicone 310 g — A$18.40 — https://www.bunnings.com.au/selleys-310g-clear-glass-silicone-sealant_p1234951 — §1.8, B3, B4-serous, §4
 - MAT-A4 Diggers Low Odour Turpentine 1 L — A$18.35 — https://www.bunnings.com.au/diggers-1l-low-odour-turpentine_p1670043 — thinner, release, clean-up
-- MAT-A5 Royal & Langnickel oil paints 15 pc — A$8.00 — https://www.officeworks.com.au/shop/officeworks/p/royal-langnickel-essentials-oil-paint-set-15-piece-da65604 — pigments for §1.8/B3
+- **FAB-4** Winsor & Newton Winton Oil 37 mL — **Permanent Alizarin Crimson (PV19)** — **A$11.85** — https://artworxartsupplies.com.au/product/permanent-alizarin-crimson-winton-37ml-winsor-newton-oil-paint *(alt: A$11.00 Paper Place https://www.paperplace.com.au/products/alizarin-crimson-winsor-and-newton)* — lightfast crimson for §1.8/B1/B3
+- **FAB-5** Winsor & Newton Winton Oil 37 mL — **Burnt Umber (PBr7)** — **A$11.75** — https://theartshop.com.au/products/winton-oil-colour-37ml-burnt-umber *(alt: A$15.50 Art Shed Online Brisbane dispatch https://www.artshedonline.com.au/winsor-newton-winton-oil-colour-37ml-burnt-umber/)* — lightfast oxblood/oil/serous shading
+- MAT-A5 Royal & Langnickel oil paints 15 pc — A$8.00 — https://www.officeworks.com.au/shop/officeworks/p/royal-langnickel-essentials-oil-paint-set-15-piece-da65604 — white, yellow ochre, blue-violet, black accents only (never use its fugitive crimson for blood)
 
-**C. Rigid blood, washes**
-- MAT-A6 Kmart/Anko acrylic set 12 pk — A$8.00 — https://www.kmart.com.au/product/12-pack-acrylic-paint-set-43717972/ — B1, grime, sclera, frame fallback
-- MAT-A7 Tamiya X-27 Clear Red 10 mL — A$3.99 — https://hobbytechtoys.com.au/products/tamiya-x-27-acrylic-clear-red — B2 (buy 2 if many jam sites)
+**C. Rigid focal blood, solvent-safe darkener, washes**
+- MAT-A6 Kmart/Anko acrylic set 12 pk — A$8.00 — https://www.kmart.com.au/product/12-pack-acrylic-paint-set-43717972/ — grime washes, sclera, rust fallback
+- MAT-A7 Tamiya X-27 Clear Red 10 mL — A$3.99 — https://hobbytechtoys.com.au/products/tamiya-x-27-acrylic-clear-red — B2 surgical focal gloss (1 jar is plenty after 65% blood cut)
+- **FAB-6** Tamiya X-19 Smoke Gloss Acrylic 10 mL — **A$3.99** — https://www.frontlinehobbies.com.au/tamiya-acrylic-mini-x-19-smoke-10ml-paint-81519 *(alt: A$2.95 Hobbies Online https://hobbiesonline.com.au/products/tamiya-mini-acrylic-x-19-smoke-10ml)* — solvent-compatible X-27 darkener (§2.2)
+- **FAB-7** *(alternative to FAB-6)* Tamiya X-1 Black Gloss Acrylic 10 mL — **A$5.31** — https://hobbiesdirect.com.au/model-building/model-paints-finishing-supplies/paints-primers/x-c525
 - MAT-B Reeves Gloss Gel Medium 200 mL — A$19.00 — https://www.officeworks.com.au/shop/officeworks/p/reeves-gloss-gel-medium-200ml-ja0357930 — optional clots
 
-**D. Metal & rust**
+**D. Metal, rust & real-material upgrades**
+- See **`docs/REAL_MATERIALS.md`** for costed AU listings of real bent 6.3 mm mild steel ribcage rod, real steel jack chain, rubber O-ring throat belt, stainless jubilee clips, blackened M3/M4 socket-head cap screws, 2–3 sheet-metal cover plates, and matte-black aluminium perimeter trim.
 - MAT-A8 Pressol graphite 50 g — A$7.80 — https://www.bunnings.com.au/pressol-50g-graphite-powder_p5810046 — §3.1, §3.5
-- MAT-A9 Rust-Oleum Ultra Matt Black 340 g — A$19.78 — https://www.bunnings.com.au/rust-oleum-340g-2x-ultra-cover-ultra-matt-black-spray-paint_p0197886 — gear base, extension, brackets
+- MAT-A9 Rust-Oleum Ultra Matt Black 340 g — A$19.78 — https://www.bunnings.com.au/rust-oleum-340g-2x-ultra-cover-ultra-matt-black-spray-paint_p0197886 — gear base, shadow cavities, brackets
 - MAT-A10 Rust-Oleum Clear Ultra Matt 340 g — A$20.23 — https://www.bunnings.com.au/rust-oleum-340g-clear-ultra-matt-chalked-protective-top-coat_p8910967 — every seal step (likely need 2 cans for the full board, UNVERIFIED coverage)
-- MAT-A15 Paslode galv. staples 12 × 2.0 mm — A$6.10 — https://www.bunnings.com.au/paslode-12-x-2-0mm-100g-galvanised-staple-nail-130-pack_p2360409
+- MAT-A15 Paslode galv. staples 12 × 2.0 mm — A$6.10 — https://www.bunnings.com.au/paslode-12-x-2-0mm-100g-galvanised-staple-nail-130-pack_p2360409 — X-stapled silicone eye shroud (§3.2)
 - MAT-A16 Woolworths white vinegar 2 L — A$1.80 — https://www.woolworths.com.au/shop/productdetails/94706/woolworths-essentials-white-vinegar
 - MAT-A17 Gold Cross H₂O₂ 3 % 100 mL — A$5.49 — https://www.chemistwarehouse.com.au/buy/5439/hydrogen-peroxide-3-100ml
 - MAT-B Dirty Down Rust Effect 25 mL — A$12.99 — https://www.rnrhobbies.com.au/products/dirty-down-rust-effect-25ml — printed brackets (lean: acrylic)
 - MAT-B Rub 'n Buff Silver Leaf — A$15.48 — https://artworxartsupplies.com.au/product/silver-15ml-rub-n-buff — optional hero gears
 
 **E. Frame**
-- MAT-A14 Bondall Monocel Gel Stain Antique Walnut 250 mL — A$23.47 — https://www.bunnings.com.au/bondall-250ml-antique-walnut-monocel-wipe-on-gel-stain_p0938643 *(lean: acrylic glaze)*
+- Primary: matte-black Kmart frame + matte-black aluminium perimeter angle/flat bar (`docs/REAL_MATERIALS.md`) or continuous black bookcloth/vinyl wrap.
+- Legacy fallback only: MAT-A14 Bondall Monocel Gel Stain Antique Walnut 250 mL — A$23.47 — https://www.bunnings.com.au/bondall-250ml-antique-walnut-monocel-wipe-on-gel-stain_p0938643
 
-**F. Eyes**
-- **FAB-3** Beads on Kelly Street clear glass 10 mm round dome, 100 pcs — **A$4.76** sale (reg A$5.95), verified
-  2026-12-16 on the 12 mm product page's related list; shipping "calculated at checkout". Product URL not captured:
-  search https://beadsonkellystreet.com.au/search?q=cabochon+12mm (UNVERIFIED direct link). Sibling verified:
-  **12 mm dome 100 pcs A$5.56** sale (reg A$6.95), "Thickness: 4mm", 8 in stock —
-  https://beadsonkellystreet.com.au/products/cabochon-glass-clear-12mm-round-dome-100pcs (fits only if the W7 iris well
-  is widened to ~12.4 mm).
-- MAT-A19 25 mm cabochons 10 pcs — A$3.16 — https://beadsonkellystreet.com.au/products/cabochon-glass-clear-25mm-round-dome-10pcs — optional hidden-eye variant
-- MAT-A18 24 mm acrylic reborn eyes — A$13.20 — https://aussierebornsupplies.com.au/products/24mm-blue-grey-large-pupil-round-acrylic-eyes-reborn-baby-doll-making-supplies — optional, fit UNVERIFIED
+**F. Eyes (PRIMARY — Hybrid Reborn + Photo-Lab Macro)**
+- **MAT-A18 (PRIMARY — Dominant & Crossed-Out)** 24 mm acrylic reborn doll eyes, 1 pair — **A$13.20** — https://aussierebornsupplies.com.au/products/24mm-blue-grey-large-pupil-round-acrylic-eyes-reborn-baby-doll-making-supplies
+- **FAB-8 (PRIMARY — REV4 & Hidden macro iris prints)** Officeworks 6 × 4" Photo Print — **A$0.15/sheet** — https://www.officeworks.com.au/print-copy/p/photo-prints-pcpgphtocp
+- **FAB-3 (PRIMARY — REV4 & Hidden domes)** Beads on Kelly Street clear glass 10 mm round dome, 100 pcs — **A$4.76** sale (reg A$5.95); search https://beadsonkellystreet.com.au/search?q=cabochon+12mm (UNVERIFIED direct 10 mm link). Sibling 12 mm verified A$5.56: https://beadsonkellystreet.com.au/products/cabochon-glass-clear-12mm-round-dome-100pcs.
+- MAT-A19 25 mm cabochons 10 pcs — A$3.16 — https://beadsonkellystreet.com.au/products/cabochon-glass-clear-25mm-round-dome-10pcs — optional only
 
 **G. Maker notes** (verified 2026-12-16, Officeworks; free metro delivery over A$65 shown on site)
 - **FAB-1** POSCA PC-3M Paint Marker Black — **A$6.50** — https://www.officeworks.com.au/shop/officeworks/p/posca-pc-3m-paint-marker-black-mipc3mbk
