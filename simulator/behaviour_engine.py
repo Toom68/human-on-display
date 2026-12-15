@@ -70,9 +70,12 @@ class SpringDamper:
 
     def step(self, target: float, dt: float) -> float:
         dt = clamp(dt, 0.0005, 0.05)
-        acc = (self.omega ** 2) * (target - self.pos) - 2.0 * self.zeta * self.omega * self.vel
-        self.vel += acc * dt
-        self.pos += self.vel * dt
+        steps = max(1, math.ceil(dt / 0.01))
+        h = dt / steps
+        for _ in range(steps):
+            acc = (self.omega ** 2) * (target - self.pos) - 2.0 * self.zeta * self.omega * self.vel
+            self.vel += acc * h
+            self.pos += self.vel * h
         return self.pos
 
 
@@ -99,6 +102,8 @@ class EyeState:
     reveal: float = 1.0
     straining: bool = False
     tracking_idx: int = -1
+    refusing: bool = False
+    waiting_lock: bool = False
 
 
 @dataclass
@@ -134,6 +139,11 @@ class SimSnapshot:
     people: List[SimPerson]
     primary_idx: int
     secondary_idx: int
+    servo_power_enabled: bool = True
+    motor_power_enabled: bool = True
+    active_startle_duration_s: float = 1.5
+    encounter_no_startle: bool = False
+    eff_cascade_delays: Tuple[float, float, float] = (0.45, 0.90, 1.35)
 
 
 def load_config(path: Optional[Path] = None) -> Dict:
@@ -152,13 +162,21 @@ class HostBehaviourEngine:
         self.state = "IDLE"
         self.state_timer_s = 0.0
         self.target_absent_s = 0.0
+        self.idle_alone_s = 0.0
+        self.active_startle_duration_s = 1.5
+        self.encounter_no_startle = False
+        self.eff_cascade_ratchet_s = 0.45
+        self.eff_cascade_gears_s = 0.90
+        self.eff_cascade_lungs_s = 1.35
+        self.servo_power_enabled = True
+        self.motor_power_enabled = True
         self.tension_raw = 0.0
         self.tension_smooth = 0.0
         self.habituation = 0.0
         self.motionless_s = 0.0
         self.last_pri_pos = (0.0, 0.0)
 
-        self.cascade_buf: deque = deque([0.0] * 150, maxlen=150)
+        self.cascade_buf: deque = deque([0.0] * 320, maxlen=320)
 
         # Heart
         self.heart_phase_s = 0.0
@@ -194,8 +212,8 @@ class HostBehaviourEngine:
         self.eye_pos = [tuple(b_eyes[n]) for n in self.eye_names]
         self.dom_pan = SpringDamper(16.0, 0.86)
         self.dom_tilt = SpringDamper(14.0, 0.88)
-        self.rev4_pan_buf: deque = deque([0.0] * 60, maxlen=60)
-        self.rev4_tilt_buf: deque = deque([0.0] * 60, maxlen=60)
+        self.rev4_pan_buf: deque = deque([0.0] * 300, maxlen=300)
+        self.rev4_tilt_buf: deque = deque([0.0] * 300, maxlen=300)
         self.rev4_cur = [0.0, 0.0]
         self.crossed_cur = [0.0, 0.0]
         self.trapped_cur = 0.0
@@ -212,6 +230,21 @@ class HostBehaviourEngine:
         self.wander_timer = [1.0 + i * 0.7 for i in range(5)]
         self.eye_noise = [ValueNoise1D(101 + i * 37) for i in range(5)]
         self.last_vacated: Optional[SimPerson] = None
+
+        # W25 reluctant eye encounter state
+        self.prev_has_target = False
+        self.encounter_time_s = 0.0
+        self.eye_lock_delay = [0.8, 0.0, 1.1, 0.9]
+        self.eye_refusing = [False, False, False, False]
+        self.rev4_eff_delay_s = 1.85
+        self.rev4_drift_timer = 0.0
+        self.rev4_drift_cd = 4.0
+        self.rev4_drift_pan = 0.0
+        self.rev4_drift_tilt = 0.0
+        self.crossed_twitch_timer = 0.0
+        self.crossed_twitch_cd = 2.5
+        self.crossed_twitch_pan = 0.0
+        self.crossed_twitch_tilt = 0.0
 
     def trigger_takeover(self) -> None:
         if self.takeover_phase == "INACTIVE":
@@ -254,11 +287,12 @@ class HostBehaviourEngine:
         return pan, tilt
 
     @staticmethod
-    def _shape_lung(p: float, sigh: bool) -> float:
+    def _shape_lung(p: float, sigh: bool, tension: float = 0.0) -> float:
         p = p % 1.0
-        t_in = 0.34 if sigh else 0.30
-        t_hold = 0.43 if sigh else 0.38
-        t_ex = 0.92 if sigh else 0.86
+        t = clamp(tension, 0.0, 1.0)
+        t_in = 0.34 if sigh else lerp(0.30, 0.21, t)
+        t_hold = 0.43 if sigh else lerp(0.38, 0.37, t)
+        t_ex = 0.92 if sigh else lerp(0.86, 0.76, t)
         if p < t_in:
             return ease_out_cubic(p / t_in)
         if p < t_hold:
@@ -266,6 +300,29 @@ class HostBehaviourEngine:
         if p < t_ex:
             return 1.0 - ease_in_out_quad((p - t_hold) / (t_ex - t_hold))
         return 0.0
+
+    def _sample_encounter_timings(self) -> None:
+        scfg = self.cfg["state_machine"]
+        fcfg = self.cfg["fear_cascade"]
+        u = self.rng.random()
+        smin = clamp(scfg.get("startle_min_s", 1.0), 0.3, 8.0)
+        smax = max(smin, scfg.get("startle_max_s", 6.0))
+        self.active_startle_duration_s = lerp(smin, smax, u * u)
+
+        j = clamp(fcfg.get("cascade_jitter_frac", 0.30), 0.0, 0.5)
+        self.eff_cascade_ratchet_s = clamp(
+            fcfg["cascade_ratchet_delay_s"] * self.rng.uniform(1.0 - j, 1.0 + j), 0.0, 3.0
+        )
+        self.eff_cascade_gears_s = clamp(
+            max(self.eff_cascade_ratchet_s,
+                fcfg["cascade_gears_delay_s"] * self.rng.uniform(1.0 - j, 1.0 + j)),
+            0.0, 3.0
+        )
+        self.eff_cascade_lungs_s = clamp(
+            max(self.eff_cascade_gears_s,
+                fcfg["cascade_lungs_delay_s"] * self.rng.uniform(1.0 - j, 1.0 + j)),
+            0.0, 3.1
+        )
 
     def step(self, dt: float, people: List[SimPerson]) -> SimSnapshot:
         dt = clamp(dt, 0.005, 0.05)
@@ -284,26 +341,100 @@ class HostBehaviourEngine:
         pri_idx, sec_idx, max_spd = self._score_targets(people)
         has_target = pri_idx >= 0
 
-        # 1. State machine transitions
+        # 1. State machine transitions (W25: variable 1-6s freeze, non-response, DEEP_IDLE)
         if has_target:
             self.target_absent_s = 0.0
+            self.idle_alone_s = 0.0
             self.last_vacated = people[pri_idx]
-            if self.state in ("IDLE", "RECOVER"):
-                self.state = "STARTLE"
-                self.state_timer_s = 0.0
+            if self.state == "DEEP_IDLE":
+                self.servo_power_enabled = True
+                self.motor_power_enabled = True
+            if self.state in ("IDLE", "DEEP_IDLE", "RECOVER"):
                 self.habituation = 0.0
                 self.motionless_s = 0.0
-            elif self.state == "STARTLE" and self.state_timer_s >= scfg["startle_duration_s"]:
+                self._sample_encounter_timings()
+                skip_p = clamp(scfg.get("startle_skip_prob", 0.12), 0.0, 0.8)
+                if self.rng.random() < skip_p:
+                    self.encounter_no_startle = True
+                    self.state = "TENSE"
+                else:
+                    self.encounter_no_startle = False
+                    self.state = "STARTLE"
+                self.state_timer_s = 0.0
+            elif self.state == "STARTLE" and self.state_timer_s >= self.active_startle_duration_s:
                 self.state = "TENSE"
                 self.state_timer_s = 0.0
         else:
             self.target_absent_s += dt
             if self.state in ("TENSE", "STARTLE") and self.target_absent_s >= rcfg["target_lost_timeout_s"]:
+                self.encounter_no_startle = False
                 self.state = "RECOVER"
                 self.state_timer_s = 0.0
             elif self.state == "RECOVER" and self.state_timer_s >= scfg["recover_duration_s"]:
                 self.state = "IDLE"
                 self.state_timer_s = 0.0
+                self.idle_alone_s = 0.0
+            elif self.state == "IDLE":
+                self.idle_alone_s += dt
+                deep_t = scfg.get("deep_idle_timeout_s", 600.0)
+                if deep_t > 0.0 and self.idle_alone_s >= deep_t:
+                    self.abort_takeover()
+                    self.state = "DEEP_IDLE"
+                    self.state_timer_s = 0.0
+
+        # DEEP_IDLE: park all motors, kill servo MOSFET rail & motor STBY
+        if self.state == "DEEP_IDLE":
+            self.servo_power_enabled = False
+            self.motor_power_enabled = False
+            self.prev_has_target = False
+            parked_eyes = [
+                EyeState("dominant", *self.eye_pos[0], self.dom_pan.pos, self.dom_tilt.pos, 0.0, 1.0, False, -1, False, False),
+                EyeState("rev4", *self.eye_pos[1], self.rev4_cur[0], self.rev4_cur[1], 1.0, 1.0, False, -1, False, False),
+                EyeState("crossed", *self.eye_pos[2], self.crossed_cur[0], self.crossed_cur[1], 1.0, 1.0, False, -1, False, False),
+                EyeState("trapped", *self.eye_pos[3], self.trapped_cur, 0.0, 1.0, 1.0, False, -1, False, False),
+                EyeState("hidden", *self.eye_pos[4], 0.0, 0.0, 0.0, 0.0, False, -1, False, False),
+            ]
+            return SimSnapshot(
+                sim_time_s=self.sim_time_s,
+                state="DEEP_IDLE",
+                takeover_phase="INACTIVE",
+                tension_heart=0.0,
+                tension_ratchet=0.0,
+                tension_gears=0.0,
+                tension_lungs=0.0,
+                habituation=0.0,
+                heart_bpm=0.0,
+                heart_rr_s=self.heart_next_rr_s,
+                heart_envelope=0.0,
+                beat_triggered=False,
+                lung1_inflate=0.0,
+                lung2_inflate=0.0,
+                lung_bpm=0.0,
+                lung_sighing=False,
+                lung_hitching=False,
+                ribcage_tighten=0.0,
+                throat_strain=0.0,
+                gear_a_duty=0.0,
+                gear_b_duty=0.0,
+                gear_c_duty=0.0,
+                gear_c_stalled=False,
+                pump_duty=0.0,
+                gear_angles=(self.gear_angles[0], self.gear_angles[1], self.gear_angles[2]),
+                ratchet_angle=self.ratchet_angle,
+                pipe_pulse_phase=self.pipe_pulse_phase,
+                eyes=parked_eyes,
+                people=list(people),
+                primary_idx=pri_idx,
+                secondary_idx=sec_idx,
+                servo_power_enabled=False,
+                motor_power_enabled=False,
+                active_startle_duration_s=self.active_startle_duration_s,
+                encounter_no_startle=self.encounter_no_startle,
+                eff_cascade_delays=(self.eff_cascade_ratchet_s, self.eff_cascade_gears_s, self.eff_cascade_lungs_s),
+            )
+
+        self.servo_power_enabled = True
+        self.motor_power_enabled = True
 
         # 2. Tension + habituation + sudden movement spike
         if has_target:
@@ -325,6 +456,8 @@ class HostBehaviourEngine:
                 self.habituation = max(0.0, self.habituation - dt * 0.08)
 
             eff = clamp((0.28 + 0.72 * prox) * (1.0 - self.habituation), 0.15, 1.0)
+            if self.encounter_no_startle:
+                eff *= 0.55
             self.tension_raw = lerp(self.tension_raw, eff, clamp(dt * 2.5, 0.0, 1.0))
         elif self.state == "RECOVER":
             decay = math.exp(-self.state_timer_s / max(scfg["recover_duration_s"] * 0.42, 1.0))
@@ -344,9 +477,9 @@ class HostBehaviourEngine:
             return self.cascade_buf[-1 - idx]
 
         t_heart = self.tension_smooth
-        t_ratchet = delayed(fcfg["cascade_ratchet_delay_s"])
-        t_gears = delayed(fcfg["cascade_gears_delay_s"])
-        t_lungs = delayed(fcfg["cascade_lungs_delay_s"])
+        t_ratchet = delayed(self.eff_cascade_ratchet_s)
+        t_gears = delayed(self.eff_cascade_gears_s)
+        t_lungs = delayed(self.eff_cascade_lungs_s)
 
         # 4. Takeover overlay
         if self.takeover_phase != "INACTIVE":
@@ -376,10 +509,11 @@ class HostBehaviourEngine:
         is_metronome = self.takeover_phase == "METRONOME"
         is_fightback = self.takeover_phase == "FIGHTBACK"
 
-        # 5. Lungs
-        lung_bpm = 18.0 if is_metronome else lerp(lcfg["lung_bpm_idle"], lcfg["lung_bpm_tense"], t_lungs)
+        # 5. Lungs (W25: capped at 16-20 shallow hitched bpm, never panting)
+        max_tense_bpm = clamp(lcfg["lung_bpm_tense"], 12.0, 20.0)
+        lung_bpm = 15.0 if is_metronome else lerp(lcfg["lung_bpm_idle"], max_tense_bpm, t_lungs)
         if self.lung_sigh and not is_metronome:
-            lung_bpm *= 0.68
+            lung_bpm *= 0.65
         if self.lung_hitch_cd > 0:
             self.lung_hitch_cd -= dt
         is_hitching = False
@@ -390,10 +524,11 @@ class HostBehaviourEngine:
                 self.lung_hitch_timer -= dt
                 is_hitching = True
             elif (not is_metronome and self.lung_hitch_cd <= 0 and
-                  (is_recover or t_lungs > 0.55) and 0.12 < self.lung_phase < 0.28):
-                if self.rng.random() < (0.30 if is_recover else 0.12) * dt * 4.0:
-                    self.lung_hitch_timer = self.rng.uniform(0.22, 0.55)
-                    self.lung_hitch_cd = self.rng.uniform(3.5, 8.0)
+                  (is_recover or t_lungs > 0.35) and 0.10 < self.lung_phase < 0.28):
+                hitch_rate = 0.38 if is_recover else lerp(0.14, 0.28, t_lungs)
+                if self.rng.random() < hitch_rate * dt * 4.5:
+                    self.lung_hitch_timer = self.rng.uniform(0.24, 0.60)
+                    self.lung_hitch_cd = self.rng.uniform(2.6, 6.2)
                     is_hitching = True
 
             prev_p = self.lung_phase
@@ -402,16 +537,16 @@ class HostBehaviourEngine:
                 self.lung_phase += (lung_bpm / 60.0) * jitter * dt
                 if self.lung_phase >= 1.0:
                     self.lung_phase -= 1.0
-                    self.lung_sigh = (not is_metronome and t_lungs < 0.25 and not is_recover
+                    self.lung_sigh = (not is_metronome and t_lungs < 0.28 and not is_recover
                                       and self.rng.random() < lcfg["lung_sigh_prob"])
-            dl = self._shape_lung(self.lung_phase, self.lung_sigh) - self._shape_lung(prev_p, self.lung_sigh)
+            dl = self._shape_lung(self.lung_phase, self.lung_sigh, t_lungs) - self._shape_lung(prev_p, self.lung_sigh, t_lungs)
             inhale_sig = clamp(dl / max(dt, 0.001) * 0.6, -1.0, 1.0)
 
-        depth = 1.0 if self.lung_sigh else lerp(0.76, 0.92, t_lungs)
-        if t_lungs > 0.85:
-            depth *= 0.90
-        lung1 = clamp(self._shape_lung(self.lung_phase, self.lung_sigh) * depth, 0.0, 1.0)
-        lung2 = clamp(self._shape_lung(self.lung_phase - lcfg["lung_phase_offset"], self.lung_sigh) * depth, 0.0, 1.0)
+        depth = 1.0 if self.lung_sigh else lerp(0.80, 0.52, t_lungs)
+        if is_metronome:
+            depth = 0.72
+        lung1 = clamp(self._shape_lung(self.lung_phase, self.lung_sigh, t_lungs) * depth, 0.0, 1.0)
+        lung2 = clamp(self._shape_lung(self.lung_phase - lcfg["lung_phase_offset"], self.lung_sigh, t_lungs) * depth, 0.0, 1.0)
 
         # 6. Heartbeat
         self.mayer_phase = (self.mayer_phase + dt * 2.0 * math.pi * 0.105) % (2.0 * math.pi)
@@ -487,7 +622,33 @@ class HostBehaviourEngine:
         self.gear_angles[2] += gc * 2.2 * dt
         self.pipe_pulse_phase = (self.pipe_pulse_phase + pump * 2.8 * dt) % 1.0
 
-        # 8. Five eyes
+        # 8. Five eyes (W25 reluctant tracking: staggered lock-on, refusal, REV4 drift, crossed shoulder bias)
+        if has_target and not self.prev_has_target:
+            self.encounter_time_s = 0.0
+            dmin = clamp(ecfg.get("dom_lock_delay_min_s", 0.40), 0.10, 3.0)
+            dmax = max(dmin, ecfg.get("dom_lock_delay_max_s", 1.20))
+            self.eye_lock_delay[0] = self.rng.uniform(dmin, dmax)
+            self.eye_lock_delay[1] = 0.0
+            self.eye_lock_delay[2] = self.rng.uniform(0.75, 1.75)
+            self.eye_lock_delay[3] = self.rng.uniform(0.55, 1.45)
+
+            rmin = clamp(ecfg.get("rev4_delay_min_s", 1.50), 0.50, 2.90)
+            rmax = clamp(max(rmin, ecfg.get("rev4_delay_max_s", 2.50)), rmin, 2.95)
+            self.rev4_eff_delay_s = self.rng.uniform(rmin, rmax)
+
+            ref_p = clamp(ecfg.get("eye_refusal_prob", 0.18), 0.0, 0.95)
+            for i in range(4):
+                self.eye_refusing[i] = self.rng.random() < ref_p
+            self.rev4_drift_timer = 0.0
+        elif has_target:
+            self.encounter_time_s += dt
+        else:
+            self.encounter_time_s = 0.0
+            self.rev4_drift_timer = 0.0
+            for i in range(4):
+                self.eye_refusing[i] = False
+        self.prev_has_target = has_target
+
         for i in range(5):
             self.wander_timer[i] -= dt
             if self.wander_timer[i] <= 0:
@@ -495,8 +656,20 @@ class HostBehaviourEngine:
                 self.wander_pan[i] = self.rng.uniform(-30.0, 30.0)
                 self.wander_tilt[i] = self.rng.uniform(-14.0, 14.0)
 
-        def desired(idx: int) -> Tuple[float, float, int]:
+        def wander_gaze(idx: int) -> Tuple[float, float]:
+            return (
+                self.wander_pan[idx] + 4.5 * self.eye_noise[idx].fbm2(self.sim_time_s * 0.22),
+                self.wander_tilt[idx] + 2.5 * self.eye_noise[idx].fbm2(self.sim_time_s * 0.19 + 9.0),
+            )
+
+        def desired(idx: int) -> Tuple[float, float, int, bool, bool]:
             if has_target:
+                if idx < 4 and self.eye_refusing[idx]:
+                    wp, wt = wander_gaze(idx)
+                    return wp, wt, -1, True, False
+                if idx < 4 and self.encounter_time_s < self.eye_lock_delay[idx]:
+                    # Stillness beat before reluctant lock-on
+                    return 0.0, 0.0, -1, False, True
                 chosen = pri_idx
                 if sec_idx >= 0:
                     if idx == 2:
@@ -507,66 +680,102 @@ class HostBehaviourEngine:
                         if d_sec < d_pri:
                             chosen = sec_idx
                 p, t = self._compute_eye_gaze(idx, people[chosen])
-                return p, t, chosen
+                return p, t, chosen, False, False
             if is_recover and self.last_vacated is not None:
                 if self.eye_noise[idx].sample(self.sim_time_s * 0.45 + idx * 1.7) > -0.15:
                     p, t = self._compute_eye_gaze(idx, self.last_vacated)
-                    return p, t, -1
-            return (
-                self.wander_pan[idx] + 4.5 * self.eye_noise[idx].fbm2(self.sim_time_s * 0.22),
-                self.wander_tilt[idx] + 2.5 * self.eye_noise[idx].fbm2(self.sim_time_s * 0.19 + 9.0),
-                -1,
-            )
+                    return p, t, -1, False, False
+            wp, wt = wander_gaze(idx)
+            return wp, wt, -1, False, False
 
         eyes_out: List[EyeState] = []
 
-        # Dominant
-        dp, dtilt, slot = desired(0)
-        omega = lerp(16.0, 24.0, t_heart) if has_target else 8.5
+        # Dominant (stillness beat 0.4-1.2s before locking on)
+        dp, dtilt, slot, ref, wait = desired(0)
+        if wait:
+            dp, dtilt = self.dom_pan.pos, self.dom_tilt.pos
+        omega = lerp(13.0, 20.0, t_heart) if (slot >= 0) else 7.5
         self.dom_pan.omega = omega
         self.dom_tilt.omega = omega * 0.9
         dom_p = clamp(self.dom_pan.step(dp + 0.75 * self.eye_noise[0].fbm2(self.sim_time_s * 1.4), dt), -42.0, 42.0)
         dom_t = clamp(self.dom_tilt.step(dtilt + 0.45 * self.eye_noise[0].fbm2(self.sim_time_s * 1.1 + 5.2), dt), -26.0, 26.0)
         lid = self._step_lids(dt, is_startle, t_heart)
-        eyes_out.append(EyeState("dominant", *self.eye_pos[0], dom_p, dom_t, lid, 1.0, False, slot))
+        eyes_out.append(EyeState("dominant", *self.eye_pos[0], dom_p, dom_t, lid, 1.0, False, slot, ref, wait))
 
-        # REV4 (delayed + quantized)
-        dp, dtilt, slot = desired(1)
+        # REV4 (1.5-2.5s randomized lag + quantized + occasional mid-track drift off-target)
+        dp, dtilt, slot, ref, wait = desired(1)
+        rev4_lagging_pre_lock = (slot >= 0 and self.encounter_time_s < self.rev4_eff_delay_s)
+        if rev4_lagging_pre_lock:
+            wait = True
+        if self.rev4_drift_cd > 0.0:
+            self.rev4_drift_cd -= dt
+        if self.rev4_drift_timer > 0.0:
+            self.rev4_drift_timer -= dt
+            dp = self.rev4_drift_pan
+            dtilt = self.rev4_drift_tilt
+            slot = -1
+        elif slot >= 0 and not rev4_lagging_pre_lock and self.rev4_drift_cd <= 0.0:
+            drift_p = clamp(ecfg.get("rev4_drift_prob", 0.35), 0.0, 1.0)
+            if self.rng.random() < drift_p * dt * 0.45:
+                self.rev4_drift_timer = self.rng.uniform(1.2, 2.8)
+                self.rev4_drift_cd = self.rng.uniform(5.0, 11.0)
+                self.rev4_drift_pan = clamp(dp + self.rng.uniform(-24.0, 24.0), -38.0, 38.0)
+                self.rev4_drift_tilt = clamp(dtilt + self.rng.uniform(-12.0, 12.0), -22.0, 22.0)
+                dp, dtilt, slot = self.rev4_drift_pan, self.rev4_drift_tilt, -1
+
         self.rev4_pan_buf.append(dp)
         self.rev4_tilt_buf.append(dtilt)
-        d_idx = int(clamp(round(ecfg["rev4_delay_s"] / dt), 1, len(self.rev4_pan_buf) - 1))
+        d_idx = int(clamp(round(self.rev4_eff_delay_s / dt), 1, len(self.rev4_pan_buf) - 1))
         q = max(ecfg["rev4_quantize_deg"], 0.5)
         qp = round(self.rev4_pan_buf[-1 - d_idx] / q) * q
         qt = round(self.rev4_tilt_buf[-1 - d_idx] / q) * q
-        self.rev4_cur[0] += clamp(qp - self.rev4_cur[0], -90.0 * dt, 90.0 * dt)
-        self.rev4_cur[1] += clamp(qt - self.rev4_cur[1], -75.0 * dt, 75.0 * dt)
+        self.rev4_cur[0] += clamp(qp - self.rev4_cur[0], -80.0 * dt, 80.0 * dt)
+        self.rev4_cur[1] += clamp(qt - self.rev4_cur[1], -65.0 * dt, 65.0 * dt)
+        rev4_slot = -1 if rev4_lagging_pre_lock else slot
         eyes_out.append(EyeState("rev4", *self.eye_pos[1],
                                  clamp(self.rev4_cur[0], -40.0, 40.0),
-                                 clamp(self.rev4_cur[1], -25.0, 25.0), 1.0, 1.0, False, slot))
+                                 clamp(self.rev4_cur[1], -25.0, 25.0), 1.0, 1.0, False, rev4_slot, ref, wait))
 
-        # Crossed-out (systematic off-target bias)
-        dp, dtilt, slot = desired(2)
-        if has_target:
+        # Crossed-out (stares past viewer's shoulder with offset bias + twitch bursts)
+        dp, dtilt, slot, ref, wait = desired(2)
+        if wait:
+            dp, dtilt = self.crossed_cur[0], self.crossed_cur[1]
+        elif slot >= 0:
             dp += ecfg["crossed_bias_pan_deg"]
             dtilt += ecfg["crossed_bias_tilt_deg"]
-        tw = 1.8 * self.eye_noise[2].sample(self.sim_time_s * 17.0) if self.eye_noise[2].sample(self.sim_time_s * 3.8) > 0.78 else 0.0
-        self.crossed_cur[0] = lerp(self.crossed_cur[0], dp + tw, clamp(dt * 7.5, 0.0, 1.0))
-        self.crossed_cur[1] = lerp(self.crossed_cur[1], dtilt, clamp(dt * 6.5, 0.0, 1.0))
+
+        if self.crossed_twitch_cd > 0.0:
+            self.crossed_twitch_cd -= dt
+        if self.crossed_twitch_timer > 0.0:
+            self.crossed_twitch_timer -= dt
+            tw_p, tw_t = self.crossed_twitch_pan, self.crossed_twitch_tilt
+        else:
+            tw_p, tw_t = 0.0, 0.0
+            if self.crossed_twitch_cd <= 0.0 and self.rng.random() < (0.55 if slot >= 0 else 0.18) * dt:
+                self.crossed_twitch_timer = self.rng.uniform(0.08, 0.22)
+                self.crossed_twitch_cd = self.rng.uniform(1.8, 5.5)
+                self.crossed_twitch_pan = self.rng.uniform(-4.8, 4.8)
+                self.crossed_twitch_tilt = self.rng.uniform(-3.0, 3.0)
+
+        self.crossed_cur[0] = lerp(self.crossed_cur[0], dp + tw_p, clamp(dt * 7.0, 0.0, 1.0))
+        self.crossed_cur[1] = lerp(self.crossed_cur[1], dtilt + tw_t, clamp(dt * 6.0, 0.0, 1.0))
         eyes_out.append(EyeState("crossed", *self.eye_pos[2],
                                  clamp(self.crossed_cur[0], -40.0, 40.0),
-                                 clamp(self.crossed_cur[1], -25.0, 25.0), 1.0, 1.0, False, slot))
+                                 clamp(self.crossed_cur[1], -25.0, 25.0), 1.0, 1.0, False, slot, ref, wait))
 
-        # Trapped (clamped + edge microtremor)
-        dp, _, slot = desired(3)
+        # Trapped (clamped + edge microtremor + reluctant lock-on)
+        dp, _, slot, ref, wait = desired(3)
+        if wait:
+            dp = self.trapped_cur
         lim = ecfg["trapped_limit_deg"]
-        straining = has_target and abs(dp) > lim + 2.0
+        straining = (slot >= 0) and abs(dp) > lim + 2.0
         cp = clamp(dp, -lim, lim)
         if straining:
             cp += ecfg["trapped_tremor_deg"] * math.sin(self.sim_time_s * 88.0)
-        self.trapped_cur = lerp(self.trapped_cur, cp, clamp(dt * 10.0, 0.0, 1.0))
+        self.trapped_cur = lerp(self.trapped_cur, cp, clamp(dt * 9.0, 0.0, 1.0))
         eyes_out.append(EyeState("trapped", *self.eye_pos[3],
                                  clamp(self.trapped_cur, -lim - 3.0, lim + 3.0),
-                                 0.0, 1.0, 1.0, straining, slot))
+                                 0.0, 1.0, 1.0, straining, slot, ref, wait))
 
         # Hidden (alone in IDLE only)
         if is_idle and not has_target:
@@ -589,9 +798,10 @@ class HostBehaviourEngine:
         self.hidden_reveal += clamp(tgt_rev - self.hidden_reveal, -spd_rev * dt, spd_rev * dt)
         hp = clamp(self.wander_pan[4] * 0.7 + 5.0 * self.eye_noise[4].fbm2(self.sim_time_s * 0.4), -25.0, 25.0) if self.hidden_reveal > 0.35 else 0.0
         self.hidden_pan = lerp(self.hidden_pan, hp, clamp(dt * 5.0, 0.0, 1.0))
-        eyes_out.append(EyeState("hidden", *self.eye_pos[4], self.hidden_pan, 0.0, self.hidden_reveal, self.hidden_reveal, False, -1))
+        eyes_out.append(EyeState("hidden", *self.eye_pos[4], self.hidden_pan, 0.0, self.hidden_reveal, self.hidden_reveal, False, -1, False, False))
 
-        ribcage = clamp(max(t_heart * 0.70, clamp_amt), 0.0, 1.0)
+        # W15 2-stage ribcage cam: 0=rest, 0.5=90deg tense, 1.0=180deg takeover
+        ribcage = clamp(max(t_heart * 0.50, clamp_amt), 0.0, 1.0)
         throat = clamp(t_heart * (0.65 + 0.35 * math.sin(self.sim_time_s * 4.5)), 0.0, 1.0) if self.state == "TENSE" else 0.0
 
         return SimSnapshot(
@@ -626,6 +836,11 @@ class HostBehaviourEngine:
             people=list(people),
             primary_idx=pri_idx,
             secondary_idx=sec_idx,
+            servo_power_enabled=self.servo_power_enabled,
+            motor_power_enabled=self.motor_power_enabled,
+            active_startle_duration_s=self.active_startle_duration_s,
+            encounter_no_startle=self.encounter_no_startle,
+            eff_cascade_delays=(self.eff_cascade_ratchet_s, self.eff_cascade_gears_s, self.eff_cascade_lungs_s),
         )
 
     def _step_lids(self, dt: float, is_startle: bool, tension: float) -> float:

@@ -1,12 +1,12 @@
 // ============================================================================
-// HUMAN ON DISPLAY — ESP32 Behaviour Firmware (Worker W10)
+// HUMAN ON DISPLAY — ESP32-S3 Behaviour Firmware (W10 / W25 Refined)
 //
-// Board:     ESP32 Dev Module (Arduino-ESP32 Core 2.x or 3.x)
+// Board:     ESP32S3 Dev Module (Arduino-ESP32 Core 2.x, 3.x, or 4.x)
 // Libraries: Adafruit PWM Servo Driver Library (by Adafruit)
 // Serial:    115200 baud, Newline line ending (type HELP for commands)
-// Radar:     Hi-Link HLK-LD2450 on UART2 (GPIO 16 RX, GPIO 17 TX, 256000 baud)
+// Radar:     Hi-Link HLK-LD2450 on UART2 (S3: GPIO 18 RX / GPIO 17 TX, 256000 baud)
 //
-// See docs/FIRMWARE.md for exact beginner upload instructions & tuning guide.
+// See firmware/COMPILE.md & docs/WIRING.md for wiring, upload & tuning guide.
 // ============================================================================
 
 #include "hal.h"

@@ -7,6 +7,7 @@
 #include <Adafruit_PWMServoDriver.h>
 #include <esp_task_wdt.h>
 #include <esp_system.h>
+#include <math.h>
 #include "hal.h"
 
 namespace hod {
@@ -67,13 +68,26 @@ struct Esp32Pins {
     static constexpr int REVEAL_ENDSTOP_PIN = 19;
 #endif
 
-    // Optional external NTC thermistor ADC pin (-1 = use ESP32 internal temp sensor)
+    // Optional external 10k NTC thermistor ADC1 pin (3.3V -> 10k -> pin -> 10k NTC B=3950 -> GND)
+    // -1 = fall back to ESP32 internal silicon die temp (higher thresholds applied automatically)
     static constexpr int TEMP_ADC_PIN = -1;
+    static constexpr float NTC_SERIES_OHM = 10000.0f;
+    static constexpr float NTC_R25_OHM    = 10000.0f;
+    static constexpr float NTC_BETA_K     = 3950.0f;
+
+    // W22 high-side P-MOSFET servo rail control polarity (docs/WIRING.md §5.2:
+    // GPIO 47 drives NPN inverter -> P-MOSFET gate, so HIGH = rail ON)
+    static constexpr bool SERVO_PWR_ACTIVE_HIGH = true;
 };
 
 class Esp32Hal : public IHal {
 public:
-    Esp32Hal() : pca_(0x40), pca_ok_(false), heart_pulse_end_ms_(0) {}
+    Esp32Hal()
+        : pca_(0x40),
+          pca_ok_(false),
+          servo_pwr_enabled_(false),
+          motor_pwr_enabled_(false),
+          heart_pulse_end_ms_(0) {}
 
     bool begin() {
         // Watchdog: 4-second timeout, panic/reboot if main loop wedges
@@ -95,7 +109,8 @@ public:
         }
         if (Esp32Pins::SERVO_PWR_EN_PIN >= 0) {
             pinMode(Esp32Pins::SERVO_PWR_EN_PIN, OUTPUT);
-            digitalWrite(Esp32Pins::SERVO_PWR_EN_PIN, LOW); // off until servos ready
+            digitalWrite(Esp32Pins::SERVO_PWR_EN_PIN,
+                         Esp32Pins::SERVO_PWR_ACTIVE_HIGH ? LOW : HIGH); // off until servos ready
         }
         if (Esp32Pins::MOTOR_STBY_PIN >= 0) {
             pinMode(Esp32Pins::MOTOR_STBY_PIN, OUTPUT);
@@ -115,12 +130,7 @@ public:
             for (uint8_t ch = 0; ch < 16; ++ch) {
                 pca_.setPWM(ch, 0, 0);
             }
-            if (Esp32Pins::PCA_OE_PIN >= 0) {
-                digitalWrite(Esp32Pins::PCA_OE_PIN, LOW); // enable PCA outputs
-            }
-            if (Esp32Pins::SERVO_PWR_EN_PIN >= 0) {
-                digitalWrite(Esp32Pins::SERVO_PWR_EN_PIN, HIGH); // enable servo rails
-            }
+            setServoPowerEnabled(true);
         }
 
         // Motors: 20 kHz ultrasonic PWM (silent — above human hearing!)
@@ -136,14 +146,17 @@ public:
             ledcWrite(m, 0);
 #endif
         }
-        if (Esp32Pins::MOTOR_STBY_PIN >= 0) {
-            digitalWrite(Esp32Pins::MOTOR_STBY_PIN, HIGH); // enable TB6612 bridges
-        }
+        setMotorPowerEnabled(true);
 
         pinMode(Esp32Pins::HEART_PULSE_PIN, OUTPUT);
         digitalWrite(Esp32Pins::HEART_PULSE_PIN, LOW);
 
-        pinMode(Esp32Pins::REVEAL_ENDSTOP_PIN, INPUT_PULLUP);
+        if (Esp32Pins::REVEAL_ENDSTOP_PIN >= 0) {
+            pinMode(Esp32Pins::REVEAL_ENDSTOP_PIN, INPUT_PULLUP);
+        }
+        if (Esp32Pins::TEMP_ADC_PIN >= 0) {
+            analogSetPinAttenuation(Esp32Pins::TEMP_ADC_PIN, ADC_11db);
+        }
 
         // Radar UART2 (HLK-LD2450 default 256000 baud 8N1)
         Serial2.begin(256000, SERIAL_8N1, Esp32Pins::RADAR_RX, Esp32Pins::RADAR_TX);
@@ -172,6 +185,34 @@ public:
         pca_.setPWM(ch, 0, ticks);
     }
 
+    void setServoPowerEnabled(bool enabled) override {
+        if (enabled == servo_pwr_enabled_) return;
+        servo_pwr_enabled_ = enabled;
+        if (!enabled) {
+            // Detach all PCA channels and disable OE before cutting V+ MOSFET
+            if (pca_ok_) {
+                for (uint8_t ch = 0; ch < 16; ++ch) {
+                    pca_.setPWM(ch, 0, 0);
+                }
+            }
+            if (Esp32Pins::PCA_OE_PIN >= 0) {
+                digitalWrite(Esp32Pins::PCA_OE_PIN, HIGH); // disabled
+            }
+            if (Esp32Pins::SERVO_PWR_EN_PIN >= 0) {
+                digitalWrite(Esp32Pins::SERVO_PWR_EN_PIN,
+                             Esp32Pins::SERVO_PWR_ACTIVE_HIGH ? LOW : HIGH);
+            }
+        } else {
+            if (Esp32Pins::SERVO_PWR_EN_PIN >= 0) {
+                digitalWrite(Esp32Pins::SERVO_PWR_EN_PIN,
+                             Esp32Pins::SERVO_PWR_ACTIVE_HIGH ? HIGH : LOW);
+            }
+            if (pca_ok_ && Esp32Pins::PCA_OE_PIN >= 0) {
+                digitalWrite(Esp32Pins::PCA_OE_PIN, LOW); // enable PCA outputs
+            }
+        }
+    }
+
     void setMotorDuty(uint8_t ch, float duty) override {
         if (ch >= NUM_MOTORS) return;
         bool rev = (duty < 0.0f);
@@ -186,18 +227,53 @@ public:
 #endif
     }
 
+    void setMotorPowerEnabled(bool enabled) override {
+        if (enabled == motor_pwr_enabled_) return;
+        motor_pwr_enabled_ = enabled;
+        if (!enabled) {
+            for (uint8_t m = 0; m < NUM_MOTORS; ++m) {
+                setMotorDuty(m, 0.0f);
+            }
+            if (Esp32Pins::MOTOR_STBY_PIN >= 0) {
+                digitalWrite(Esp32Pins::MOTOR_STBY_PIN, LOW);
+            }
+        } else {
+            if (Esp32Pins::MOTOR_STBY_PIN >= 0) {
+                digitalWrite(Esp32Pins::MOTOR_STBY_PIN, HIGH);
+            }
+        }
+    }
+
     void triggerHeartBeat(float intensity, bool /*metronome*/) override {
         digitalWrite(Esp32Pins::HEART_PULSE_PIN, HIGH);
         uint32_t width_ms = 45u + static_cast<uint32_t>(intensity * 45.0f);
         heart_pulse_end_ms_ = ::millis() + width_ms;
     }
 
-    bool readRevealEndstopRetracted() const override {
-        return digitalRead(Esp32Pins::REVEAL_ENDSTOP_PIN) == LOW;
+    bool readRevealEndstopRetracted(bool active_low = true) const override {
+        if (Esp32Pins::REVEAL_ENDSTOP_PIN < 0) return true;
+        int lvl = digitalRead(Esp32Pins::REVEAL_ENDSTOP_PIN);
+        return active_low ? (lvl == LOW) : (lvl == HIGH);
+    }
+
+    TempSensorSource temperatureSource() const override {
+        return (Esp32Pins::TEMP_ADC_PIN >= 0)
+             ? TempSensorSource::EXTERNAL_NTC
+             : TempSensorSource::INTERNAL_DIE;
     }
 
     float readTemperatureC() const override {
-        // ESP32 built-in temperatureRead() returns approximate die temp in C
+        if (Esp32Pins::TEMP_ADC_PIN >= 0) {
+            // 10k NTC Beta-equation: 3.3V -> 10k fixed -> ADC -> 10k NTC -> GND
+            float mv = static_cast<float>(analogReadMilliVolts(Esp32Pins::TEMP_ADC_PIN));
+            if (mv < 10.0f) mv = 10.0f;
+            if (mv > 3290.0f) mv = 3290.0f;
+            float r_ntc = Esp32Pins::NTC_SERIES_OHM * mv / (3300.0f - mv);
+            float inv_t = (1.0f / 298.15f) +
+                          (logf(r_ntc / Esp32Pins::NTC_R25_OHM) / Esp32Pins::NTC_BETA_K);
+            return (1.0f / inv_t) - 273.15f;
+        }
+        // Fallback: ESP32-S3 built-in silicon die sensor (runs ~15-25 C above ambient)
         return temperatureRead();
     }
 
@@ -238,6 +314,8 @@ private:
     Adafruit_PWMServoDriver pca_;
     Preferences             prefs_;
     bool                    pca_ok_;
+    bool                    servo_pwr_enabled_;
+    bool                    motor_pwr_enabled_;
     uint32_t                heart_pulse_end_ms_;
 };
 

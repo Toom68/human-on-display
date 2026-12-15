@@ -18,7 +18,12 @@ public:
     float    last_beat_intensity = 0.0f;
     bool     last_beat_metronome = false;
     bool     reveal_endstop_retracted = true;
+    bool     reveal_endstop_pin_low = true;
+    bool     use_raw_endstop_pin = false;
+    bool     servo_power_enabled = true;
+    bool     motor_power_enabled = true;
     float    temp_c = 26.0f;
+    TempSensorSource temp_source = TempSensorSource::INTERNAL_DIE;
     bool     brownout_reset = false;
     bool     pca_healthy = true;
     uint32_t watchdog_feeds = 0;
@@ -38,8 +43,22 @@ public:
         if (ch < NUM_SERVOS) servo_pulse[ch] = pulse_us;
     }
 
+    void setServoPowerEnabled(bool enabled) override {
+        servo_power_enabled = enabled;
+        if (!enabled) {
+            for (uint8_t i = 0; i < NUM_SERVOS; ++i) servo_pulse[i] = 0;
+        }
+    }
+
     void setMotorDuty(uint8_t ch, float duty) override {
         if (ch < NUM_MOTORS) motor_duty[ch] = duty;
+    }
+
+    void setMotorPowerEnabled(bool enabled) override {
+        motor_power_enabled = enabled;
+        if (!enabled) {
+            for (uint8_t i = 0; i < NUM_MOTORS; ++i) motor_duty[i] = 0.0f;
+        }
     }
 
     void triggerHeartBeat(float intensity, bool metronome) override {
@@ -48,8 +67,14 @@ public:
         last_beat_metronome = metronome;
     }
 
-    bool readRevealEndstopRetracted() const override { return reveal_endstop_retracted; }
+    bool readRevealEndstopRetracted(bool active_low = true) const override {
+        if (use_raw_endstop_pin) {
+            return active_low ? reveal_endstop_pin_low : !reveal_endstop_pin_low;
+        }
+        return reveal_endstop_retracted;
+    }
     float readTemperatureC() const override { return temp_c; }
+    TempSensorSource temperatureSource() const override { return temp_source; }
     bool wasBrownoutReset() const override { return brownout_reset; }
     bool isPca9685Healthy() const override { return pca_healthy; }
     void feedWatchdog() override { ++watchdog_feeds; }
