@@ -16,14 +16,18 @@
 //       + 20 mm steel fender washers.
 //
 //   SECONDARY / BACKUP / STUDY-PIECE ONLY:
-//     - french_cleat_wall.stl & french_cleat_board.stl (PETG) are retained ONLY
-//       as backup / light study-piece mounts. DO NOT use as sole primary mount
-//       for the full ~8-11 kg vibrating liquid-bearing artwork.
+//     - french_cleat_wall.stl & french_cleat_board.stl (PETG, oriented ON SIDE
+//       with bevel profile in XY plane per W22 COMMUNITY_VALIDATION.md so pull-out
+//       never loads Z-layers) are retained ONLY as backup / light study-piece mounts.
+//       DO NOT use as sole primary mount for the full ~8-11 kg artwork.
 //
 //   MANDATORY SAFETY TETHER:
-//     - safety_tether_anchor.stl (qty 2, PETG 100% infill): bolted to fixed upper
-//       backing rail with M4 bolts + steel washers; links via 1.5 mm stainless
-//       wire rope + crimp ferrules to a dedicated wall anchor to prevent lift-off.
+//     - safety_tether_anchor.stl (qty 2, PETG 100% infill): bolted to FIXED upper
+//       backing rail (Y=70 mm, X=170 & 744 mm, inside Y=12..122 mm fixed rail) with
+//       M4 bolts + steel fender washers; links via 1.5 mm stainless wire rope +
+//       crimp ferrules to a dedicated wall anchor to prevent lift-off.
+//   VIBRATION-ISOLATING PLUMB BUMPERS:
+//     - wall_spacer_pad.stl (qty 2, TPU 95A, 7.5 mm thick to match 8.0 mm recess).
 // ============================================================================
 
 $fn = 36;

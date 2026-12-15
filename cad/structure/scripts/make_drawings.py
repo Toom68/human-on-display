@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate three publication-grade engineering assembly drawings (PNG + SVG)
-for HUMAN ON DISPLAY (W6 Structural Package):
+for HUMAN ON DISPLAY (W24 Structural Package):
   1. exploded_assembly.{png,svg}
   2. cross_section_z_stack.{png,svg}
   3. layout_zones_914x610.{png,svg}
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.patches import Polygon, FancyBboxPatch, FancyArrowPatch
 
-OUT = "/home/ubuntu/work/structure/06_drawings"
+OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../06_drawings"))
 os.makedirs(OUT, exist_ok=True)
 
 plt.rcParams["font.family"] = "DejaVu Sans"
@@ -29,9 +29,9 @@ def make_exploded():
     ax.axis("off")
     fig.patch.set_facecolor("#fafafa")
 
-    ax.text(0.0, 11.0, "HUMAN ON DISPLAY — EXPLODED STRUCTURAL ASSEMBLY (914 x 610 x 90 mm)",
+    ax.text(0.0, 11.0, "HUMAN ON DISPLAY (W24) — EXPLODED STRUCTURAL ASSEMBLY (914 x 610 x 90 mm)",
             fontsize=14, fontweight="bold", color="#111")
-    ax.text(0.0, 10.55, "Zero-woodwork layered architecture: store-cut MDF boards + A1-Mini printed frame extension, plates, rear modules & adjustable frame clips",
+    ax.text(0.0, 10.55, "Zero-woodwork double-open stepped rebate: store-cut 6mm MDF + PETG frame extension, 48 custom tiles, flat rear motors & Hangman aluminium cleat",
             fontsize=9.5, color="#444")
 
     # Isometric projection helper: (x_board 0..9, y_board 0..6, z_exploded) -> (px, py)
@@ -62,16 +62,16 @@ def make_exploded():
 
     W, H = 6.2, 4.1
     layers = [
-        (0.0,  "1. WALL + FRENCH CLEAT", "4x 150mm cleat (600mm)\n450mm AU studs + tether", "#d9d9d9", "#555", False, None),
-        (1.9,  "2. BACKING BOARD (9mm)", "900x600 store-cut MDF\nRemovable rear service door", "#c9a679", "#6e4e26", False, None),
-        (3.8,  "3. REAR SERVICE CAVITY", "30mm deep: Pump (L) |\nMotors | Electronics (R)", "#e8eef5", "#3b6998", True, None),
-        (5.7,  "4. FRAME EXTENSION", "20 matte-black segments\nDovetail+M3, chimney vents", "#2b2b2b", "#000000", True, None),
-        (7.6,  "5. MAIN BOARD (6mm)", "900x600 store-cut MDF\n25mm grid (via drill jig)", "#b89365", "#5c3f1c", False, None),
-        (9.5,  "6. PLATE 1 (MID, Z=67)", "3.5mm tiled plates + 10mm\nstandoffs + splice keys", "#6c7a89", "#2c3e50", False,
+        (0.0,  "1. WALL + ALUMINIUM CLEAT", "Hangman 18\" (457mm, 40kg)\n450mm AU studs + 2x tether", "#d9d9d9", "#555", False, None),
+        (1.9,  "2. SPLIT BACKING (6mm)", "890x586 store-cut MDF\n110mm fixed rail + 474mm hatch", "#c9a679", "#6e4e26", False, None),
+        (3.8,  "3. REAR CAVITY (30mm)", "W11 Pump (LL) | Flat Motors |\nLogic + Power Trays (UR)", "#e8eef5", "#3b6998", True, None),
+        (5.7,  "4. FRAME EXTENSION (75mm)", "20 PETG segments, double-open\nrebate, dovetails + chimney vents", "#2b2b2b", "#000000", True, None),
+        (7.6,  "5. MAIN BOARD (6mm)", "890x586 MDF (drops in front)\nRear 608ZZ/624ZZ carriers", "#b89365", "#5c3f1c", False, None),
+        (9.5,  "6. PLATE 1 (Z_w=62.5-64.5)", "24 custom 2.0mm tiles\n11.5mm standoffs, clears P0/P1", "#6c7a89", "#2c3e50", False,
                [(0.9,1.8,1.2,1.3), (2.4,2.2,1.1,0.9), (4.2,0.8,1.3,1.5)]),
-        (11.4, "7. PLATE 2 (FRONT, Z=80)", "3.0mm tiled plates + 20mm\nstandoffs, wide cutouts", "#8c9aa8", "#2c3e50", False,
+        (11.4, "7. PLATE 2 (Z_w=72.5-74.5)", "24 custom 2.0mm tiles\n8.0mm spacers, clears P1/P2", "#8c9aa8", "#2c3e50", False,
                [(0.7,1.4,2.0,1.9), (3.8,0.6,1.8,2.0)]),
-        (13.3, "8. KMART FRAME + CLIPS", "61x91.5cm wood-look MDF\n+/-5mm adj. corner/edge clips", "#6e472b", "#2e1a0c", True, None),
+        (13.3, "8. KMART FRAME + CLIPS", "61x91.5cm wood-look MDF\nExternal M3 lock + service feet", "#6e472b", "#2e1a0c", True, None),
     ]
 
     # Guide axis lines through corners
@@ -142,91 +142,89 @@ def make_cross_section():
     ax.axis("off")
     fig.patch.set_facecolor("#fafafa")
 
-    ax.text(-15, 112, "CROSS-SECTION Z-STACK (WALL Z=0 mm TO KMART FRAME FACE Z=90 mm)",
+    ax.text(-15, 112, "W24 COMPRESSED CROSS-SECTION Z-STACK (WALL Z=0 mm TO KMART FACE Z=90 mm)",
             fontsize=13, fontweight="bold", color="#111")
-    ax.text(-15, 106.5, "Vertical section near top/bottom perimeter showing hidden French cleat recess, capture channels, chimney ventilation & adjustable frame clip",
+    ax.text(-15, 106.5, "Double-open stepped rebate (8mm shell) | 8mm Hangman aluminium cleat recess | Main board front Z=51.0mm | Zero W5 gear collisions",
             fontsize=9, color="#444")
 
-    # Wall at Z = -8..0
+    # Wall at Z = -10..0
     ax.add_patch(patches.Rectangle((-10, 0), 10, 96, fc="#dcdcdc", ec="#444", hatch="///", lw=1.2))
     ax.text(-5, 48, "WALL\n(Z=0)", rotation=90, ha="center", va="center", fontsize=9, fontweight="bold", color="#333")
 
-    # Printed Frame Extension (Top perimeter profile shown at Y=72..90, Z=0..75)
-    # Outer wall at Y=90 (thickness 4.5 mm -> Y=85.5..90)
+    # W24 Double-Open Stepped-Rebate Frame Extension (Top perimeter at Y=72..90, Z=0..75)
+    # Outer shell 8 mm -> Y=82..90; cavity ledges (18 mm total -> Y=72..90) at Z=14.5..20.5 and Z=38.5..44.5
     ext_poly = [
-        (0, 90), (75, 90), (75, 72), (62, 72), (58, 85.5), (51.5, 85.5),
-        (51.5, 72), (49.5, 72), (45.5, 82.5), (31.5, 82.5), (27.5, 72),
-        (21.5, 72), (21.5, 85.5), (12, 85.5), (12, 76), (0, 76)
+        (0, 90), (75, 90), (75, 82), (44.5, 82), (44.5, 72), (38.5, 72),
+        (34.5, 78), (24.5, 78), (20.5, 72), (14.5, 72), (14.5, 82), (0, 82)
     ]
     ax.add_patch(Polygon(ext_poly, closed=True, fc="#2d2d2d", ec="#000", lw=1.3))
-    ax.text(37.5, 93, "Printed Frame Extension (75 mm deep, matte black PLA/PETG)", ha="center", fontsize=8.5, fontweight="bold")
+    ax.text(37.5, 93, "W24 Double-Open PETG Frame Extension (75 mm deep, 8 mm shell)", ha="center", fontsize=8.5, fontweight="bold")
 
     # Chimney ventilation slot through top extension wall
-    ax.add_patch(Polygon([(32, 90.5), (38, 90.5), (41, 82), (35, 82)], closed=True, fc="#ffebcc", ec="#cc6600", lw=1.0, ls="--"))
-    ax.annotate("Chimney Exhaust Vent\n(angled light/dust baffle)", xy=(36, 89), xytext=(45, 98),
+    ax.add_patch(Polygon([(27, 90.5), (33, 90.5), (36, 78), (30, 78)], closed=True, fc="#ffebcc", ec="#cc6600", lw=1.0, ls="--"))
+    ax.annotate("Chimney Exhaust Vent\n(angled light/dust baffle)", xy=(31, 89), xytext=(42, 98),
                 fontsize=7.8, color="#994d00", fontweight="bold",
                 arrowprops=dict(arrowstyle="-|>", color="#cc6600", lw=1.0))
 
-    # Rear Retainer Clip at Z=0..12, Y=62..82
-    ret_poly = [(0, 82), (4.5, 82), (4.5, 74), (12, 74), (12, 62), (0, 62)]
+    # Rear Retainer Clip at Z=0..8, Y=62..90
+    ret_poly = [(0, 90), (3.5, 90), (3.5, 74), (8, 74), (8, 62), (0, 62)]
     ax.add_patch(Polygon(ret_poly, closed=True, fc="#5dade2", ec="#1b4f72", lw=1.1))
-    ax.annotate("Removable Rear\nRetainer Clip (M3)", xy=(2, 70), xytext=(-33, 72),
+    ax.annotate("Rear Retainer Clip (M3)\n(holds split backing)", xy=(2, 70), xytext=(-33, 72),
                 fontsize=7.8, color="#1b4f72", fontweight="bold",
                 arrowprops=dict(arrowstyle="-|>", color="#1b4f72", lw=0.9))
 
-    # Wall French Cleat (Z=0..10) & Piece French Cleat (Z=2..12)
-    ax.add_patch(Polygon([(0, 26), (10, 26), (10, 44), (0, 54)], closed=True, fc="#4a90d9", ec="#1b4f72", lw=1.1))
-    ax.add_patch(Polygon([(12, 60), (2, 60), (2, 54), (12, 44)], closed=True, fc="#85c1e9", ec="#1b4f72", lw=1.1))
-    ax.text(6, 17, "Hidden 10mm\nFrench Cleat\n(Z=0..12)", ha="center", fontsize=7.5, color="#1b4f72", fontweight="bold")
+    # Commercial Hangman 18" Aluminium Cleat inside 8.0 mm recess (Z=0..7)
+    ax.add_patch(Polygon([(0, 28), (6.5, 28), (6.5, 44), (0, 50)], closed=True, fc="#4a90d9", ec="#1b4f72", lw=1.1))
+    ax.add_patch(Polygon([(8, 56), (1.5, 56), (1.5, 50), (8, 44)], closed=True, fc="#85c1e9", ec="#1b4f72", lw=1.1))
+    ax.text(4, 17, "Hangman 18\"\nAlum. Cleat\n(Z=0..8)", ha="center", fontsize=7.5, color="#1b4f72", fontweight="bold")
 
-    # 9 mm Backing Board (Z=12..21, Y=5..85)
-    ax.add_patch(patches.Rectangle((12, 5), 9, 80, fc="#c9a679", ec="#6e4e26", lw=1.2))
-    ax.text(16.5, 38, "9mm Backing\nBoard (MDF)", rotation=90, ha="center", va="center", fontsize=8, fontweight="bold", color="#3b260c")
+    # 6 mm Split Backing Board (Z=8..14, Y=5..78)
+    ax.add_patch(patches.Rectangle((8, 5), 6, 73, fc="#c9a679", ec="#6e4e26", lw=1.2))
+    ax.text(11, 38, "6mm Split\nBacking MDF", rotation=90, ha="center", va="center", fontsize=7.6, fontweight="bold", color="#3b260c")
 
-    # 30 mm Rear Service Cavity (Z=21.5..51.5)
-    ax.add_patch(patches.Rectangle((21.5, 5), 30, 67, fc="#eef5fc", ec="#8ab4d8", ls=":", lw=1.0))
-    # Electronics / Motor box mounted to BACK of main board
-    ax.add_patch(patches.Rectangle((35.5, 22), 16, 36, fc="#2ecc71", ec="#145a32", alpha=0.85, lw=1.1))
-    ax.text(43.5, 40, "Electronics Tray\n/ Motors / Pump\n(mounted to\nMain Board)", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#0b3d1e")
-    # 30 mm Cavity Anti-Sag Standoff
-    ax.add_patch(patches.Rectangle((21.5, 8), 30, 8, fc="#95a5a6", ec="#2c3e50", lw=1.0))
-    ax.text(36.5, 12, "30mm Cavity Brace", ha="center", va="center", fontsize=7, fontweight="bold", color="#111")
+    # 30 mm Rear Service Cavity (Z=14.5..44.5)
+    ax.add_patch(patches.Rectangle((14.5, 5), 30, 67, fc="#eef5fc", ec="#8ab4d8", ls=":", lw=1.0))
+    ax.add_patch(patches.Rectangle((20.5, 22), 24, 36, fc="#2ecc71", ec="#145a32", alpha=0.85, lw=1.1))
+    ax.text(32.5, 40, "Flat Motors /\nSplit Trays /\nW11 Pump\n(<=27.5mm)", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#0b3d1e")
+    ax.add_patch(patches.Rectangle((14.5, 8), 30, 8, fc="#95a5a6", ec="#2c3e50", lw=1.0))
+    ax.text(29.5, 12, "30mm Cavity Brace", ha="center", va="center", fontsize=7, fontweight="bold", color="#111")
 
-    # 6 mm Main Board (Z=51.5..57.5, Y=5..85)
-    ax.add_patch(patches.Rectangle((51.5, 5), 6, 80, fc="#b89365", ec="#5c3f1c", lw=1.2))
-    ax.text(54.5, 42, "6mm Main Board", rotation=90, ha="center", va="center", fontsize=8, fontweight="bold", color="#2d1d08")
+    # 6 mm Main Board (Z=44.5..51.0, drops in from FRONT!)
+    ax.add_patch(patches.Rectangle((44.5, 5), 6.5, 73, fc="#b89365", ec="#5c3f1c", lw=1.2))
+    ax.text(47.7, 42, "6mm Main Board", rotation=90, ha="center", va="center", fontsize=7.8, fontweight="bold", color="#2d1d08")
 
-    # 10 mm Standoff + Plate 1 (Mid Layer, Z=67.5..71)
-    ax.add_patch(patches.Rectangle((57.5, 24), 10, 7, fc="#7f8c8d", ec="#2c3e50", lw=1.0))
-    ax.add_patch(patches.Rectangle((67.5, 10), 3.5, 58, fc="#6c7a89", ec="#1c2833", lw=1.1))
-    ax.text(69.2, 42, "Plate 1 (3.5mm)", rotation=90, ha="center", va="center", fontsize=7.5, fontweight="bold", color="#fff")
+    # 11.5 mm Standoff + Plate 1 (2.0 mm, Z_wall=62.5..64.5)
+    ax.add_patch(patches.Rectangle((51.0, 24), 11.5, 6, fc="#7f8c8d", ec="#2c3e50", lw=1.0))
+    ax.add_patch(patches.Rectangle((62.5, 10), 2.0, 58, fc="#6c7a89", ec="#1c2833", lw=1.1))
+    ax.text(63.5, 42, "P1 (2mm)", rotation=90, ha="center", va="center", fontsize=7.0, fontweight="bold", color="#fff")
 
-    # 10 mm stacked (20 mm total) Standoff + Plate 2 (Front Layer, Z=80..83)
-    ax.add_patch(patches.Rectangle((71, 24), 9, 7, fc="#7f8c8d", ec="#2c3e50", lw=1.0))
-    ax.add_patch(patches.Rectangle((80, 12), 3.0, 54, fc="#8c9aa8", ec="#1c2833", lw=1.1))
-    ax.text(81.5, 42, "Plate 2 (3mm)", rotation=90, ha="center", va="center", fontsize=7.5, fontweight="bold", color="#111")
+    # 8.0 mm Spacer + Plate 2 (2.0 mm, Z_wall=72.5..74.5)
+    ax.add_patch(patches.Rectangle((64.5, 24), 8.0, 6, fc="#7f8c8d", ec="#2c3e50", lw=1.0))
+    ax.add_patch(patches.Rectangle((72.5, 12), 2.0, 54, fc="#8c9aa8", ec="#1c2833", lw=1.1))
+    ax.text(73.5, 42, "P2 (2mm)", rotation=90, ha="center", va="center", fontsize=7.0, fontweight="bold", color="#111")
 
-    # Organs / Gears in half-relief (Z=83..94)
-    ax.add_patch(patches.FancyBboxPatch((83.5, 22), 10, 34, boxstyle="round,pad=1.5", fc="#c0392b", ec="#641e16", alpha=0.82, lw=1.2))
-    ax.text(88.5, 39, "Half-Relief\nOrgans &\nFront Gears", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#fff")
+    # Front Machinery (<=80mm) + Organs (Lungs 90mm, Heart/Ribs 95.5-101.5mm)
+    ax.add_patch(patches.FancyBboxPatch((75.0, 22), 13.5, 34, boxstyle="round,pad=1.2", fc="#c0392b", ec="#641e16", alpha=0.82, lw=1.2))
+    ax.text(81.8, 39, "Gears <=80\nLungs <=90\nHeart/Ribs\n95.5-101.5*", ha="center", va="center", fontsize=7.0, fontweight="bold", color="#fff")
 
-    # Kmart Frame (Z=75..90, Y=76..93, stepped 3 mm proud of extension)
+    # Kmart Frame (Z=75..90, Y=76..93)
     ax.add_patch(patches.Rectangle((75, 76), 15, 17, fc="#7d4e2d", ec="#2e1a0c", lw=1.4))
     ax.text(82.5, 84.5, "Kmart\nFrame\n(15mm)", ha="center", va="center", fontsize=7.5, fontweight="bold", color="#fff")
 
-    # Adjustable Frame Face Adapter Clip (Z=70.5..75, Y=64..86)
-    ax.add_patch(patches.Rectangle((70.5, 65), 4.5, 22, fc="#f39c12", ec="#7e5109", lw=1.1))
-    ax.annotate("Adj. Frame Adapter Clip\n(+/-5mm slot + M3 insert)", xy=(72.8, 70), xytext=(94, 72),
-                fontsize=8, color="#7e5109", fontweight="bold",
+    # Radial Frame Adapter Clip (locked externally at Z=67 mm)
+    ax.add_patch(patches.Rectangle((60, 74.5), 15, 7.5, fc="#f39c12", ec="#7e5109", lw=1.1))
+    ax.plot([67, 67], [82, 91], color="#c0392b", lw=2.0)
+    ax.annotate("External Radial M3 Lock\n(Z=67 mm, zero blind screws)", xy=(67, 89), xytext=(92, 72),
+                fontsize=7.8, color="#7e5109", fontweight="bold",
                 arrowprops=dict(arrowstyle="-|>", color="#7e5109", lw=1.0))
 
-    # Z-Axis dimension scale bar along bottom (Y = -8)
-    z_ticks = [(0, "0"), (12, "12"), (21.5, "21.5"), (51.5, "51.5"), (57.5, "57.5"), (67.5, "67.5"), (80, "80"), (90, "90 mm")]
+    # Z-Axis dimension scale bar along bottom
+    z_ticks = [(0, "0"), (8, "8"), (14.5, "14.5"), (44.5, "44.5"), (51, "51"), (62.5, "62.5"), (72.5, "72.5"), (90, "90 mm")]
     ax.plot([0, 90], [-5, -5], color="#111", lw=1.3)
     for zv, lbl in z_ticks:
         ax.plot([zv, zv], [-7, -3], color="#111", lw=1.2)
-        ax.text(zv, -11, lbl, ha="center", va="top", fontsize=7.5, fontweight="bold")
-    ax.text(45, -14.5, "Z-AXIS DISTANCE FROM WALL (mm)", ha="center", fontsize=8.5, fontweight="bold", color="#333")
+        ax.text(zv, -11, lbl, ha="center", va="top", fontsize=7.2, fontweight="bold")
+    ax.text(45, -14.8, "Z_wall DISTANCE FROM WALL (mm)  |  *Heart/Ribcage sculptural relief proud of glassless frame", ha="center", fontsize=8.0, fontweight="bold", color="#333")
 
     plt.tight_layout()
     fig.savefig(f"{OUT}/cross_section_z_stack.png", dpi=180)
@@ -244,10 +242,10 @@ def make_layout_zones():
     ax.axis("off")
     fig.patch.set_facecolor("#fafafa")
 
-    ax.text(0, 650, "STRUCTURAL LAYOUT MAP (914 x 610 mm LANDSCAPE — VIEWED FROM FRONT)",
+    ax.text(0, 650, "W24 STRUCTURAL LAYOUT MAP (914 x 610 mm LANDSCAPE — VIEWED FROM FRONT)",
             fontsize=13, fontweight="bold", color="#111")
-    ax.text(0, 628, "20 modular frame segments | 600mm French cleat (450mm AU studs) | Wet/Dry rear cavity separation | 6x4 A1-Mini plate grid (150x150mm)",
-            fontsize=9, color="#444")
+    ax.text(0, 628, "20 PETG frame segments | Hangman 18\" alum. cleat on fixed upper rail | Split Logic+Power dry trays | 6x4 custom plate tiles (148.3x146.5mm)",
+            fontsize=8.8, color="#444")
 
     # Outer Frame Extension 914 x 610 (Y=0 bottom, Y=610 top)
     ax.add_patch(patches.Rectangle((0, 0), 914, 610, fc="#f2efe9", ec="#111", lw=2.0))
@@ -278,32 +276,42 @@ def make_layout_zones():
         ax.add_patch(patches.Rectangle((0, sy), 18, 148.67, fc="#555", ec="#fff", lw=0.8))
         ax.add_patch(patches.Rectangle((914-18, sy), 18, 148.67, fc="#555", ec="#fff", lw=0.8))
 
-    # 6x4 Tile Grid (150 x 150 mm) inside 900 x 600 board (offset X=7, Y=5)
-    for gx in range(7, 908, 150):
-        ax.plot([gx, gx], [5, 605], color="#aaaaaa", ls="--", lw=0.7)
-    for gy in range(5, 606, 150):
-        ax.plot([7, 907], [gy, gy], color="#aaaaaa", ls="--", lw=0.7)
+    # 6x4 Tile Grid (148.33 x 146.50 mm) inside 890 x 586 board (X=12..902, Y_plot=12..598)
+    for c in range(7):
+        gx = 12.0 + c * (890.0 / 6.0)
+        ax.plot([gx, gx], [12, 598], color="#aaaaaa", ls="--", lw=0.7)
+    for r in range(5):
+        gy = 12.0 + r * (586.0 / 4.0)
+        ax.plot([12, 902], [gy, gy], color="#aaaaaa", ls="--", lw=0.7)
 
-    # Rear French Cleat (600 mm centered: X=157..757, Y=460..508)
-    ax.add_patch(patches.Rectangle((157, 462), 600, 48, fc="#3498db", ec="#1b4f72", alpha=0.35, lw=1.5))
-    ax.text(457, 486, "REAR FRENCH CLEAT (4x 150mm = 600mm span)  |  450mm AU STUDS AT X=232 & X=682",
-            ha="center", va="center", fontsize=8, fontweight="bold", color="#154360")
+    # Fixed Upper Cleat Rail boundary (Y_canon = 12..122 -> Y_plot = 488..598)
+    ax.plot([12, 902], [488, 488], color="#1b4f72", ls="-.", lw=1.2)
+    ax.text(24, 493, "FIXED UPPER CLEAT RAIL (110 mm, Y=12..122) — stays bolted during service", fontsize=7.0, color="#1b4f72", fontweight="bold")
+
+    # Commercial Hangman 18" Aluminium Cleat (457 mm centered: X=228.5..685.5, Y_canon=70 -> Y_plot=540)
+    ax.add_patch(patches.Rectangle((228.5, 524), 457, 32, fc="#3498db", ec="#1b4f72", alpha=0.35, lw=1.5))
+    ax.text(457, 540, "HANGMAN 18\" ALUM. CLEAT (457mm, 40kg) | 450mm AU STUDS X=232 & 682",
+            ha="center", va="center", fontsize=7.8, fontweight="bold", color="#154360")
     for sx in (232, 682):
-        ax.plot(sx, 486, marker="o", ms=9, mfc="none", mec="#1b4f72", mew=2)
+        ax.plot(sx, 540, marker="o", ms=9, mfc="none", mec="#1b4f72", mew=2)
 
-    # Safety Tether Anchor (X=457, Y=420)
-    ax.plot(457, 420, marker="^", ms=10, mfc="#e74c3c", mec="#78281f", mew=1.5)
-    ax.text(457, 400, "Safety Tether Anchor", ha="center", fontsize=7.5, fontweight="bold", color="#922b21")
+    # 2x Safety Tether Anchors on Fixed Upper Cleat Rail (X=170 & 744, Y_canon=70 -> Y_plot=540)
+    for tx in (170, 744):
+        ax.plot(tx, 540, marker="^", ms=10, mfc="#e74c3c", mec="#78281f", mew=1.5)
+        ax.text(tx, 514, "Tether\n(Y=70)", ha="center", fontsize=6.8, fontweight="bold", color="#922b21")
 
-    # Rear Cavity Wet Zone (Left/Lower-Left: Peristaltic Pump)
-    ax.add_patch(FancyBboxPatch((65, 85), 140, 115, boxstyle="round,pad=4", fc="#fadbd8", ec="#c0392b", lw=1.6))
-    ax.text(135, 142, "WET ZONE (REAR)\nPeristaltic Pump\nDrip Catch Tray\n(isolated from elec.)",
-            ha="center", va="center", fontsize=8, fontweight="bold", color="#78281f")
+    # Rear Cavity Wet Zone (Lower-Left: W11 Peristaltic Pump at canonical (150, 460) -> Y_plot=150)
+    ax.add_patch(FancyBboxPatch((80, 92), 140, 115, boxstyle="round,pad=4", fc="#fadbd8", ec="#c0392b", lw=1.6))
+    ax.text(150, 150, "WET ZONE (REAR)\nW11 Pump Cradle\n+ Drip Tray (150,460)\n(>400mm from elec.)",
+            ha="center", va="center", fontsize=7.8, fontweight="bold", color="#78281f")
 
-    # Rear Cavity Dry Zone (Right: Electronics Tray)
-    ax.add_patch(FancyBboxPatch((680, 260), 175, 125, boxstyle="round,pad=4", fc="#d4efdf", ec="#1e8449", lw=1.6))
-    ax.text(767, 322, "DRY ZONE (REAR)\nElectronics Tray\nESP32 + PCA9685 +\n12V/5V Buck + Off Sw.",
-            ha="center", va="center", fontsize=8, fontweight="bold", color="#145a32")
+    # Rear Cavity Dry Zone (Upper-Right, completely inside removable service hatch Y_canon=140..250 -> Y_plot=360..470)
+    ax.add_patch(FancyBboxPatch((682, 360), 155, 110, boxstyle="round,pad=4", fc="#d4efdf", ec="#1e8449", lw=1.5))
+    ax.text(760, 415, "LOGIC TRAY (DRY)\nESP32-S3 (71mm)\n+ PCA9685 + MOSFET\n(100% hatch access)",
+            ha="center", va="center", fontsize=7.0, fontweight="bold", color="#145a32")
+    ax.add_patch(FancyBboxPatch((507, 360), 155, 110, boxstyle="round,pad=4", fc="#d4efdf", ec="#1e8449", lw=1.5))
+    ax.text(585, 415, "POWER TRAY (DRY)\n3x XL4015 + Drivers\n+ 5A Fuse + WAGO\n(100% hatch access)",
+            ha="center", va="center", fontsize=7.0, fontweight="bold", color="#145a32")
 
     # 30 mm Cavity Anti-Sag Standoffs (6x internal load-sharing columns, clear of trays & cutouts)
     standoff_pts = [(285, 225), (457, 200), (615, 225), (285, 385), (457, 360), (615, 385)]

@@ -1,107 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700.0mm" height="180.0mm" viewBox="0 0 700.0 180.0">
-<style>
-  text { font-family: Arial, Helvetica, sans-serif; fill: #111; }
-  .title { font-size: 5.5px; font-weight: bold; }
-  .sub { font-size: 3.4px; fill: #333; }
-  .dim { font-size: 3.2px; font-weight: bold; fill: #b00; }
-  .stud { font-size: 3.2px; font-weight: bold; fill: #0055aa; }
-</style>
-<rect x="0" y="0" width="700.0" height="180.0" fill="#ffffff"/>
-<rect x="5" y="5" width="690.0" height="170.0" fill="none" stroke="#222" stroke-width="0.4"/>
-<text x="12" y="15" class="title">HUMAN ON DISPLAY (914 x 610 mm, 8-12 kg) — 1:1 WALL DRILLING TEMPLATE</text>
-<text x="12" y="21" class="sub">Print at 100% scale (NO fit-to-page). Verify 100.0 mm calibration bar below with ruler before drilling. Level along dashed horizontal line.</text>
-<text x="12" y="26.5" class="sub">Positioning: Top outer edge of Kmart frame sits 120 mm ABOVE the cleat screw line; Left/Right outer edges sit 157 mm OUTSIDE the 600 mm cleat ends.</text>
-<line x1="10" y1="60.0" x2="690.0" y2="60.0" stroke="#cc0000" stroke-width="0.35" stroke-dasharray="4 2"/>
-<text x="12" y="58.0" class="dim">LEVEL LINE (CLEAT SCREW CENTERLINE)</text>
-<line x1="350.0" y1="30" x2="350.0" y2="168.0" stroke="#006600" stroke-width="0.35" stroke-dasharray="3 2"/>
-<text x="352.0" y="35" class="sub" fill="#006600">ARTWORK CENTERLINE (X = 457 mm)</text>
-<rect x="50.0" y="42.0" width="150" height="48" fill="#f5f5f5" fill-opacity="0.5" stroke="#444" stroke-width="0.4"/>
-<text x="54.0" y="47.0" class="sub">Cleat Section 1 (150 mm)</text>
-<rect x="200.0" y="42.0" width="150" height="48" fill="#f5f5f5" fill-opacity="0.5" stroke="#444" stroke-width="0.4"/>
-<text x="204.0" y="47.0" class="sub">Cleat Section 2 (150 mm)</text>
-<rect x="350.0" y="42.0" width="150" height="48" fill="#f5f5f5" fill-opacity="0.5" stroke="#444" stroke-width="0.4"/>
-<text x="354.0" y="47.0" class="sub">Cleat Section 3 (150 mm)</text>
-<rect x="500.0" y="42.0" width="150" height="48" fill="#f5f5f5" fill-opacity="0.5" stroke="#444" stroke-width="0.4"/>
-<text x="504.0" y="47.0" class="sub">Cleat Section 4 (150 mm)</text>
-<circle cx="75.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="75.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="69.0" y1="60.0" x2="81.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="75.0" y1="54.0" x2="75.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="71.0" y="71.0" class="sub">25</text>
-<circle cx="125.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="125.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="119.0" y1="60.0" x2="131.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="125.0" y1="54.0" x2="125.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="121.0" y="71.0" class="sub">75</text>
-<circle cx="175.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="175.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="169.0" y1="60.0" x2="181.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="175.0" y1="54.0" x2="175.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="171.0" y="71.0" class="sub">125</text>
-<circle cx="225.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="225.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="219.0" y1="60.0" x2="231.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="225.0" y1="54.0" x2="225.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="221.0" y="71.0" class="sub">175</text>
-<circle cx="275.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="275.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="269.0" y1="60.0" x2="281.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="275.0" y1="54.0" x2="275.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="271.0" y="71.0" class="sub">225</text>
-<circle cx="325.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="325.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="319.0" y1="60.0" x2="331.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="325.0" y1="54.0" x2="325.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="321.0" y="71.0" class="sub">275</text>
-<circle cx="375.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="375.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="369.0" y1="60.0" x2="381.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="375.0" y1="54.0" x2="375.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="371.0" y="71.0" class="sub">325</text>
-<circle cx="425.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="425.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="419.0" y1="60.0" x2="431.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="425.0" y1="54.0" x2="425.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="421.0" y="71.0" class="sub">375</text>
-<circle cx="475.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="475.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="469.0" y1="60.0" x2="481.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="475.0" y1="54.0" x2="475.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="471.0" y="71.0" class="sub">425</text>
-<circle cx="525.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="525.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="519.0" y1="60.0" x2="531.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="525.0" y1="54.0" x2="525.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="521.0" y="71.0" class="sub">475</text>
-<circle cx="575.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="575.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="569.0" y1="60.0" x2="581.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="575.0" y1="54.0" x2="575.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="571.0" y="71.0" class="sub">525</text>
-<circle cx="625.0" cy="60.0" r="2.75" fill="none" stroke="#000" stroke-width="0.45"/>
-<circle cx="625.0" cy="60.0" r="0.6" fill="#000"/>
-<line x1="619.0" y1="60.0" x2="631.0" y2="60.0" stroke="#000" stroke-width="0.25"/>
-<line x1="625.0" y1="54.0" x2="625.0" y2="66.0" stroke="#000" stroke-width="0.25"/>
-<text x="621.0" y="71.0" class="sub">575</text>
-<circle cx="125.0" cy="60.0" r="6.5" fill="none" stroke="#0055aa" stroke-width="0.6" stroke-dasharray="2 1"/>
-<text x="111.0" y="39.0" class="stud">450mm STUD L</text>
-<circle cx="575.0" cy="60.0" r="6.5" fill="none" stroke="#0055aa" stroke-width="0.6" stroke-dasharray="2 1"/>
-<text x="561.0" y="39.0" class="stud">450mm STUD R</text>
-<line x1="125.0" y1="78.0" x2="575.0" y2="78.0" stroke="#0055aa" stroke-width="0.4"/>
-<text x="315.0" y="82.0" class="stud">450.0 mm AU STUD SPAN (75 to 525)</text>
-<circle cx="350.0" cy="125.0" r="3.5" fill="none" stroke="#cc0000" stroke-width="0.5"/>
-<circle cx="350.0" cy="125.0" r="0.7" fill="#cc0000"/>
-<line x1="342.0" y1="125.0" x2="358.0" y2="125.0" stroke="#cc0000" stroke-width="0.3"/>
-<line x1="350.0" y1="117.0" x2="350.0" y2="133.0" stroke="#cc0000" stroke-width="0.3"/>
-<text x="360.0" y="126.5" class="dim">SAFETY TETHER WALL ANCHOR (65 mm below cleat line, centerline)</text>
-<rect x="20.0" y="155.0" width="100" height="6" fill="none" stroke="#000" stroke-width="0.4"/>
-<rect x="20.0" y="155.0" width="10" height="6" fill="#000"/>
-<rect x="40.0" y="155.0" width="10" height="6" fill="#000"/>
-<rect x="60.0" y="155.0" width="10" height="6" fill="#000"/>
-<rect x="80.0" y="155.0" width="10" height="6" fill="#000"/>
-<rect x="100.0" y="155.0" width="10" height="6" fill="#000"/>
-<text x="20.0" y="153.0" class="title">SCALE CHECK: MUST MEASURE EXACTLY 100.0 mm</text>
-<text x="125.0" y="159.5" class="sub">0 — 100 mm (10 mm alternating blocks)</text>
-<text x="260" y="154" class="sub">PLASTERBOARD + STUDS: Hit 2 studs (450 mm) with 10G x 50 mm timber screws + 2 hollow-wall toggles (e.g. Ramset WallMate / spring toggle) in intermediate holes.</text>
-<text x="260" y="160" class="sub">BRICK / MASONRY: Drill 4x 6.5 mm holes (at 75, 225, 375, 525 mm) with 6.5 mm masonry bit; use green/red nylon wall plugs + 10G x 50 mm screws (or M6 sleeve anchors).</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="914.0mm" height="260.0mm" viewBox="0 0 914.0 260.0">
+<rect x="0" y="0" width="914" height="260" fill="#ffffff" stroke="#111" stroke-width="0.6"/>
+<text x="20" y="22" font-family="Helvetica,Arial" font-size="11" font-weight="bold">HUMAN ON DISPLAY (W24) — 1:1 WALL DRILLING TEMPLATE (COMMERCIAL ALUMINIUM CLEAT)</text>
+<text x="20" y="36" font-family="Helvetica,Arial" font-size="7.5">PRIMARY MOUNT: Bunnings Hangman 18" Heavy Duty Aluminium Hanger (457 mm, 40 kg, p0440871, A$26.60) + MANDATORY 1.5 mm Steel Safety Tether</text>
+<rect x="780" y="16" width="100" height="8" fill="none" stroke="#c00" stroke-width="0.6"/>
+<text x="782" y="34" font-family="Helvetica,Arial" font-size="6.5" fill="#c00">100.0 mm SCALE CHECK</text>
+<line x1="0" y1="0" x2="914" y2="0" stroke="#000" stroke-width="1.2"/>
+<line x1="457" y1="0" x2="457" y2="260" stroke="#06c" stroke-dasharray="6,4" stroke-width="0.5"/>
+<rect x="228.5" y="54.0" width="457.0" height="32.0" fill="#eef6ff" stroke="#06c" stroke-width="0.8"/>
+<text x="457" y="50.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="7" fill="#06c">HANGMAN 18" ALUMINIUM WALL TRACK (457 mm wide, Y=70 mm below top of frame)</text>
+<circle cx="232.0" cy="70.0" r="5.0" fill="none" stroke="#c00" stroke-width="1.0"/>
+<line x1="223.0" y1="70.0" x2="241.0" y2="70.0" stroke="#c00" stroke-width="0.6"/>
+<line x1="232.0" y1="61.0" x2="232.0" y2="79.0" stroke="#c00" stroke-width="0.6"/>
+<text x="232.0" y="96.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#c00">STUD 10G x 50mm (X=232)</text>
+<circle cx="682.0" cy="70.0" r="5.0" fill="none" stroke="#c00" stroke-width="1.0"/>
+<line x1="673.0" y1="70.0" x2="691.0" y2="70.0" stroke="#c00" stroke-width="0.6"/>
+<line x1="682.0" y1="61.0" x2="682.0" y2="79.0" stroke="#c00" stroke-width="0.6"/>
+<text x="682.0" y="96.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#c00">STUD 10G x 50mm (X=682)</text>
+<circle cx="282.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="382.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="457.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="532.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="632.0" cy="70.0" r="3.0" fill="none" stroke="#06c" stroke-width="0.7"/>
+<circle cx="170.0" cy="70.0" r="4.5" fill="none" stroke="#080" stroke-width="1.0"/>
+<line x1="162.0" y1="70.0" x2="178.0" y2="70.0" stroke="#080" stroke-width="0.6"/>
+<line x1="170.0" y1="62.0" x2="170.0" y2="78.0" stroke="#080" stroke-width="0.6"/>
+<text x="170.0" y="84.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER ANCHOR (X=170, Y=70, FIXED RAIL)</text>
+<circle cx="744.0" cy="70.0" r="4.5" fill="none" stroke="#080" stroke-width="1.0"/>
+<line x1="736.0" y1="70.0" x2="752.0" y2="70.0" stroke="#080" stroke-width="0.6"/>
+<line x1="744.0" y1="62.0" x2="744.0" y2="78.0" stroke="#080" stroke-width="0.6"/>
+<text x="744.0" y="84.0" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER ANCHOR (X=744, Y=70, FIXED RAIL)</text>
+<text x="20" y="242" font-family="Helvetica,Arial" font-size="6.8">AU STUD SPACING = 450 mm (X=232 &amp; X=682). If plasterboard-only, use 5x Ramset WallMate / SnapToggle M5 anchors across all blue holes. ALWAYS attach steel safety tether before releasing weight.</text>
 </svg>

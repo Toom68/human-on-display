@@ -66,15 +66,19 @@ def build_3mf_bundles():
     sc1.export(p1, file_type="3mf")
     bundles.append(p1)
 
-    # 2. Wall Mounting Safety Tether & Backup Cleat Kit (04_wall_mounting)
+    # 2. Wall Mounting Safety Tether, Bumper Pads & Backup Cleat Kit (04_wall_mounting)
     st = trimesh.load(f"{BASE}/04_wall_mounting/safety_tether_anchor.stl", force="mesh")
     cw = trimesh.load(f"{BASE}/04_wall_mounting/french_cleat_wall.stl", force="mesh")
     cb = trimesh.load(f"{BASE}/04_wall_mounting/french_cleat_board.stl", force="mesh")
+    spad = trimesh.load(f"{BASE}/04_wall_mounting/wall_spacer_pad.stl", force="mesh")
     sc2 = trimesh.Scene()
     sc2.add_geometry(place_on_bed(st, 5, 5), node_name="safety_tether_1")
     sc2.add_geometry(place_on_bed(st, 48, 5), node_name="safety_tether_2")
-    sc2.add_geometry(place_on_bed(cw, 2, 38), node_name="backup_cleat_wall")
-    sc2.add_geometry(place_on_bed(cb, 2, 54), node_name="backup_cleat_board")
+    sc2.add_geometry(place_on_bed(spad, 92, 5), node_name="wall_spacer_pad_1")
+    sc2.add_geometry(place_on_bed(spad, 132, 5), node_name="wall_spacer_pad_2")
+    # Backup cleats oriented on-side (7.5 x 44 x 175 mm) per W22
+    sc2.add_geometry(place_on_bed(cw, 5, 44), node_name="backup_cleat_wall_onside")
+    sc2.add_geometry(place_on_bed(cb, 22, 44), node_name="backup_cleat_board_onside")
     p2 = f"{BASE}/04_wall_mounting/wall_mounting_kit.3mf"
     sc2.export(p2, file_type="3mf")
     bundles.append(p2)

@@ -28,17 +28,28 @@ os.makedirs(TMPL_DIR, exist_ok=True)
 
 
 def build_cleat_stl(is_wall=True):
+    """Backup/study-piece PETG cleat oriented ON ITS SIDE (bevel profile in XY, length 175 mm in Z)
+    per W22 COMMUNITY_VALIDATION.md so pull-out runs in the XY plane, never across Z-layers."""
     cl, ch, ct, bh = 175.0, 44.0, 7.5, 11.0
     if is_wall:
         pts = np.array([[0, 0], [ct, 0], [ct, ch - bh], [0, ch]], dtype=np.float64)
     else:
         pts = np.array([[0, bh], [ct, 0], [ct, ch], [0, ch]], dtype=np.float64)
-    bar = m3d.Manifold.extrude(m3d.CrossSection([pts]), cl).rotate([90, 0, 90])
+    # Extrude along +Z (cl = 175 mm <= 180 mm A1 Mini Z): X = ct (7.5), Y = ch (44.0), Z = cl (175.0)
+    bar = m3d.Manifold.extrude(m3d.CrossSection([pts]), cl)
     cuts = []
-    for hx in (22.0, cl / 2.0, cl - 22.0):
-        hz = 16.0 if is_wall else (ch - 16.0)
-        cuts.append(cyl_y(5.4, ct + 2 * EPS, hx, -EPS, hz))
+    for hz in (22.0, cl / 2.0, cl - 22.0):
+        hy = 16.0 if is_wall else (ch - 16.0)
+        cuts.append(cyl_x(5.4, ct + 2 * EPS, -EPS, hy, hz))
     return bar - union_all(cuts)
+
+
+def build_wall_spacer_pad():
+    """TPU 95A bottom-corner plumb & vibration-isolation bumper pad (7.5 mm thick for W24 8.0 mm recess)."""
+    w, d, t = 32.0, 32.0, 7.5
+    body = box(w, d, t)
+    cut = cyl_z(4.4, t + 2 * EPS, w / 2.0, d / 2.0, -EPS) + cyl_z(8.5, 3.0 + EPS, w / 2.0, d / 2.0, t - 3.0)
+    return body - cut
 
 
 def build_tether_anchor():
@@ -62,7 +73,7 @@ def make_wall_drilling_template():
     stud_xs = [232.0, 682.0]  # 450 mm AU standard stud spacing centred on X=457
     aux_xs = [282.0, 382.0, 457.0, 532.0, 632.0]
     tether_xs = [170.0, 744.0]
-    tether_y = 145.0
+    tether_y = 70.0  # On Fixed Upper Cleat Rail (Y=12..122 mm), flanking 457 mm Hangman cleat (X=228.5..685.5)
 
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">',
@@ -90,7 +101,7 @@ def make_wall_drilling_template():
         lines.append(f'<circle cx="{tx:.1f}" cy="{tether_y:.1f}" r="4.5" fill="none" stroke="#080" stroke-width="1.0"/>')
         lines.append(f'<line x1="{tx-8:.1f}" y1="{tether_y:.1f}" x2="{tx+8:.1f}" y2="{tether_y:.1f}" stroke="#080" stroke-width="0.6"/>')
         lines.append(f'<line x1="{tx:.1f}" y1="{tether_y-8:.1f}" x2="{tx:.1f}" y2="{tether_y+8:.1f}" stroke="#080" stroke-width="0.6"/>')
-        lines.append(f'<text x="{tx:.1f}" y="{tether_y+14:.1f}" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER ANCHOR (X={tx:.0f}, Y=145)</text>')
+        lines.append(f'<text x="{tx:.1f}" y="{tether_y+14:.1f}" text-anchor="middle" font-family="Helvetica,Arial" font-size="6.5" fill="#080">SAFETY TETHER ANCHOR (X={tx:.0f}, Y=70, FIXED RAIL)</text>')
     lines.append('<text x="20" y="242" font-family="Helvetica,Arial" font-size="6.8">AU STUD SPACING = 450 mm (X=232 &amp; X=682). If plasterboard-only, use 5x Ramset WallMate / SnapToggle M5 anchors across all blue holes. ALWAYS attach steel safety tether before releasing weight.</text>')
     lines.append('</svg>')
     with open(svg_path, "w") as f:
@@ -101,14 +112,19 @@ def make_wall_drilling_template():
     c.setFont("Helvetica-Bold", 12)
     c.drawString(20 * mm, (H - 18) * mm, "HUMAN ON DISPLAY (W24) — 1:1 WALL DRILLING TEMPLATE (HANGMAN 18\" ALUMINIUM CLEAT)")
     c.setFont("Helvetica", 8)
-    c.drawString(20 * mm, (H - 28) * mm, "Bunnings p0440871 (A$26.60) | 450 mm AU Stud Centres: X=232 & X=682 mm, Y=70 mm | Safety Tether: X=170 & X=744, Y=145 mm")
+    c.drawString(20 * mm, (H - 28) * mm, "Bunnings p0440871 (A$26.60) | 450 mm AU Stud Centres: X=232 & X=682 mm, Y=70 mm | Safety Tether: X=170 & X=744, Y=70 mm (Fixed Upper Rail)")
     c.rect(bar_x0 * mm, (H - bar_y - 16) * mm, 457 * mm, 32 * mm)
     for sx in stud_xs:
         c.circle(sx * mm, (H - bar_y) * mm, 4 * mm)
     for tx in tether_xs:
         c.circle(tx * mm, (H - tether_y) * mm, 4 * mm)
     c.save()
-    print(f"Wrote {svg_path} and {pdf_path}")
+    # Keep 04_wall_mounting/ copy in sync so no stale W6 template remains
+    import shutil
+    wm_dir = os.path.join(BASE, "04_wall_mounting")
+    shutil.copy2(svg_path, os.path.join(wm_dir, "wall_drilling_template.svg"))
+    shutil.copy2(pdf_path, os.path.join(wm_dir, "wall_drilling_template.pdf"))
+    print(f"Wrote {svg_path} and {pdf_path} (synced to 04_wall_mounting/)")
 
 
 def make_main_board_gear_drill_template():
@@ -198,9 +214,17 @@ def make_main_board_gear_drill_template():
 
 
 def main():
+    # Remove stale W6 12 mm cleat STLs (replaced by commercial Hangman cleat + 7.5 mm side-printed backup cleats)
+    for old_name in ["french_cleat_wall_section.stl", "french_cleat_piece_section.stl"]:
+        p = os.path.join(BASE, "04_wall_mounting", old_name)
+        if os.path.exists(p):
+            os.remove(p)
+            print("Removed stale W6 file:", p)
+
     export_checked(build_cleat_stl(is_wall=True), "04_wall_mounting/french_cleat_wall.stl")
     export_checked(build_cleat_stl(is_wall=False), "04_wall_mounting/french_cleat_board.stl")
     export_checked(build_tether_anchor(), "04_wall_mounting/safety_tether_anchor.stl")
+    export_checked(build_wall_spacer_pad(), "04_wall_mounting/wall_spacer_pad.stl")
     make_wall_drilling_template()
     make_main_board_gear_drill_template()
 
