@@ -73,7 +73,7 @@ def build_annotated_diagram():
     )
     draw.text(
         (40, 72),
-        "914 x 610 mm landscape  |  ~90 mm depth  |  Real W5/W6/W7/W8/W9/W11/W15 CAD + Real Metal/Rubber (RM-1..8)  |  4-Eye W26 Default",
+        "914 x 610 mm landscape  |  ~90 mm depth  |  Real W5/W7/W8/W9/W11/W15 CAD + Real Metal/Rubber (RM-1..8)  |  4-Eye W26 Default",
         fill=(165, 160, 154, 255),
         font=f_sub,
     )
@@ -179,7 +179,7 @@ def build_annotated_diagram():
         standin_count = len(audit.get("procedural_standins", []))
     honesty_line1 = (
         f"CAD HONESTY AUDIT ({cad_count} real CAD STL groups, {standin_count} stand-in/real-material groups — see renders/cad_audit.json): "
-        "REAL CAD = W5 gears/mechs, W6 plates, W7 eye housings, W8 heart/lungs/collars/flesh F1-F4,"
+        "REAL CAD = W5 gears/mechs, W7 eye housings, W8 heart/lungs/collars/flesh F1-F4,"
     )
     honesty_line2 = (
         "W9 bellows/voice rig, W11 clamps/tees/pulse/valve, W15 ribcage hardware.   "

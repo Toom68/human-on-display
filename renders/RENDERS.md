@@ -1,6 +1,6 @@
 # HUMAN ON DISPLAY — Final Beauty Renders v2 (Worker W18b / W26 Art Direction)
 
-Photorealistic Cycles CPU renders of the **HUMAN ON DISPLAY** 914 × 610 mm landscape biomechanical wall installation, updated for **v2 (`w18b-final-renders`)** with real CAD masters across all seven subsystems (`W5`, `W6`, `W7`, `W8`, `W9`, `W11`, `W15`), reconciled positions from `docs/integration_positions.json` and `docs/LAYOUT.md`, and the corrected **Quiet Dread** art direction from `docs/ART_DIRECTION.md` and `REVIEW_R2.md`.
+Photorealistic Cycles CPU renders of the **HUMAN ON DISPLAY** 914 × 610 mm landscape biomechanical wall installation, updated for **v2 (`w18b-final-renders-v2`)** with real CAD masters across six subsystems (`W5`, `W7`, `W8`, `W9`, `W11`, `W15`), reconciled positions from `docs/integration_positions.json` and `docs/LAYOUT.md`, and the corrected **Quiet Dread** art direction from `docs/ART_DIRECTION.md` and `REVIEW_R2.md`.
 
 ---
 
@@ -40,7 +40,6 @@ Every render run writes `renders/cad_audit.json` directly from the loaded Blende
 
 ### Real CAD STLs Loaded (36 groups)
 - **W5 Gear Field & Mechanisms (`cad/gears/stl/`)**: 59 verified 3-plane gears converted from canonical Y-down `gear_layout.json` to Y-up board space (5 floating corner orphan static gears `STATIC_03..07` and the old 5-paddle REV4 occluder intentionally excluded per `docs/ART_DIRECTION.md`), plus 5 W5 mechanisms (`mech_escapement_anchor.stl`, `mech_cam_lobe_2l.stl`, `mech_cam_follower_arm.stl`, `mech_worm_screw_m2.stl`, `mech_worm_bracket.stl`).
-- **W6 Structure (`cad/structure/02_layer_plates/`)**: `plate1_tile_A_heart.stl`, `plate1_tile_B_eyes_center.stl`, `plate1_tile_C_lungs_right.stl`.
 - **W7 Eye Housings (`cad/eyes/stl/`)**: `dominant_housing.stl` (buried under torn flesh collar), `simple_housing.stl` (buried behind `CP-3`), `hidden_housing.stl` (tucked under `CP-2` overhang lip). Trapped eye omitted per W26 4-eye default.
 - **W8 Anatomical Organs & Flesh (`cad/organs/stl/`)**: `heart_master_solid.stl`, `lung_R_big_master_solid.stl` + `lung_R_big_clamp_collar.stl`, `lung_L_small_master_solid.stl` + `lung_L_small_clamp_collar.stl`, and all 4 adipose flesh masters (`F1_web_master.stl`, `F2_gearcap_master.stl`, `F3_fatpad_master.stl`, `F4_drape_master.stl`).
 - **W9 Pneumatics (`cad/pneumatics/stl/`)**: Lung bellows & crank drive (`A01_lung_bellows_tpu.stl` through `A06_walking_beam_rocker_petg.stl` + `A08_airway_y_manifold_petg.stl`, recessed behind `CP-2`) and Throat voice machinery (`B02_voice_mini_bellows_tpu.stl`, `B03_voice_reed_box_petg.stl`, `B04_voice_pulleys_and_linkage_petg.stl`, bolted directly to `CP-3`; `B01` tray and `B05` rigid TPU belt omitted per W26).
