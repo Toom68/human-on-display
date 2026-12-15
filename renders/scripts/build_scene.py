@@ -805,11 +805,11 @@ class SceneBuilder:
         )
         # Aimed visibly off-target (tilted up-left!)
         piv = self._build_eyeball("EyeCrossed", (cx, cy, 20.0), 14.5, self.mats["iris_crossed"], look_euler=(-0.24, -0.28, 0.0))
-        # X-shaped deep dark bloodied cuts across front of eye
+        # X-shaped deep dark bloodied cuts spanning the entire 29 mm eye edge-to-edge
         for ang in (math.pi * 0.25, -math.pi * 0.25):
             cut = self._make_box(
-                f"EyeCrossed_Cut_{ang:.2f}", (24.0, 1.8, 2.0),
-                (cx, cy, 34.2), self.mats["blood_dried"], rot=(0, 0, ang),
+                f"EyeCrossed_Cut_{ang:.2f}", (30.0, 1.8, 2.4),
+                (cx, cy, 34.0), self.mats["blood_dried"], rot=(0, 0, ang),
             )
             # 2 rusted wire staples bridging each cut
             for off in (-6.5, 6.5):
