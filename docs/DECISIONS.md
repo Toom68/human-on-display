@@ -58,3 +58,12 @@ frame/board ~$40 → realistic full-build total ~$600-800, NOT $350. Options to 
 - BELLOWS position final: (554,280) per W9 interference resolution vs crank gear at (430,330).
 - All worker "UNTESTED physically" caveats stand: nothing is print-validated yet. Phase 0 study piece exists
   precisely to buy down these risks cheaply.
+- PRINT TIME REALITY (W12): full build = ~199h print time over 35 plates, 2.4kg filament (5 spools: 2 PLA,
+  2 PETG, 1 TPU). This is 2-3 weeks of evenings/overnights printing, not a weekend. Morning brief item.
+- GRAPHITE POWDER CONFLICT (W17 catch): materials.md recommends graphite gunmetal finish on gears,
+  mechanical.md warns conductive dry graphite dust harms motors/paint. DECISION: graphite ONLY as sealed
+  surface finish on static/jammed gears, never on moving mesh surfaces or near electronics; moving gears
+  use paint-based metalisation.
+- Phase 0 verified spend: A$53.54 core (IKEA FISKBO frame path) — matches envelope.
+- 28BYJ-48 vs GA12-N20 motors: both used - 28BYJ for light trains/escapement, N20 or 37mm for power trains.
+  Not a conflict, a division of labour. Documented in W5's motor assignments.

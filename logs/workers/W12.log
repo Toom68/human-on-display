@@ -1,1 +1,40 @@
 Acknowledged — checking GitHub access and repo state for `cad/` and `models/`, then building the W12 print pipeline, fit-test kit, and slicing package.
+
+## 1. Completion Summary (Worker W12 — Print Package + Slicing Bible)
+Pushed branch [`w12-print-package`](https://github.com/Toom68/human-on-display/tree/w12-print-package) (commit `05a3681`, strictly additive — zero conflicts with `main`) covering all **159 STLs** currently in the repo (`cad/structure`, `cad/gears`, `cad/eyes`, `cad/pneumatics`, `cad/hydraulics`, plus 7 new Fit-Test Kit STLs).
+
+| Material | Plates | Unique Parts | Headless Slicer Time | Filament | 1 kg Spools |
+|---|---:|---:|---:|---:|---:|
+| **PLA+** | 13 | 72 | 87h 47m | 940.4 g | 2 |
+| **PETG** | 19 | 70 | 99h 06m | 1,402.3 g | 2 |
+| **TPU 95A** | 3 | 12 | 11h 46m | 75.0 g | 1 |
+| **TOTAL (1-of-each unique STL)** | **35** | **154** | **198h 38m** | **2,417.7 g** | **5** |
+
+## 2. File Paths Produced
+- <ref_file file="/home/ubuntu/work/human-on-display/PRINTING.md" live="true"/> — Beginner Bambu Lab A1 Mini slicing bible (filaments, print order, Bambu Studio settings, A1 Mini failure modes, post-processing).
+- <ref_file file="/home/ubuntu/work/human-on-display/print/INVENTORY.md"/> & <ref_file file="/home/ubuntu/work/human-on-display/print/inventory.csv"/> — Master catalogue of all 159 STLs (dimensions, 180 mm bed-fit, watertightness, material, settings, safety/integration flags).
+- <ref_file file="/home/ubuntu/work/human-on-display/print/PLATES.md"/> & <ref_file file="/home/ubuntu/work/human-on-display/print/plates/plates_summary.json"/> — Numbered plate schedule & per-plate/per-material real headless `prusa-slicer` estimates.
+- `/home/ubuntu/work/human-on-display/print/plates/plate_01.{3mf,svg,json}` through `plate_35.{3mf,svg,json}` — 35 Bambu-Studio-compatible `.3mf` build plates + top-down 180×180 mm `.svg` layouts + `.json` manifests.
+- Fit-Test Calibration Kit (`/home/ubuntu/work/human-on-display/print/fit_test_kit/`):
+  - <ref_file file="/home/ubuntu/work/human-on-display/print/fit_test_kit/FIT_TEST_INSTRUCTIONS.md" live="true"/>
+  - `01_gear_mesh_test.scad` → `fit_test_gear_carrier.stl`, `fit_test_gears_m150.stl`, `fit_test_gears_m175.stl`, `fit_test_gears_m200.stl`
+  - `02_servo_pocket_test.scad` → `fit_test_servo_pockets.stl` (9g micro + MG996R)
+  - `03_pipe_clamp_test.scad` → `fit_test_pipe_clamps.stl` (6/12/16 mm OD)
+  - `04_insert_and_hole_test.scad` → `fit_test_inserts_holes.stl` (M3/M4/M5 inserts + screws)
+- <ref_file file="/home/ubuntu/work/human-on-display/print/scripts/print_pipeline.py"/> — Reproducible CLI pipeline to re-inventory, re-plate, export `.3mf`/`.svg`/`.json`, and re-slice whenever new CAD merges.
+
+## 3. Validation Results
+- **Repository STLs (`trimesh`):** 159 / 159 watertight & consistent winding (**100% PASS**).
+- **Fit-Test Kit STLs (`trimesh` + `admesh` + OpenSCAD CGAL `Simple: yes`):** **7 / 7 PASS**, all fit inside 180×180×180 mm.
+- **Build Plate `.3mf` files (`prusa-slicer --info` + headless `--export-gcode`):** **35 / 35 PASS** (`manifold=yes`, all within 180×180×180 mm, 0 volumetric fallbacks).
+- **Flagged items (17 total in `INVENTORY.md`):**
+  - **Safety exclusion (2):** `french_cleat_piece_section.stl` & `french_cleat_wall_section.stl` excluded from build plates — printed cleats creep under 12 kg in Brisbane heat; use the Bunnings Hangman 45 kg aluminium cleat.
+  - **Reference assemblies (3, 1 oversize):** `ASM_lung_drive_complete.stl` (273.5×252.7×31.0 mm) + 2 other `ASM_*.stl` excluded from plates.
+  - **Tight bed fit (2):** `A02_bellows_base_frame_petg.stl` (174×163×28 mm) & `A03_bellows_moving_platen_petg.stl` (174×27×28 mm) — disable skirt/brim or keep brim ≤2 mm.
+  - **Integration checks:** `eyeball_24mm_*.stl` vs 25 mm glass cabochon dome; `03_valve_*` prop-only on live series loop; `motor_bracket_25mm.stl` vs 37 mm J0064 lung motor.
+
+## 4. Unfinished / Needs Physical Print Testing
+- **W8 Heart / Ribcage / `models/` CAD:** Not yet pushed to the repo at handoff time; once merged, run `python3 print/scripts/print_pipeline.py --repo .` to auto-add Phase 4 plates.
+- **Multi-copy counts:** The 35 plates represent **1 copy of each unique STL**; repeated parts (frame extension perimeter segments, standoffs, duplicated gears, extra pipe clamps) will add ~15–30% filament/time depending on final BOM quantities.
+- **Untested physically:** None of the STLs or `.3mf` plates have been physically printed on a real Bambu Lab A1 Mini yet — **Phase 0 (`plate_01` + `plate_02`) must be printed and measured first** to dial in XY contour/hole compensation, TPU bellows airtightness, and actual Bambu Studio print times (headless `prusa-slicer` times are calibrated approximations, not Bambu Studio G-code).
+W12 EXITED code 0

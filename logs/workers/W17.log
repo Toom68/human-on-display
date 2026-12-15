@@ -1,1 +1,26 @@
 Checking the repo for `research/mechanical.md`, `research/materials.md`, and existing structure before designing the Phase-0 A4 study piece, verified A$50 AU shopping list, parametric STL set, and test plan.
+
+Phase-0 A4 study piece package (W17) is pushed to branch `w17-study-piece` (`b44fdda`) in `Toom68/human-on-display` and mirrored to `/home/ubuntu/work/study-piece/`.
+
+**1. Completion summary**
+- **Design & Test Plan:** <ref_file file="/home/ubuntu/repos/human-on-display/study-piece/STUDY-PIECE.md" live="true"/> covers the A4 (297 × 210 mm) landscape mini composition (6 active branched herringbone gears + 1 static stripped-tooth jammed gear, 1 shallow pan/tilt 25 mm eye, combo silicone lung dome + adipose flesh mould + 10 g cure test well, mini bellows/crank drive, dovetailed A4 rear box, blood/rust/foil-MDF finishing) and 7 quantitative pass/fail greenlight gates with failure diagnosis.
+- **Verified AU Shopping List (~A$50):** Tier 1 core spend is **A$53.54** ex-shipping (IKEA FISKBO A4 frame A$3.50, Pico 2 WH A$14.30, 1× Feetech FS90MG A$7.40, 28BYJ-48 + ULN2003 A$6.34, PlatSil Gel-00 200 g A$22.00; or A$49.94 with Selleys acetoxy caulk instead of PlatSil, though acetoxy cannot test platinum cure inhibition). Tier 2 finishing consumables (+A$54.94) carry 100% into the main build.
+- **Flagged research-doc conflicts:** (C1) 28BYJ-48 (`mechanical.md`) vs GA12-N20 (`electronics.md`); (C2) Arduino Nano/ESP32 (`W17.md`) vs Pico 2 WH (`electronics.md`); (C3) Jaycar SG90/Amazon MG90S (`mechanical.md`) vs Feetech FS90MG (`electronics.md`); (C4) **Pressol graphite powder on gears** (`materials.md`) vs **avoid dry graphite — conductive dust / paint ruin** (`mechanical.md`).
+- **Starter Firmware (USB 5V):** MicroPython (<ref_file file="/home/ubuntu/repos/human-on-display/study-piece/firmware/study_piece_pico.py"/>) and Arduino C++ (<ref_file file="/home/ubuntu/repos/human-on-display/study-piece/firmware/study_piece_esp32_nano.ino"/>) with S-curve eye easing, PWM-off quiet hold, and ULN2003 coil release.
+
+**2. Files produced (30 files, mirrored under `/home/ubuntu/work/study-piece/`)**
+- Docs: <ref_file file="/home/ubuntu/repos/human-on-display/study-piece/STUDY-PIECE.md"/>
+- OpenSCAD (BOSL2): `study-piece/cad/scad/` (`params.scad`, `gear_train.scad`, `eye_mech.scad`, `membrane_and_bellows.scad`, `frame_back_box.scad`)
+- Individual STLs (19): `study-piece/cad/stl/` (`gear_G1_driver_16T.stl` through `gear_G7_jammed_static_20T.stl`, `gear_carrier_plate.stl`, `gear_test_coupon.stl`, `eye_eyeball_25mm.stl`, `eye_gimbal_ring.stl`, `eye_housing_base.stl`, `membrane_master_mould.stl`, `membrane_clamp_ring.stl`, `membrane_backplate.stl`, `mini_tpu_bellows.stl`, `mini_lung_crank_link.stl`, `frame_box_quad_A.stl`, `frame_box_quad_B.stl`)
+- Packed A1 Mini plates (3): `plate_1_gears_and_eye.stl`, `plate_2_carrier_and_mould.stl`, `plate_3_box_pair_and_clamps.stl`
+- Firmware (2): `study-piece/firmware/study_piece_pico.py`, `study-piece/firmware/study_piece_esp32_nano.ino`
+
+**3. Validation results**
+- All **22 STLs** (19 individual + 3 packed plates) passed `trimesh` (`is_watertight=True`, `is_volume=True`) and `admesh` (**0 disconnected edges**, 0 OpenSCAD warnings).
+- All parts and plates fit the **180 × 180 × 180 mm** A1 Mini bed (`plate_1`: 170.0 × 176.0 × 22.0 mm, min gap 2.9 mm; `plate_2`: 139.9 × 166.0 × 20.0 mm, min gap 4.6 mm; `plate_3`: 176.0 × 134.0 × 38.0 mm, min gap 3.0 mm; `mini_tpu_bellows`: 46.0 × 46.0 × 83.0 mm).
+
+**4. Untested / needs physical print verification**
+- None of the STLs have been physically printed on a Bambu Lab A1 Mini; print `gear_test_coupon.stl` first to verify `GEAR_BACKLASH=0.15` vs `0.20` and dovetail clearance (`0.20 mm`).
+- Running 5 idler gears on greased PLA-over-M5 sleeve bores (skipping 608ZZ bearings in Phase 0) has not been torque-tested on a 28BYJ-48 — verify free hand-spin before coupling G1.
+- Kmart's A4 wood-look frame listing was blocked online (Akamai 403), so IKEA AU FISKBO (A$3.50) and RÖDALM Birch-Effect (A$11.99) were verified as Brisbane-pickup substitutes.
+W17 EXITED code 0

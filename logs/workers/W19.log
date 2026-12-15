@@ -1,0 +1,8 @@
+On it — reading research/materials.md, DESIGN_PROPOSAL, GEARMAP §6 and LAYOUT, then writing docs/FABRICATION.md.
+
+W19 is finished: <ref_file file="/home/ubuntu/repos/human-on-display/docs/FABRICATION.md"/> (688 lines) is pushed to branch `w19-fabrication` in commit ac451c8. I didn't open a PR, since the pipeline has the Orchestrator merge branches. None of these techniques have been tried on this build yet. Each risky step has a written test to pass first, and 34 items are marked UNVERIFIED.
+
+The manual covers all 8 sections you asked for. It has 10 test-first checks and a blood map with 14 numbered sites. The shopping list points to the MAT lines in `research/materials.md`, plus three new listings I checked in the browser today:
+- **10 mm clear glass dome cabochons:** A$4.76 per 100. I took the price from Beads on Kelly Street's related-items list, so the direct product link isn't confirmed.
+- **POSCA PC-3M black marker:** A$6.50 at Officeworks.
+- **Uni PX-20 white marker:** A$7.00
