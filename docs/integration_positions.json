@@ -1293,30 +1293,30 @@
       "id": "mech_flywheel_upper",
       "category": "mechanism",
       "canonical_xy_mm": [
-        544.87,
-        76.98
+        544.9,
+        77.0
       ],
       "envelope_xyz_mm": [
         76.0,
         76.0,
-        9.0
+        11.0
       ],
       "z_local_range_mm": [
         26.5,
-        35.5
+        37.5
       ],
       "sources": {
         "W29_compression": {
-          "x": 544.87,
-          "y_raw": 76.98,
+          "x": 544.9,
+          "y_raw": 77.0,
           "coord_sys": "Y-down",
-          "y_canonical": 76.98,
+          "y_canonical": 77.0,
           "part": "cad/gears/stl/mech_flywheel_spoked_d76.stl"
         }
       },
       "max_discrepancy_mm": 0.0,
       "status": "ADDED_W29",
-      "note": "Upper-zone 5-spoke Ø76mm flywheel coaxial on M2_23_p1_fly_hub."
+      "note": "Ø76 mm spoked flywheel coaxially driven by Train M2 (M2_23_p1_fly_hub) crowding upper frame edge (FP-1)."
     },
     {
       "id": "mech_needle_valve",
@@ -1326,13 +1326,13 @@
         512.0
       ],
       "envelope_xyz_mm": [
-        46.0,
-        21.0,
-        26.0
+        44.0,
+        30.0,
+        22.0
       ],
       "z_local_range_mm": [
-        16.0,
-        42.0
+        26.5,
+        48.5
       ],
       "sources": {
         "W29_compression": {
@@ -1340,15 +1340,12 @@
           "y_raw": 512.0,
           "coord_sys": "Y-down",
           "y_canonical": 512.0,
-          "parts": [
-            "cad/gears/stl/mech_needle_valve_body.stl",
-            "cad/gears/stl/mech_needle_valve_knob.stl"
-          ]
+          "parts": "cad/gears/stl/mech_needle_valve_body.stl + mech_needle_valve_knob.stl"
         }
       },
       "max_discrepancy_mm": 0.0,
       "status": "ADDED_W29",
-      "note": "Inline 4mm silicone capillary bleed/return needle valve on C-1a/C-1b bottom return."
+      "note": "Inline 4 mm silicone capillary bleed/return needle valve spliced into CAP-4 bottom-edge return."
     },
     {
       "id": "mech_tumbling_counter",
@@ -1358,13 +1355,13 @@
         534.0
       ],
       "envelope_xyz_mm": [
-        52.0,
-        28.0,
+        67.3,
+        29.0,
         27.0
       ],
       "z_local_range_mm": [
-        15.0,
-        42.0
+        26.5,
+        53.5
       ],
       "sources": {
         "W29_compression": {
@@ -1372,143 +1369,42 @@
           "y_raw": 534.0,
           "coord_sys": "Y-down",
           "y_canonical": 534.0,
-          "parts": [
-            "cad/gears/stl/mech_tumbling_counter_frame.stl",
-            "cad/gears/stl/mech_tumbling_counter_drum.stl"
-          ]
+          "parts": "cad/gears/stl/mech_tumbling_counter_frame.stl + 3x mech_tumbling_counter_drum.stl"
         }
       },
       "max_discrepancy_mm": 0.0,
       "status": "ADDED_W29",
-      "note": "3-drum mechanical tumbling counter nestled beside M3_32_bc_w6, clearing bottom-center radar (457,580)."
+      "note": "3-drum mechanical cycle counter driven by Train M3 south-west root (M3_33_bc_s2), crowding bottom margin (FP-4) while clearing radar (457,580)."
     },
     {
-      "id": "flesh_patch_Pe_top_edge",
-      "category": "flesh",
+      "id": "w29_compression_metadata",
+      "category": "compression_layout",
       "canonical_xy_mm": [
-        272.0,
-        34.0
-      ],
-      "envelope_xyz_mm": [
-        105.0,
-        42.0,
-        16.0
-      ],
-      "z_local_range_mm": [
-        10.0,
-        26.0
+        457.0,
+        305.0
       ],
       "status": "ADDED_W29",
-      "note": "Top-edge adipose/fascia membrane bridging M4 top gears and pressing against top inner frame rebate (FP-2)."
-    },
-    {
-      "id": "flesh_patch_Pf_bottom_center",
-      "category": "flesh",
-      "canonical_xy_mm": [
-        512.0,
-        486.0
+      "pipe_dive_behind_zones_x_mm": [
+        [75.0, 148.0, "CP-1 lower steel bridge"],
+        [225.0, 288.0, "P-d flesh/fascia compression clamp"],
+        [548.0, 628.0, "CP-2 cutaway steel shroud"],
+        [780.0, 842.0, "CP-3 lower steel cuff"]
       ],
-      "envelope_xyz_mm": [
-        85.0,
-        60.0,
-        16.0
-      ],
-      "z_local_range_mm": [
-        10.0,
-        26.0
-      ],
-      "status": "ADDED_W29",
-      "note": "Bottom-center-right membrane web bridging M3 south gears between Small Lung and Tumbling Counter."
-    },
-    {
-      "id": "flesh_patch_Pg_top_right_throat",
-      "category": "flesh",
-      "canonical_xy_mm": [
-        838.0,
-        78.0
-      ],
-      "envelope_xyz_mm": [
-        70.0,
-        70.0,
-        16.0
-      ],
-      "z_local_range_mm": [
-        9.5,
-        25.5
-      ],
-      "status": "ADDED_W29",
-      "note": "Pale under-perfused fascia drape bridging M3 top-right gears to exiled Throat."
-    },
-    {
-      "id": "frame_pressure_FP1_bottom_left",
-      "category": "frame_pressure",
-      "canonical_xy_mm": [
-        48.0,
-        565.0
-      ],
-      "status": "ADDED_W29",
-      "note": "P-c bottom-left flesh spill pressed flat into bottom-left frame corner + C-1a clip at (202, 560)."
-    },
-    {
-      "id": "frame_pressure_FP2_top_edge",
-      "category": "frame_pressure",
-      "canonical_xy_mm": [
-        460.0,
-        36.0
-      ],
-      "status": "ADDED_W29",
-      "note": "P-e membrane bulge at (272, 34) + C-3 capillary pinned against top inner frame under clips at (460, 38) and (660, 38)."
-    },
-    {
-      "id": "frame_pressure_FP3_left_edge",
-      "category": "frame_pressure",
-      "canonical_xy_mm": [
-        38.0,
-        392.0
-      ],
-      "status": "ADDED_W29",
-      "note": "C-4 capillary pinned against left inner frame wall beside M4 worm (47.9, 110) and M1 left-edge gear roots."
-    },
-    {
-      "id": "frame_pressure_FP4_right_bottom_edge",
-      "category": "frame_pressure",
-      "canonical_xy_mm": [
-        880.0,
-        444.0
-      ],
-      "status": "ADDED_W29",
-      "note": "C-6 capillary + M3 right/bottom-right gear roots crowded against right inner frame behind clips at (880, 444) and (835, 548) + flesh cap at (865, 535)."
+      "flesh_patches_bbox_xy_mm": {
+        "P-a": [310.0, 38.0, 465.0, 175.0],
+        "P-b": [590.0, 425.0, 745.0, 560.0],
+        "P-c": [28.0, 465.0, 215.0, 592.0],
+        "P-d": [215.0, 295.0, 315.0, 415.0],
+        "P-e": [640.0, 195.0, 765.0, 290.0],
+        "P-f": [35.0, 195.0, 135.0, 295.0]
+      },
+      "frame_pressure_points": [
+        {"id": "FP-1", "edge": "top", "xy_mm": [380.0, 32.0], "note": "P-a membrane pressed to top rebate; Ø76mm flywheel rim at (544.9, 77.0) crowding top wall"},
+        {"id": "FP-2", "edge": "left+bottom-left", "xy_mm": [30.0, 540.0], "note": "P-f + CAP-3 pinned along left wall; P-c corner spill wedged into bottom-left corner"},
+        {"id": "FP-3", "edge": "right", "xy_mm": [880.0, 378.0], "note": "Throat, CP-3 voice rig, and right-end pipe U-bend crowded flush against right rebate"},
+        {"id": "FP-4", "edge": "bottom", "xy_mm": [556.0, 575.0], "note": "M1_21_s6, CAP-4 return, and Tumbling Counter crowding bottom rail (radar (457,580) clear)"}
+      ]
     }
   ],
-  "w29_compression_summary": {
-    "total_gears": 140,
-    "verified_meshes": 116,
-    "coaxial_transfers": 13,
-    "max_cd_error_mm": 0.00007,
-    "min_non_mesh_clearance_mm": 1.51,
-    "unique_validated_stls": 52,
-    "total_print_instances": 348,
-    "a1_mini_gear_plates": 16,
-    "capillary_runs": [
-      "C-1a",
-      "C-1b",
-      "C-2",
-      "C-3",
-      "C-4",
-      "C-5a",
-      "C-5b",
-      "C-6",
-      "C-7a",
-      "C-7b",
-      "C-8",
-      "C-9"
-    ],
-    "frame_pressure_points": [
-      "FP-1",
-      "FP-2",
-      "FP-3",
-      "FP-4"
-    ]
-  },
   "updated_by": "W29 Compression Pass"
 }

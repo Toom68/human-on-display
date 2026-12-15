@@ -30,11 +30,37 @@
 
 No AMS is needed — print everything in **solid matte black** (or neutral grey/white for eyeballs) and apply all metallic gunmetal dry-brushing, rust, blood, and marker notes by hand after printing.
 
-| Filament | Recommended AU Spool | Spools (1-of-each) | Assigned Part Groups | Why This Material |
+| Filament | Recommended AU Spool | Spools (W29 Lightweight) | Assigned Part Groups | Why This Material |
 |---|---|---|---|---|
-| **PLA+ (Black)** | eSUN PLA+ 1 kg (~A$27, Amazon AU) | **3 spools** *(2,333 g / 29 plates)* | **Fit-test gears**, **all active & static gears**, **slip-clutch flanges/caps**, **eye housings/gimbals/eyeballs/eyelids**, **frame depth extension segments**, **hero organ & flesh silicone moulds**, **ribcage drive cover** | Highest stiffness, crispest involute herringbone teeth, easiest to wet-sand/fill/prime for zero-layer-line silicone organ moulds, easiest to paint. |
-| **PETG (Black)** | eSUN HS PETG 1 kg (~A$33, Amazon AU) | **4 spools** *(3,305 g / 69 plates)* | **All 48 custom layer-plate tiles (`plate1_*`, `plate2_*`)**, **bearing carriers**, **motor brackets & split electronics trays**, **standoffs, splice keys & frame adapter clips**, **ribcage spine/rocker/comb/cam/mount**, **lung backing plates & clamp collars**, **pipe-highway clamps, junctions & pulse chambers**, **lung bellows frame/platen/manifold** | Higher heat deflection (~70–75 °C vs PLA's ~55 °C) near warm motors/servos; ductile enough for snap-in C-clamps and Brisbane summer stability without cracking. |
+| **PLA+ (Black)** | eSUN PLA+ 1 kg (~A$27, Amazon AU) | **2 spools** *(1,241 g — down from 2,333 g / 3 spools)* | **Fit-test gears**, **all active & static gears + W29 flywheel/counter/needle-knob**, **slip-clutch flanges/caps**, **eye housings/gimbals/eyeballs/eyelids (4-eye default)**, **frame depth extension skirt**, **shell organ & flesh moulds (3w / 10% Lightning)**, **ribcage drive cover** | Highest stiffness, crispest involute herringbone teeth, easiest to wet-sand/fill/prime for zero-layer-line silicone organ moulds, easiest to paint. |
+| **PETG (Black)** | eSUN HS PETG 1 kg (~A$33, Amazon AU) | **2 spools** *(1,550 g — down from 3,305 g / 4 spools)* | **12 kept structural layer-plate tiles (`plate1_*` ×8, `plate2_*` ×4 at 1.6–1.8 mm shell / 10% gyroid; 36 hidden tiles eliminated)**, **bearing carriers**, **motor brackets & split electronics trays**, **standoffs, splice keys & frame adapter clips**, **ribcage spine/rocker/comb/cam/mount**, **lung backing plates & clamp collars**, **pipe-highway clamps, junctions, needle valve body & pulse chambers**, **lung bellows frame/platen/manifold** | Higher heat deflection (~70–75 °C vs PLA's ~55 °C) near warm motors/servos; ductile enough for snap-in C-clamps and Brisbane summer stability without cracking. |
 | **TPU 95A** | eSUN TPU 95A 1 kg (~A$39, Amazon AU) | **1 spool** *(79 g / 6 plates)* | **Lung accordion bellows (`A01`)**, **throat mini bellows (`B02`)**, **aneurysm pulse bulbs (`07_pulse_bulb_tpu`)**, **slip-clutch friction pads**, **ribcage `clamp_shoe_TPU`**, **pipe gaskets/seals/diaphragms**, **motor vibration-isolation grommets**, **rear wall bumper pads** | Silent elastomeric flexing, acoustic isolation so the MDF board doesn't act as a loudspeaker, high fatigue life at low pressure (~3 kPa). |
+
+---
+
+## 2.5 W29 Lightweighting Pass & Subsystem Weight Budget (5.72 kg → 2.87 kg, TARGET < 3.0 kg PASS)
+
+To cut total printed filament below **3.0 kg** (from the W27 baseline of **5,717 g / 5.72 kg**) without sacrificing mechanical reliability, `print/inventory.csv` now carries per-part `est_mass_g` and `lightweight_tier` columns.
+
+### Subsystem Weight Budget Table
+
+| Subsystem | W27 Baseline (g) | W29 Lightweight (g) | Delta (g) | Key Weight-Reduction Lever |
+|---|---:|---:|---:|---|
+| **Structure (Frame + Tiles + Rear)** | 2,473.5 | **718.8** | −1,754.7 | Eliminate **36 hidden layer-plate tiles** occluded under W29 machinery/organs/`CP-1..3`; keep **12 structural tiles** (`plate1`: `r1_c2, r1_c3, r1_c5, r2_c3, r2_c5, r3_c1, r3_c2, r4_c4`; `plate2`: `r1_c2, r1_c5, r2_c1, r4_c3`) as 1.6–1.8 mm shells (2 walls, 10% gyroid); light rear trays & drill jig |
+| **Organs, Moulds & Ribcage** | 1,701.0 | **796.4** | −904.6 | Organ mould blocks → **shell casting tools (3 walls, 10% Lightning infill)**; flesh press moulds → **2 walls, 10% Lightning**; keep ribcage mechanics & lung backing/collars at **full strength** |
+| **Hydraulics (Pipe Highway)** | 517.5 | **473.8** | −43.7 | Keep all pressurised clamps, junctions, valve, bulkheads & pulse chambers at **full strength**; non-pressurised drip catchment trays (`06_drip_*`) at 3 walls / 15% gyroid |
+| **Pneumatics (Bellows & Voice)** | 343.6 | **343.6** | 0.0 | **Keep 100% full strength** (high-torque crank, airtight TPU bellows) |
+| **Gear Field & W29 Mechanisms** | 315.8 | **291.5** | −24.3 | Add W29 flywheel, needle valve, 3-drum counter & fossil gear (+48 g); delete 4 orphan spur STLs & Trapped Eye anchor; passive edge idlers at 3 walls / 20% gyroid; big anchors already feature **5-spoke lightening cutouts** (`gears_gen.py`) |
+| **Eyes (4-Eye Default)** | 171.3 | **139.5** | −31.8 | Cut Trapped Eye (`trapped_housing`, `trapped_rear_plate`, `eyeball_24mm_trapped`) per W26/R2 4-eye default |
+| **Fit-Test Calibration Kit** | 194.6 | **107.0** | −87.6 | Short-use tolerance coupons sliced at 2 walls / 10% gyroid |
+| **TOTAL PRINTED FILAMENT** | **5,717.3 g (5.72 kg)** | **2,870.6 g (2.87 kg)** | **−2,846.7 g (−49.8%)** | **PASS (< 3.00 kg)** — drops purchase from 8 spools → 5 spools |
+| *Mounted-on-Wall Printed Mass (excl. moulds, drill jig & fit-test)* | *4,095.7 g* | ***2,193.1 g (2.19 kg)*** | *−1,902.6 g* | *Leaves generous safety margin on Bunnings 45 kg aluminium French cleat* |
+
+### Parts That MUST Stay Full Strength (`KEEP_FULL_STRENGTH` in `print/inventory.csv`)
+- **Structure & Wall Load:** all `bearing_carrier_*`, `motor_bracket_*`, `standoff_30mm_cavity`, `plate_splice_key`, `safety_tether_anchor` (PETG, 4 walls, 25–35% gyroid).
+- **Ribcage & Lung Retention:** `spine_plate`, `rocker_B`, `comb_R5_R7`, `cam_stack`, `servo_mount`, `sternum_rail`, `lung_*_backing_plate`, `lung_*_clamp_collar` (PETG, 4 walls, 25% gyroid).
+- **Fluid-Contact Hydraulics:** `01_clamp_*`, `02_junction_*`, `03_valve_*`, `04_bulkhead_*`, `04_pump_cradle`, `05_reservoir_*`, `07_pulse_*`, `mech_needle_valve_body` (PETG, 4–5 walls, 25–100% per `cad/hydraulics/HYDRAULICS.md`).
+- **Drive Gears & Pneumatics:** all motor pinions (`pinion_28BYJ_*`), primary anchors (`M1_01_big_drive`, `anchor_rev4_occluder`), worm screw/wheel, slip-clutch hubs, and all W9 lung bellows/crank parts (`A01..A06`, `B02..B06`).
 
 > **Brisbane Humidity Warning:** PETG and especially **TPU 95A** absorb moisture rapidly in Brisbane humidity, causing popping, stringing, and pinhole leaks in bellows. Store spools in a sealed tub with silica gel and dry TPU at **65–70 °C for 4–6 hours** (or on the A1 Mini bed at 70 °C under a vented cardboard box) before printing bellows.
 

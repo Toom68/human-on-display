@@ -147,9 +147,29 @@ Addresses `REVIEW_R2.md` §P0-3 (*rigid 12 mm acrylic pipes cannot visibly flex 
 
 ---
 
-## 4. Series Loop Routing Schematic
+## 4. Series Loop Routing Schematic & W29 Pipe Integration (6b)
 
-Per `docs/DECISIONS.md` and `research/fluids.md §5.2`, **the loop is strictly pure series** (parallel 4 mm branches off a 10 mm ID main suffer ~390× higher flow resistance and starve).
+Per `docs/DECISIONS.md` and `research/fluids.md §5.2`, **the live pumped loop is strictly pure series** (parallel 4 mm branches off a 10 mm ID main suffer ~390× higher flow resistance and starve).
+
+### 4.1 W29 Pipe Integration — Breaking the "Two Bars Across a Painting" Read
+To make the Pipe Highway read as an integrated **organ-and-machine circulatory system** rather than two horizontal bars laid on top of the canvas (`docs/DECISIONS.md` 2026-12-16):
+1. **Four Dive-Behind / Swallowing Points (interrupted horizontal run):**
+   - `X = 75–148`: pipes dive under `CP-1` lower steel clamp apron.
+   - `X = 225–288`: `P-d` silicone flesh/fascia web grows **over** both mains, pinching them at the heart-ratchet boundary.
+   - `X = 548–628`: `CP-2` cutaway steel shroud bridges over both bare mains (notched clear of `(520,365)` and `(650,391)`).
+   - `X = 780–842`: `CP-3` lower steel cuff clamps over both mains right before the `(875, 378)` return U-bend presses against the right frame wall.
+2. **Visible Branch Tees (existing W11 junction hardware + stainless jubilee clips + brass barbs):**
+   - `(155, 365)` aortic splice → Pulse Chamber #1 `(215, 342)` → Heart `(190, 240)`
+   - `(300, 365)` detour tee → Lung Small `(400, 470)` + south bleed branch to **W29 Inline Needle Valve `(312, 512)`**
+   - `(520, 365)` detour tee → Pulse Chamber #2 `(585, 480)` → Lung Big `(710, 440)`
+   - `(715, 365)` straight tee → Throat Valve `(715, 290)` **CLOSED** → greyed throat `(855, 140)`
+   - `(430, 391)` & `(650, 391)` return collector tees receiving venous returns from both lungs & bottom capillary web
+3. **Whole-Board 4 mm Silicone Capillary Network (`CAP-1..4`, sealed static-filled dark fluid):**
+   - `CAP-1` (upper-left arterial): Heart `(185,185)` → `(120,145) → (90,95) → (200,72)` → Dominant Eye `P-a` `(350,125)`.
+   - `CAP-2` (upper-right venous): Dominant Eye `(395,145)` → behind Flywheel `(510,95) → (650,130)` → `P-e`/`STATIC_02 (675,220)` → Throat Valve `(715,290)`.
+   - `CAP-3` (left-edge pinned return): Heart `(160,295)` → behind `CP-1` → pinned against left frame `(42,340) → (36,445)` → Crossed-Out Eye `(110,470)` → `P-c (95,575)`.
+   - `CAP-4` (bottom-edge return): `P-c (130,578)` → `(240,582)` → **Needle Valve `(312,512)`** → under Lung Small `(400,540)` → past Tumbling Counter `(556,534)` (clears radar `(457,580)`) → Lung Big `(685,505)` → `(840,568)` → right edge `(882,470)` → return end `(865,391)`.
+   - *Fluid engineering note:* `CAP-1..4` are pre-filled with darkened T1000 fluid and dead-ended with tiny silicone plugs at their hidden barb seats (using standard W11 4 mm barbs) so they add zero leak paths and zero flow starvation to the live pumped series loop.
 
 ```
 FRONT FACE (914 x 610 mm, canonical Y-down) — Pipe Highway at P2 plane (+24 mm)

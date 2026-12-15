@@ -1,1 +1,11 @@
 Checking the repo, reading `docs/CODEX_FIRMWARE_REVIEW.md`, and setting up branch `w28-codex-fixes` to implement the firmware fixes and tests.
+
+Pushed all four Codex firmware review fixes to branch `w28-codex-fixes` (`d8383da`) and documented them in <ref_file file="/home/ubuntu/repos/human-on-display/firmware/CHANGELOG.md"/>.
+
+- **Radar timeout target age-out (HIGH):** <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/radar.h"/> clears stale target frames after the 3000 ms bounded hold (and on `RADAR CLEAR`) so the state machine exits `STARTLE`/`TENSE` via `RECOVER` → `IDLE`.
+- **Non-finite CLI rejection & NVS validation (HIGH):** <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/serial_cli.h"/> rejects `nan`/`inf`/malformed inputs via `parseFiniteFloat()`; <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/config.h"/> and <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/behaviour.h"/> validate all NVS-loaded/saved config fields via `isValidConfig()`, harden `clampf()`, and fail-safe on non-finite temperature readings.
+- **Wrap-safe heart pulse deadline (MEDIUM):** <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/hal.h"/> and <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/hal_esp32.h"/> use `HeartPulseTimer` with an explicit active flag and unsigned elapsed `millis()` math.
+- **Takeover uptime during `DEEP_IDLE` (MEDIUM):** <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/takeover.h"/>, <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/behaviour.h"/>, and <ref_file file="/home/ubuntu/repos/human-on-display/simulator/behaviour_engine.py"/> accumulate cumulative uptime independently of `DEEP_IDLE`.
+
+All 11 C++17 unit test suites (`-Wall -Wextra -Werror`) and 3 Python simulator test suites pass. Note: `arduino-cli` is not installed on this VM, so ESP32-target compilation of `hal_esp32.h` was not run.
+W28 EXITED
