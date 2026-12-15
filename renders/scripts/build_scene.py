@@ -1239,19 +1239,19 @@ class SceneBuilder:
             ("CAP3_LeftEdgeReturn", [
                 (hx - 28, hy - 50, 22), (105, 320, 15), (42, 290, 15), (30, 215, 16), (34, 145, 18), (85, 128, 20), (92, 42, 15),
             ], 2.6, "vessel_vein"),
-            # CAP-4: Bottom-edge return highway from P-c -> Needle Valve (312,98) -> under Lung Small -> past Tumbling Counter -> Lung Big -> right edge -> return end
+            # CAP-4: Bottom-edge return highway from P-c -> Needle Valve -X barb (289,98,31) -> +X barb (335,98,31) -> Tumbling Counter -> right edge -> return end
             ("CAP4_BottomReturnLeft", [
-                (128, 34, 15), (215, 28, 15), (275, 54, 18), (312, 98, 25),
+                (128, 34, 15), (215, 28, 15), (262, 68, 22), (289, 98, 31),
             ], 2.6, "vessel_vein"),
             ("CAP4_BottomReturnMid", [
-                (312, 98, 25), (355, 78, 18), (402, 72, 16), (485, 68, 16), (556, 76, 21), (632, 84, 17), (688, 112, 19),
+                (335, 98, 31), (362, 82, 22), (402, 72, 16), (485, 68, 16), (556, 76, 21), (632, 84, 17), (688, 112, 19),
             ], 2.5, "vessel_vein"),
             ("CAP4_BottomReturnRight", [
                 (725, 118, 18), (795, 52, 16), (862, 58, 17), (886, 138, 19), (878, 208, 24), (865, yr, zr),
             ], 2.5, "vessel_vein"),
-            # CAP-4b: Supply bleed from (300,245) down to Needle Valve (312,98)
+            # CAP-4b: Supply bleed from (300,245) down to Needle Valve -X inlet barb (289,98,31)
             ("CAP4b_SupplyToNeedleValve", [
-                (300, ys - 10, zs - 1), (294, 178, 21), (308, 120, 23), (312, 98, 25),
+                (300, ys - 10, zs - 1), (284, 178, 23), (280, 122, 27), (289, 98, 31),
             ], 2.3, "vessel_artery"),
         ]
         for cname, cpts, crad, cmkey in capillary_runs:
