@@ -1048,10 +1048,14 @@ class SceneBuilder:
         clamp_cap = resolve_cad("cad/hydraulics/stl/01_clamp_dual_cap.stl")
         if clamp_base and clamp_cap:
             for idx, cx in enumerate(hw["clamps_x"]):
-                self._place_stl(f"W11_ClampBase_{idx}", clamp_base, (cx, yc, zs - 13.7), mat=self.mats["matte_black"])
-                self._place_stl(f"W11_ClampCap_{idx}", clamp_cap, (cx, yc, zs), mat=self.mats["dark_plate"])
-                for by in (ys + 14.0, yc, yr - 14.0):
-                    self._make_socket_bolt(f"W11_ClampBolt_{idx}_{by:.0f}", cx, by, zs + 13.2, radius=2.1, height=2.6)
+                self._place_stl(f"W11_ClampBase_{idx}", clamp_base, (cx, yc, zs - 14.0), mat=self.mats["matte_black"])
+                # 01_clamp_dual_cap.stl is exported upside-down for support-free printing; flip 180 deg around X
+                self._place_stl(
+                    f"W11_ClampCap_{idx}", clamp_cap, (cx, yc, zs + 13.8),
+                    rot=(math.pi, 0.0, 0.0), mat=self.mats["dark_plate"],
+                )
+                for by in (ys + 11.5, yc, yr - 11.5):
+                    self._make_socket_bolt(f"W11_ClampBolt_{idx}_{by:.0f}", cx, by, zs + 11.8, radius=2.1, height=2.6)
             self._record_cad("W11 Dual Pipe Clamps (base + cap)", clamp_base, len(hw["clamps_x"]) * 2)
 
         # REAL W11 Compliant Silicone Pulse Chamber beside heart feed (165, 245)
