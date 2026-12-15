@@ -1016,14 +1016,29 @@ class SceneBuilder:
         yc = (ys + yr) * 0.5
 
         # Supply main: frosted lab sight-glass (12mm OD) + deep oxblood arterial fluid (NO neon glow!)
-        self._make_cyl(
-            "PipeSupply_FrostedGlass", 6.0, length, (xc, ys, zs),
-            self.mats["clear_pipe"], rot=(0, math.pi * 0.5, 0), segs=28,
-        )
-        self._make_cyl(
-            "PipeSupply_OxbloodFluid", 4.3, length - 1.0, (xc, ys, zs),
-            self.mats["fluid_artery"], rot=(0, math.pi * 0.5, 0), segs=24,
-        )
+        # Segmented around each W11 organ detour fitting (half-width 31mm, socket stop at +/-18mm)
+        # so neither glass nor fluid crosses the fitting's solid internal divider.
+        detour_half_gap = 18.0
+        detours_sorted = sorted(float(tx) for tx in hw["tees_supply_x"])
+        seg_edges: list[tuple[float, float]] = []
+        cur_x = float(x0)
+        for tx in detours_sorted:
+            if tx - detour_half_gap > cur_x + 1.0:
+                seg_edges.append((cur_x, tx - detour_half_gap))
+            cur_x = tx + detour_half_gap
+        if x1 > cur_x + 1.0:
+            seg_edges.append((cur_x, float(x1)))
+        for si, (sx0, sx1) in enumerate(seg_edges):
+            slen = sx1 - sx0
+            sxc = (sx0 + sx1) * 0.5
+            self._make_cyl(
+                f"PipeSupply_FrostedGlass_{si}", 6.0, slen, (sxc, ys, zs),
+                self.mats["clear_pipe"], rot=(0, math.pi * 0.5, 0), segs=28,
+            )
+            self._make_cyl(
+                f"PipeSupply_OxbloodFluid_{si}", 4.3, max(1.0, slen - 0.6), (sxc, ys, zs),
+                self.mats["fluid_artery"], rot=(0, math.pi * 0.5, 0), segs=24,
+            )
         # Return main: dark smoked/tinted glass (12mm OD) + dark venous fluid
         self._make_cyl(
             "PipeReturn_SmokedGlass", 6.0, length, (xc, yr, zr),
