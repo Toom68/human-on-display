@@ -1,174 +1,117 @@
-# HUMAN ON DISPLAY — W6 Structural Engineering & Assembly Manual
+# HUMAN ON DISPLAY — Structural CAD Package (`cad/structure/`) — W24 Revision
 
-**Scope**: Complete zero-woodwork structural system for the 914 × 610 × 90 mm landscape wall-mounted kinetic artwork (8–12 kg target mass), printable on a **Bambu Lab A1 Mini (180 × 180 × 180 mm)** using store-cut MDF/ply boards and a Kmart 61 × 91.5 cm poster frame.
-
-**Coordinate Convention**:
-- **X**: 0 → 914 mm (left → right, viewed from front)
-- **Y**: 0 → 610 mm (bottom → top in CAD; note `d5.py` SVG uses Y-down, so `Y_cad = 610 - Y_svg`)
-- **Z**: 0 mm (wall surface) → 90 mm (front face of Kmart poster frame)
+**Owner:** Worker W24 (Structure + Depth Fixer, updating W6 baseline)  
+**Coordinate Convention:** Canonical **Y-down** (`X = 0..914 mm` left-to-right, `Y = 0..610 mm` top-to-bottom, `Z_board = 0` at Main Board front face, `+Z` forward toward viewer; wall-referenced `Z_wall = Z_board + 51.0 mm`).  
+**Validation Status:** **79/79 STLs** (stale W6 placeholder tiles/cleats/standoffs removed) and **4/4 `.3mf` print-plate bundles** verified watertight, consistent winding, positive volume, and **≤ 180 × 180 × 180 mm** (Bambu Lab A1 Mini) in `validation_report.json`.
 
 ---
 
-## 1. Layer Z-Stack Summary
+## 1. W24 Fixes Summary (Resolving R1 & R3 Blockers)
 
-| Z Range (mm) | Thickness | Component | Material / Source | Notes |
+| ID | Blocker Fixed | W24 Resolution |
+|---|---|---|
+| **R1-B1** | Perimeter frame impossible to assemble (captured pockets smaller than boards) | Redesigned `01_frame_extension/` to a **double-open stepped rebate** (`898 × 594 mm` open rear & front pockets). Assemble perimeter frame first; drop `890 × 586 mm` Main Board in from **front** onto `Z = 44.5 mm` ledge; drop split `890 × 586 mm` Backing Board in from **rear** onto `Z = 14.5 mm` ledge. |
+| **R1-M2** | Blind rear Kmart adapter screws & face-down servicing crushes proud organs | Redesigned `05_frame_adapter/` to **recessed radial telescoping clips** (flange recessed inside `X ≥ 8.2 mm` so Kmart frame seats directly on `Z = 75.0 mm` rim for exact `90.0 mm` depth, screwed to Kmart rear MDF on bench first, then locked externally via flush matte-black M3 bolts at `Z = 67 mm`) + added **4× `frame_service_foot.stl`** (`32 mm` tall slip-on corner bumpers for safe face-down bench servicing). |
+| **R3-B1 / B8** | 30 mm rear cavity cannot fit perpendicular 55 mm JGA25/37 mm motors | Added **horizontal/flat motor mounts** in `03_rear_cavity/`: `motor_bracket_jgy370_rightangle.stl` (flat worm gearmotor, `≤27 mm` tall, shaft exits perpendicularly through board), `motor_bracket_25mm.stl` (horizontal JGA25, `27.5 mm` tall), `motor_bracket_37mm_horiz.stl` (recessed `6 mm` into Main Board cutout → `29.5 mm` in cavity), and `motor_bracket_28byj48.stl` (`19 mm` axial depth → `11 mm` spare). |
+| **R1-M3 / B6** | Electronics tray too small for 69 mm ESP32-S3; duplicate W6 pump mount | Split into **two drip-shielded trays**: `electronics_tray_logic.stl` (`71 × 27 mm` ESP32-S3-DevKitC-1 bay + PCA9685 + P-MOSFET) and `electronics_tray_power.stl` (3× XL4015 bucks + 3× motor drivers + 5 A fuse + WAGO bus). Removed duplicate `peristaltic_pump_mount.stl` (use W11 `04_pump_cradle.stl` + `06_pump_drip_tray.stl`). |
+| **R3-B2** | Z-depth overran 90 mm (`94–117 mm`) and Plate 1/2 collided with W5 gear planes | Compressed wall stack by **`6.5 mm`** (`Z_wall` at Main Board front = **`51.0 mm`**, down from `57.5 mm`) and tightened Plate 1 (`11.5..13.5 mm`) & Plate 2 (`21.5..23.5 mm`) to `2.0 mm` thick, **eliminating both W5 gear-plane collisions** and bringing **all machinery-only, bellows, eye, voice-machine, and Plate-1 pipe regions to `≤ 90.0 mm`** (organ relief overruns documented honestly in §2). |
+| **R1-B2** | Only 5 generic plate tiles existed instead of full 6×4 set | Generated all **48 custom plate tiles** (`plate1_r0_c0..plate1_r3_c5.stl` and `plate2_r0_c0..plate2_r3_c5.stl`, `148.3 × 146.5 mm`) with cutouts from `docs/integration_positions.json` and shaft holes from `cad/gears/layout/gear_layout.json`. |
+| **R1-M1** | No printed bearing carriers (relied on hand-drilled MDF gear centres) | Added **5 printed bearing-carrier & spacer STLs** (`bearing_carrier_608zz_single`, `bearing_carrier_608zz_twin_32mm`, `bearing_carrier_m4_624zz_single`, `bearing_carrier_motor_pinion_608zz`, `plate_standoff_spacer_pack`) + new 1:1 **`templates/main_board_gear_drill_template.svg/.pdf`** mapping all 65 W5 shafts. |
+| **W22 / R3-B8** | Printed PETG French cleat unsafe as primary mount for ~10–14 kg vibrating liquid piece | Replaced primary mount with verified **Bunnings Hangman 45KG Heavy Duty Aluminium Picture & Mirror Hanger** (`p0390342`, `A$20.96`, 45 kg rated, nests inside `8.0 mm` rear recess) + mandatory low-profile (`7.7 mm`) **1.5 mm stainless steel safety tether** bolted to the Fixed Upper Cleat Rail (`Y = 70 mm`). Printed PETG cleats demoted to backup/study-piece only (must print on side). |
+
+---
+
+## 2. Compressed Z-Depth Stack & Per-Region Budget (`≤ 90.0 mm` Target)
+
+### Base Structural Stack (Wall `Z = 0` to Kmart Front Face `Z = 90.0 mm`)
+| Layer | `Z_wall` Range (mm) | Thickness (mm) | Notes |
+|---|---|---|---|
+| Rear Cleat Recess | `0.0 – 8.0` | `8.0` | Houses commercial Hangman aluminium cleat (`~6.4–7.0 mm` engaged depth) flush to wall |
+| Backing Board (6 mm MDF/Ply, split) | `8.0 – 14.5` | `6.0` (+`0.5` clear) | Fixed upper `110 mm` cleat rail + removable lower `474 mm` service hatch |
+| Rear Service Cavity | `14.5 – 44.5` | `30.0` | Motors (horizontal/flat/28BYJ-48), split electronics trays, W11 pump cradle, raceways |
+| Main Board (6 mm MDF/Ply) | `44.5 – 51.0` | `6.0` (+`0.5` clear) | **`Z_board = 0.0 mm` at `Z_wall = 51.0 mm`** (saved `6.5 mm` vs W6 `57.5 mm`!) |
+| Printed Depth Extension Front Rim | `51.0 – 75.0` | `24.0` | Matte-black PETG perimeter (`ext_depth = 75.0 mm`), radial Kmart lock bolts at `Z = 67.0 mm` |
+| Kmart 61 × 91.5 cm Poster Frame | `75.0 – 90.0` | `15.0` | Visible wood-look face (`90.0 mm` total off wall) |
+
+### Per-Region Front Z-Stack Audit (`Z_wall = 51.0 + Z_board`, reconciled with `docs/integration_positions.json`)
+| Region | Internal `Z_board` Layers (mm) | Max `Z_wall` (mm) | vs 90 mm Budget | Status |
 |---|---|---|---|---|
-| `0.0 – 12.0` | 12.0 mm | **Hidden Wall Cleat Recess** | Printed PETG (or timber/Al alt.) | Houses 10 mm French cleat + 2 mm clearance; invisible from side |
-| `12.0 – 21.0` | 9.0 mm* | **Rear Backing Board** | Store-cut 900 × 600 mm MDF/ply | Removable rear service door; held by 12× M3 rear retainer clips |
-| `21.5 – 51.5` | 30.0 mm | **Rear Service Cavity** | Printed PLA/PETG modules | Pump (wet left), motors (center), electronics tray (dry right), 6× 30 mm braces |
-| `51.5 – 57.5` | 6.0 mm* | **Main Board** | Store-cut 900 × 600 mm MDF/ply | Primary front machinery spine; drilled via `main_board_drill_jig.stl` |
-| `57.5 – 67.5` | 10.0 mm | **Layer 1 Standoffs** | Printed PLA/PETG (`standoff_10mm.stl`) | Exact 10.0 mm height, M3 through-bore |
-| `67.5 – 71.0` | 3.5 mm | **Machinery Plate 1 (Mid)** | Printed 150 × 150 mm interlocking tiles | Puzzle tabs + M3 splice keys + D5 organ/eye cutouts |
-| `71.0 – 80.0` | 9.0–10.0 mm | **Layer 2 Standoffs** | Stacked 10 mm or `standoff_20mm.stl` | 20.0 mm total from main board to Plate 2 |
-| `80.0 – 83.0` | 3.0 mm | **Machinery Plate 2 (Front)** | Printed 150 × 150 mm interlocking tiles | Wide viewing windows for organs, pipes & front gears |
-| `75.0 – 90.0` | 15.0 mm | **Kmart Poster Frame** | Kmart 61 × 91.5 cm MDF wrap | Attached to printed extension (`Z=0..75`) via adjustable ±5 mm clips |
-| `83.0 – 94.0` | ~11 mm | **Half-Relief Organs & Gears** | Silicone / printed PLA | Modest forward relief (~15 mm lung inflation) |
+| **Machinery-Only (3 Gear Planes + 2 Plates)** | Plane 0 (`4–11`), **Plate 1 (`11.5–13.5`)**, Plane 1 (`14–21`), **Plate 2 (`21.5–23.5`)**, Plane 2 (`24–29`) | **80.0 mm** | `-10.0 mm` | **PASS (0 collisions!)** |
+| **Bellows Unit (W9)** | `Z_board = 0–28.0 mm` (mounted directly on Main Board) | **79.0 mm** | `-11.0 mm` | **PASS** |
+| **Eyes ×5 (W7)** | Recessed `-14.0..+31.5 mm` through Main Board (clears Backing Board `Z_wall = 14.5` by `22.5 mm`) | **82.5 mm** | `-7.5 mm` | **PASS** |
+| **Voice Machine (W9)** | `Z_board = 0–32.1 mm` | **83.1 mm** | `-6.9 mm` | **PASS** |
+| **Pipe Highway (W11)** | Mounted on Plate 1 (`13.5–33.5 mm`) → **84.5 mm** *(or `24–44 mm` on Plate 2 → **95.0 mm**)* | **84.5 mm** *(95.0 mm on P2)* | `-5.5 mm` *(+5.0 mm)* | **PASS on P1** *(+5 mm if on P2)* |
+| **Throat Collar (W9 `B06`)** | `Z_board = -14.0..+42.0 mm` (`docs/integration_positions.json`) | **93.0 mm** | **`+3.0 mm`** | **MINOR OVERRUN** *(recess 3 mm → 90 mm)* |
+| **Lungs (W8/W9, Inflated +15 mm)** | `Z_board = 0–39.0 mm` (`35–40 mm` in `integration_positions.json`; up to `45 mm` in `INTEGRATION.md`) | **90.0 – 96.0 mm** | `0.0 to +6.0 mm` | **BORDERLINE / +6 mm** *(recess 6 mm → ≤90 mm)* |
+| **Heart (W8 Silicone Half-Relief)** | `Z_board = 0–40.0..44.5 mm` | **91.0 – 95.5 mm** | **`+1.0 to +5.5 mm`** | **OVERRUN (see below)** |
+| **Heart Ribcage (W15 Curved Ribs)** | `Z_board = 0–51.0 mm` (`docs/integration_positions.json`) | **102.0 mm** | **`+12.0 mm`** | **OVERRUN (see below)** |
 
-*\*Parameterized in `01_frame_extension/frame_extension.scad` (`backing_t = 9.0`, `main_board_t = 6.0`, `board_w = 900`, `board_h = 600`). Measure your purchased Kmart frame and store-cut boards before printing the perimeter extension.*
+### Honest Morning-Brief Decision Table — Organ Relief Overrun (`+3 to +12 mm` at Heart/Ribcage/Throat/Lungs)
+All **machinery-only, bellows, voice-machine, eye, and Plate-1 pipe regions fit strictly `≤ 90.0 mm`** (`79.0–84.5 mm`). Only the sculpted front organs (Heart + W15 Ribcage up to `102.0 mm`, Throat collar `93.0 mm`, and peak-inflated Lungs `90–96 mm`) exceed `90.0 mm` without altering W8/W9/W15 organ geometry:
 
----
-
-## 2. Stiffness, Racking & Deflection Analysis (914 mm Span, 12 kg Load)
-
-A common failure mode on 900+ mm wall pieces is **mid-span sagging** (out-of-plane bending) and **parallelogram racking** (in-plane shear/torsion) when lifted or hung. Here is why this design does not visibly flex:
-
-### 2.1 Out-of-Plane Bending (Sandwich-Box Action)
-- **Single 6 mm MDF sheet alone** (worst-case comparison):
-  - Width \(b = 600\text{ mm}\), thickness \(t = 6\text{ mm}\), span \(L = 900\text{ mm}\), MDF flexural modulus \(E \approx 2800\text{ MPa}\).
-  - Second moment of area \(I_{\text{single}} = \frac{b t^3}{12} = \frac{600 \times 6^3}{12} = 1.08 \times 10^4\text{ mm}^4\).
-  - Under \(W = 120\text{ N}\) (12 kg) distributed load, simply supported deflection \(\delta = \frac{5 W L^3}{384 E I} \approx 3.8\text{ mm}\) — **unacceptably flexible**.
-- **Our coupled double-board box structure** (`9 mm` backing board at `Z = 12..21` + `6 mm` main board at `Z = 51.5..57.5`, coupled around the entire perimeter by the `75 mm` deep bolted frame extension AND across the interior by **6× `standoff_30mm_cavity.stl`** columns):
-  - Neutral axis lies at \(Z_{\text{na}} \approx 31.2\text{ mm}\).
-  - Even assuming conservative **40% composite shear coupling** (accounting for bolted perimeter + 6 internal 30 mm standoffs rather than continuous glue), the parallel-axis contribution is:
-    \[
-    I_{\text{eff}} \ge 0.40 \times \left[ (600 \times 9)(31.2 - 16.5)^2 + (600 \times 6)(54.5 - 31.2)^2 \right] \approx 1.25 \times 10^6\text{ mm}^4
-    \]
-  - This is **>115× stiffer** than a single 6 mm sheet! Resulting mid-span deflection under 12 kg is:
-    \[
-    \delta_{\text{box}} = \frac{5 \times 120 \times 900^3}{384 \times 2800 \times 1.25 \times 10^6} \approx \mathbf{0.33\text{ mm}} \quad (\text{span}/2700 — \text{imperceptible})
-    \]
-- **Front Machinery Plates (3.0–3.5 mm PLA)**:
-  - Individual `150 × 150 mm` tiles include a **2 mm perimeter stiffening rim** (`total edge depth = 5.5 mm`), **interlocking dovetail puzzle tabs**, and **bolted `plate_splice_key.stl` bridges** across every seam, supported every `≤150 mm` on `10 mm` / `20 mm` standoffs into the rigid main board. Local plate deflection under gear/organ loads (<5 N per tile) is `<0.15 mm`.
-
-### 2.2 In-Plane Racking & Torsion
-- Both store-cut MDF boards (`900 × 600 mm`) act as **stressed shear diaphragms** screwed to the perimeter extension and corner gussets (`34 × 34 × 30 mm` solid internal gussets in all 4 `frame_corner.stl` segments).
-- The weak mitered corners of the Kmart foil-wrapped MDF frame are reinforced by **4× `frame_adapter_clip_corner.stl`** gusset brackets tying the Kmart frame directly to the printed extension corners.
+| Option | Resulting `Z_wall` (Heart / Ribcage / Throat) | Pros | Cons |
+|---|---|---|---|
+| **Option A (RECOMMENDED): Accept sculptural relief proud of glassless frame** | `95.5 / 102.0 / 93.0 mm` (`+5.5 / +12.0 / +3.0 mm` proud) | Zero W8/W9/W15 CAD rework; matches glassless horror bas-relief aesthetic; `frame_service_foot.stl` (`32 mm`) protects proud ribs during face-down servicing. | Ribs extend `12 mm` past front face of Kmart frame (deliberately reaching out). |
+| **Option B: Recess Heart (`108×134 mm`), Lung, & Throat backplates `6 mm` into Main Board cutouts** | `89.5 / 96.0 / 87.0 mm` (Heart, Lungs, Throat flush ≤90 mm; Ribcage `+6.0 mm`) | Keeps Heart, Lungs, and Throat strictly inside 90 mm frame; cuts rib overhang in half. | Requires Main Board cutouts around `(190,240)`, `(400,470)`, `(710,440)` and routing rear cavity wiring around them. |
+| **Option C: Extend frame depth `+12 mm` (`ext_depth = 87 mm`)** | `102.0 mm` frame (`102.0 mm` ribcage flush) | Everything strictly inside frame rim. | Entire artwork grows to `102 mm` off wall (`+12 mm` over `~90 mm` target) and uses ~15% more PETG. |
 
 ---
 
-## 3. Complete Printed Parts & Fastener BOM
+## 3. New Assembly Order (Fixes R1-B1)
 
-### 3.1 Printed Parts List (Bambu Lab A1 Mini, 180 × 180 × 180 mm)
-
-| Folder | File | Qty | Material | Print Orientation & Settings |
-|---|---|---:|---|---|
-| `01_frame_extension` | `frame_corner.stl` | 4 | Matte Black PLA/PETG | Z-up, 4 walls, 20% gyroid, no supports |
-| `01_frame_extension` | `frame_horiz.stl` | 4 | Matte Black PLA/PETG | Z-up, 4 walls, 20% gyroid |
-| `01_frame_extension` | `frame_horiz_vent.stl` | 5 | Matte Black PLA/PETG | 3× top exhaust + 2× bottom intake |
-| `01_frame_extension` | `frame_horiz_cable.stl` | 1 | Matte Black PLA/PETG | Bottom-right power cable entry |
-| `01_frame_extension` | `frame_vert.stl` | 6 | Matte Black PLA/PETG | 3× left + 3× right |
-| `01_frame_extension` | `frame_retainer.stl` | 12 | Matte Black PLA/PETG | Flat on Z=0 face, 4 walls, 30% infill |
-| `02_layer_plates` | `plate1_tile_*.stl` | As needed* | Matte Black/Grey PLA | Flat on bed, 3 walls, 20% gyroid |
-| `02_layer_plates` | `plate2_tile_*.stl` | As needed* | Matte Black/Grey PLA | Flat on bed, 3 walls, 20% gyroid |
-| `02_layer_plates` | `standoff_10mm.stl` | 24 | PLA/PETG | Upright, 4 walls, 30% infill |
-| `02_layer_plates` | `standoff_20mm.stl` | 16 | PLA/PETG | Upright, 4 walls, 30% infill |
-| `02_layer_plates` | `standoff_30mm_cavity.stl` | 6 | PETG/PLA | Upright, 5 walls, 40% infill (load-bearing) |
-| `02_layer_plates` | `plate_splice_key.stl` | 24 | PLA/PETG | Flat, 4 walls, 30% infill |
-| `02_layer_plates` | `main_board_drill_jig.stl` | 1 | PLA | Flat on bed (reusable across all 6×4 zones) |
-| `03_rear_cavity` | `motor_bracket_n20.stl` | 2–4 | PETG/PLA | Flat on base, 4 walls |
-| `03_rear_cavity` | `motor_bracket_25mm.stl` | 1–2 | PETG/PLA | Flat on base, 4 walls |
-| `03_rear_cavity` | `electronics_tray.stl` | 1 | PETG/PLA | Flat on floor, 3 walls, 20% infill |
-| `03_rear_cavity` | `peristaltic_pump_mount.stl` | 1 | PETG (water-resistant) | Flat on floor, 4 walls, 100% floor layers (leak-tight) |
-| `03_rear_cavity` | `cable_raceway_140mm.stl` | 4–6 | PLA | Flat on floor, 3 walls |
-| `04_wall_mounting` | `french_cleat_wall_section.stl` | 4 | **PETG** (or timber/Al alt.) | Flat on mounting face, **6 walls, ≥40% gyroid** |
-| `04_wall_mounting` | `french_cleat_piece_section.stl` | 4 | **PETG** (or timber/Al alt.) | Flat on mounting face, **6 walls, ≥40% gyroid** |
-| `04_wall_mounting` | `safety_tether_anchor.stl` | 1 | **PETG** | Flat on plate, 6 walls, 50% infill |
-| `04_wall_mounting` | `wall_spacer_pad.stl` | 2 | PLA/PETG | Flat, 3 walls, 20% infill |
-| `05_frame_adapter` | `frame_adapter_clip_straight.stl` | 16 | Matte Black PLA/PETG | Flat on plate, 4 walls |
-| `05_frame_adapter` | `frame_adapter_clip_corner.stl` | 4 | Matte Black PLA/PETG | Flat on plate, 4 walls, 30% infill |
-| `05_frame_adapter` | `frame_spacer_shim_pack.stl` | 2–4 | PLA | Flat, 100% infill |
-
-*\*`layer_plate_generator.scad` exports 5 representative D5-matched tiles; generate additional custom tiles for any of the 6×4 grid zones by passing your `cutouts` and `edges` parameters.*
-
-### 3.2 Fastener & Hardware BOM (Metric, Australian Sourcing)
-
-*(Note: Individual retail prices/SKUs are marked **UNVERIFIED** — check Bunnings / Jaycar / Core Electronics / AliExpress AU before purchase.)*
-
-| Fastener / Hardware | Size / Spec | Qty | Where Used | Typical AU Supplier |
-|---|---|---:|---|---|
-| **M3 Heat-Set Inserts** | M3 × 5 mm (4.6 mm OD, brass) | 60 | Frame extension front (adapter clips) + rear (retainer clips) | Core Electronics / AliExpress (UNVERIFIED price) |
-| **M3 × 20 mm Machine Screws + Hex Nuts** | Stainless/black oxide | 40 | Frame extension dovetail locking bolts (2 per joint × 20 joints) | Bunnings / AliExpress (UNVERIFIED) |
-| **M3 × 10 mm Pan-Head Screws** | Machine thread | 32 | Rear retainer clips (12) + front frame adapter clips (20) | Bunnings / AliExpress (UNVERIFIED) |
-| **M3 × 16–35 mm Bolts + Nuts** | Assorted lengths | 80 | Plate splice keys, 10/20 mm standoffs, N20/25 mm/pump mounts | Bunnings / AliExpress (UNVERIFIED) |
-| **M2.5 × 6 mm Screws** | Self-tapping or machine | 4 | PCA9685 board into `electronics_tray.stl` | Core Electronics / Jaycar (UNVERIFIED) |
-| **M4 × 50 mm Bolts + Fender Washers + Nyloc Nuts** | Through-bolts | 6 | `standoff_30mm_cavity.stl` coupling backing board to main board | Bunnings (UNVERIFIED) |
-| **M5 × 25 mm Bolts + Large Fender Washers + Nyloc Nuts** | Zinc/stainless | 14 | Piece-side French cleat (12) + safety tether anchor (2) through 9 mm backing board | Bunnings (UNVERIFIED) |
-| **6G (3.5 mm) × 16 mm Pan-Head Wood Screws** | Coarse MDF thread | 40 | Main board to frame ledge, rear cavity trays/brackets/raceways into main board | Bunnings (UNVERIFIED) |
-| **3.0 × 10 mm Pan-Head Wood Screws** | Short! Must NOT pierce 15 mm Kmart frame | 24 | Frame adapter clips into rear edge of Kmart MDF frame | Bunnings (UNVERIFIED) |
-| **Wall Anchors (see Section 4)** | 10G × 50 mm screws + studs/toggles/plugs | 4–6 | Wall-side French cleat + safety tether wall anchor | Bunnings (UNVERIFIED) |
-| **Braided Steel Picture Wire + Crimps** | Rated ≥20 kg, ~300 mm length | 1 | Secondary safety tether between `safety_tether_anchor.stl` and wall | Bunnings (UNVERIFIED) |
-| **Store-Cut MDF / Plywood** | 900 × 600 × 9 mm (backing) & 900 × 600 × 6 mm (main) | 2 sheets | Bunnings cut-to-size service (no home woodwork) | Bunnings (UNVERIFIED) |
+1. **Order 2 store-cut `890 × 586 × 6 mm` MDF/ply boards** at Bunnings (Panel Saw cut, zero home woodwork). Have the Backing Board ripped horizontally into:
+   - **Fixed Upper Cleat Rail:** `890 × 110 × 6 mm` (`Y = 12..122 mm`)
+   - **Removable Lower Service Hatch:** `890 × 474 × 6 mm` (`Y = 124..598 mm`)
+2. **Assemble Perimeter Frame Extension first:** Press M3 heat-set inserts into all `01_frame_extension/` segments, join dovetails, and lock with M3 × 16 mm joint bolts (`914 × 610 × 75 mm` rigid shell).
+3. **Prepare & drill Main Board on bench:** Tape `templates/main_board_gear_drill_template.svg` (1:1) to the `890 × 586 mm` Main Board. Drill motor/eye/organ pass-throughs, mount **printed bearing-carrier blocks** (`02_layer_plates/bearing_carrier_*.stl`) on the **REAR face of the 6 mm Main Board** (inside the 30 mm cavity, `Z_board = -15.5..-6.0 mm`, shaft protruding forward through an oversized clearance hole — zero Z-collision with Plane 0 gears at `Z_board = +4..+11 mm` and zero precision hand-drilling!), plus rear motor brackets, split electronics trays, and W11 pump cradle.
+4. **Drop Main Board in from FRONT:** Lower the `890 × 586 mm` Main Board straight into the `898 × 594 mm` front pocket (`4 mm/side` clearance absorbs ±2 mm Bunnings cut tolerance!) until it seats on the `Z = 44.5 mm` ledge. Bolt from the front with M3 × 12 mm screws into the ledge inserts.
+5. **Install Layer Plates & Front Machinery:** Mount the 24× Plate 1 tiles (`11.5 mm` standoffs), W5 gears, 24× Plate 2 tiles (`8.0 mm` spacers), Pipe Highway, eyes, bellows, lungs, heart, and ribcage.
+6. **Attach Kmart Frame (Externally Locked):** On the bench, screw the 4× corner + 8× straight `05_frame_adapter/` clips into the rear MDF face of the Kmart frame (`8–20 mm` slot hits actual ~22 mm Kmart moulding). Lower the Kmart frame onto `Z = 75 mm` and lock from the **outside** with flush matte-black M3 × 12 mm countersunk bolts at `Z = 67 mm`.
+7. **Slip on `4× frame_service_foot.stl`** onto the 4 Kmart corners before flipping face-down (`32 mm` clearance protects proud Heart/Ribcage!).
+8. **Install Rear Split Backing Board:** Bolt the commercial Hangman 45KG aluminium board-track + 2× `safety_tether_anchor.stl` (`X = 160, 754 mm`, `Y = 70 mm`) onto the **Fixed Upper Cleat Rail** (`890 × 110 mm`, `Y = 12..122 mm`) with M5/M4 bolts + 20 mm steel fender washers. Drop both backing panels into the `898 × 594 mm` rear pocket onto the `Z = 14.5 mm` ledge and lock with **12× `frame_retainer.stl`**. To service electronics/pump later, remove only the lower 8 retainers and lift off the `474 mm` hatch — the fixed upper rail stays bolted!
 
 ---
 
-## 4. Wall Mounting & Anchor Selection Logic (Australia — 12 kg Load)
+## 4. Rear 30 mm Cavity Motor & Cutout Strategy (Fixes R3-B1 / R3-B8)
 
-Use the 1:1 scale **`04_wall_mounting/wall_drilling_template.pdf`** (3× A4 tiled sheets with 100.0 mm calibration scale bar and overlap tape crosses) or `wall_drilling_template.svg`.
-
-### 4.1 Printed vs. Metal/Timber Cleat Choice
-- **Printed PETG French Cleat** (`4 × 150 mm = 600 mm` span): Print in **PETG** (not brittle PLA — PLA creeps under sustained shear load over months!) with **6 wall perimeters, ≥40% gyroid infill**, flat on the mounting face. Always through-bolt the piece-side cleat through the 9 mm backing board with **M5 bolts + 20 mm fender washers + nyloc nuts** (never wood screws alone into 9 mm MDF).
-- **Zero-Woodwork Metal Alternative (Recommended if piece approaches 12+ kg)**: Replace the printed cleat pair with two 600 mm lengths of **Bunnings 40 × 12 mm interlocking aluminium French cleat / heavy-duty Z-clip** (UNVERIFIED SKU/price) — fits inside the exact same `12 mm` rear frame recess!
-
-### 4.2 Australian Wall Anchor Decision Tree
-1. **Plasterboard over Timber Studs (most Brisbane homes — 450 mm or 600 mm stud centers)**:
-   - Use a stud finder to locate **two studs** (typically 450 mm apart; aligns with template holes at `X = 75 mm` and `X = 525 mm`).
-   - Drive **10G × 50 mm timber screws** straight into both studs (each stud screw holds >35 kg in shear).
-   - Add **2× hollow-wall metal spring toggles or Ramset WallMates** in intermediate holes (`X = 225, 375 mm`) to keep the 600 mm rail dead-flat.
-2. **Plasterboard ONLY (cannot hit 2 studs — e.g. 1 stud + hollow cavity, or steel studs)**:
-   - Hit at least **1 stud** if present (use 10G self-drilling metal screw for steel stud), AND use **4× heavy-duty metal toggle bolts / SnapToggles (≥25 kg rating each in 10 mm Gyprock)** spread across the 600 mm cleat (`X = 75, 225, 375, 525 mm`).
-   - **NEVER** use plain plastic push-in plugs in hollow plasterboard for a 12 kg load.
-3. **Brick / Masonry / Concrete**:
-   - Drill **4× 6.5 mm holes** (55 mm deep) with a masonry bit at `X = 75, 225, 375, 525 mm` (drill into **brick**, not crumbling mortar joints).
-   - Install **green/red nylon masonry plugs (Ramplugs)** with **10G × 50 mm screws** (or M6 sleeve anchors / DynaBolts).
-4. **Secondary Safety Tether (MANDATORY on all wall types)**:
-   - Install one independent wall anchor (`65 mm` below cleat centerline, marked on template) with a closed eye-hook or screw + washer. Clip the braided steel wire from `safety_tether_anchor.stl` before lowering the piece onto the French cleat.
+| Motor / Role | Canonical `(X, Y)` (Y-down) | Bracket STL | Cavity Fit (`≤ 30 mm`) |
+|---|---|---|---|
+| **M1 Big Drive** (JGY-370 right-angle OR 28BYJ-48) | `(317.0, 127.5)` | `motor_bracket_jgy370_rightangle.stl` or `motor_bracket_28byj48.stl` | **25–27 mm** (JGY-370 flat) or **19 mm** (28BYJ-48) — zero board cutout needed! |
+| **M2 Bellows / Lung Crank** (12V JGY-370 right-angle OR horizontal JGA25) | `(401.6, 313.8)` / `(384.9, 280.0)` | `motor_bracket_jgy370_rightangle.stl` (recommended) or `motor_bracket_25mm.stl` | **≤ 27.5 mm** — lies completely flat; JGY-370 shaft exits perpendicularly straight through Main Board! |
+| **M3 Field / REV4** (28BYJ-48 or N20) | `(669.8, 194.6)` | `motor_bracket_28byj48.stl` or `motor_bracket_n20.stl` | **19 mm** (28BYJ-48) or **26 mm** (N20) — fits with TPU isolation pad. |
+| **Optional 37 mm Class Gearmotor** (e.g. Altronics J0064) | Any flat zone | `motor_bracket_37mm_horiz.stl` | Cut **`38 × 68 mm` recess slot** in 6 mm Main Board; motor sinks 6 mm into board → **`29.5 mm`** in cavity! |
+| **Logic & Servo Tray (Dry Zone, Upper-Right)** | `(760, 195)` | `electronics_tray_logic.stl` (`169 × 110 × 16 mm`) | Fits `69 × 25.4 mm` ESP32-S3-DevKitC-1 + PCA9685 + P-MOSFET + `4.5 mm` drip dam; **100% inside removable service hatch (`Y = 140..250 mm`)**. |
+| **Power & Drivers Tray (Dry Zone, Upper-Mid-Right)** | `(585, 195)` | `electronics_tray_power.stl` (`169 × 110 × 16 mm`) | Fits 3× XL4015 bucks + 3× TB6612/ULN2003 + 5 A blade fuse + WAGO 221 star bus; **100% inside removable service hatch (`Y = 140..250 mm`)**. |
+| **Peristaltic Pump (Wet Zone, Lower-Left)** | `(150, 460)` | **W11 `04_pump_cradle.stl` + `06_pump_drip_tray.stl`** | W6 duplicate deleted; physically separated `> 400 mm` below/left of dry electronics! |
+| **Cable Raceways** | `Y = 550 mm` lower bus | `cable_raceway_140mm.stl` (qty 3, `14 mm` tall) | Runs clear of pump wet bay (`X = 65..220`) and all motors. |
 
 ---
 
-## 5. Rear Service Access & Wet/Dry Separation
+## 5. Wall Mounting & Safety Tether (Fixes W22 / R3-B8)
 
-- **How to open the back in ~2 minutes without disturbing any front organs or linkages**:
-  1. Switch off and unplug the external RCM-certified power supply.
-  2. Lift the artwork upward off the French cleat, unclip the safety tether, and lay it **face-down on a padded table** (rest the Kmart frame perimeter on two rolled towels so front organs clear the table).
-  3. Unscrew the **12× M3 rear retainer clips** (`frame_retainer.stl`) and the **6× M4 nuts** on the rear of the 30 mm cavity standoffs.
-  4. Lift the **9 mm Rear Backing Board** straight off! Because the electronics tray, motors, pump, and cable raceways are all mounted to the **back of the 6 mm Main Board**, lifting the backing board gives 100% open-top access to every wire, motor, and fluid tube with zero disconnected linkages.
-- **Wet / Dry Isolation**:
-  - **Wet Zone (Lower-Left Rear, X ≈ 65–205 mm)**: `peristaltic_pump_mount.stl` sits directly behind the heart/pipe-highway feed with an **8 mm perimeter drip catch tray** and strain-relieved silicone tubing clips.
-  - **Dry Zone (Right Rear, X ≈ 680–855 mm)**: `electronics_tray.stl` is >470 mm horizontally away from the pump and surrounded by a **16 mm drip-shield wall** with elevated cable entry slots (4.5 mm bottom dam).
-- **Silent Chimney Cooling**:
-  - `2× frame_horiz_vent.stl` along the bottom edge draw cool air into the 30 mm rear cavity; `3× frame_horiz_vent.stl` along the top edge exhaust warm air passively via natural convection. Zero noisy cooling fans required!
-
----
-
-## 6. Zero-Woodwork Assembly Order & Tolerances
-
-1. **Purchase & Measure First**: Buy the Kmart 61 × 91.5 cm frame and have Bunnings cut the 900 × 600 × 9 mm (backing) and 900 × 600 × 6 mm (main) MDF boards. Verify actual dimensions; if they differ by >1.5 mm, update `ext_w`, `ext_h`, `board_w`, `board_h`, `backing_t`, `main_board_t` in `frame_extension.scad` and re-export.
-2. **Test-Print Tolerances**: Print 1× `frame_corner.stl` + 1× `frame_horiz.stl` (or cut a 25 mm test slice of the dovetail joint) to verify `dt_tol = 0.25 mm` slides cleanly on your A1 Mini. Adjust `dt_tol` or `tab_tol` (0.22 mm on layer plates) if your filament runs tight.
-3. **Install Heat-Set Inserts**: Press 60× M3 brass heat-set inserts into the front & rear bosses of all 20 frame extension segments using a soldering iron at ~210°C (PLA) / ~245°C (PETG).
-4. **Assemble Perimeter Frame Extension**: Slide all 20 segments together clockwise (4 corners + 10 horiz + 6 vert) and lock every dovetail joint with 2× M3 × 20 mm bolts & hex nuts (40 total).
-5. **Drill Main Board (No Woodwork)**: Clamp `main_board_drill_jig.stl` to each corner/zone of the 6 mm main board and drill 2.5 mm pilot holes (or 3.5 mm through-holes) where standoffs and rear modules attach. Cut any required organ/shaft pass-through holes with a hand drill + hole saw / coping saw.
-6. **Mount Rear Cavity Modules to Main Board**: Screw `electronics_tray.stl` (right), `peristaltic_pump_mount.stl` (lower-left), `motor_bracket_n20.stl`, `motor_bracket_25mm.stl`, and `cable_raceway_140mm.stl` to the rear face of the 6 mm main board, plus the 6× `standoff_30mm_cavity.stl` braces.
-7. **Seat Main Board into Frame Extension**: Drop the main board onto the `Z = 51.5 mm` support ledge and secure with 6G × 16 mm wood screws around the perimeter.
-8. **Assemble Front Machinery Plates**: Interlock Plate 1 (`Z = 67.5`) and Plate 2 (`Z = 80.0`) tiles with `plate_splice_key.stl` bridges and mount onto the main board via `standoff_10mm.stl` and `standoff_20mm.stl`.
-9. **Attach Kmart Frame Face**: Place the Kmart frame (perspex discarded) onto the front face (`Z = 75 mm`). Use 4× `frame_adapter_clip_corner.stl` + 16× `frame_adapter_clip_straight.stl` (±5 mm slots) and `frame_spacer_shim_pack.stl` (1/2/3 mm shims) to align dead-flush, then lock M3 bolts into extension inserts and drive short 3.0 × 10 mm screws into the Kmart MDF rear edge.
-10. **Close Rear Service Door & Mount Cleat**: Bolt the 4× `french_cleat_piece_section.stl` + `safety_tether_anchor.stl` through the 9 mm backing board (M5 bolts + fender washers + nyloc nuts), attach 2× `wall_spacer_pad.stl` near the bottom, drop the backing board into the `Z = 12..21.5 mm` channel, and lock the 12× `frame_retainer.stl` clips + 6× M4 cavity-brace nuts.
+- **PRIMARY MOUNT (MANDATORY FOR FULL BUILD):** **Bunnings Hangman 45KG Heavy Duty Picture & Mirror Hanger** (aircraft-grade aluminium interlocking French cleat, **45 kg** rated, `~6.4–7.0 mm` engaged depth fits inside our `8.0 mm` rear recess, includes bubble level & Walldog fasteners).
+  - Verified listing (`research/mechanical.md`, 2026-12-16): `https://www.bunnings.com.au/hangman-45kg-picture-mirror-picture-hanger_p0390342` — **A$20.96**.
+  - Plasterboard wall anchors between studs: **Ramset Hollow Wall Anchor Zinc 8–13 mm (4-Pack)** — `https://www.bunnings.com.au/ramset-hollow-wall-anchor-zinc-8-13mm-4-pack_p1160857` — **A$6.96** (32 kg rated, verified 2026-12-16). Solid brick alternative: **Ramset 7 × 35 mm Green Wall Plugs (25-Pack)** — `https://www.bunnings.com.au/ramset-7-x-35mm-green-wall-plugs-25-pack_p2260645` — **A$2.99** (verified 2026-12-16).
+  - Optional wider bar (457 mm / 18" spanning 450 mm AU timber stud centres): **UNVERIFIED** in-store variant — check Bunnings aisle before buying.
+- **SECONDARY / BACKUP / STUDY-PIECE ONLY:** `04_wall_mounting/french_cleat_wall.stl` & `french_cleat_board.stl` (PETG, `7.5 mm` thick, **oriented ON SIDE** with bevel profile in XY print plane per W22 `COMMUNITY_VALIDATION.md` so pull-out never loads Z-layers). Do NOT use as sole primary mount for the full ~10–14 kg vibrating liquid-bearing artwork. Glue 2× `wall_spacer_pad.stl` (`7.5 mm` TPU 95A) to the bottom-left and bottom-right rear corners for plumb hanging and vibration isolation.
+- **MANDATORY STEEL SAFETY TETHER:**
+  1. Bolt **2× `safety_tether_anchor.stl`** (PETG 100% infill, `7.7 mm` low-profile height nests inside the `8.0 mm` rear recess) directly to the **Fixed Upper Cleat Rail** (`Y = 12..122 mm`) at **`X = 160 mm` and `X = 754 mm`, `Y = 70 mm`** (flanking the aluminium cleat — NEVER on the removable lower service hatch!) using M4 × 20 mm bolts + 20 mm steel fender washers on the cavity side.
+  2. Install 2× matching wall eye-screws / masonry anchors into the wall per `templates/wall_drilling_template.svg` (`X = 160, 754 mm`, `Y = 70 mm`).
+  3. Loop **1.5 mm 7×7 stainless steel wire rope** (~350 mm/side) through each anchor and crimp with aluminium ferrules (or clip with M4 stainless quick-links) BEFORE releasing weight onto the aluminium cleat. This prevents catastrophic drop if the artwork is bumped upward off the cleat.
 
 ---
 
-## 7. Honest Status — What Still Needs Physical Print Testing
+## 6. Updated Structural Hardware BOM (Australian Suppliers, AUD)
 
-Every STL (28/28) and 3MF bundle (4/4) is **geometrically verified watertight, manifold, and A1-Mini-sized** (`trimesh` + `admesh`), **but NO parts have been physically printed or load-tested yet**:
-1. **Dovetail & puzzle-tab clearances** (`dt_tol = 0.25 mm`, `tab_tol = 0.22 mm`): calibrated for a well-tuned Bambu A1 Mini with 0.4 mm nozzle, but must be test-printed on one joint pair before printing all 20 frame segments.
-2. **Kmart 61 × 91.5 cm frame exact internal rebate & outer width**: Kmart's listing does not publish internal rebate dimensions; the ±5 mm slotted adapter clips + 1/2/3 mm shim pack absorb typical variance, but measure the frame before printing the 20 perimeter segments.
-3. **Printed PETG French cleat long-term creep under 12 kg**: Structurally sound in short-term static shear if printed in PETG (6 walls, ≥40% gyroid), **untested physically** — for permanent bedroom/exhibition hanging near 12 kg, the Bunnings aluminium French cleat alternative is strongly recommended.
-4. **Peristaltic pump exact flange & head height**: Designed for standard 12V mini peristaltic pumps (`27 mm` motor OD, `48 mm` 2-hole flange); verify your purchased pump's flange spacing and recess head clearance if >28 mm tall.
+| Item | Qty | Supplier & Verified URL | Price (AUD) |
+|---|---|---|---|
+| **Kmart Large Poster Frame 61 × 91.5 cm (Wood-look)** | 1 | Kmart (`https://www.kmart.com.au/product/large-poster-frame-61cm-x-91.5cm-wood-42376491`) | A$20.00 |
+| **Hangman 45KG Heavy Duty Aluminium Picture & Mirror Hanger** | 1 | Bunnings (`https://www.bunnings.com.au/hangman-45kg-picture-mirror-picture-hanger_p0390342`) | A$20.96 |
+| **Ramset Hollow Wall Anchor Zinc 8–13 mm (4-Pack, Gyprock)** | 1 | Bunnings (`https://www.bunnings.com.au/ramset-hollow-wall-anchor-zinc-8-13mm-4-pack_p1160857`) | A$6.96 |
+| **QWORK 608ZZ Ball Bearings (20-Pack)** | 1 | Amazon AU (`https://www.amazon.com.au/QWORK-bearing-Longboard-skateboards-scooters/dp/B09PVDDBWF`) | A$12.99 |
+| **FullFun M3/M4/M5 304 SS Screw & Nut Kit (510 pcs)** | 1 | Amazon AU (`https://www.amazon.com.au/FullFun-Button-Head-Assortment-Stainless/dp/B0CJ3G3XK2`) | A$23.99 |
+| **eSUN High-Speed PETG Filament (Black, 1 kg)** | 2 | Amazon AU (`https://www.amazon.com.au/dp/B0CLTTKK4L`) | A$65.98 |
+| **6 mm MDF / Structural Ply (store-cut 2× 890 × 586 mm, 1 split 110+474)** | 2 sheets | Bunnings Panel Saw (Brisbane in-store) — **UNVERIFIED** | ~A$24.00 |
+| **1.5 mm Stainless Wire Rope (1 m) + 4× Ferrules + 2× M4 Quick-Links** | 1 kit | Bunnings Rigging aisle — **UNVERIFIED** | ~A$12.00 |
+| **M3 × 5 × 4.6 mm Brass Heat-Set Inserts (100-pack)** | 1 pack | Core Electronics / Amazon AU — **UNVERIFIED** | ~A$10.00 |
+| **Total Structure Hardware + Filament** | — | — | **~A$196.88** *(A$150.88 verified + ~A$46 UNVERIFIED)* |
