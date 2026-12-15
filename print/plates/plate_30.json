@@ -2,8 +2,8 @@
   "plate_id": "plate_30",
   "plate_num": 30,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 6,
-  "phase_name": "Phase 6 \u2014 Liquid Circulation & Pipe Highway",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
   "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
@@ -13,64 +13,25 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 331.8,
-    "time_formatted": "5h 32m",
-    "filament_grams": 120.8,
-    "filament_meters": 39.54,
+    "time_minutes": 89.3,
+    "time_formatted": "1h 29m",
+    "filament_grams": 30.5,
+    "filament_meters": 10.0,
     "method": "prusa-slicer"
   },
   "parts": [
     {
-      "name": "06_pump_drip_tray",
-      "rel_path": "cad/hydraulics/stl/06_pump_drip_tray.stl",
+      "name": "plate2_r0_c0",
+      "rel_path": "cad/structure/02_layer_plates/plate2_r0_c0.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 145.9,
-      "footprint_y_mm": 74.0,
-      "height_z_mm": 36.0,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 10.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
-    },
-    {
-      "name": "04_pump_cradle",
-      "rel_path": "cad/hydraulics/stl/04_pump_cradle.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 83.0,
-      "footprint_x_mm": 124.0,
-      "footprint_y_mm": 84.0,
-      "height_z_mm": 22.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
-    },
-    {
-      "name": "06_drip_sponge_carrier",
-      "rel_path": "cad/hydraulics/stl/06_drip_sponge_carrier.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 133.0,
-      "bed_y_mm": 83.0,
-      "footprint_x_mm": 39.0,
-      "footprint_y_mm": 75.0,
-      "height_z_mm": 24.0,
-      "rot_z_deg": 90,
-      "supports": "None",
-      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
-    },
-    {
-      "name": "04_pump_clamp_bar",
-      "rel_path": "cad/hydraulics/stl/04_pump_clamp_bar.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 154.9,
-      "bed_y_mm": 4.0,
-      "footprint_x_mm": 16.0,
-      "footprint_y_mm": 58.0,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     }
   ]
 }

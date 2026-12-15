@@ -1,0 +1,37 @@
+{
+  "plate_id": "plate_82",
+  "plate_num": 82,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
+  "material": "PLA+",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "wall_loops": 3,
+    "infill_pct": 15,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 297.0,
+    "time_formatted": "4h 57m",
+    "filament_grams": 61.2,
+    "filament_meters": 20.51,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "F1_web_press_mould_upper",
+      "rel_path": "cad/organs/stl/flesh/F1_web_press_mould_upper.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 125.7,
+      "footprint_y_mm": 97.2,
+      "height_z_mm": 14.1,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat bottom down (cavity/core face UP, support-free)"
+    }
+  ]
+}

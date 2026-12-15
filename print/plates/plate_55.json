@@ -1,0 +1,76 @@
+{
+  "plate_id": "plate_55",
+  "plate_num": 55,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "infill_pct": 25,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 280.6,
+    "time_formatted": "4h 41m",
+    "filament_grams": 96.2,
+    "filament_meters": 31.48,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "electronics_tray_power",
+      "rel_path": "cad/structure/03_rear_cavity/electronics_tray_power.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 169.0,
+      "footprint_y_mm": 110.0,
+      "height_z_mm": 16.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "motor_bracket_jgy370_rightangle",
+      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_jgy370_rightangle.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 119.0,
+      "footprint_x_mm": 86.0,
+      "footprint_y_mm": 52.0,
+      "height_z_mm": 15.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "frame_adapter_clip_corner",
+      "rel_path": "cad/structure/05_frame_adapter/frame_adapter_clip_corner.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 95.0,
+      "bed_y_mm": 119.0,
+      "footprint_x_mm": 49.8,
+      "footprint_y_mm": 49.8,
+      "height_z_mm": 14.95,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "motor_bracket_n20",
+      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_n20.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 149.8,
+      "bed_y_mm": 119.0,
+      "footprint_x_mm": 22.0,
+      "footprint_y_mm": 38.0,
+      "height_z_mm": 16.0,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    }
+  ]
+}

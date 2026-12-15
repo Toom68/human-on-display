@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 HUMAN ON DISPLAY — Automated A1 Mini Print Inventory, Validator, Plater, 3MF & Slicer Pipeline
-Worker W12 (Print Engineer)
+Worker W12 (original) / Worker W27 (R2/W23-W26 regeneration)
 
 Discovers all .stl files across cad/, models/, and print/fit_test_kit/ (plus optional staged
 unmerged branches), validates watertightness/manifoldness, checks 180x180x180mm Bambu Lab A1 Mini
@@ -108,6 +108,72 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
         plate_eligible = False
         flags.append("REF_ASSEMBLY_DO_NOT_PRINT")
 
+    # W26 / R2 Real-Materials exclusions (docs/REAL_MATERIALS.md, docs/ART_DIRECTION.md)
+    if "b05_voice_slipped_belt" in fname:
+        plate_eligible = False
+        flags.append("EXCLUDED_REAL_MATERIALS_RM2: Rigid printed belt deleted (W26/R2); use real Ø55x3mm black rubber O-ring or salvaged rubber belt")
+    elif "b01_voice_chassis_base" in fname:
+        plate_eligible = False
+        flags.append("EXCLUDED_REAL_MATERIALS_RM6: Rounded printed tray omitted (W26/R2); bolt voice pulleys & reed box directly onto weathered steel plate CP-3 or board")
+    elif "01_clamp_thumbscrew_m3" in fname:
+        plate_eligible = False
+        flags.append("EXCLUDED_REAL_MATERIALS_RM5: Printed PETG thumbscrews replaced (W26/R2) by real blackened M3/M4 socket-head cap screws")
+    elif fname in (
+        "rib_r4_largest_clamp.stl",
+        "rib_r5.stl",
+        "rib_r6.stl",
+        "rib_r7_bent_misfit.stl",
+    ):
+        plate_eligible = False
+        flags.append("EXCLUDED_REAL_MATERIALS_RM1: Printed rib arms replaced (W26/R2) by cold-bent 6.3mm mild steel rod on W15 pivots (retain PETG saddle collar on R4 for clamp_shoe_TPU)")
+    elif fname == "mech_chain_link_8mm.stl":
+        plate_eligible = False
+        flags.append("EXCLUDED_REAL_MATERIALS_RM3: Printed PLA chain links replaced (W26/R2) by real steel chain (docs/REAL_MATERIALS.md RM-3)")
+    elif fname == "mech_sprocket_12t_p8.stl":
+        plate_eligible = False
+        flags.append("EXCLUDED_REAL_MATERIALS_RM3: 8.0mm-pitch printed sprocket incompatible with 2mm jack / 12.7mm bike steel chain; use smooth V-grooved idler or matched-pitch sprocket (fallback only with mech_chain_link_8mm)")
+
+    # Superseded alternate W15 OpenSCAD ribcage branch artifacts (origin/w15-ribcage-devin)
+    # Canonical W15 set is src/ribcage.py (spine_plate, rocker_B, comb_R5_R7, cam_stack, etc.) per RIBCAGE.md & REAL_MATERIALS.md
+    if "cad/ribcage/" in p and fname in (
+        "actuator_bar.stl",
+        "endstop_bumper.stl",
+        "pivot_clevis.stl",
+        "reduction_rocker.stl",
+        "rib_01_upper.stl",
+        "rib_02_main_clamp.stl",
+        "rib_03_mid.stl",
+        "rib_04_bent_misfit.stl",
+        "ribcage_backplate.stl",
+        "servo_dual_cam.stl",
+        "servo_mount_rear.stl",
+        "spring_compliance_stage.stl",
+        "takeover_clamp_arm.stl",
+        "takeover_clamp_pad.stl",
+    ):
+        plate_eligible = False
+        flags.append("EXCLUDED_SUPERSEDED_ALT_CAD: Alternate W15 OpenSCAD branch artifact superseded by canonical src/ribcage.py set in RIBCAGE.md (rib_01..04 also replaced by RM-1 bent steel rod)")
+
+    # Legacy duplicate electronics_tray.stl (byte-for-byte identical to electronics_tray_logic.stl after W24 split)
+    if fname == "electronics_tray.stl":
+        plate_eligible = False
+        flags.append("EXCLUDED_DUPLICATE: Byte-for-byte duplicate of electronics_tray_logic.stl (W24 split into electronics_tray_logic + electronics_tray_power)")
+
+    # Silicone organ master reference models (cast in Ecoflex 00-30 from moulds, not FDM-printed)
+    if "cad/organs/" in p and "_master" in fname:
+        plate_eligible = False
+        flags.append("EXCLUDED_SILICONE_MASTER_REF: Cast silicone organ geometry reference — print casting moulds under cad/organs/stl/moulds_* and flesh/*_press_mould_* instead")
+
+    # Optional fit-check proxy (superseded now that W8b heart casting mould exists)
+    if fname == "heart_proxy_fitcheck.stl":
+        plate_eligible = False
+        flags.append("EXCLUDED_OPTIONAL_FITCHECK: Optional 283cm3 dry-fit proxy (RIBCAGE.md §3) — omit from default schedule now that W8b heart mould is available")
+
+    # Optional alternate organ mould lids (default schedule prints primary hollow moulds: heart 6mm, lungs 2.5mm)
+    if "cad/organs/" in p and ("_lid_solid" in fname or "_lid_core3p0" in fname):
+        plate_eligible = False
+        flags.append("EXCLUDED_OPTIONAL_ALT_LID: Optional solid or 3.0mm Gate-G2 fallback lid — default schedule prints primary hollow moulds (heart 6mm, lungs 2.5mm)")
+
     # Subsystem & Phase
     if "fit_test_kit" in p:
         subsystem = "fit_test_kit"
@@ -158,6 +224,8 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
                 "bracket", "mount", "tray", "raceway", "clamp", "plate1_", "plate2_",
                 "carrier", "standoff", "splice", "cleat", "tether", "shim", "adapter",
                 "drill_jig", "pipe_clamps", "inserts_holes",
+                "backing_plate", "spine_plate", "rocker_b", "comb_r5_r7", "cam_stack",
+                "bottom_tie", "sternum_rail", "test_coupon_tolerances", "service_foot",
             )
         )
     ):
@@ -167,7 +235,7 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
 
     # Print settings per material & geometry
     if material == "TPU 95A":
-        if "bellows" in fname:
+        if "bellows" in fname or "pulse_bulb" in fname:
             layer_height = 0.16
             walls = 2
             infill_pct = 0
@@ -181,6 +249,36 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
             infill_pattern = "gyroid"
             supports = "None"
             orientation = "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    elif subsystem == "organs_heart":
+        if "mould_block" in fname:
+            layer_height = 0.12
+            walls = 4
+            infill_pct = 15
+            infill_pattern = "gyroid"
+            supports = "None"
+            orientation = "Cavity face UP (0.08-0.12mm adaptive; mandatory wet-sand + filler-primer + matte clear + Gate G1 before casting)"
+        elif "mould_lid" in fname or "press_mould" in fname or "dowel_pins" in fname:
+            layer_height = 0.16
+            walls = 3
+            infill_pct = 15
+            infill_pattern = "gyroid"
+            supports = "None"
+            orientation = "Flat bottom down (cavity/core face UP, support-free)"
+        elif "backing_plate" in fname or "clamp_collar" in fname:
+            layer_height = 0.20
+            walls = 4
+            infill_pct = 25
+            infill_pattern = "gyroid"
+            supports = "None"
+            orientation = "Flat on bed (M3 nut traps / flange face flat, support-free)"
+        else:
+            # Canonical W15 ribcage mechanical parts (PETG/PLA+)
+            layer_height = 0.20
+            walls = 4
+            infill_pct = 25
+            infill_pattern = "gyroid"
+            supports = "None"
+            orientation = "Flat on bed (as exported per RIBCAGE.md §3, support-free)"
     elif subsystem == "gears" or "gears_m" in fname or "occluding_gear" in fname or "gear_" in fname or "pinion" in fname or "escapement" in fname:
         if "worm" in fname:
             layer_height = 0.12
@@ -273,6 +371,10 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
         flags.append("VERIFY_CABOCHON: Confirm 25mm glass cabochon dome (W3) fits 24mm eyeball socket")
     if "valve" in fname and subsystem == "hydraulics":
         flags.append("HYDRAULIC_SAFETY: Prop valve ONLY — never restrict live peristaltic series loop (W2)")
+    if "trapped" in fname:
+        flags.append("OPTIONAL_PENDING_USER_CONFIRM: W26/R2 recommends cutting Trapped Eye (4-eye default) pending user confirmation; kept plated until confirmed")
+    if "mould_block" in fname:
+        flags.append("CASTING_GATE_G1: Mandatory wet-sand + filler-primer + matte clear sealer + Gate G1 cure-inhibition test before casting Ecoflex 00-30 (W26/R2 FABRICATION.md §1.2)")
 
     return {
         "subsystem": subsystem,
@@ -410,9 +512,10 @@ def pack_group_into_plates(
         placed: List[PlacedItem] = []
         shelves: List[List[float]] = []  # [y_start, shelf_h, next_x]
         still_left: List[PartRecord] = []
+        tight_fit_solo = False
 
         for part in remaining:
-            if len(placed) >= max_items_per_plate:
+            if tight_fit_solo or len(placed) >= max_items_per_plate:
                 still_left.append(part)
                 continue
 
@@ -456,6 +559,7 @@ def pack_group_into_plates(
                 oy = (BED_Y - part.dim_y) / 2.0
                 placed.append(PlacedItem(part=part, x=ox, y=oy, w=part.dim_x, h=part.dim_y, rot_z=0))
                 did_place = True
+                tight_fit_solo = True
 
             if not did_place:
                 still_left.append(part)
@@ -636,7 +740,7 @@ def slice_plate_headless(plate: BuildPlate, threemf_path: Path) -> None:
         str(threemf_path),
     ]
     try:
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
         if res.returncode == 0 and os.path.exists(gcode_path):
             with open(gcode_path, "r", encoding="utf-8", errors="ignore") as f:
                 tail = f.read()[-8000:]
@@ -806,8 +910,8 @@ def discover_stls(repo_root: Path, staging_root: Optional[Path]) -> List[Tuple[P
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="HUMAN ON DISPLAY — W12 A1 Mini Print Pipeline")
-    parser.add_argument("--repo", default="/home/ubuntu/work/human-on-display", help="Repo root")
+    parser = argparse.ArgumentParser(description="HUMAN ON DISPLAY — A1 Mini Print Pipeline (W27 Regen)")
+    parser.add_argument("--repo", default=".", help="Repo root")
     parser.add_argument("--staging", default=None, help="Optional dir with extracted unmerged worker branches")
     parser.add_argument("--skip-slicer", action="store_true", help="Skip headless PrusaSlicer (use volumetric)")
     args = parser.parse_args()
@@ -823,7 +927,7 @@ def main() -> int:
         old.unlink()
 
     stl_entries = discover_stls(repo_root, staging_root)
-    print(f"[W12] Discovered {len(stl_entries)} unique STL files.")
+    print(f"[W27] Discovered {len(stl_entries)} unique STL files.")
 
     records: List[PartRecord] = []
     for abs_p, rel_p, branch in stl_entries:
@@ -842,7 +946,7 @@ def main() -> int:
             plates.extend(new_plates)
             next_pnum += len(new_plates)
 
-    print(f"[W12] Packed into {len(plates)} A1 Mini build plates. Exporting 3MF + slicing...")
+    print(f"[W27] Packed into {len(plates)} A1 Mini build plates. Exporting 3MF + slicing...")
 
     for pl in plates:
         p_3mf = out_plates / f"{pl.plate_id}.3mf"
@@ -886,14 +990,16 @@ def main() -> int:
     flagged = [r for r in records if r.flags != "OK"]
     oversize = [r for r in records if r.bed_fit == "OVERSIZE_REDESIGN"]
     non_wt = [r for r in records if not r.watertight]
+    excluded = [r for r in records if not r.plate_eligible]
     md_lines = [
         "# Master Print Inventory — HUMAN ON DISPLAY (Bambu Lab A1 Mini)",
         "",
         f"- **Total STLs catalogued:** {len(records)}",
         f"- **Plate-eligible printable parts:** {sum(1 for r in records if r.plate_eligible)}",
+        f"- **Excluded from build plates (real-materials, reference, superseded, optional):** {len(excluded)}",
         f"- **Watertight / Manifold:** {sum(1 for r in records if r.watertight)} / {len(records)}",
         f"- **Oversize (>180 mm cube, needs split/redesign):** {len(oversize)}",
-        f"- **Flagged parts (safety, integration, reference, or fit notes):** {len(flagged)}",
+        f"- **Flagged parts (safety, integration, reference, exclusion, or fit notes):** {len(flagged)}",
         "",
     ]
     if flagged:
@@ -945,6 +1051,8 @@ def main() -> int:
     summary = {
         "printer": "Bambu Lab A1 Mini (180x180x180mm, 0.4mm nozzle)",
         "total_stls": len(records),
+        "printable_stls": sum(1 for r in records if r.plate_eligible),
+        "excluded_stls": len(excluded),
         "total_plates": len(plates),
         "total_time_min": round(tot_min, 1),
         "total_time_str": format_minutes(tot_min),
@@ -1003,7 +1111,7 @@ def main() -> int:
         )
     (out_print / "PLATES.md").write_text("\n".join(pl_md) + "\n", encoding="utf-8")
 
-    print(f"[W12] DONE: {len(plates)} plates, {format_minutes(tot_min)}, {tot_g:.1f}g total.")
+    print(f"[W27] DONE: {len(plates)} plates, {format_minutes(tot_min)}, {tot_g:.1f}g total.")
     return 0
 
 

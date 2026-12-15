@@ -13,23 +13,62 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 169.5,
-    "time_formatted": "2h 50m",
-    "filament_grams": 54.1,
-    "filament_meters": 17.72,
+    "time_minutes": 218.1,
+    "time_formatted": "3h 38m",
+    "filament_grams": 67.3,
+    "filament_meters": 22.05,
     "method": "prusa-slicer"
   },
   "parts": [
     {
-      "name": "plate1_tile_B_eyes_center",
-      "rel_path": "cad/structure/02_layer_plates/plate1_tile_B_eyes_center.stl",
+      "name": "plate1_r0_c0",
+      "rel_path": "cad/structure/02_layer_plates/plate1_r0_c0.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 158.0,
-      "footprint_y_mm": 158.0,
-      "height_z_mm": 5.5,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 13.5,
       "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "cable_raceway_140mm",
+      "rel_path": "cad/structure/03_rear_cavity/cable_raceway_140mm.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 155.5,
+      "footprint_x_mm": 140.0,
+      "footprint_y_mm": 20.0,
+      "height_z_mm": 14.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "plate_splice_key",
+      "rel_path": "cad/structure/02_layer_plates/plate_splice_key.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 157.33,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 16.0,
+      "footprint_y_mm": 34.0,
+      "height_z_mm": 3.5,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "frame_adapter_clip_straight",
+      "rel_path": "cad/structure/05_frame_adapter/frame_adapter_clip_straight.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 149.0,
+      "bed_y_mm": 155.5,
+      "footprint_x_mm": 26.0,
+      "footprint_y_mm": 16.0,
+      "height_z_mm": 14.95,
+      "rot_z_deg": 90,
       "supports": "None",
       "orientation": "Flat on bed (dovetails/slots facing up)"
     }

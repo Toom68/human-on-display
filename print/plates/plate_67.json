@@ -1,0 +1,37 @@
+{
+  "plate_id": "plate_67",
+  "plate_num": 67,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 2,
+  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
+  "material": "TPU 95A",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_loops": 3,
+    "infill_pct": 20,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 6.5,
+    "time_formatted": "7m",
+    "filament_grams": 0.8,
+    "filament_meters": 0.28,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "slip_clutch_tpu_pad_24mm",
+      "rel_path": "cad/gears/stl/slip_clutch_tpu_pad_24mm.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 24.0,
+      "footprint_y_mm": 24.0,
+      "height_z_mm": 2.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+    }
+  ]
+}

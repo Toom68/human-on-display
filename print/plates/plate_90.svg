@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="605" height="650" viewBox="0 0 605 650">
+<rect width="100%" height="100%" fill="#0f172a"/>
+<text x="40" y="26" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="bold">PLATE_90 — Phase 4 — Heart, Ribcage & Organs</text>
+<text x="40" y="46" fill="#cbd5e1" font-family="sans-serif" font-size="12">Material: PETG | 0.2mm layers, 4 walls, 25% gyroid | Est: 3h 34m, 42.7g (prusa-slicer)</text>
+<rect x="40" y="65" width="540.0" height="540.0" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+<rect x="52.0" y="77.0" width="516.0" height="516.0" fill="none" stroke="#475569" stroke-dasharray="6,4" stroke-width="1"/>
+<line x1="130.0" y1="65" x2="130.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="515.0" x2="580.0" y2="515.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="220.0" y1="65" x2="220.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="425.0" x2="580.0" y2="425.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="310.0" y1="65" x2="310.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="335.0" x2="580.0" y2="335.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="400.0" y1="65" x2="400.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="245.0" x2="580.0" y2="245.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="490.0" y1="65" x2="490.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
+<line x1="40" y1="155.0" x2="580.0" y2="155.0" stroke="#334155" stroke-width="0.6"/>
+<rect x="52.0" y="308.6" width="391.2" height="284.4" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="247.6" y="447.8" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">lung_L_small_backing_...</text>
+<text x="247.6" y="460.8" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">130×95×23mm [90°]</text>
+<rect x="458.2" y="363.5" width="36.0" height="229.5" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="476.2" y="475.2" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">rocker_B</text>
+<text x="476.2" y="488.2" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">12×76×11mm [90°]</text>
+<rect x="52.0" y="224.6" width="69.0" height="69.0" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="86.5" y="256.1" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">cam_stack</text>
+<text x="86.5" y="269.1" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">23×23×22mm</text>
+<text x="40" y="629.0" fill="#94a3b8" font-family="sans-serif" font-size="11">Bambu Lab A1 Mini (180 × 180 × 180 mm) — 4 mm safe margin dashed — 3 parts</text>
+</svg>

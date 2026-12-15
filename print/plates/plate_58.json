@@ -1,0 +1,89 @@
+{
+  "plate_id": "plate_58",
+  "plate_num": 58,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 2,
+  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
+  "material": "PLA+",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "wall_loops": 4,
+    "infill_pct": 35,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 320.6,
+    "time_formatted": "5h 21m",
+    "filament_grams": 60.2,
+    "filament_meters": 20.19,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "gear_hb_m2.5_z32_p_t7_b5.2",
+      "rel_path": "cad/gears/stl/gear_hb_m2.5_z32_p_t7_b5.2.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 85.0,
+      "footprint_y_mm": 85.0,
+      "height_z_mm": 7.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "anchor_rev4_occluder_5t_z24",
+      "rel_path": "cad/gears/stl/anchor_rev4_occluder_5t_z24.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 94.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 79.13,
+      "footprint_y_mm": 83.2,
+      "height_z_mm": 7.95,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "anchor_trapped_eye_m2.0_z32_p",
+      "rel_path": "cad/gears/stl/anchor_trapped_eye_m2.0_z32_p.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 94.0,
+      "footprint_x_mm": 68.0,
+      "footprint_y_mm": 68.0,
+      "height_z_mm": 7.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "gear_spur_m2.0_z28_0_t7_b4.2",
+      "rel_path": "cad/gears/stl/gear_spur_m2.0_z28_0_t7_b4.2.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 77.0,
+      "bed_y_mm": 94.0,
+      "footprint_x_mm": 60.0,
+      "footprint_y_mm": 60.0,
+      "height_z_mm": 7.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "slip_clutch_flange_6mmD",
+      "rel_path": "cad/gears/stl/slip_clutch_flange_6mmD.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 142.0,
+      "bed_y_mm": 94.0,
+      "footprint_x_mm": 32.0,
+      "footprint_y_mm": 32.0,
+      "height_z_mm": 7.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    }
+  ]
+}

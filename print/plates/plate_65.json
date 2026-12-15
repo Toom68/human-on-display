@@ -1,0 +1,76 @@
+{
+  "plate_id": "plate_65",
+  "plate_num": 65,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 2,
+  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
+  "material": "PLA+",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.12,
+    "wall_loops": 4,
+    "infill_pct": 35,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 115.8,
+    "time_formatted": "1h 56m",
+    "filament_grams": 7.5,
+    "filament_meters": 2.53,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "mech_worm_screw_m2",
+      "rel_path": "cad/gears/stl/mech_worm_screw_m2.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 17.6,
+      "footprint_y_mm": 17.6,
+      "height_z_mm": 34.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Upright (worm axis Z, asymmetric flanks print support-free)"
+    },
+    {
+      "name": "spacer_p0_h1.5mm_m4",
+      "rel_path": "cad/gears/stl/spacer_p0_h1.5mm_m4.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 26.6,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 12.0,
+      "footprint_y_mm": 12.0,
+      "height_z_mm": 1.6,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "spacer_p1_h14.5mm_m4",
+      "rel_path": "cad/gears/stl/spacer_p1_h14.5mm_m4.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 43.6,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 12.0,
+      "footprint_y_mm": 12.0,
+      "height_z_mm": 14.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "spacer_p2_h26.5mm_m4",
+      "rel_path": "cad/gears/stl/spacer_p2_h26.5mm_m4.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 60.6,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 12.0,
+      "footprint_y_mm": 12.0,
+      "height_z_mm": 26.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    }
+  ]
+}

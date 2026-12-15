@@ -1,0 +1,63 @@
+{
+  "plate_id": "plate_87",
+  "plate_num": 87,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "infill_pct": 25,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 326.5,
+    "time_formatted": "5h 27m",
+    "filament_grams": 75.2,
+    "filament_meters": 24.63,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "lung_R_big_backing_plate",
+      "rel_path": "cad/organs/stl/lungs/lung_R_big_backing_plate.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 170.8,
+      "footprint_y_mm": 116.8,
+      "height_z_mm": 23.0,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed (M3 nut traps / flange face flat, support-free)"
+    },
+    {
+      "name": "comb_R5_R7",
+      "rel_path": "cad/ribcage/stl/comb_R5_R7.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 125.8,
+      "footprint_x_mm": 76.5,
+      "footprint_y_mm": 38.0,
+      "height_z_mm": 11.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (as exported per RIBCAGE.md \u00a73, support-free)"
+    },
+    {
+      "name": "test_coupon_tolerances",
+      "rel_path": "cad/ribcage/stl/test_coupon_tolerances.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 85.5,
+      "bed_y_mm": 125.8,
+      "footprint_x_mm": 64.0,
+      "footprint_y_mm": 34.0,
+      "height_z_mm": 12.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (as exported per RIBCAGE.md \u00a73, support-free)"
+    }
+  ]
+}

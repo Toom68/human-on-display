@@ -4,34 +4,34 @@
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
   "phase_num": 1,
   "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
-  "material": "TPU 95A",
+  "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
-    "wall_loops": 3,
-    "infill_pct": 20,
+    "wall_loops": 4,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 29.9,
-    "time_formatted": "30m",
-    "filament_grams": 4.4,
-    "filament_meters": 1.51,
+    "time_minutes": 94.9,
+    "time_formatted": "1h 35m",
+    "filament_grams": 25.7,
+    "filament_meters": 8.4,
     "method": "prusa-slicer"
   },
   "parts": [
     {
-      "name": "wall_spacer_pad",
-      "rel_path": "cad/structure/04_wall_mounting/wall_spacer_pad.stl",
+      "name": "plate1_r1_c1",
+      "rel_path": "cad/structure/02_layer_plates/plate1_r1_c1.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 32.0,
-      "footprint_y_mm": 32.0,
-      "height_z_mm": 10.0,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+      "orientation": "Flat on bed (dovetails/slots facing up)"
     }
   ]
 }

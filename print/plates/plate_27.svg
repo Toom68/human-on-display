@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="605" height="650" viewBox="0 0 605 650">
 <rect width="100%" height="100%" fill="#0f172a"/>
-<text x="40" y="26" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="bold">PLATE_27 — Phase 5 — Lung Pneumatics & Throat Voice</text>
-<text x="40" y="46" fill="#cbd5e1" font-family="sans-serif" font-size="12">Material: PETG | 0.16mm layers, 4 walls, 35% gyroid | Est: 10h 23m, 114.6g (prusa-slicer)</text>
+<text x="40" y="26" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="bold">PLATE_27 — Phase 1 — Structural Frame, Plates & Rear Cavity</text>
+<text x="40" y="46" fill="#cbd5e1" font-family="sans-serif" font-size="12">Material: PETG | 0.2mm layers, 4 walls, 25% gyroid | Est: 2h 10m, 48.0g (prusa-slicer)</text>
 <rect x="40" y="65" width="540.0" height="540.0" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
 <rect x="52.0" y="77.0" width="516.0" height="516.0" fill="none" stroke="#475569" stroke-dasharray="6,4" stroke-width="1"/>
 <line x1="130.0" y1="65" x2="130.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
@@ -14,23 +14,8 @@
 <line x1="40" y1="245.0" x2="580.0" y2="245.0" stroke="#334155" stroke-width="0.6"/>
 <line x1="490.0" y1="65" x2="490.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>
 <line x1="40" y1="155.0" x2="580.0" y2="155.0" stroke="#334155" stroke-width="0.6"/>
-<rect x="49.0" y="294.5" width="522.0" height="81.0" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
-<text x="310.0" y="332.0" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">A03_bellows_moving_pl...</text>
-<text x="310.0" y="345.0" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">174×27×28mm</text>
-<rect x="52.0" y="398.8" width="194.2" height="194.2" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
-<text x="149.1" y="492.9" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">A04_crank_drive_gear_...</text>
-<text x="149.1" y="505.9" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">65×65×20mm</text>
-<rect x="261.2" y="452.0" width="229.5" height="141.0" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
-<text x="376.0" y="519.5" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">B07_throat_servo_cam_...</text>
-<text x="376.0" y="532.5" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">76×47×14mm</text>
-<rect x="52.0" y="317.8" width="414.0" height="66.0" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
-<text x="259.0" y="347.8" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">A06_walking_beam_rock...</text>
-<text x="259.0" y="360.8" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">138×22×14mm</text>
-<rect x="52.0" y="208.2" width="246.0" height="94.5" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
-<text x="175.0" y="252.5" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">A07_conrod_and_pushro...</text>
-<text x="175.0" y="265.5" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">82×32×6mm</text>
-<rect x="52.0" y="94.5" width="178.5" height="98.7" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
-<text x="141.2" y="140.9" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">B08_artery_valve_whee...</text>
-<text x="141.2" y="153.9" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">60×33×33mm</text>
-<text x="40" y="629.0" fill="#94a3b8" font-family="sans-serif" font-size="11">Bambu Lab A1 Mini (180 × 180 × 180 mm) — 4 mm safe margin dashed — 6 parts</text>
+<rect x="52.0" y="153.5" width="445.0" height="439.5" fill="#059669" fill-opacity="0.35" stroke="#059669" stroke-width="1.8" rx="3"/>
+<text x="274.5" y="370.2" fill="#f8fafc" font-family="monospace" font-size="9.5" text-anchor="middle">plate1_r3_c3</text>
+<text x="274.5" y="383.2" fill="#cbd5e1" font-family="sans-serif" font-size="8.5" text-anchor="middle">148×146×14mm</text>
+<text x="40" y="629.0" fill="#94a3b8" font-family="sans-serif" font-size="11">Bambu Lab A1 Mini (180 × 180 × 180 mm) — 4 mm safe margin dashed — 1 parts</text>
 </svg>

@@ -13,22 +13,48 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 120.4,
-    "time_formatted": "2h 00m",
-    "filament_grams": 41.4,
-    "filament_meters": 13.57,
+    "time_minutes": 196.2,
+    "time_formatted": "3h 16m",
+    "filament_grams": 58.6,
+    "filament_meters": 19.18,
     "method": "prusa-slicer"
   },
   "parts": [
     {
-      "name": "plate2_tile_A_front_left",
-      "rel_path": "cad/structure/02_layer_plates/plate2_tile_A_front_left.stl",
+      "name": "plate1_r0_c1",
+      "rel_path": "cad/structure/02_layer_plates/plate1_r0_c1.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 158.0,
-      "footprint_y_mm": 158.0,
-      "height_z_mm": 4.5,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 13.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "bearing_carrier_m4_624zz_single",
+      "rel_path": "cad/structure/02_layer_plates/bearing_carrier_m4_624zz_single.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 155.5,
+      "footprint_x_mm": 34.0,
+      "footprint_y_mm": 20.0,
+      "height_z_mm": 7.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "standoff_30mm_cavity",
+      "rel_path": "cad/structure/02_layer_plates/standoff_30mm_cavity.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 157.33,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 18.0,
+      "footprint_y_mm": 18.0,
+      "height_z_mm": 30.0,
       "rot_z_deg": 0,
       "supports": "None",
       "orientation": "Flat on bed (dovetails/slots facing up)"

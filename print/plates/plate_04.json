@@ -13,10 +13,10 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 207.5,
-    "time_formatted": "3h 28m",
-    "filament_grams": 72.1,
-    "filament_meters": 24.18,
+    "time_minutes": 183.3,
+    "time_formatted": "3h 03m",
+    "filament_grams": 64.8,
+    "filament_meters": 21.73,
     "method": "prusa-slicer"
   },
   "parts": [

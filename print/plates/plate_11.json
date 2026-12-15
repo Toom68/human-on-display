@@ -13,48 +13,22 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 233.9,
-    "time_formatted": "3h 54m",
-    "filament_grams": 82.6,
-    "filament_meters": 27.05,
+    "time_minutes": 122.6,
+    "time_formatted": "2h 03m",
+    "filament_grams": 43.1,
+    "filament_meters": 14.1,
     "method": "prusa-slicer"
   },
   "parts": [
     {
-      "name": "electronics_tray",
-      "rel_path": "cad/structure/03_rear_cavity/electronics_tray.stl",
+      "name": "plate1_r0_c5",
+      "rel_path": "cad/structure/02_layer_plates/plate1_r0_c5.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 169.0,
-      "footprint_y_mm": 110.0,
-      "height_z_mm": 16.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
-    },
-    {
-      "name": "motor_bracket_25mm",
-      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_25mm.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 119.0,
-      "footprint_x_mm": 64.0,
-      "footprint_y_mm": 44.0,
-      "height_z_mm": 27.5,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
-    },
-    {
-      "name": "frame_spacer_shim_pack",
-      "rel_path": "cad/structure/05_frame_adapter/frame_spacer_shim_pack.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 73.0,
-      "bed_y_mm": 119.0,
-      "footprint_x_mm": 96.0,
-      "footprint_y_mm": 24.0,
-      "height_z_mm": 3.0,
+      "footprint_x_mm": 148.33,
+      "footprint_y_mm": 146.5,
+      "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
       "orientation": "Flat on bed (dovetails/slots facing up)"

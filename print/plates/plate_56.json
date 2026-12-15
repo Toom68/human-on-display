@@ -1,0 +1,128 @@
+{
+  "plate_id": "plate_56",
+  "plate_num": 56,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "wall_loops": 4,
+    "infill_pct": 35,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 399.4,
+    "time_formatted": "6h 39m",
+    "filament_grams": 78.3,
+    "filament_meters": 25.63,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "plate_standoff_spacer_pack",
+      "rel_path": "cad/structure/02_layer_plates/plate_standoff_spacer_pack.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 84.0,
+      "footprint_y_mm": 29.0,
+      "height_z_mm": 11.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "frame_service_foot",
+      "rel_path": "cad/structure/05_frame_adapter/frame_service_foot.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 38.0,
+      "footprint_x_mm": 48.0,
+      "footprint_y_mm": 48.0,
+      "height_z_mm": 32.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "motor_bracket_28byj48",
+      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_28byj48.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 57.0,
+      "bed_y_mm": 38.0,
+      "footprint_x_mm": 54.0,
+      "footprint_y_mm": 42.0,
+      "height_z_mm": 6.95,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "bearing_carrier_608zz_twin_32mm",
+      "rel_path": "cad/structure/02_layer_plates/bearing_carrier_608zz_twin_32mm.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 93.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 78.0,
+      "footprint_y_mm": 28.0,
+      "height_z_mm": 9.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "frame_spacer_shim_pack",
+      "rel_path": "cad/structure/05_frame_adapter/frame_spacer_shim_pack.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 91.0,
+      "footprint_x_mm": 90.0,
+      "footprint_y_mm": 22.0,
+      "height_z_mm": 3.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "bearing_carrier_motor_pinion_608zz",
+      "rel_path": "cad/structure/02_layer_plates/bearing_carrier_motor_pinion_608zz.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 116.0,
+      "bed_y_mm": 38.0,
+      "footprint_x_mm": 44.0,
+      "footprint_y_mm": 44.0,
+      "height_z_mm": 10.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "bearing_carrier_608zz_single",
+      "rel_path": "cad/structure/02_layer_plates/bearing_carrier_608zz_single.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 118.0,
+      "footprint_x_mm": 46.0,
+      "footprint_y_mm": 28.0,
+      "height_z_mm": 9.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "safety_tether_anchor",
+      "rel_path": "cad/structure/04_wall_mounting/safety_tether_anchor.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 55.0,
+      "bed_y_mm": 118.0,
+      "footprint_x_mm": 34.0,
+      "footprint_y_mm": 24.0,
+      "height_z_mm": 7.65,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    }
+  ]
+}
