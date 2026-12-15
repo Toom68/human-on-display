@@ -1200,7 +1200,13 @@ class SceneBuilder:
         add_splice("Splice_HeartReturn", 185.0, yr, zr, [(185, yr + 10, zr), (198, 282, 22), (hx + 16, hy - 28, 22)], False)
         add_splice("Splice_LungSmallA", 300.0, ys, zs, [(300, ys - 10, zs), (332, 195, 27), (lsx - 12, lsy + 18, 26)], True)
         add_splice("Splice_LungSmallV", 430.0, yr, zr, [(430, yr - 10, zr), (434, 174, 24), (lsx + 28, lsy + 10, 23)], False)
-        add_splice("Splice_LungBigA", 520.0, ys, zs, [(520, ys - 10, zs), (586, 218, 27), (lbx - 28, lby + 30, 26)], True)
+        # Route large-lung arterial feed through W11_PulseHousing_2 ports (-X inlet at 552.7,141.8 -> +X outlet at 617.3,118.2)
+        add_splice("Splice_LungBigA", 520.0, ys, zs, [(520, ys - 10, zs), (538, 190, 26), (552.7, 141.8, 24.3)], True)
+        self._make_tube_curve(
+            "Splice_LungBigA_PulseOut",
+            [(617.3, 118.2, 24.3), (642, 138, 25), (lbx - 28, lby + 30, 26)],
+            radius=3.5, mat=self.mats["vessel_artery"],
+        )
         add_splice("Splice_LungBigV", 650.0, yr, zr, [(650, yr - 10, zr), (662, 174, 24), (lbx - 20, lby - 15, 23)], False)
 
         # Organic artery meandering from heart -> ratchet
