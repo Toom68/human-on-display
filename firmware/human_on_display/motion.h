@@ -123,10 +123,14 @@ public:
 
     float step(float target, float dt) {
         dt = clampf(dt, 0.0005f, 0.05f);
-        // Semi-implicit Euler with sub-stepping for stability
-        const float acc = omega_ * omega_ * (target - pos_) - 2.0f * zeta_ * omega_ * vel_;
-        vel_ += acc * dt;
-        pos_ += vel_ * dt;
+        // Semi-implicit Euler with sub-stepping (<= 0.01s) so high omega stays stable
+        const int steps = (dt > 0.01f) ? static_cast<int>(ceilf(dt / 0.01f)) : 1;
+        const float h = dt / static_cast<float>(steps);
+        for (int i = 0; i < steps; ++i) {
+            const float acc = omega_ * omega_ * (target - pos_) - 2.0f * zeta_ * omega_ * vel_;
+            vel_ += acc * h;
+            pos_ += vel_ * h;
+        }
         return pos_;
     }
 

@@ -72,10 +72,11 @@ static void testLd2450Parser() {
     printf("[PASS] testLd2450Parser\n");
 }
 
-static void testStateMachineAndFearCascade() {
+static void testStateMachineVariableFreezeAndCascade() {
     MockHal hal;
     BehaviourEngine eng;
     eng.begin(hal);
+    eng.config().startle_skip_prob = 0.0f; // deterministic startle for baseline check
 
     // Starts in IDLE
     stepSeconds(eng, hal, 1.0f);
@@ -93,15 +94,20 @@ static void testStateMachineAndFearCascade() {
     assert(hal.motor_duty[MOTOR_GEAR_B] == 0.0f);
     assert(hal.motor_duty[MOTOR_LUNGS]  == 0.0f);
 
-    // Check fear cascade ordering during rise: heart > ratchet > gears > lungs
-    const auto& mid = eng.snapshot();
-    assert(mid.tension_heart > mid.tension_lungs);
+    float dur = eng.snapshot().active_startle_duration_s;
+    assert(dur >= 1.0f && dur <= 6.0f);
 
-    // After startle_duration_s (1.45s) -> TENSE
-    stepSeconds(eng, hal, 1.5f);
+    // Check fear cascade ordering during rise: heart > lungs
+    assert(eng.snapshot().tension_heart > eng.snapshot().tension_lungs);
+    assert(eng.snapshot().eff_cascade_ratchet_s <= eng.snapshot().eff_cascade_gears_s);
+    assert(eng.snapshot().eff_cascade_gears_s   <= eng.snapshot().eff_cascade_lungs_s);
+
+    // Step past randomized startle duration -> TENSE
+    stepSeconds(eng, hal, dur + 0.2f);
     assert(eng.snapshot().state == CreatureState::TENSE);
     assert(hal.motor_duty[MOTOR_GEAR_A] > 0.1f);
     assert(hal.motor_duty[MOTOR_LUNGS]  > 0.1f);
+    assert(eng.snapshot().lungs.breaths_per_min <= 20.01f); // W25 breathing cap
 
     // Person leaves -> RECOVER after target_lost_timeout_s (1.8s)
     RadarTarget empty[MAX_RADAR_TARGETS]{};
@@ -112,13 +118,49 @@ static void testStateMachineAndFearCascade() {
     // After recover_duration_s (9.0s) -> back to IDLE
     stepSeconds(eng, hal, 9.5f);
     assert(eng.snapshot().state == CreatureState::IDLE);
-    printf("[PASS] testStateMachineAndFearCascade\n");
+
+    // Verify variable freeze distribution + exhausted non-response + cascade jitter across encounters
+    eng.config().startle_skip_prob = 0.25f;
+    eng.config().recover_duration_s = 1.0f;
+    eng.config().target_lost_timeout_s = 0.2f;
+    int skipped = 0;
+    float min_dur = 99.0f, max_dur = 0.0f, sum_dur = 0.0f;
+    float min_casc = 99.0f, max_casc = 0.0f;
+    int startles = 0;
+    for (int k = 0; k < 30; ++k) {
+        eng.radar().setSimulatedTargets(t, 1);
+        stepSeconds(eng, hal, 0.05f);
+        const auto& snap = eng.snapshot();
+        if (snap.encounter_no_startle) {
+            assert(snap.state == CreatureState::TENSE);
+            ++skipped;
+        } else {
+            assert(snap.state == CreatureState::STARTLE);
+            ++startles;
+            if (snap.active_startle_duration_s < min_dur) min_dur = snap.active_startle_duration_s;
+            if (snap.active_startle_duration_s > max_dur) max_dur = snap.active_startle_duration_s;
+            sum_dur += snap.active_startle_duration_s;
+        }
+        if (snap.eff_cascade_lungs_s < min_casc) min_casc = snap.eff_cascade_lungs_s;
+        if (snap.eff_cascade_lungs_s > max_casc) max_casc = snap.eff_cascade_lungs_s;
+
+        eng.radar().setSimulatedTargets(empty, 0);
+        stepSeconds(eng, hal, 1.5f);
+        assert(eng.snapshot().state == CreatureState::IDLE);
+    }
+    assert(skipped >= 2 && startles >= 10);
+    assert((max_dur - min_dur) > 1.2f);          // genuinely variable 1-6s freeze
+    assert((sum_dur / startles) < 3.6f);         // weighted toward short
+    assert((max_casc - min_casc) > 0.25f);       // +/-30% cascade jitter active
+    printf("[PASS] testStateMachineVariableFreezeAndCascade\n");
 }
 
-static void testEyePersonalitiesAndMultiPerson() {
+static void testReluctantEyesAndMultiPerson() {
     MockHal hal;
     BehaviourEngine eng;
     eng.begin(hal);
+    eng.config().eye_refusal_prob  = 0.0f; // deterministic lock-on check first
+    eng.config().startle_skip_prob = 0.0f;
 
     // Two people: Primary close on the right (+700mm, 900mm), Secondary further on the left (-800mm, 1700mm)
     RadarTarget t[MAX_RADAR_TARGETS]{};
@@ -126,13 +168,17 @@ static void testEyePersonalitiesAndMultiPerson() {
     t[1] = {true, -800.0f, 1700.0f,  5.0f, 0.0f, 0.0f};
     eng.radar().setSimulatedTargets(t, 2);
 
-    stepSeconds(eng, hal, 2.5f);
+    // At 0.25s (before 0.4-1.2s dominant stillness beat), dominant MUST be waiting, not snapping!
+    stepSeconds(eng, hal, 0.25f);
+    assert(eng.snapshot().eyes.eye[0].waiting_lock);
+    assert(eng.snapshot().eyes.eye[0].tracking_slot == -1);
+
+    // After 2.8s, dominant, crossed, and trapped have locked on
+    stepSeconds(eng, hal, 2.55f);
     const auto& s = eng.snapshot();
     assert(s.radar.primary_idx == 0);
     assert(s.radar.secondary_idx == 1);
-
-    // Multi-person split attention: Dominant tracks slot 0 (+), Crossed tracks slot 1 (-)
-    assert(s.eyes.eye[0].tracking_slot == 0);
+    assert(!s.eyes.eye[0].waiting_lock && s.eyes.eye[0].tracking_slot == 0);
     assert(s.eyes.eye[2].tracking_slot == 1);
     assert(s.eyes.eye[0].pan_deg > 10.0f);
     assert(s.eyes.eye[2].pan_deg < 0.0f);
@@ -155,7 +201,68 @@ static void testEyePersonalitiesAndMultiPerson() {
     eng.radar().setSimulatedTargets(t, 1);
     stepSeconds(eng, hal, 1.0f);
     assert(eng.snapshot().eyes.eye[4].reveal < 0.05f);
-    printf("[PASS] testEyePersonalitiesAndMultiPerson\n");
+
+    // Test per-eye refusal across encounters
+    eng.config().eye_refusal_prob = 0.40f;
+    eng.config().recover_duration_s = 0.5f;
+    eng.config().target_lost_timeout_s = 0.2f;
+    int refusal_hits = 0;
+    for (int k = 0; k < 20; ++k) {
+        eng.radar().setSimulatedTargets(empty, 0);
+        stepSeconds(eng, hal, 1.0f);
+        eng.radar().setSimulatedTargets(t, 1);
+        stepSeconds(eng, hal, 2.2f);
+        for (int e = 0; e < 4; ++e) {
+            if (eng.snapshot().eyes.eye[e].refusing) {
+                assert(eng.snapshot().eyes.eye[e].tracking_slot == -1);
+                ++refusal_hits;
+            }
+        }
+    }
+    assert(refusal_hits >= 5);
+    printf("[PASS] testReluctantEyesAndMultiPerson\n");
+}
+
+static void testBreathingCapAndDeepIdleSleep() {
+    MockHal hal;
+    BehaviourEngine eng;
+    eng.begin(hal);
+
+    // Even if user sets lung_bpm_tense = 40.0, hard safety cap enforces <= 20 bpm
+    eng.config().lung_bpm_tense      = 40.0f;
+    eng.config().startle_skip_prob   = 1.0f; // jump straight to TENSE
+    eng.config().deep_idle_timeout_s = 5.0f; // short timeout for test
+
+    RadarTarget t[MAX_RADAR_TARGETS]{};
+    t[0] = {true, 0.0f, 550.0f, 5.0f, 0.0f, 0.0f};
+    eng.radar().setSimulatedTargets(t, 1);
+    stepSeconds(eng, hal, 4.0f);
+    assert(eng.snapshot().state == CreatureState::TENSE);
+    assert(eng.snapshot().lungs.breaths_per_min <= 20.01f);
+    assert(eng.snapshot().lungs.breaths_per_min >= 15.0f);
+
+    // Leave room -> RECOVER -> IDLE -> DEEP_IDLE (after 5s in IDLE)
+    RadarTarget empty[MAX_RADAR_TARGETS]{};
+    eng.radar().setSimulatedTargets(empty, 0);
+    eng.config().target_lost_timeout_s = 0.5f;
+    eng.config().recover_duration_s    = 1.0f;
+    stepSeconds(eng, hal, 7.5f);
+
+    assert(eng.snapshot().state == CreatureState::DEEP_IDLE);
+    assert(!hal.servo_power_enabled);
+    assert(!hal.motor_power_enabled);
+    assert(!eng.snapshot().servo_power_enabled);
+    assert(!eng.snapshot().motor_power_enabled);
+    for (int m = 0; m < NUM_MOTORS; ++m) assert(hal.motor_duty[m] == 0.0f);
+    for (int s = 0; s < NUM_SERVOS; ++s) assert(hal.servo_pulse[s] == 0);
+
+    // Radar event wakes from DEEP_IDLE and re-energises rails
+    eng.radar().setSimulatedTargets(t, 1);
+    stepSeconds(eng, hal, 0.2f);
+    assert(eng.snapshot().state != CreatureState::DEEP_IDLE);
+    assert(hal.servo_power_enabled);
+    assert(hal.motor_power_enabled);
+    printf("[PASS] testBreathingCapAndDeepIdleSleep\n");
 }
 
 static void testHeartHrvVsTakeoverMetronome() {
@@ -181,6 +288,8 @@ static void testHeartHrvVsTakeoverMetronome() {
     eng.takeover().triggerNow(hal);
     stepSeconds(eng, hal, 2.2f);
     assert(eng.snapshot().takeover_phase == TakeoverPhase::METRONOME);
+    // R3-B7: ribcage cam reaches full 180 deg (ribcage_tighten == 1.0) during takeover
+    assert(eng.snapshot().ribcage_tighten > 0.98f);
 
     std::vector<float> metro_rr;
     for (int i = 0; i < 600; ++i) {
@@ -205,25 +314,68 @@ static void testHeartHrvVsTakeoverMetronome() {
     printf("[PASS] testHeartHrvVsTakeoverMetronome\n");
 }
 
-static void testQuietServoAutoDetachAndSafety() {
+static void testQuietServoThermalHysteresisAndEndstop() {
     MockHal hal;
     BehaviourEngine eng;
     eng.begin(hal);
 
-    // ServoManager auto-detaches static servos to 0 us after servo_detach_ms
+    // ServoManager staggers initial energisation (<= 4 servos in first 10ms) & auto-detaches
     ServoManager sm;
-    sm.setTargetDeg(0, 15.0f);
-    for (int i = 0; i < 150; ++i) sm.step(0.01f, 1.0f, eng.config(), hal);
+    for (uint8_t i = 0; i < NUM_SERVOS; ++i) sm.setTargetDeg(i, 15.0f);
+    sm.step(0.01f, 1.0f, eng.config(), hal);
+    int started_first_tick = 0;
+    for (uint8_t i = 0; i < NUM_SERVOS; ++i) if (!sm.isDetached(i)) ++started_first_tick;
+    assert(started_first_tick <= ServoManager::MAX_STARTS_PER_WINDOW);
+
+    for (int i = 0; i < 180; ++i) sm.step(0.01f, 1.0f, eng.config(), hal);
     assert(sm.isDetached(0));
     assert(hal.servo_pulse[0] == 0);
 
-    // Thermal critical safe-parks all motors and servos
-    hal.temp_c = 75.0f;
-    stepSeconds(eng, hal, 0.2f);
+    // R3-M6: Internal silicon die temp uses 75C warn / 88C crit + 5C hysteresis
+    hal.temp_source = TempSensorSource::INTERNAL_DIE;
+    hal.temp_c = 70.0f; // normal die temp in Brisbane — must NOT trip crit!
+    stepSeconds(eng, hal, 0.1f);
+    assert((eng.snapshot().hardware_faults & FAULT_THERMAL_CRIT) == 0);
+    assert((eng.snapshot().hardware_faults & FAULT_THERMAL_WARN) == 0);
+
+    hal.temp_c = 89.0f; // >= 88C die crit -> safePark + kill rails
+    stepSeconds(eng, hal, 0.1f);
     assert(eng.snapshot().hardware_faults & FAULT_THERMAL_CRIT);
+    assert(!hal.servo_power_enabled && !hal.motor_power_enabled);
     for (int m = 0; m < NUM_MOTORS; ++m) assert(hal.motor_duty[m] == 0.0f);
-    for (int s = 0; s < NUM_SERVOS; ++s) assert(hal.servo_pulse[s] == 0);
-    printf("[PASS] testQuietServoAutoDetachAndSafety\n");
+
+    // Hysteresis: 85C (> 88 - 5 = 83C) must stay latched in crit!
+    hal.temp_c = 85.0f;
+    stepSeconds(eng, hal, 0.1f);
+    assert(eng.snapshot().hardware_faults & FAULT_THERMAL_CRIT);
+
+    // Cool below 83C -> crit clears (still in warn until <= 70C)
+    hal.temp_c = 80.0f;
+    stepSeconds(eng, hal, 0.1f);
+    assert((eng.snapshot().hardware_faults & FAULT_THERMAL_CRIT) == 0);
+    assert(eng.snapshot().hardware_faults & FAULT_THERMAL_WARN);
+    assert(hal.servo_power_enabled && hal.motor_power_enabled);
+
+    // Cool below 70C -> warn clears
+    hal.temp_c = 68.0f;
+    stepSeconds(eng, hal, 0.1f);
+    assert((eng.snapshot().hardware_faults & FAULT_THERMAL_WARN) == 0);
+
+    // External NTC thermistor uses 55C warn / 70C crit
+    hal.temp_source = TempSensorSource::EXTERNAL_NTC;
+    hal.temp_c = 72.0f;
+    stepSeconds(eng, hal, 0.1f);
+    assert(eng.snapshot().hardware_faults & FAULT_THERMAL_CRIT);
+    hal.temp_c = 45.0f;
+    stepSeconds(eng, hal, 0.1f);
+    assert((eng.snapshot().hardware_faults & (FAULT_THERMAL_WARN | FAULT_THERMAL_CRIT)) == 0);
+
+    // Configurable endstop polarity check
+    hal.use_raw_endstop_pin = true;
+    hal.reveal_endstop_pin_low = true;
+    assert(hal.readRevealEndstopRetracted(true) == true);
+    assert(hal.readRevealEndstopRetracted(false) == false);
+    printf("[PASS] testQuietServoThermalHysteresisAndEndstop\n");
 }
 
 static void testSerialCliAndConfigPersistence() {
@@ -232,14 +384,22 @@ static void testSerialCliAndConfigPersistence() {
     SerialCli cli;
     eng.begin(hal);
 
-    cli.executeLine("CONFIG SET rev4_delay_s 0.55", eng, hal);
-    assert(fabsf(eng.config().rev4_delay_s - 0.55f) < 0.001f);
+    cli.executeLine("CONFIG SET rev4_delay_s 2.10", eng, hal);
+    cli.executeLine("CONFIG SET deep_idle_timeout_s 420", eng, hal);
+    cli.executeLine("CONFIG SET eye_refusal_prob 0.25", eng, hal);
+    cli.executeLine("CONFIG SET reveal_endstop_active_low 0", eng, hal);
+    assert(fabsf(eng.config().rev4_delay_s - 2.10f) < 0.001f);
+    assert(fabsf(eng.config().deep_idle_timeout_s - 420.0f) < 0.1f);
+    assert(fabsf(eng.config().eye_refusal_prob - 0.25f) < 0.001f);
+    assert(eng.config().reveal_endstop_active_low == false);
     cli.executeLine("CONFIG SAVE", eng, hal);
 
     // Reload into fresh engine from NVS mock
     BehaviourEngine eng2;
     eng2.begin(hal);
-    assert(fabsf(eng2.config().rev4_delay_s - 0.55f) < 0.001f);
+    assert(fabsf(eng2.config().rev4_delay_s - 2.10f) < 0.001f);
+    assert(fabsf(eng2.config().deep_idle_timeout_s - 420.0f) < 0.1f);
+    assert(eng2.config().reveal_endstop_active_low == false);
 
     cli.executeLine("TEST EYES", eng, hal);
     assert(eng.testMode() == TestMode::EYES);
@@ -257,11 +417,12 @@ static void testSerialCliAndConfigPersistence() {
 
 int main() {
     testLd2450Parser();
-    testStateMachineAndFearCascade();
-    testEyePersonalitiesAndMultiPerson();
+    testStateMachineVariableFreezeAndCascade();
+    testReluctantEyesAndMultiPerson();
+    testBreathingCapAndDeepIdleSleep();
     testHeartHrvVsTakeoverMetronome();
-    testQuietServoAutoDetachAndSafety();
+    testQuietServoThermalHysteresisAndEndstop();
     testSerialCliAndConfigPersistence();
-    printf("ALL 6 FIRMWARE C++ UNIT TEST SUITES PASSED.\n");
+    printf("ALL 7 FIRMWARE C++ UNIT TEST SUITES PASSED.\n");
     return 0;
 }

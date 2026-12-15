@@ -20,7 +20,10 @@ namespace hod {
 
 class ServoManager {
 public:
-    ServoManager() {
+    static constexpr uint8_t  MAX_STARTS_PER_WINDOW = 4;   // R3-M1 / WIRING.md §5.6
+    static constexpr uint16_t START_WINDOW_MS       = 50;
+
+    ServoManager() : start_window_ms_(0), starts_in_window_(0) {
         for (uint8_t i = 0; i < NUM_SERVOS; ++i) {
             cur_deg_[i]     = 0.0f;
             target_deg_[i]  = 0.0f;
@@ -40,10 +43,18 @@ public:
             hal.setServoPulseUs(i, 0);
             detached_[i] = true;
         }
+        start_window_ms_  = 0;
+        starts_in_window_ = 0;
     }
 
     void step(float dt, float thermal_scale, const Config& cfg, IHal& hal) {
         uint16_t dt_ms = static_cast<uint16_t>(fmaxf(dt * 1000.0f, 1.0f));
+        start_window_ms_ += dt_ms;
+        if (start_window_ms_ >= START_WINDOW_MS) {
+            start_window_ms_  = 0;
+            starts_in_window_ = 0;
+        }
+
         // Under thermal warning, detach servos faster to cut holding current
         uint16_t detach_limit = static_cast<uint16_t>(
             cfg.servo_detach_ms * clampf(thermal_scale, 0.35f, 1.0f));
@@ -53,10 +64,14 @@ public:
             float clamped_tgt = clampf(target_deg_[i], cal.min_deg, cal.max_deg);
 
             if (!initialized_[i]) {
+                if (starts_in_window_ >= MAX_STARTS_PER_WINDOW) {
+                    continue; // stagger initial servo energisation across 50 ms windows
+                }
                 cur_deg_[i]     = clamped_tgt;
                 initialized_[i] = true;
                 settled_ms_[i]  = 0;
                 detached_[i]    = false;
+                ++starts_in_window_;
                 hal.setServoPulseUs(i, degToPulseUs(cal, cur_deg_[i]));
                 continue;
             }
@@ -72,6 +87,12 @@ public:
                     }
                 }
             } else {
+                if (detached_[i]) {
+                    if (starts_in_window_ >= MAX_STARTS_PER_WINDOW) {
+                        continue; // stagger re-attach to prevent PSU stall spike
+                    }
+                    ++starts_in_window_;
+                }
                 float max_step = cal.max_slew_deg_s * dt * clampf(thermal_scale, 0.4f, 1.0f);
                 cur_deg_[i] += clampf(err, -max_step, max_step);
                 settled_ms_[i] = 0;
@@ -100,6 +121,8 @@ private:
     uint16_t settled_ms_[NUM_SERVOS];
     bool     detached_[NUM_SERVOS];
     bool     initialized_[NUM_SERVOS];
+    uint16_t start_window_ms_;
+    uint8_t  starts_in_window_;
 };
 
 } // namespace hod

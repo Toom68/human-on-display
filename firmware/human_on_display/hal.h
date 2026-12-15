@@ -48,6 +48,13 @@ enum HardwareFault : uint32_t {
     FAULT_NVS_ERROR       = 1u << 6
 };
 
+// Temperature sensor source — ESP32 internal die temp runs 15-25 C above
+// ambient, so firmware applies different Brisbane-safe thresholds per source.
+enum class TempSensorSource : uint8_t {
+    INTERNAL_DIE = 0, // ESP32-S3 built-in silicon die temperatureRead()
+    EXTERNAL_NTC = 1  // External 10k NTC thermistor on heatsink / cavity
+};
+
 struct IHal {
     virtual ~IHal() = default;
 
@@ -57,15 +64,22 @@ struct IHal {
     // Servos: pulse_us == 0 means detach / zero-duty (quiet-first idle)
     virtual void setServoPulseUs(uint8_t ch, uint16_t pulse_us) = 0;
 
+    // W22 high-side P-MOSFET servo power rail kill + PCA9685 OE gate
+    virtual void setServoPowerEnabled(bool enabled) = 0;
+
     // Motors: duty in [-1.0, 1.0] (0 = coast/stop, negative = reverse if H-bridge)
     virtual void setMotorDuty(uint8_t ch, float duty) = 0;
+
+    // TB6612 STBY / motor bridge power gate (full power-down in DEEP_IDLE / fault)
+    virtual void setMotorPowerEnabled(bool enabled) = 0;
 
     // Heartbeat / ratchet tick pulse (0.0..1.0 intensity or trigger)
     virtual void triggerHeartBeat(float intensity, bool metronome) = 0;
 
     // Sensors & safety
-    virtual bool readRevealEndstopRetracted() const = 0; // true when safely parked
+    virtual bool readRevealEndstopRetracted(bool active_low = true) const = 0; // true when safely parked
     virtual float readTemperatureC() const = 0;
+    virtual TempSensorSource temperatureSource() const { return TempSensorSource::INTERNAL_DIE; }
     virtual bool wasBrownoutReset() const = 0;
     virtual bool isPca9685Healthy() const = 0;
 

@@ -35,10 +35,11 @@ namespace hod {
 // ============================================================================
 
 enum class CreatureState : uint8_t {
-    IDLE    = 0,
-    STARTLE = 1,
-    TENSE   = 2,
-    RECOVER = 3
+    IDLE      = 0,
+    STARTLE   = 1,
+    TENSE     = 2,
+    RECOVER   = 3,
+    DEEP_IDLE = 4  // W22: long empty-room sleep, motors & servo rail powered down
 };
 
 enum class TestMode : uint8_t {
@@ -55,10 +56,11 @@ enum class TestMode : uint8_t {
 
 inline const char* stateName(CreatureState s) {
     switch (s) {
-        case CreatureState::IDLE:    return "IDLE";
-        case CreatureState::STARTLE: return "STARTLE";
-        case CreatureState::TENSE:   return "TENSE";
-        case CreatureState::RECOVER: return "RECOVER";
+        case CreatureState::IDLE:      return "IDLE";
+        case CreatureState::STARTLE:   return "STARTLE";
+        case CreatureState::TENSE:     return "TENSE";
+        case CreatureState::RECOVER:   return "RECOVER";
+        case CreatureState::DEEP_IDLE: return "DEEP_IDLE";
     }
     return "UNKNOWN";
 }
@@ -89,17 +91,25 @@ struct TelemetrySnapshot {
     LungOutput    lungs;
     EyesOutput    eyes;
     RadarFrame    radar;
-    float         temp_c;
-    float         thermal_scale;
-    uint32_t      hardware_faults;
-    bool          artistic_gear_c_stalled;
-    uint32_t      uptime_min;
-    uint32_t      takeover_count;
+    float            temp_c;
+    TempSensorSource temp_source;
+    float            thermal_scale;
+    uint32_t         hardware_faults;
+    bool             artistic_gear_c_stalled;
+    bool             servo_power_enabled;
+    bool             motor_power_enabled;
+    float            active_startle_duration_s;
+    bool             encounter_no_startle;
+    float            eff_cascade_ratchet_s;
+    float            eff_cascade_gears_s;
+    float            eff_cascade_lungs_s;
+    uint32_t         uptime_min;
+    uint32_t         takeover_count;
 };
 
 class BehaviourEngine {
 public:
-    static constexpr size_t CASCADE_BUF_SIZE = 250; // 2.5 s @ 100 Hz
+    static constexpr size_t CASCADE_BUF_SIZE = 320; // 3.2 s @ 100 Hz
 
     BehaviourEngine()
         : cfg_(makeDefaultConfig()),
@@ -108,6 +118,12 @@ public:
           state_timer_s_(0.0f),
           sim_time_s_(0.0f),
           target_absent_s_(0.0f),
+          idle_alone_s_(0.0f),
+          active_startle_duration_s_(1.5f),
+          encounter_no_startle_(false),
+          eff_cascade_ratchet_s_(0.45f),
+          eff_cascade_gears_s_(0.90f),
+          eff_cascade_lungs_s_(1.35f),
           tension_raw_(0.0f),
           tension_smooth_(0.0f),
           habituation_(0.0f),
@@ -117,6 +133,8 @@ public:
           twitch_timer_s_(3.0f),
           twitch_active_s_(0.0f),
           gear_c_stall_timer_(0.0f),
+          servo_power_enabled_(true),
+          motor_power_enabled_(true),
           hardware_faults_(FAULT_NONE),
           rng_(0xC0FFEE42u),
           recover_noise_(777) {
@@ -157,6 +175,7 @@ public:
 
         // 2. Subsystem test mode bypasses creature state machine cleanly
         if (test_mode_ != TestMode::OFF && test_mode_ != TestMode::RADAR) {
+            setPowerRails(hal, true, true);
             stepTestMode(dt, hal);
             return;
         }
@@ -164,27 +183,60 @@ public:
         const RadarFrame& rf = radar_.frame();
         const bool target_present = (rf.primary_idx >= 0);
 
-        // 3. State machine transitions
+        // 3. State machine transitions (W25: variable 1-6s freeze, exhausted non-response, DEEP_IDLE)
         if (target_present) {
             target_absent_s_ = 0.0f;
-            if (state_ == CreatureState::IDLE || state_ == CreatureState::RECOVER) {
-                enterState(CreatureState::STARTLE);
+            idle_alone_s_    = 0.0f;
+            if (state_ == CreatureState::DEEP_IDLE) {
+                // Wake from deep sleep on radar event
+                setPowerRails(hal, true, true);
+            }
+            if (state_ == CreatureState::IDLE ||
+                state_ == CreatureState::DEEP_IDLE ||
+                state_ == CreatureState::RECOVER) {
                 habituation_  = 0.0f;
                 motionless_s_ = 0.0f;
+                sampleEncounterTimings();
+                if (rng_.nextFloat() < clampf(cfg_.startle_skip_prob, 0.0f, 0.8f)) {
+                    // Exhausted non-response: skip startle freeze completely
+                    encounter_no_startle_ = true;
+                    enterState(CreatureState::TENSE);
+                } else {
+                    encounter_no_startle_ = false;
+                    enterState(CreatureState::STARTLE);
+                }
             } else if (state_ == CreatureState::STARTLE &&
-                       state_timer_s_ >= cfg_.startle_duration_s) {
+                       state_timer_s_ >= active_startle_duration_s_) {
                 enterState(CreatureState::TENSE);
             }
         } else {
             target_absent_s_ += dt;
             if ((state_ == CreatureState::TENSE || state_ == CreatureState::STARTLE) &&
                 target_absent_s_ >= cfg_.target_lost_timeout_s) {
+                encounter_no_startle_ = false;
                 enterState(CreatureState::RECOVER);
             } else if (state_ == CreatureState::RECOVER &&
                        state_timer_s_ >= cfg_.recover_duration_s) {
                 enterState(CreatureState::IDLE);
+                idle_alone_s_ = 0.0f;
+            } else if (state_ == CreatureState::IDLE) {
+                idle_alone_s_ += dt;
+                if (cfg_.deep_idle_timeout_s > 0.0f &&
+                    idle_alone_s_ >= cfg_.deep_idle_timeout_s) {
+                    takeover_.abort();
+                    enterState(CreatureState::DEEP_IDLE);
+                }
             }
         }
+
+        // DEEP_IDLE sleep: park all gear trains, detach & kill servo MOSFET rail + motor STBY
+        if (state_ == CreatureState::DEEP_IDLE) {
+            stepDeepIdle(hal, rf);
+            return;
+        }
+
+        // Ensure power rails are energized when active (e.g. after recovering from thermal crit)
+        setPowerRails(hal, true, true);
 
         // 4. Proximity-scaled tension + habituation + sudden-movement spike
         if (target_present) {
@@ -212,6 +264,9 @@ public:
             }
 
             float effective = clampf((0.28f + 0.72f * prox) * (1.0f - habituation_), 0.15f, 1.0f);
+            if (encounter_no_startle_) {
+                effective *= 0.55f; // exhausted, sluggish reactivity
+            }
             tension_raw_ = lerpf(tension_raw_, effective, clampf(dt * 2.5f, 0.0f, 1.0f));
         } else if (state_ == CreatureState::RECOVER) {
             // Uneven recovery: exponential decay with shuddering bumps
@@ -233,9 +288,9 @@ public:
                                               static_cast<float>(CASCADE_BUF_SIZE - 1)));
         };
         float t_heart   = tension_smooth_;
-        float t_ratchet = cascade_buf_.getDelayed(delaySamples(cfg_.cascade_ratchet_delay_s), t_heart);
-        float t_gears   = cascade_buf_.getDelayed(delaySamples(cfg_.cascade_gears_delay_s),   t_heart);
-        float t_lungs   = cascade_buf_.getDelayed(delaySamples(cfg_.cascade_lungs_delay_s),   t_heart);
+        float t_ratchet = cascade_buf_.getDelayed(delaySamples(eff_cascade_ratchet_s_), t_heart);
+        float t_gears   = cascade_buf_.getDelayed(delaySamples(eff_cascade_gears_s_),   t_heart);
+        float t_lungs   = cascade_buf_.getDelayed(delaySamples(eff_cascade_lungs_s_),   t_heart);
 
         // 6. Takeover overlay scheduler (allowed in IDLE or TENSE, not mid-STARTLE)
         bool allow_takeover = (state_ == CreatureState::TENSE || state_ == CreatureState::IDLE);
@@ -263,7 +318,8 @@ public:
 
         // 9. Five Eyes with per-eye personalities + multi-person split attention
         EyesOutput eout = eyes_.step(dt, sim_time_s_, rf, is_idle, is_startle, is_recover,
-                                     t_heart, cfg_, rng_, hal.readRevealEndstopRetracted());
+                                     t_heart, cfg_, rng_,
+                                     hal.readRevealEndstopRetracted(cfg_.reveal_endstop_active_low));
         if (eout.reveal_timeout_fault) hardware_faults_ |= FAULT_REVEAL_TIMEOUT;
         else                           hardware_faults_ &= ~FAULT_REVEAL_TIMEOUT;
 
@@ -324,8 +380,9 @@ public:
             hal.setMotorDuty(m, duties[m]);
         }
 
-        // 11. Ribcage tightening & Throat silent straining
-        float ribcage_tighten = clampf(fmaxf(t_heart * 0.70f, clamp_amt), 0.0f, 1.0f);
+        // 11. Ribcage tightening (W15 2-stage cam: 0=rest, 90=tense, 180=takeover) & Throat strain
+        float ribcage_deg     = clampf(fmaxf(t_heart * 90.0f, clamp_amt * 180.0f), 0.0f, 180.0f);
+        float ribcage_tighten = ribcage_deg / 180.0f;
         float throat_strain   = (state_ == CreatureState::TENSE)
                               ? clampf(t_heart * (0.65f + 0.35f * sinf(sim_time_s_ * 4.5f)), 0.0f, 1.0f)
                               : 0.0f;
@@ -340,37 +397,47 @@ public:
         servos_.setTargetDeg(SERVO_CROSSED_TILT,  eout.eye[2].tilt_deg);
         servos_.setTargetDeg(SERVO_TRAPPED_PAN,   eout.eye[3].pan_deg);
         servos_.setTargetDeg(SERVO_HIDDEN_REVEAL, eout.eye[4].reveal * 85.0f);
-        servos_.setTargetDeg(SERVO_HIDDEN_PAN,    eout.eye[4].pan_deg);
-        servos_.setTargetDeg(SERVO_RIBCAGE,       ribcage_tighten * 55.0f);
+        if (cfg_.hidden_eye_has_pan) {
+            servos_.setTargetDeg(SERVO_HIDDEN_PAN, eout.eye[4].pan_deg);
+        }
+        servos_.setTargetDeg(SERVO_RIBCAGE,       ribcage_deg);
         servos_.setTargetDeg(SERVO_THROAT,        throat_strain * 40.0f);
         if (cfg_.separate_takeover_clamp) {
-            servos_.setTargetDeg(SERVO_CLAMP_ALT, clamp_amt * 58.0f);
+            servos_.setTargetDeg(SERVO_CLAMP_ALT, clamp_amt * 180.0f);
         }
 
         servos_.step(dt, thermal_scale_, cfg_, hal);
 
         // 13. Record telemetry snapshot
-        last_snap_.state                   = state_;
-        last_snap_.takeover_phase          = takeover_.phase();
-        last_snap_.test_mode               = test_mode_;
-        last_snap_.tension_heart           = t_heart;
-        last_snap_.tension_ratchet         = t_ratchet;
-        last_snap_.tension_gears           = t_gears;
-        last_snap_.tension_lungs           = t_lungs;
-        last_snap_.habituation             = habituation_;
-        last_snap_.ribcage_tighten         = ribcage_tighten;
-        last_snap_.throat_strain           = throat_strain;
+        last_snap_.state                     = state_;
+        last_snap_.takeover_phase            = takeover_.phase();
+        last_snap_.test_mode                 = test_mode_;
+        last_snap_.tension_heart             = t_heart;
+        last_snap_.tension_ratchet           = t_ratchet;
+        last_snap_.tension_gears             = t_gears;
+        last_snap_.tension_lungs             = t_lungs;
+        last_snap_.habituation               = habituation_;
+        last_snap_.ribcage_tighten           = ribcage_tighten;
+        last_snap_.throat_strain             = throat_strain;
         for (int m = 0; m < NUM_MOTORS; ++m) last_snap_.motor_duty[m] = duties[m];
-        last_snap_.heart                   = hout;
-        last_snap_.lungs                   = lout;
-        last_snap_.eyes                    = eout;
-        last_snap_.radar                   = rf;
-        last_snap_.temp_c                  = last_temp_c_;
-        last_snap_.thermal_scale           = thermal_scale_;
-        last_snap_.hardware_faults         = hardware_faults_;
-        last_snap_.artistic_gear_c_stalled = gear_c_stalled;
-        last_snap_.uptime_min              = takeover_.totalUptimeMin();
-        last_snap_.takeover_count          = takeover_.takeoverCount();
+        last_snap_.heart                     = hout;
+        last_snap_.lungs                     = lout;
+        last_snap_.eyes                      = eout;
+        last_snap_.radar                     = rf;
+        last_snap_.temp_c                    = last_temp_c_;
+        last_snap_.temp_source               = last_temp_source_;
+        last_snap_.thermal_scale             = thermal_scale_;
+        last_snap_.hardware_faults           = hardware_faults_;
+        last_snap_.artistic_gear_c_stalled   = gear_c_stalled;
+        last_snap_.servo_power_enabled       = servo_power_enabled_;
+        last_snap_.motor_power_enabled       = motor_power_enabled_;
+        last_snap_.active_startle_duration_s = active_startle_duration_s_;
+        last_snap_.encounter_no_startle      = encounter_no_startle_;
+        last_snap_.eff_cascade_ratchet_s     = eff_cascade_ratchet_s_;
+        last_snap_.eff_cascade_gears_s       = eff_cascade_gears_s_;
+        last_snap_.eff_cascade_lungs_s       = eff_cascade_lungs_s_;
+        last_snap_.uptime_min                = takeover_.totalUptimeMin();
+        last_snap_.takeover_count            = takeover_.takeoverCount();
     }
 
     // Accessors for CLI, testing, and simulator
@@ -413,6 +480,62 @@ private:
         }
     }
 
+    void sampleEncounterTimings() {
+        // Weighted toward short: u^2 puts median at ~2.25s, rare 4-6s holds
+        float u = rng_.nextFloat();
+        float smin = clampf(cfg_.startle_min_s, 0.3f, 8.0f);
+        float smax = fmaxf(smin, cfg_.startle_max_s);
+        active_startle_duration_s_ = lerpf(smin, smax, u * u);
+
+        // +/-30% cascade timing jitter while preserving HEART -> RATCHET -> GEARS -> LUNGS order
+        float j = clampf(cfg_.cascade_jitter_frac, 0.0f, 0.5f);
+        eff_cascade_ratchet_s_ = clampf(cfg_.cascade_ratchet_delay_s * rng_.range(1.0f - j, 1.0f + j), 0.0f, 3.0f);
+        eff_cascade_gears_s_   = clampf(fmaxf(eff_cascade_ratchet_s_,
+                                              cfg_.cascade_gears_delay_s * rng_.range(1.0f - j, 1.0f + j)), 0.0f, 3.0f);
+        eff_cascade_lungs_s_   = clampf(fmaxf(eff_cascade_gears_s_,
+                                              cfg_.cascade_lungs_delay_s * rng_.range(1.0f - j, 1.0f + j)), 0.0f, 3.1f);
+    }
+
+    void setPowerRails(IHal& hal, bool servo_en, bool motor_en) {
+        if (servo_power_enabled_ != servo_en) {
+            servo_power_enabled_ = servo_en;
+            hal.setServoPowerEnabled(servo_en);
+        }
+        if (motor_power_enabled_ != motor_en) {
+            motor_power_enabled_ = motor_en;
+            hal.setMotorPowerEnabled(motor_en);
+        }
+    }
+
+    void stepDeepIdle(IHal& hal, const RadarFrame& rf) {
+        for (uint8_t m = 0; m < NUM_MOTORS; ++m) {
+            hal.setMotorDuty(m, 0.0f);
+            last_snap_.motor_duty[m] = 0.0f;
+        }
+        servos_.detachAll(hal);
+        setPowerRails(hal, false, false);
+
+        last_snap_.state                   = CreatureState::DEEP_IDLE;
+        last_snap_.takeover_phase          = TakeoverPhase::INACTIVE;
+        last_snap_.test_mode               = test_mode_;
+        last_snap_.tension_heart           = 0.0f;
+        last_snap_.tension_ratchet         = 0.0f;
+        last_snap_.tension_gears           = 0.0f;
+        last_snap_.tension_lungs           = 0.0f;
+        last_snap_.ribcage_tighten         = 0.0f;
+        last_snap_.throat_strain           = 0.0f;
+        last_snap_.radar                   = rf;
+        last_snap_.temp_c                  = last_temp_c_;
+        last_snap_.temp_source             = last_temp_source_;
+        last_snap_.thermal_scale           = thermal_scale_;
+        last_snap_.hardware_faults         = hardware_faults_;
+        last_snap_.artistic_gear_c_stalled = false;
+        last_snap_.servo_power_enabled     = servo_power_enabled_;
+        last_snap_.motor_power_enabled     = motor_power_enabled_;
+        last_snap_.uptime_min              = takeover_.totalUptimeMin();
+        last_snap_.takeover_count          = takeover_.takeoverCount();
+    }
+
     void updateFaultsAndThermal(IHal& hal, uint32_t now_ms) {
         if (!hal.isPca9685Healthy()) hardware_faults_ |= FAULT_I2C_PCA9685;
         else                         hardware_faults_ &= ~FAULT_I2C_PCA9685;
@@ -420,15 +543,28 @@ private:
         if (radar_.isTimedOut(now_ms, 3000)) hardware_faults_ |= FAULT_RADAR_TIMEOUT;
         else                                 hardware_faults_ &= ~FAULT_RADAR_TIMEOUT;
 
-        last_temp_c_ = hal.readTemperatureC();
-        if (last_temp_c_ >= cfg_.thermal_crit_c) {
+        // R3-M6: select thresholds matching sensor source (external NTC vs ESP32-S3 silicon die)
+        last_temp_c_      = hal.readTemperatureC();
+        last_temp_source_ = hal.temperatureSource();
+        const float warn_c = (last_temp_source_ == TempSensorSource::EXTERNAL_NTC)
+                           ? cfg_.thermal_warn_c : cfg_.thermal_die_warn_c;
+        const float crit_c = (last_temp_source_ == TempSensorSource::EXTERNAL_NTC)
+                           ? cfg_.thermal_crit_c : cfg_.thermal_die_crit_c;
+        const float hyst_c = fmaxf(cfg_.thermal_hysteresis_c, 0.5f);
+
+        bool was_crit = (hardware_faults_ & FAULT_THERMAL_CRIT) != 0;
+        bool was_warn = (hardware_faults_ & FAULT_THERMAL_WARN) != 0;
+
+        bool is_crit = was_crit ? (last_temp_c_ > (crit_c - hyst_c)) : (last_temp_c_ >= crit_c);
+        bool is_warn = is_crit || (was_warn ? (last_temp_c_ > (warn_c - hyst_c)) : (last_temp_c_ >= warn_c));
+
+        if (is_crit) {
             hardware_faults_ |= (FAULT_THERMAL_WARN | FAULT_THERMAL_CRIT);
             thermal_scale_ = 0.0f;
-        } else if (last_temp_c_ >= cfg_.thermal_warn_c) {
+        } else if (is_warn) {
             hardware_faults_ |= FAULT_THERMAL_WARN;
             hardware_faults_ &= ~FAULT_THERMAL_CRIT;
-            float frac = (last_temp_c_ - cfg_.thermal_warn_c) /
-                         fmaxf(cfg_.thermal_crit_c - cfg_.thermal_warn_c, 1.0f);
+            float frac = clampf((last_temp_c_ - warn_c) / fmaxf(crit_c - warn_c, 1.0f), 0.0f, 1.0f);
             thermal_scale_ = clampf(1.0f - 0.65f * frac, 0.35f, 1.0f);
         } else {
             hardware_faults_ &= ~(FAULT_THERMAL_WARN | FAULT_THERMAL_CRIT);
@@ -439,9 +575,13 @@ private:
     void safePark(IHal& hal) {
         for (uint8_t m = 0; m < NUM_MOTORS; ++m) hal.setMotorDuty(m, 0.0f);
         servos_.detachAll(hal);
-        last_snap_.temp_c          = last_temp_c_;
-        last_snap_.thermal_scale   = 0.0f;
-        last_snap_.hardware_faults = hardware_faults_;
+        setPowerRails(hal, false, false);
+        last_snap_.temp_c              = last_temp_c_;
+        last_snap_.temp_source         = last_temp_source_;
+        last_snap_.thermal_scale       = 0.0f;
+        last_snap_.hardware_faults     = hardware_faults_;
+        last_snap_.servo_power_enabled = servo_power_enabled_;
+        last_snap_.motor_power_enabled = motor_power_enabled_;
     }
 
     // Per-subsystem bench test modes (safe, isolated verification without full assembly)
@@ -479,9 +619,9 @@ private:
                 break;
             }
             case TestMode::RIBCAGE:
-                servos_.setTargetDeg(SERVO_RIBCAGE, (0.5f + 0.5f * sweep) * 55.0f);
+                servos_.setTargetDeg(SERVO_RIBCAGE, (0.5f + 0.5f * sweep) * 180.0f);
                 if (cfg_.separate_takeover_clamp) {
-                    servos_.setTargetDeg(SERVO_CLAMP_ALT, (0.5f + 0.5f * sweep) * 55.0f);
+                    servos_.setTargetDeg(SERVO_CLAMP_ALT, (0.5f + 0.5f * sweep) * 180.0f);
                 }
                 break;
             case TestMode::THROAT:
@@ -500,19 +640,28 @@ private:
     TestMode          test_mode_;
     float             state_timer_s_;
     float             sim_time_s_;
-    float             target_absent_s_;
-    float             tension_raw_;
-    float             tension_smooth_;
-    float             habituation_;
-    float             motionless_s_;
-    float             last_pri_x_;
-    float             last_pri_y_;
-    float             twitch_timer_s_;
-    float             twitch_active_s_;
-    float             gear_c_stall_timer_;
-    float             last_temp_c_   = 25.0f;
-    float             thermal_scale_ = 1.0f;
-    uint32_t          hardware_faults_;
+    float            target_absent_s_;
+    float            idle_alone_s_;
+    float            active_startle_duration_s_;
+    bool             encounter_no_startle_;
+    float            eff_cascade_ratchet_s_;
+    float            eff_cascade_gears_s_;
+    float            eff_cascade_lungs_s_;
+    float            tension_raw_;
+    float            tension_smooth_;
+    float            habituation_;
+    float            motionless_s_;
+    float            last_pri_x_;
+    float            last_pri_y_;
+    float            twitch_timer_s_;
+    float            twitch_active_s_;
+    float            gear_c_stall_timer_;
+    float            last_temp_c_         = 25.0f;
+    TempSensorSource last_temp_source_    = TempSensorSource::INTERNAL_DIE;
+    float            thermal_scale_       = 1.0f;
+    bool             servo_power_enabled_;
+    bool             motor_power_enabled_;
+    uint32_t         hardware_faults_;
 
     RadarTracker      radar_;
     HeartGenerator    heart_;
