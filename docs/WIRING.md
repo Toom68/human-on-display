@@ -133,13 +133,15 @@ Reconciles `research/electronics.md` (14 servos incl. MG996R), `cad/eyes/EYES.md
 | **6** | `SERVO_CROSSED_TILT` | Crossed-out eye tilt | Feetech FS90MG | Buck A (5.5 V) | Match (W7 + W10) |
 | **7** | `SERVO_TRAPPED_PAN` | Trapped eye pan-only | Feetech FS90MG | Buck A (5.5 V) | Match (W7 + W10) |
 | **8** | `SERVO_HIDDEN_REVEAL` | Hidden eye rotate-out swing arm | Feetech FS90MG / SG90 | Buck A (5.5 V) | Match (W7 + W10) |
-| **9** | `SERVO_HIDDEN_PAN` | *Unused by W7* → **Reassign to Heart Beat Pusher** | Feetech FS90MG | Buck B (6.0 V) | W7 dropped hidden pan (fixed gaze); frees Ch 9 for heart |
+| **9** | `SERVO_HIDDEN_PAN` | *Unused by W7 (fixed gaze)* — leave unwired in current firmware | — *(future: FS90MG)* | Buck B (6.0 V) | Firmware drives Ch 9 as hidden-eye pan; do **not** wire Heart Beat Pusher here until `triggerHeartBeat()` is updated |
 | **10** | `SERVO_RIBCAGE` | W15 Ribcage + Takeover Clamp (2-stage cam) | **Feetech FS90MG** (replaces MG996R!) | Buck B (6.0 V) | W15 peak torque is 0.03 kg·cm; saves A$8.66 & MG996R stall spike |
 | **11** | `SERVO_THROAT` | W9 Throat strain eccentric cam (`B07`) | Feetech FS90MG | Buck B (6.0 V) | Match (W9 + W10) |
-| **12** | `SERVO_CLAMP_ALT` | *Unused by W15* → **Reassign to W5 Escapement Tick** | Feetech FS90MG / SG90 | Buck B (6.0 V) | W15 uses 1 servo; frees Ch 12 for W5 `mech_escapement_anchor` |
+| **12** | `SERVO_CLAMP_ALT` | Optional separate takeover clamp (*unused when `separate_takeover_clamp=false`*) | — *(future: FS90MG)* | Buck B (6.0 V) | Firmware reserves Ch 12 for optional takeover clamp; do **not** wire W5 Escapement here until `triggerHeartBeat()` is updated |
 | **13–15** | *(Spare)* | Optional dim cavity backlight PWM / future | — | — | 3 spare channels |
 
-**Total active servos:** **13× 9g micro servos** (9 eyes + 1 heart + 1 ribcage/takeover + 1 throat + 1 escapement). **Zero MG996R required** (per W15 cam math), which cuts peak servo-rail current by ~1.5 A!
+> **Heartbeat & Escapement Actuation (`triggerHeartBeat()`):** Current firmware drives heartbeat/escapement ticks via **`HEART_PULSE_PIN` (`GPIO 16`)** (45–90 ms digital pulse for a solenoid/driver), **not** PCA9685 Ch 9 or Ch 12. To use 9g servos on Ch 9 (Heart Beat Pusher) and Ch 12 (W5 Escapement) instead of `GPIO 16`, update `triggerHeartBeat()` in `hal_esp32.h` / `behaviour.h` to pulse those PCA9685 channels (keeping `separate_takeover_clamp=false` and disabling hidden-eye pan).
+
+**Total active servos:** **11× 9g micro servos** on current firmware (`9` eyes + `1` ribcage/takeover + `1` throat), expandable to **13× 9g** once `triggerHeartBeat()` drives Ch 9 & Ch 12. **Zero MG996R required** (per W15 cam math), which cuts peak servo-rail current by ~1.5 A!
 
 ---
 
