@@ -188,6 +188,8 @@ def build_lighting_comparison():
     im_std = Image.open(p_std).convert("RGB")
     im_red = Image.open(p_red).convert("RGB")
     W, H = im_std.size
+    if im_red.size != (W, H):
+        im_red = im_red.resize((W, H), Image.Resampling.LANCZOS)
 
     # Create diagonal/vertical 50-50 split comparison + header labels
     comp = Image.new("RGB", (W, H + 76), (14, 14, 17))
