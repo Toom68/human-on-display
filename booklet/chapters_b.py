@@ -1,38 +1,36 @@
-"""Chapters 7–12 and Appendix (Consolidated Phased BOM + 35-Plate Index)."""
+"""Chapters 7–12 and Appendix (Consolidated Phased BOM + Live Plate Index)."""
 
-import json
 from pathlib import Path
 from typing import Callable
+
+from booklet_data import load_print_stats
 
 from chapters_a import step_card
 
 
-def _build_plate_index_rows(repo_root: Path) -> tuple[str, str]:
-    summary_path = repo_root / "print" / "plates" / "plates_summary.json"
-    data = json.loads(summary_path.read_text(encoding="utf-8"))
+def _build_plate_index_rows(repo_root: Path) -> tuple[str, str, int]:
+    ps = load_print_stats(repo_root)
     rows = []
-    for p in data["plates"]:
+    for pid, p in ps["plates"]:
         rows.append(
             f"<tr>"
-            f"<td><code>{p['plate_id']}</code></td>"
+            f"<td><code>{pid}</code></td>"
             f"<td>{p['phase']}</td>"
-            f"<td><strong>{p['material']}</strong></td>"
-            f"<td class='num'>{p['part_count']}</td>"
-            f"<td class='num'>{p['layer_height']:.2f} mm / {p['walls']}w / {p['infill_pct']}%</td>"
-            f"<td class='num'>{p['time_str']}</td>"
-            f"<td class='num'>{p['filament_g']:.1f} g</td>"
+            f"<td><strong>{' + '.join(sorted(p['materials']))}</strong></td>"
+            f"<td class='num'>{p['parts']}</td>"
+            f"<td class='num'>{' · '.join(sorted(p['profiles']))}</td>"
+            f"<td class='num'>{p['mass']:.1f} g</td>"
             f"<td style='text-align:center;'>☐</td>"
             f"</tr>"
         )
+    m = ps["by_material"]
     totals = (
-        f"<strong>Totals ({data['printer']}):</strong> "
-        f"{data['total_plates']} plates · {data['total_stls']} STLs · "
-        f"{data['total_time_str']} · {data['total_filament_g']:.1f} g ({data['total_filament_m']:.1f} m) — "
-        f"PLA+: {data['by_material']['PLA+']['filament_g']:.0f} g ({data['by_material']['PLA+']['plates']} plates) · "
-        f"PETG: {data['by_material']['PETG']['filament_g']:.0f} g ({data['by_material']['PETG']['plates']} plates) · "
-        f"TPU 95A: {data['by_material']['TPU 95A']['filament_g']:.0f} g ({data['by_material']['TPU 95A']['plates']} plates)."
+        f"<strong>Totals (W29 lightweighted, <code>print/inventory.csv</code>):</strong> "
+        f"{ps['total_plates']} plates · {ps['total_parts']} printed part rows · {ps['total_mass_g']:,.1f} g — "
+        + " · ".join(f"{k}: {v['mass']:,.1f} g ({v['plates']} plates)" for k, v in m.items())
+        + ". Masses are W29 slicer-model estimates; print times are not yet re-estimated for the lightweight profiles."
     )
-    return "\n".join(rows), totals
+    return "\n".join(rows), totals, ps["total_plates"]
 
 
 def build_chapters_7_to_appendix(
@@ -40,7 +38,8 @@ def build_chapters_7_to_appendix(
     svg: Callable[[str], str],
     repo_root: Path,
 ) -> str:
-    plate_rows, plate_totals = _build_plate_index_rows(repo_root)
+    plate_rows, plate_totals, n_plates = _build_plate_index_rows(repo_root)
+    print_mass_g = load_print_stats(repo_root)["total_mass_g"]
     return f"""
 <!-- ==================== CHAPTER 7: EYES ==================== -->
 <section class="chapter">
@@ -61,7 +60,7 @@ def build_chapters_7_to_appendix(
     </div>
     <div class="fig">
       <img src="{img('cad/eyes/renders/hidden_peeking.png')}" alt="Hidden eye peeking"/>
-      <div class="fig-cap"><strong>Hidden Eye <code>(105, 535)</code>:</strong> 1× FS90MG pivoting <code>hidden_swing_arm</code> reveal (<code>plate_23</code>); hides in dark hood when approached.</div>
+      <div class="fig-cap"><strong>Hidden Eye <code>(105, 535)</code>:</strong> 1× FS90MG pivoting <code>hidden_swing_arm</code> reveal (<code>plate_68</code>); hides in dark hood when approached.</div>
     </div>
   </div>
 
@@ -87,7 +86,7 @@ def build_chapters_7_to_appendix(
 
   {step_card(
     "7.2", "Fit Real 24 mm Doll Eyes (Dominant &amp; Crossed-Out) &amp; 10 mm Cabochons (REV4 &amp; Hidden)",
-    "2× 24 mm acrylic half-round reborn doll eyes (<code>RM-8</code>, dark brown/hazel), 2× 10 mm clear glass cabochons + commercial macro iris prints (<code>assets/iris/</code>), UV resin or clear acrylic medium, <code>plate_23</code>–<code>plate_25</code> eye parts",
+    "2× 24 mm acrylic half-round reborn doll eyes (<code>RM-8</code>, dark brown/hazel), 2× 10 mm clear glass cabochons + commercial macro iris prints (<code>assets/iris/</code>), UV resin or clear acrylic medium, <code>plate_68</code>–<code>plate_70</code> eye parts",
     '''<ol>
       <li><strong>Dominant &amp; Crossed-Out:</strong> Seat each 24 mm acrylic reborn doll eye flush into its printed eyeball adapter cup with a drop of clear silicone or 2-part epoxy.</li>
       <li><strong>Crossed-Out Trauma Dressing:</strong> Score an X across the silicone socket membrane (keep clear of the moving eyeball gap!), push <strong>pre-rusted &amp; clear-sealed</strong> Paslode staples (Step 1.3) cleanly through the silicone edges into the socket flange, and add dark dried blood strictly at staple puncture holes.</li>
@@ -98,11 +97,11 @@ def build_chapters_7_to_appendix(
 
   {step_card(
     "7.3", "Assemble Eye Gimbals, Eyelids, Occluder Gear &amp; Dress Sockets",
-    "Eye gimbals &amp; rear mounts (<code>plate_23</code>–<code>plate_25</code>), M2/M3 bolts, 1.0 mm paperclip/music wire pushrods, cast Dominant eyelid skins (Step 5.3)",
+    "Eye gimbals &amp; rear mounts (<code>plate_68</code>–<code>plate_70</code>), M2/M3 bolts, 1.0 mm paperclip/music wire pushrods, cast Dominant eyelid skins (Step 5.3)",
     '''<ol>
       <li><strong>Dominant Eye:</strong> Mount rear yaw/pitch servo yoke behind the Main Board at <code>(600, 180)</code>. Link upper &amp; lower eyelids via the scissor gear so CH2 opens/closes smoothly with <strong>0.8–1.0 mm clearance</strong> to the eyeball.</li>
       <li><strong>REV4 Eye:</strong> Bolt rear mount at <code>(795, 330)</code>. Mount <code>rev4_occluding_gear</code> on its <strong>offset hub (<code>ΔX = +26 mm</code>)</strong> via <code>rev4_gear_mount</code> on the right-hand M3 holes of <code>simple_housing</code> so open tooth gaps — never the central hub — sweep across the iris with ≥3 mm front clearance.</li>
-      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_23</code>) at <code>(105, 535)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth 86° swing-out and clean retraction into the shroud by hand before attaching servo horn (stock <code>eye_hidden.scad</code> has no built-in endstop; leave <code>reveal_endstop_enabled = false</code> unless you add an optional microswitch on <code>GPIO 7</code>).</li>
+      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_68</code>) at <code>(105, 535)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth 86° swing-out and clean retraction into the shroud by hand before attaching servo horn (stock <code>eye_hidden.scad</code> has no built-in endstop; leave <code>reveal_endstop_enabled = false</code> unless you add an optional microswitch on <code>GPIO 7</code>).</li>
       <li><strong>Socket Dressing (No Naked Plastic!):</strong> Wrap every eye cutout rim with torn adipose silicone membrane so eyeballs sit inside wet recessed sockets rather than exposed 3D-printed circles.</li>
     </ol>''',
     tools="M2/M3 hex keys, side cutters, silicone adhesive"
@@ -260,7 +259,7 @@ def build_chapters_7_to_appendix(
     '''<ol>
       <li><strong>Zone 1 (Crossed-Out Eye):</strong> Dark matte-brown clotted blood at the rusted staple puncture holes only, plus 1–2 tiny gravity tear runs down the lower socket.</li>
       <li><strong>Zone 2 (Heart-to-Ribcage &amp; Valve):</strong> Subtle dark venous pooling in the lower ribcage cradle and seam under the CLOSED throat valve.</li>
-      <li><strong>Zone 3 (Flesh-Jammed Gears):</strong> Press torn silicone flesh directly into the 8 static jammed gear teeth; glaze strictly inside the jammed crevices with Tamiya X-27 + X-19 so only the "freshly chewed" jam glistens wet.</li>
+      <li><strong>Zone 3 (Flesh-Jammed Gears):</strong> Press torn silicone flesh directly into the 3 flesh-jammed fossil gears (<code>STATIC_01..03</code>, Ch 4); glaze strictly inside the jammed crevices with Tamiya X-27 + X-19 so only the "freshly chewed" jam glistens wet.</li>
       <li><strong>Zone 4 (Torn Trachea) &amp; Zone 5 (Centrifugal Arc):</strong> Dark red-brown rim around the torn trachea end, and a subtle fine arc of droplets flung tangentially off ONE active gear near a flesh seam (using a flicked stiff brush on a test card first!).</li>
       <li><strong>4 Clinical Marks &amp; Plaque:</strong> Practice on scrap metal first, then write the 4 marks cleanly in steady clinical block lettering (see map above). Rivet/screw the small tarnished <code>STOP TALKING</code> tag at the bottom-right frame lip <code>(840, 560)</code>.</li>
     </ol>''',
@@ -366,7 +365,7 @@ def build_chapters_7_to_appendix(
     <tr><td><code>P1</code></td><td>6 mm MDF sheets cut to 890×586 mm (×2; 2nd ripped 110+474)</td><td class="num">2</td><td>Bunnings (Panel Saw)</td><td class="num">$24.00</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>Hangman 45 kg Aluminium French Cleat + stud screws</td><td class="num">1</td><td>Bunnings</td><td class="num">$24.90</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>1.5 mm 316 Stainless Wire Rope + thimbles/ferrules/eye-bolts</td><td class="num">1 set</td><td>Bunnings</td><td class="num">$18.00</td><td>Est.</td></tr>
-    <tr><td><code>P1</code></td><td>Filament: PLA+ Black (1 kg), PETG Black (2 kg), TPU 95A (0.25–0.5 kg)</td><td class="num">3.5 kg</td><td>Siddament / 3DFillies AU</td><td class="num">$95.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>Filament: PLA+ Black (2× 1 kg), PETG Black (2× 1 kg), TPU 95A (1× 1 kg) — W29 package prints {print_mass_g:,.1f} g</td><td class="num">5 kg</td><td>Siddament / 3DFillies AU</td><td class="num">$159.00</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>ESP32-S3 DevKitC-1 (or WROOM-1)</td><td class="num">1</td><td>Core Electronics</td><td class="num">$19.50</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>Hi-Link HLK-LD2450 24 GHz mmWave Radar + 1.25 mm JST cable</td><td class="num">1</td><td>AliExpress / Core AU</td><td class="num">$14.00</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>PCA9685 16-Ch 12-bit I²C PWM Servo Driver</td><td class="num">1</td><td>Core Electronics</td><td class="num">$12.00</td><td>Verified</td></tr>
@@ -388,12 +387,12 @@ def build_chapters_7_to_appendix(
   <p class="small"><strong>Note on Total Cost:</strong> Full vision sums to ~A$970–1,095 including shipping &amp; consumables (see <code>docs/BUDGET.md</code> for live URLs and lean-trim options). Building Phase 0 first costs ~A$54 core; Phase 1 standalone costs ~A$350–420.</p>
 </section>
 
-<!-- ==================== APPENDIX B: 35-PLATE PRINT INDEX ==================== -->
+<!-- ==================== APPENDIX B: PLATE PRINT INDEX ==================== -->
 <section class="chapter">
   <div class="ch-header">
     <div class="ch-num">Appendix B · Bambu Lab A1 Mini (180 × 180 × 180 mm)</div>
-    <h1>Master 35-Plate Print Index</h1>
-    <p class="ch-lead">Generated directly from <code>print/plates/plates_summary.json</code>. Tick each plate off in pencil as it comes off your Textured PEI bed. Print <code>plate_01</code> &amp; <code>plate_02</code> FIRST!</p>
+    <h1>Master {n_plates}-Plate Print Index</h1>
+    <p class="ch-lead">Generated directly from <code>print/inventory.csv</code> (per-part W29 infill class + mass). <strong>Honest status:</strong> the <code>.3mf</code> files in <code>print/plates/</code> are still the pre-W29 pack — re-slice each plate with the per-part profile shown here. Tick each plate off in pencil as it comes off your Textured PEI bed. Print <code>plate_01</code> &amp; <code>plate_02</code> FIRST!</p>
   </div>
 
   <p class="small">{plate_totals}</p>
@@ -404,9 +403,8 @@ def build_chapters_7_to_appendix(
       <th>Build Phase</th>
       <th>Material</th>
       <th class="num">Parts</th>
-      <th class="num">Profile</th>
-      <th class="num">Est. Time</th>
-      <th class="num">Filament</th>
+      <th class="num">Profile(s)</th>
+      <th class="num">Est. Mass</th>
       <th style="text-align:center;">Done</th>
     </tr>
     {plate_rows}
