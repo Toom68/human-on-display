@@ -1,6 +1,6 @@
-# GEARMAP — HUMAN ON DISPLAY (W5 + W23 Mechanical Integration Reconciled)
+# GEARMAP — HUMAN ON DISPLAY (W5 + W23 + W29 Compression Pass Reconciled)
 
-Complete engineering reference for the 3-plane, **65-gear** kinetic field on the **914 x 610 mm** landscape backing board in **canonical top-left origin (`Y-down`, Z forward from Main Board front face `Z=0`)** per `docs/INTEGRATION.md`.
+Complete engineering reference for the 3-plane, **140-gear** compressed kinetic field on the **914 x 610 mm** landscape backing board in **canonical top-left origin (`Y-down`, Z forward from Main Board front face `Z=0`)** per `docs/INTEGRATION.md` and the W29 compression thesis (`docs/DECISIONS.md`).
 
 ![Top-View Gear Field Layout](layout/gear_layout_topview.png)
 
@@ -13,14 +13,16 @@ Complete engineering reference for the 3-plane, **65-gear** kinetic field on the
 | Coordinate Frame | **Canonical Y-down** — `(0,0)` top-left, `+X` right, `+Y` down, `+Z` forward from Main Board face |
 | Board Dimensions | 914 x 610 mm (15 mm perimeter frame margin) |
 | Reconciled Depth Planes (W5+W6) | **Plane 0 (Deep)**: Z = 1.5–8.5 mm, **Plane 1 (Mid)**: Z = 14.5–21.5 mm, **Plane 2 (Front)**: Z = 26.5–31.5 mm (clears W6 Plate 1 at Z=10.0–13.5 mm and Plate 2 at Z=22.5–25.5 mm) |
-| Total Placed Gears / Wheels | **65** (56 active driven, 1 heart-pulse escape wheel, 8 static / flesh-jammed) |
-| Verified Meshing Pairs | **42** same-plane involute meshes + **7** coaxial cross-plane transfers |
-| Max Center-Distance Error | **0.00006 mm** (target `< 0.01 mm`) |
-| Min Non-Meshing Clearance | **2.13 mm** (target `>= 1.50 mm`) |
+| Total Placed Gears / Wheels | **140** (135 active meshed across M1–M4, 1 heart-pulse escape wheel, 4 static / flesh-jammed incl. voice pulley) |
+| Edge Reach (All 4 Quadrants) | X = `47.2 .. 862.1 mm` (47–52 mm from left/right frame), Y = `51.4 .. 561.7 mm` (48–51 mm from top/bottom frame) — zero empty margin bands |
+| Verified Meshing Pairs | **116** same-plane involute meshes + **13** coaxial cross-plane transfers |
+| Max Center-Distance Error | **0.00007 mm** (target `< 0.01 mm`) |
+| Min Non-Meshing Clearance | **1.51 mm** (target `>= 1.50 mm`) |
 | Keep-Out Zone Clearances | **100% PASS** — clears W15 Ribcage/Heart, W9 Bellows/Crank/Voice Machine, W11 Pipe Highway/Drip Gutter/Throat Valve, Eyes 0/2/4 |
-| Unique Validated STLs | **50** files (**183** total print instances incl. 46 chain links, 12 slip-clutch parts & 54 standoffs) |
-| Manifold & A1 Mini Validation | **50 / 50 PASS** (`is_watertight=True`, `is_volume=True`, all `<= 180x180x180 mm`) |
-| Print Plates (Bambu Lab A1 Mini) | **8 plates** (`layout/print_plates_a1_mini.png`) |
+| Unique Validated STLs | **52** files (**348** total print instances incl. 46 chain links, 12 slip-clutch parts, 3 counter drums & standoffs) |
+| Manifold & A1 Mini Validation | **52 / 52 PASS** (`is_watertight=True`, `is_volume=True`, all `<= 180x180x180 mm`) |
+| Print Plates (Bambu Lab A1 Mini) | **16 plates** (`layout/print_plates_a1_mini.png`) |
+| Lightening Cutouts | Big anchors (`M1_01_big_drive` Ø85 mm, `anchor_trapped_eye` Ø68 mm, `anchor_rev4_occluder` Ø83 mm, `MECH_flywheel_upper` Ø76 mm) all use 5-spoke / open-web cutouts in `gears_gen.py` & `mechanisms_gen.py` |
 
 ---
 
@@ -42,10 +44,10 @@ Per `docs/DECISIONS.md` (W22 community validation) and `docs/INTEGRATION.md`, al
 
 | Motor / Actuator | Spec (Rear Cavity, 19 mm deep) | Canonical Shaft `(X, Y)` Y-down | Shaft & Pinion | Anchor / Key Driven Nodes |
 |---|---|---|---|---|
-| **Motor M1** | 28BYJ-48 5 V stepper + ULN2003 | `(289.1, 143.2)` | 5 mm double-flat (`pinion_28BYJ_m2.5_z12_n_t7.stl`) | `M1_01_big_drive` `(308, 195)` m=2.5 Z=32 + left-mid cluster (16 gears) |
-| **Motor M2** | 28BYJ-48 5 V stepper + ULN2003 | `(469.6, 220.3)` | 5 mm double-flat (`pinion_28BYJ_m2.0_z14_n_t7.stl`) | `M2_02_trapped_eye` `(505, 250)` Z=32 + upper-center field (14 gears) |
-| **Motor M3** | 28BYJ-48 5 V stepper + ULN2003 | `(717.6, 189.6)` | 5 mm double-flat (`pinion_28BYJ_m2.0_z12_n_t7.stl`) | `M3_01_rev4_occluder` `(795, 330)` + upper-right cluster + Plane 0 south branch to `MECH_cam_tapper` `(663.2, 488.6)` (19 gears) |
-| **Motor M4** | 28BYJ-48 5 V stepper + ULN2003 | `(47.9, 110.0)` | 5 mm double-flat -> `mech_worm_screw_m2.stl` | `M4_01_worm_wheel` `(75, 110)` Z=20 + upper-left slow cluster (5 gears, clears W15 Ribcage `Y>=172`) |
+| **Motor M1** | 28BYJ-48 5 V stepper + ULN2003 | `(289.1, 143.2)` | 5 mm double-flat (`pinion_28BYJ_m2.5_z12_n_t7.stl`) | `M1_01_big_drive` `(308, 195)` m=2.5 Z=32 + left-mid, left-edge (`X=47..280`) & bottom-left (`Y=350..562`) roots (**42 gears**) |
+| **Motor M2** | 28BYJ-48 5 V stepper + ULN2003 | `(469.6, 220.3)` | 5 mm double-flat (`pinion_28BYJ_m2.0_z14_n_t7.stl`) | `M2_02_trapped_eye` `(505, 250)` Z=32 + upper-center band (`Y=55..220`) & Ø76 mm spoked flywheel at `(544.9, 77.0)` (**27 gears**) |
+| **Motor M3** | 28BYJ-48 5 V stepper + ULN2003 | `(717.6, 189.6)` | 5 mm double-flat (`pinion_28BYJ_m2.0_z12_n_t7.stl`) | `M3_01_rev4_occluder` `(795, 330)` + upper-right (`Y=58..220`), lower-center/right (`X=480..862, Y=400..555`), cam-tapper `(663.2, 488.6)` & 3-drum tumbling counter `(556, 534)` (**49 gears**) |
+| **Motor M4** | 28BYJ-48 5 V stepper + ULN2003 | `(47.9, 110.0)` | 5 mm double-flat -> `mech_worm_screw_m2.stl` | `M4_01_worm_wheel` `(75, 110)` Z=20 + upper-left edge band (`X=48..330, Y=51..130`, clears W15 Ribcage `Y>=172`) (**17 gears**) |
 | **Heart Pulse** | SG90 / MG90S micro-servo (PCA9685) | `(280.0, 279.0)` pivot | Wire linkage to `mech_escapement_anchor.stl` | `HEART_01_escapement` `(280, 310)` 15T escape wheel (1 tooth/beat) |
 
 ---
@@ -64,18 +66,23 @@ To eliminate finger-pinch risk on exposed front-facing / high-torque gears (REVI
 
 ---
 
-## 5. Auxiliary Mechanisms (Canonical Y-Down Coordinates)
+## 5. Auxiliary Mechanisms (Canonical Y-Down Coordinates — 7 Mechanisms)
 
 1. **Heart-Pulse Ratchet & Escapement** — `(280.0, 310.0)`, Plane 2: `mech_escape_wheel_15t.stl` + `mech_escapement_anchor.stl` pivoted at `(280.0, 279.0)`.
 2. **Cam-Tapper (Flesh P-b Tapper)** — `(663.2, 488.6)`, Plane 2 coaxial on `M3_18_cam_drive`: `mech_cam_lobe_2l.stl` + `mech_cam_follower_arm.stl` directly tapping **Flesh P-b `(655, 500)`**.
-3. **Worm + Helical Worm Wheel Set (20:1)** — `(75.0, 110.0)`, Plane 1: `mech_worm_screw_m2.stl` at `(47.9, 110.0)` in `mech_worm_bracket.stl` (moved up from Y=310 to clear W15 Ribcage `Y=172..322`).
-4. **Printable Roller Chain & Sprockets** — `(665.0, 552.0)` to `(801.0, 542.0)`, Plane 2: 2x `mech_sprocket_12t_p8.stl` + 46x `mech_chain_link_8mm.stl`.
+3. **Worm + Helical Worm Wheel Set (20:1)** — `(75.0, 110.0)`, Plane 1: `mech_worm_screw_m2.stl` at `(47.9, 110.0)` in `mech_worm_bracket.stl` (clears W15 Ribcage `Y=172..322`).
+4. **Real Steel Chain Run** — `(665.0, 552.0)` to `(801.0, 542.0)`, Plane 2: real steel jack/roller chain per `docs/REAL_MATERIALS.md` RM-3 (fallback printable STLs `mech_sprocket_12t_p8.stl` + `mech_chain_link_8mm.stl` retained in `stl/`).
 5. **Disengaged Throat Voice Pulley** — `(818.0, 250.0)`, Plane 2: `mech_voice_pulley_18t_htd3m.stl` aligned to the W9 Voice Machine (`X=832..914, Y=224..296`).
-6. **Flesh-Jammed Static Gears** — `STATIC_01_jammed_flesh` `(255.0, 395.0)` and `STATIC_02_jammed_right` `(664.0, 234.0)` with 3 intentionally stripped teeth.
+6. **W29 Upper-Center Spoked Flywheel (Ø76 mm)** — `(544.9, 77.0)`, Plane 2 coaxial on `M2_23_p1_fly_hub`: `mech_flywheel_spoked_d76.stl` (heavy rimmed 5-spoke flywheel crowding the upper frame margin, visibly spinning off Train M2).
+7. **W29 Inline 4 mm Bleed Needle Valve** — `(312.0, 512.0)`, Plane 2: `mech_needle_valve_body.stl` + `mech_needle_valve_knob.stl` (printable knurled T-knob needle valve spliced into the bottom-center 4 mm silicone capillary return line, bridging Train M1 south root and Lung Small).
+8. **W29 3-Drum Tumbling Cycle Counter** — `(556.0, 534.0)`, Plane 2 driven off `M3_33_bc_s2`: `mech_tumbling_counter_frame.stl` + 3× `mech_tumbling_counter_drum.stl` (clinical mechanical odometer nestled in the bottom-center machinery band between Lung Small and Lung Big).
+9. **Flesh-Jammed Static Fossil Gears (Zero Floating Orphans)** — `STATIC_01_jammed_flesh` `(255.0, 395.0)` (Z=26 broken), `STATIC_02_jammed_right` `(664.0, 234.0)` (Z=22 broken), and `STATIC_03_deep_ll` `(163.0, 537.0)` (Z=28 broken, `gear_jammed_broken_m2.0_z28.stl`, crushed inside Flesh P-c at bottom-left corner).
 
 ---
 
-## 6. Programmatic Mesh Verification Table (All 42 Meshes)
+## 6. Programmatic Mesh Verification (All 116 Meshes — Full JSON in `layout/gear_layout.json`)
+
+All **116** same-plane involute meshes and **13** coaxial cross-plane transfers pass programmatic verification (`cad/gears/layout/gear_layout.json` → `verification.passed == true`, `max_cd_error_mm = 0.00007`, `min_non_mesh_clearance_mm = 1.51`, `errors = []`). Below is the baseline 42-mesh core; the 74 W29 compression-root meshes (`M1_16..M1_42`, `M2_15..M2_25`, `M3_19..M3_48`, `M4_06..M4_17`) follow the exact same `+0.15 mm` CD allowance and bipartite `+1/-1` herringbone alternation (full table in `layout/gear_layout.json`).
 
 | Gear A | Gear B | Plane | Module | Teeth (A/B) | Target CD (mm) | Actual CD (mm) | Error (mm) | Helix Pair |
 |---|---|---:|---:|---:|---:|---:|---:|---|
