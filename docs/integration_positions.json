@@ -1288,7 +1288,135 @@
       "max_discrepancy_mm": 0.0,
       "status": "ASSIGNED_W23",
       "note": "High-point fill/bleed port above Heart (190,240), clearing W15 Ribcage top (Y>=172)."
+    },
+    {
+      "id": "mech_flywheel",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        581.7,
+        69.3
+      ],
+      "envelope_xyz_mm": [
+        72.0,
+        72.0,
+        9.0
+      ],
+      "z_local_range_mm": [
+        26.5,
+        35.5
+      ],
+      "sources": {
+        "W29_compression": {
+          "x": 581.7,
+          "y_raw": 69.3,
+          "coord_sys": "Y-down",
+          "y_canonical": 69.3,
+          "part": "mech_flywheel_spoked_d72.stl"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "ADDED_W29",
+      "note": "Upper-zone Ø72mm weighted 6-spoke flywheel coaxially driven by M2_23_top_edge_r; FP-1 top-center frame pressure."
+    },
+    {
+      "id": "mech_needle_valve",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        318.0,
+        548.0
+      ],
+      "envelope_xyz_mm": [
+        58.0,
+        30.0,
+        26.0
+      ],
+      "z_local_range_mm": [
+        14.5,
+        40.5
+      ],
+      "sources": {
+        "W29_compression": {
+          "x": 318.0,
+          "y_raw": 548.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 548.0,
+          "part": "mech_needle_valve_body.stl + mech_needle_valve_knob.stl"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "ADDED_W29",
+      "note": "Inline capillary needle valve on lower-edge 4mm silicone return loop (CAP-3 -> CAP-4)."
+    },
+    {
+      "id": "mech_tumbling_counter",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        560.0,
+        546.0
+      ],
+      "envelope_xyz_mm": [
+        54.5,
+        28.0,
+        25.0
+      ],
+      "z_local_range_mm": [
+        14.5,
+        39.5
+      ],
+      "sources": {
+        "W29_compression": {
+          "x": 560.0,
+          "y_raw": 546.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 546.0,
+          "part": "mech_tumbling_counter_frame.stl + 3x mech_tumbling_counter_wheel.stl"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "ADDED_W29",
+      "note": "3-wheel mechanical odometer counter in lower-center void, silently ticked by Train M3 south branch."
+    },
+    {
+      "id": "pipe_integration_dives",
+      "category": "cosmetic",
+      "canonical_xy_mm": [
+        467.5,
+        378.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        0.0
+      ],
+      "dives_x_ranges_mm": [
+        [72.0, 145.0, "CP-1 lower steel lip"],
+        [235.0, 292.0, "P-d flesh overgrowth"],
+        [545.0, 632.0, "CP-2 stepped cutaway shroud"],
+        [755.0, 815.0, "CP-3 / P-e right-side serous bridge"]
+      ],
+      "capillary_runs": 10,
+      "status": "ADDED_W29",
+      "note": "Pipe Highway interrupted at 4 dive/re-emerge crossings + 10x 4mm silicone capillary runs (CAP-1..10) webbing organs to mains."
+    },
+    {
+      "id": "frame_pressure_points",
+      "category": "cosmetic",
+      "canonical_xy_mm": [
+        457.0,
+        305.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        0.0
+      ],
+      "points": [
+        {"id": "FP-1", "edge": "top-center", "bbox_xy_mm": [545.0, 15.0, 620.0, 70.0], "element": "MECH_flywheel + M2 top gears"},
+        {"id": "FP-2", "edge": "bottom-left", "bbox_xy_mm": [15.0, 520.0, 95.0, 595.0], "element": "P-c flesh spill + M1_35 + CAP-3 capillary"},
+        {"id": "FP-3", "edge": "right", "bbox_xy_mm": [855.0, 110.0, 899.0, 395.0], "element": "Exiled Throat + CP-3 + Voice Rig + return bend"},
+        {"id": "FP-4", "edge": "top-left", "bbox_xy_mm": [15.0, 35.0, 70.0, 160.0], "element": "M4 worm bracket + M4_06 + P-f membrane"}
+      ],
+      "status": "ADDED_W29",
+      "note": "4 intentional compression contact zones where organism/machinery crowds against the inner frame rebate."
     }
   ],
-  "updated_by": "W23 Mechanical Integration Fixer"
+  "updated_by": "W29 Compression Pass"
 }

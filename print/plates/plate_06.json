@@ -8,16 +8,16 @@
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
-    "wall_loops": 4,
-    "infill_pct": 25,
+    "wall_loops": 3,
+    "infill_pct": 15,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 218.2,
-    "time_formatted": "3h 38m",
-    "filament_grams": 67.3,
-    "filament_meters": 22.05,
-    "method": "prusa-slicer"
+    "time_minutes": 52.5,
+    "time_formatted": "52m",
+    "filament_grams": 21.0,
+    "filament_meters": 6.87,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (W29 1.6-2mm shell tile, 2 walls / 12% gyroid)"
     },
     {
       "name": "cable_raceway_140mm",
@@ -44,7 +44,7 @@
       "height_z_mm": 14.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     },
     {
       "name": "plate_splice_key",
@@ -57,7 +57,7 @@
       "height_z_mm": 3.5,
       "rot_z_deg": 90,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     },
     {
       "name": "frame_adapter_clip_straight",
@@ -70,7 +70,7 @@
       "height_z_mm": 14.95,
       "rot_z_deg": 90,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     }
   ]
 }

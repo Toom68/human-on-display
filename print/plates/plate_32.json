@@ -13,25 +13,51 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 86.0,
-    "time_formatted": "1h 26m",
-    "filament_grams": 28.4,
-    "filament_meters": 9.31,
-    "method": "prusa-slicer"
+    "time_minutes": 80.0,
+    "time_formatted": "1h 20m",
+    "filament_grams": 32.0,
+    "filament_meters": 10.48,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
-      "name": "plate2_r0_c2",
-      "rel_path": "cad/structure/02_layer_plates/plate2_r0_c2.stl",
+      "name": "electronics_tray_logic",
+      "rel_path": "cad/structure/03_rear_cavity/electronics_tray_logic.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 148.33,
-      "footprint_y_mm": 146.5,
-      "height_z_mm": 10.0,
+      "footprint_x_mm": 169.0,
+      "footprint_y_mm": 110.0,
+      "height_z_mm": 16.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
+    },
+    {
+      "name": "motor_bracket_37mm_horiz",
+      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_37mm_horiz.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 119.0,
+      "footprint_x_mm": 84.0,
+      "footprint_y_mm": 56.0,
+      "height_z_mm": 28.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
+    },
+    {
+      "name": "motor_bracket_25mm",
+      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_25mm.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 93.0,
+      "bed_y_mm": 119.0,
+      "footprint_x_mm": 68.0,
+      "footprint_y_mm": 44.0,
+      "height_z_mm": 27.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     }
   ]
 }

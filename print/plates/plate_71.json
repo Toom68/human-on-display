@@ -2,49 +2,36 @@
   "plate_id": "plate_71",
   "plate_num": 71,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 4,
-  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
-  "material": "PLA+",
+  "phase_num": 5,
+  "phase_name": "Phase 5 \u2014 Lung Pneumatics & Throat Voice",
+  "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.12,
+    "layer_height_mm": 0.2,
     "wall_loops": 4,
-    "infill_pct": 15,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 1670.1,
-    "time_formatted": "27h 50m",
-    "filament_grams": 269.6,
-    "filament_meters": 90.39,
-    "method": "prusa-slicer"
+    "time_minutes": 109.8,
+    "time_formatted": "1h 50m",
+    "filament_grams": 43.9,
+    "filament_meters": 14.37,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
-      "name": "heart_mould_block",
-      "rel_path": "cad/organs/stl/moulds_heart/heart_mould_block.stl",
+      "name": "A02_bellows_base_frame_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A02_bellows_base_frame_petg.stl",
       "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 4.0,
-      "footprint_x_mm": 171.2,
-      "footprint_y_mm": 125.6,
-      "height_z_mm": 44.0,
-      "rot_z_deg": 90,
-      "supports": "None",
-      "orientation": "Cavity face UP (0.08-0.12mm adaptive; mandatory wet-sand + filler-primer + matte clear + Gate G1 before casting)"
-    },
-    {
-      "name": "lung_R_big_mould_dowel_pins_x2",
-      "rel_path": "cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_dowel_pins_x2.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 134.6,
-      "footprint_x_mm": 19.0,
-      "footprint_y_mm": 12.8,
-      "height_z_mm": 4.4,
+      "bed_x_mm": 3.0,
+      "bed_y_mm": 8.5,
+      "footprint_x_mm": 174.0,
+      "footprint_y_mm": 163.0,
+      "height_z_mm": 28.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat bottom down (cavity/core face UP, support-free)"
+      "orientation": "Flat on bed"
     }
   ]
 }

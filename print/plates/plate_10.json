@@ -8,16 +8,16 @@
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
-    "wall_loops": 4,
-    "infill_pct": 25,
+    "wall_loops": 2,
+    "infill_pct": 12,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 129.6,
-    "time_formatted": "2h 10m",
-    "filament_grams": 48.0,
-    "filament_meters": 15.71,
-    "method": "prusa-slicer"
+    "time_minutes": 35.5,
+    "time_formatted": "36m",
+    "filament_grams": 14.2,
+    "filament_meters": 4.65,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (W29 1.6-2mm shell tile, 2 walls / 12% gyroid)"
     }
   ]
 }

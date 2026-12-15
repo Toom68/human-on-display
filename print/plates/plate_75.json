@@ -2,49 +2,49 @@
   "plate_id": "plate_75",
   "plate_num": 75,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 4,
-  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
-  "material": "PLA+",
+  "phase_num": 5,
+  "phase_name": "Phase 5 \u2014 Lung Pneumatics & Throat Voice",
+  "material": "TPU 95A",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.12,
-    "wall_loops": 4,
-    "infill_pct": 25,
-    "infill_pattern": "gyroid"
+    "layer_height_mm": 0.16,
+    "wall_loops": 3,
+    "infill_pct": 100,
+    "infill_pattern": "rectilinear"
   },
   "estimate": {
-    "time_minutes": 1336.2,
-    "time_formatted": "22h 16m",
-    "filament_grams": 207.5,
-    "filament_meters": 69.57,
-    "method": "prusa-slicer"
+    "time_minutes": 283.6,
+    "time_formatted": "4h 44m",
+    "filament_grams": 52.0,
+    "filament_meters": 17.87,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
-      "name": "lung_R_big_mould_block_A_top",
-      "rel_path": "cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_block_A_top.stl",
+      "name": "A01_lung_bellows_tpu",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 162.8,
-      "footprint_y_mm": 101.2,
-      "height_z_mm": 34.02,
+      "footprint_x_mm": 152.0,
+      "footprint_y_mm": 30.0,
+      "height_z_mm": 108.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Cavity face UP (0.08-0.12mm adaptive; mandatory wet-sand + filler-primer + matte clear + Gate G1 before casting)"
+      "orientation": "Upright (pleat axis Z, 3 walls = 1.2mm solid, 100% infill, aligned rear seam, 25-35mm/s)"
     },
     {
-      "name": "drive_cover",
-      "rel_path": "cad/ribcage/stl/drive_cover.stl",
+      "name": "B02_voice_mini_bellows_tpu",
+      "rel_path": "cad/pneumatics/stl/throat_voice/B02_voice_mini_bellows_tpu.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
-      "bed_y_mm": 110.2,
-      "footprint_x_mm": 82.0,
-      "footprint_y_mm": 62.0,
-      "height_z_mm": 42.96,
-      "rot_z_deg": 90,
+      "bed_y_mm": 39.0,
+      "footprint_x_mm": 30.0,
+      "footprint_y_mm": 20.0,
+      "height_z_mm": 34.0,
+      "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (as exported per RIBCAGE.md \u00a73, support-free)"
+      "orientation": "Upright (pleat axis Z, 3 walls = 1.2mm solid, 100% infill, aligned rear seam, 25-35mm/s)"
     }
   ]
 }

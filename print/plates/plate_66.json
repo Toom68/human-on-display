@@ -2,49 +2,36 @@
   "plate_id": "plate_66",
   "plate_num": 66,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 2,
-  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
   "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.12,
+    "layer_height_mm": 0.2,
     "wall_loops": 4,
-    "infill_pct": 35,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 101.8,
-    "time_formatted": "1h 42m",
-    "filament_grams": 10.8,
-    "filament_meters": 3.52,
-    "method": "prusa-slicer"
+    "time_minutes": 57.0,
+    "time_formatted": "57m",
+    "filament_grams": 22.8,
+    "filament_meters": 7.46,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
-      "name": "mech_worm_bracket",
-      "rel_path": "cad/gears/stl/mech_worm_bracket.stl",
+      "name": "lung_R_big_clamp_collar",
+      "rel_path": "cad/organs/stl/lungs/lung_R_big_clamp_collar.stl",
       "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 4.0,
-      "footprint_x_mm": 45.2,
-      "footprint_y_mm": 26.0,
-      "height_z_mm": 18.5,
+      "bed_x_mm": 37.4,
+      "bed_y_mm": 3.6,
+      "footprint_x_mm": 105.2,
+      "footprint_y_mm": 172.8,
+      "height_z_mm": 8.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Upright (worm axis Z, asymmetric flanks print support-free)"
-    },
-    {
-      "name": "pinion_28BYJ_clamp_m2.0_z12_n",
-      "rel_path": "cad/gears/stl/pinion_28BYJ_clamp_m2.0_z12_n.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 35.0,
-      "footprint_x_mm": 28.0,
-      "footprint_y_mm": 28.0,
-      "height_z_mm": 14.5,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+      "orientation": "Flat on bed (M3 nut traps / flange face flat, support-free)"
     }
   ]
 }

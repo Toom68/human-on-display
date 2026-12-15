@@ -1,11 +1,11 @@
 # Master Print Inventory — HUMAN ON DISPLAY (Bambu Lab A1 Mini)
 
-- **Total STLs catalogued:** 289
-- **Plate-eligible printable parts:** 241
-- **Excluded from build plates (real-materials, reference, superseded, optional):** 48
-- **Watertight / Manifold:** 289 / 289
+- **Total STLs catalogued:** 291
+- **Plate-eligible printable parts:** 221
+- **Excluded from build plates (real-materials, reference, superseded, optional):** 70
+- **Watertight / Manifold:** 291 / 291
 - **Oversize (>180 mm cube, needs split/redesign):** 1
-- **Flagged parts (safety, integration, reference, exclusion, or fit notes):** 68
+- **Flagged parts (safety, integration, reference, exclusion, or fit notes):** 90
 
 ## Flagged Parts Requiring Attention
 
@@ -74,6 +74,28 @@
 | `cad/ribcage/stl/spring_compliance_stage.stl` | 42.0×25.25×6.0 | OK | PASS | EXCLUDED_SUPERSEDED_ALT_CAD: Alternate W15 OpenSCAD branch artifact superseded by canonical src/ribcage.py set in RIBCAGE.md (rib_01..04 also replaced by RM-1 bent steel rod) |
 | `cad/ribcage/stl/takeover_clamp_arm.stl` | 40.6×14.95×7.0 | OK | PASS | EXCLUDED_SUPERSEDED_ALT_CAD: Alternate W15 OpenSCAD branch artifact superseded by canonical src/ribcage.py set in RIBCAGE.md (rib_01..04 also replaced by RM-1 bent steel rod) |
 | `cad/ribcage/stl/takeover_clamp_pad.stl` | 24.2×13.1×14.0 | OK | PASS | EXCLUDED_SUPERSEDED_ALT_CAD: Alternate W15 OpenSCAD branch artifact superseded by canonical src/ribcage.py set in RIBCAGE.md (rib_01..04 also replaced by RM-1 bent steel rod) |
+| `cad/structure/02_layer_plates/plate1_r1_c1.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r1_c3.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r1_c4.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r2_c0.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r2_c1.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r2_c2.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r2_c3.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r2_c4.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r2_c5.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate1_r3_c4.stl` | 148.33×146.5×13.5 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r0_c2.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r1_c0.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r1_c1.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r1_c3.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r1_c5.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r2_c0.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r2_c1.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r2_c2.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r2_c3.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r2_c4.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r2_c5.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
+| `cad/structure/02_layer_plates/plate2_r3_c0.stl` | 148.33×146.5×10.0 | OK | PASS | EXCLUDED_W29_HIDDEN_TILE: Fully hidden behind dense W29 gear clusters, organs, or steel cover plates CP-1/2/3 — omitted to keep total mass under 3kg |
 | `cad/structure/03_rear_cavity/electronics_tray.stl` | 169.0×110.0×16.0 | OK | PASS | EXCLUDED_DUPLICATE: Byte-for-byte duplicate of electronics_tray_logic.stl (W24 split into electronics_tray_logic + electronics_tray_power) |
 | `cad/structure/03_rear_cavity/motor_bracket_25mm.stl` | 68.0×44.0×27.5 | OK | PASS | INTEGRATION_NOTE: Verify against 37mm Altronics J0064 lung motor (W4) vs 25mm JGA25-370 |
 | `cad/structure/03_rear_cavity/motor_bracket_n20.stl` | 38.0×22.0×16.0 | OK | PASS | INTEGRATION_NOTE: Matches W1/Orchestrator GA12-N20 resolution for continuous gear sub-trains |
@@ -84,185 +106,187 @@
 
 | File | Branch | Plate | Dims (X×Y×Z mm) | Fit | WT | Material | Settings (LH/W/Inf) | Supports |
 |---|---|---|---|---|---|---|---|---|
-| `cad/eyes/stl/dominant_eyelid_lower.stl` | `local/main` | plate_68 | 36.5×17.6×23.88 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | Tree (auto, build plate only) |
-| `cad/eyes/stl/dominant_eyelid_upper.stl` | `local/main` | plate_69 | 32.9×16.9×23.88 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | Tree (auto, build plate only) |
-| `cad/eyes/stl/dominant_housing.stl` | `local/main` | plate_68 | 60.0×60.0×36.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
-| `cad/eyes/stl/dominant_pan_yoke.stl` | `local/main` | plate_68 | 30.4×34.8×19.9 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
-| `cad/eyes/stl/dominant_rear_plate.stl` | `local/main` | plate_68 | 60.0×60.0×17.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
-| `cad/eyes/stl/eyeball_24mm_gimbal.stl` | `local/main` | plate_68 | 23.91×25.69×20.17 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | Tree (auto, build plate only) |
-| `cad/eyes/stl/eyeball_24mm_hidden.stl` | `local/main` | plate_69 | 23.98×23.98×22.17 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | None |
-| `cad/eyes/stl/eyeball_24mm_trapped.stl` | `local/main` | plate_68 | 24.69×23.91×20.17 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | None |
-| `cad/eyes/stl/hidden_housing.stl` | `local/main` | plate_69 | 60.0×56.0×35.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
-| `cad/eyes/stl/hidden_rear_plate.stl` | `local/main` | plate_69 | 60.0×56.0×19.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
-| `cad/eyes/stl/hidden_swing_arm.stl` | `local/main` | plate_68 | 30.2×24.4×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
-| `cad/eyes/stl/rev4_gear_cap.stl` | `local/main` | plate_69 | 12.5×12.5×2.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/eyes/stl/rev4_gear_mount.stl` | `local/main` | plate_70 | 14.0×33.0×10.6 | OK | PASS | PETG | 0.16mm / 4w / 35% | None |
-| `cad/eyes/stl/rev4_occluding_gear.stl` | `local/main` | plate_68 | 69.61×71.9×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/eyes/stl/servo_horn_eyelid_dual.stl` | `local/main` | plate_69 | 15.9×7.4×2.4 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
-| `cad/eyes/stl/servo_horn_single_10mm.stl` | `local/main` | plate_69 | 15.8×7.2×2.2 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
-| `cad/eyes/stl/simple_housing.stl` | `local/main` | plate_68 | 58.0×58.0×36.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
-| `cad/eyes/stl/simple_rear_plate.stl` | `local/main` | plate_69 | 58.0×58.0×17.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
-| `cad/eyes/stl/trapped_housing.stl` | `local/main` | plate_69 | 44.0×52.0×35.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
-| `cad/eyes/stl/trapped_rear_plate.stl` | `local/main` | plate_68 | 44.0×54.0×17.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
-| `cad/gears/stl/anchor_rev4_occluder_5t_z24.stl` | `local/main` | plate_58 | 79.13×83.2×7.95 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/anchor_trapped_eye_m2.0_z32_p.stl` | `local/main` | plate_58 | 68.0×68.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z14_n_t5_b4.2.stl` | `local/main` | plate_63 | 32.0×31.76×5.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z14_p_t5_b4.2.stl` | `local/main` | plate_63 | 32.0×31.76×5.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z16_n_t7_b4.2.stl` | `local/main` | plate_62 | 36.0×36.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z16_p_t7_b4.2.stl` | `local/main` | plate_63 | 36.0×36.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z18_n_t5_b4.2.stl` | `local/main` | plate_62 | 40.0×39.83×5.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z18_n_t7_b4.2.stl` | `local/main` | plate_62 | 40.0×39.9×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z18_p_t5_b4.2.stl` | `local/main` | plate_62 | 40.0×39.83×5.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z18_p_t7_b4.2.stl` | `local/main` | plate_62 | 40.0×39.9×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z20_n_t7_b4.2.stl` | `local/main` | plate_61 | 44.0×44.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z20_p_t7_b4.2.stl` | `local/main` | plate_61 | 44.0×44.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z22_n_t7_b4.2.stl` | `local/main` | plate_59 | 48.0×47.92×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z22_p_t7_b4.2.stl` | `local/main` | plate_60 | 48.0×47.92×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z24_n_t7_b4.2.stl` | `local/main` | plate_60 | 52.0×52.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z24_p_t7_b4.2.stl` | `local/main` | plate_60 | 52.0×52.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z26_p_t7_b4.2.stl` | `local/main` | plate_59 | 56.0×55.94×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.5_z16_n_t7_b4.2.stl` | `local/main` | plate_59 | 45.0×45.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.5_z16_p_t7_b4.2.stl` | `local/main` | plate_61 | 45.0×45.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.5_z20_n_t7_b4.2.stl` | `local/main` | plate_60 | 55.0×55.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.5_z22_p_t7_b4.2.stl` | `local/main` | plate_59 | 60.0×59.86×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.5_z32_p_t7_b5.2.stl` | `local/main` | plate_58 | 85.0×85.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_jammed_broken_m2.0_z22.stl` | `local/main` | plate_60 | 48.0×47.68×7.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
-| `cad/gears/stl/gear_jammed_broken_m2.0_z26.stl` | `local/main` | plate_59 | 56.0×55.74×7.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
-| `cad/gears/stl/gear_spur_m2.0_z14_0_t7_b4.2.stl` | `local/main` | plate_63 | 32.0×31.44×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_spur_m2.0_z22_0_t7_b4.2.stl` | `local/main` | plate_61 | 48.0×47.68×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_spur_m2.0_z24_0_t7_b4.2.stl` | `local/main` | plate_60 | 52.0×52.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_spur_m2.0_z26_0_t7_b4.2.stl` | `local/main` | plate_59 | 56.0×55.74×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_spur_m2.0_z28_0_t7_b4.2.stl` | `local/main` | plate_58 | 60.0×60.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_cam_follower_arm.stl` | `local/main` | plate_64 | 55.2×14.5×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_cam_lobe_2l.stl` | `local/main` | plate_64 | 28.69×30.77×9.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_chain_link_8mm.stl` | `local/main` | *(skip)* | 12.68×8.6×5.2 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_escape_wheel_15t.stl` | `local/main` | plate_61 | 43.83×43.76×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_escapement_anchor.stl` | `local/main` | plate_62 | 38.81×47.16×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_sprocket_12t_p8.stl` | `local/main` | *(skip)* | 33.63×33.63×6.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_voice_pulley_18t_htd3m.stl` | `local/main` | plate_64 | 22.19×22.19×9.7 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_worm_bracket.stl` | `local/main` | plate_66 | 45.2×26.0×18.5 | OK | PASS | PETG | 0.12mm / 4w / 35% | None |
-| `cad/gears/stl/mech_worm_screw_m2.stl` | `local/main` | plate_65 | 17.6×17.6×34.0 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
-| `cad/gears/stl/mech_worm_wheel_m2.0_z20.stl` | `local/main` | plate_61 | 44.0×44.0×7.0 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
-| `cad/gears/stl/pinion_28BYJ_clamp_m2.0_z12_n.stl` | `local/main` | plate_66 | 28.0×28.0×14.5 | OK | PASS | PETG | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/pinion_28BYJ_m2.0_z12_n_t7.stl` | `local/main` | plate_64 | 28.0×28.0×14.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/pinion_28BYJ_m2.0_z14_n_t7.stl` | `local/main` | plate_63 | 32.0×31.85×14.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/pinion_28BYJ_m2.5_z12_n_t7.stl` | `local/main` | plate_63 | 35.0×35.0×14.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/slip_clutch_flange_6mmD.stl` | `local/main` | plate_58 | 32.0×32.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/slip_clutch_flange_m4.stl` | `local/main` | plate_64 | 26.0×26.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/slip_clutch_spring_cap_m4.stl` | `local/main` | plate_64 | 25.8×24.0×6.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/slip_clutch_tpu_pad_24mm.stl` | `local/main` | plate_67 | 24.0×24.0×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/gears/stl/spacer_p0_h1.5mm_m4.stl` | `local/main` | plate_65 | 12.0×12.0×1.6 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/spacer_p1_h14.5mm_m4.stl` | `local/main` | plate_65 | 12.0×12.0×14.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/spacer_p2_h26.5mm_m4.stl` | `local/main` | plate_65 | 12.0×12.0×26.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/hydraulics/stl/01_clamp_dual_base.stl` | `local/main` | plate_100 | 22.0×80.0×13.7 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/01_clamp_dual_cap.stl` | `local/main` | plate_101 | 22.0×58.0×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/01_clamp_gasket_tpu.stl` | `local/main` | plate_103 | 16.45×16.6×21.4 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/hydraulics/stl/01_clamp_single_base.stl` | `local/main` | plate_101 | 22.0×52.0×13.7 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/01_clamp_single_cap.stl` | `local/main` | plate_102 | 22.0×32.0×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/eyes/stl/dominant_eyelid_lower.stl` | `local/main` | plate_46 | 36.5×17.6×23.88 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | Tree (auto, build plate only) |
+| `cad/eyes/stl/dominant_eyelid_upper.stl` | `local/main` | plate_47 | 32.9×16.9×23.88 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | Tree (auto, build plate only) |
+| `cad/eyes/stl/dominant_housing.stl` | `local/main` | plate_46 | 60.0×60.0×36.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
+| `cad/eyes/stl/dominant_pan_yoke.stl` | `local/main` | plate_46 | 30.4×34.8×19.9 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
+| `cad/eyes/stl/dominant_rear_plate.stl` | `local/main` | plate_46 | 60.0×60.0×17.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/eyes/stl/eyeball_24mm_gimbal.stl` | `local/main` | plate_46 | 23.91×25.69×20.17 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | Tree (auto, build plate only) |
+| `cad/eyes/stl/eyeball_24mm_hidden.stl` | `local/main` | plate_47 | 23.98×23.98×22.17 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | None |
+| `cad/eyes/stl/eyeball_24mm_trapped.stl` | `local/main` | plate_46 | 24.69×23.91×20.17 | OK | PASS | PLA+ | 0.12mm / 3w / 15% | None |
+| `cad/eyes/stl/hidden_housing.stl` | `local/main` | plate_47 | 60.0×56.0×35.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
+| `cad/eyes/stl/hidden_rear_plate.stl` | `local/main` | plate_47 | 60.0×56.0×19.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/eyes/stl/hidden_swing_arm.stl` | `local/main` | plate_46 | 30.2×24.4×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
+| `cad/eyes/stl/rev4_gear_cap.stl` | `local/main` | plate_47 | 12.5×12.5×2.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/eyes/stl/rev4_gear_mount.stl` | `local/main` | plate_48 | 14.0×33.0×10.6 | OK | PASS | PETG | 0.16mm / 3w / 20% | None |
+| `cad/eyes/stl/rev4_occluding_gear.stl` | `local/main` | plate_46 | 69.61×71.9×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/eyes/stl/servo_horn_eyelid_dual.stl` | `local/main` | plate_47 | 15.9×7.4×2.4 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
+| `cad/eyes/stl/servo_horn_single_10mm.stl` | `local/main` | plate_47 | 15.8×7.2×2.2 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
+| `cad/eyes/stl/simple_housing.stl` | `local/main` | plate_46 | 58.0×58.0×36.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
+| `cad/eyes/stl/simple_rear_plate.stl` | `local/main` | plate_47 | 58.0×58.0×17.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/eyes/stl/trapped_housing.stl` | `local/main` | plate_47 | 44.0×52.0×35.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | Tree (auto, build plate only) |
+| `cad/eyes/stl/trapped_rear_plate.stl` | `local/main` | plate_46 | 44.0×54.0×17.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/anchor_rev4_occluder_5t_z24.stl` | `local/main` | plate_36 | 79.13×83.2×7.95 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/anchor_trapped_eye_m2.0_z32_p.stl` | `local/main` | plate_36 | 68.0×68.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z14_n_t5_b4.2.stl` | `local/main` | plate_41 | 32.0×31.76×5.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z14_p_t5_b4.2.stl` | `local/main` | plate_41 | 32.0×31.76×5.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z16_n_t7_b4.2.stl` | `local/main` | plate_40 | 36.0×36.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z16_p_t7_b4.2.stl` | `local/main` | plate_41 | 36.0×36.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z18_n_t5_b4.2.stl` | `local/main` | plate_40 | 40.0×39.83×5.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z18_n_t7_b4.2.stl` | `local/main` | plate_40 | 40.0×39.9×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z18_p_t5_b4.2.stl` | `local/main` | plate_40 | 40.0×39.83×5.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z18_p_t7_b4.2.stl` | `local/main` | plate_40 | 40.0×39.9×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z20_n_t7_b4.2.stl` | `local/main` | plate_39 | 44.0×44.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z20_p_t7_b4.2.stl` | `local/main` | plate_39 | 44.0×44.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z22_n_t7_b4.2.stl` | `local/main` | plate_37 | 48.0×47.92×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z22_p_t7_b4.2.stl` | `local/main` | plate_38 | 48.0×47.92×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z24_n_t7_b4.2.stl` | `local/main` | plate_38 | 52.0×52.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z24_p_t7_b4.2.stl` | `local/main` | plate_38 | 52.0×52.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.0_z26_p_t7_b4.2.stl` | `local/main` | plate_37 | 56.0×55.94×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.5_z16_n_t7_b4.2.stl` | `local/main` | plate_38 | 45.0×45.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.5_z16_p_t7_b4.2.stl` | `local/main` | plate_38 | 45.0×45.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.5_z20_n_t7_b4.2.stl` | `local/main` | plate_37 | 55.0×55.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.5_z22_p_t7_b4.2.stl` | `local/main` | plate_37 | 60.0×59.86×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_hb_m2.5_z32_p_t7_b5.2.stl` | `local/main` | plate_36 | 85.0×85.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/gear_jammed_broken_m2.0_z22.stl` | `local/main` | plate_37 | 48.0×45.93×7.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
+| `cad/gears/stl/gear_jammed_broken_m2.0_z24.stl` | `local/main` | plate_38 | 52.0×52.0×7.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
+| `cad/gears/stl/gear_jammed_broken_m2.0_z26.stl` | `local/main` | plate_37 | 56.0×55.74×7.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
+| `cad/gears/stl/gear_spur_m2.0_z14_0_t7_b4.2.stl` | `local/main` | plate_42 | 32.0×31.44×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_cam_follower_arm.stl` | `local/main` | plate_36 | 55.2×14.5×8.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_cam_lobe_2l.stl` | `local/main` | plate_42 | 28.69×30.77×9.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_chain_link_8mm.stl` | `local/main` | *(skip)* | 12.68×8.6×5.2 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_escape_wheel_15t.stl` | `local/main` | plate_39 | 43.83×43.76×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_escapement_anchor.stl` | `local/main` | plate_39 | 38.81×47.16×8.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_flywheel_spoked_d72.stl` | `local/main` | plate_36 | 72.0×72.0×9.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_needle_valve_body.stl` | `local/main` | plate_39 | 58.0×30.0×26.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_needle_valve_knob.stl` | `local/main` | plate_43 | 32.6×12.4×20.7 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_sprocket_12t_p8.stl` | `local/main` | *(skip)* | 33.63×33.63×6.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_tumbling_counter_frame.stl` | `local/main` | plate_40 | 54.5×28.0×25.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_tumbling_counter_wheel.stl` | `local/main` | plate_43 | 21.9×22.0×10.8 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_voice_pulley_18t_htd3m.stl` | `local/main` | plate_42 | 22.19×22.19×9.7 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_worm_bracket.stl` | `local/main` | plate_44 | 45.2×26.0×18.5 | OK | PASS | PETG | 0.12mm / 4w / 35% | None |
+| `cad/gears/stl/mech_worm_screw_m2.stl` | `local/main` | plate_43 | 17.6×17.6×34.0 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
+| `cad/gears/stl/mech_worm_wheel_m2.0_z20.stl` | `local/main` | plate_39 | 44.0×44.0×7.0 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
+| `cad/gears/stl/pinion_28BYJ_clamp_m2.0_z12_n.stl` | `local/main` | plate_44 | 28.0×28.0×14.5 | OK | PASS | PETG | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/pinion_28BYJ_m2.0_z12_n_t7.stl` | `local/main` | plate_42 | 28.0×28.0×14.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/pinion_28BYJ_m2.0_z14_n_t7.stl` | `local/main` | plate_41 | 32.0×31.85×14.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/pinion_28BYJ_m2.5_z12_n_t7.stl` | `local/main` | plate_41 | 35.0×35.0×14.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/slip_clutch_flange_6mmD.stl` | `local/main` | plate_41 | 32.0×32.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/slip_clutch_flange_m4.stl` | `local/main` | plate_42 | 26.0×26.0×7.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/slip_clutch_spring_cap_m4.stl` | `local/main` | plate_42 | 25.8×24.0×6.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/slip_clutch_tpu_pad_24mm.stl` | `local/main` | plate_45 | 24.0×24.0×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/gears/stl/spacer_p0_h1.5mm_m4.stl` | `local/main` | plate_43 | 12.0×12.0×1.6 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/spacer_p1_h14.5mm_m4.stl` | `local/main` | plate_43 | 12.0×12.0×14.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/spacer_p2_h26.5mm_m4.stl` | `local/main` | plate_43 | 12.0×12.0×26.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/hydraulics/stl/01_clamp_dual_base.stl` | `local/main` | plate_78 | 22.0×80.0×13.7 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/01_clamp_dual_cap.stl` | `local/main` | plate_79 | 22.0×58.0×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/01_clamp_gasket_tpu.stl` | `local/main` | plate_81 | 16.45×16.6×21.4 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/hydraulics/stl/01_clamp_single_base.stl` | `local/main` | plate_79 | 22.0×52.0×13.7 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/01_clamp_single_cap.stl` | `local/main` | plate_80 | 22.0×32.0×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/hydraulics/stl/01_clamp_thumbscrew_m3.stl` | `local/main` | *(skip)* | 14.74×14.8×10.8 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
-| `cad/hydraulics/stl/02_junction_cross.stl` | `local/main` | plate_99 | 52.0×75.8×26.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | Tree (auto, build plate only) |
-| `cad/hydraulics/stl/02_junction_end_barb.stl` | `local/main` | plate_101 | 51.9×44.0×26.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
-| `cad/hydraulics/stl/02_junction_gland_collar.stl` | `local/main` | plate_102 | 22.0×30.0×8.6 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
-| `cad/hydraulics/stl/02_junction_tee_detour.stl` | `local/main` | plate_100 | 62.0×59.9×26.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | Tree (auto, build plate only) |
-| `cad/hydraulics/stl/02_junction_tee_straight.stl` | `local/main` | plate_101 | 52.0×59.9×26.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | Tree (auto, build plate only) |
-| `cad/hydraulics/stl/02_junction_tpu_seal.stl` | `local/main` | plate_103 | 15.65×15.65×5.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/hydraulics/stl/03_valve_body.stl` | `local/main` | plate_100 | 78.8×44.0×17.55 | OK | PASS | PETG | 0.16mm / 4w / 25% | Tree (auto, build plate only) |
-| `cad/hydraulics/stl/03_valve_bonnet.stl` | `local/main` | plate_101 | 30.0×30.0×18.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
-| `cad/hydraulics/stl/03_valve_diaphragm_tpu.stl` | `local/main` | plate_103 | 30.0×30.0×2.6 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/hydraulics/stl/03_valve_handwheel.stl` | `local/main` | plate_101 | 43.4×43.4×7.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
-| `cad/hydraulics/stl/03_valve_stem.stl` | `local/main` | plate_100 | 11.2×11.2×26.3 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
-| `cad/hydraulics/stl/04_bulkhead_body.stl` | `local/main` | plate_102 | 25.4×22.0×66.8 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/04_bulkhead_gasket_tpu.stl` | `local/main` | plate_103 | 22.0×22.0×1.8 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/hydraulics/stl/04_bulkhead_nut.stl` | `local/main` | plate_102 | 25.4×22.0×7.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/04_pump_clamp_bar.stl` | `local/main` | plate_98 | 16.0×58.0×7.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/04_pump_cradle.stl` | `local/main` | plate_98 | 124.0×84.0×22.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/04_pump_grommet_tpu.stl` | `local/main` | plate_103 | 19.0×19.0×12.3 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/hydraulics/stl/05_drain_body.stl` | `local/main` | plate_100 | 71.8×36.0×27.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/05_drain_cap.stl` | `local/main` | plate_102 | 27.07×21.73×15.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/05_drain_gasket_tpu.stl` | `local/main` | plate_103 | 11.6×11.6×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/hydraulics/stl/05_fill_bleed_body.stl` | `local/main` | plate_100 | 71.8×38.0×27.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/05_fill_bleed_cap.stl` | `local/main` | plate_102 | 23.74×23.8×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/05_fill_bleed_gasket_tpu.stl` | `local/main` | plate_103 | 13.6×13.6×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/hydraulics/stl/05_reservoir_body.stl` | `local/main` | plate_99 | 117.8×64.0×22.6 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/05_reservoir_gasket_tpu.stl` | `local/main` | plate_103 | 76.0×54.0×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/hydraulics/stl/05_reservoir_lid.stl` | `local/main` | plate_99 | 76.0×54.0×4.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/06_drip_gutter_endcap.stl` | `local/main` | plate_102 | 16.5×36.0×22.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/06_drip_gutter_segment.stl` | `local/main` | plate_99 | 162.0×42.5×32.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/06_drip_sponge_carrier.stl` | `local/main` | plate_98 | 75.0×39.0×24.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/06_drip_sump_window.stl` | `local/main` | plate_100 | 92.0×73.4×54.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/06_pump_drip_tray.stl` | `local/main` | plate_98 | 145.9×74.0×27.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/07_pulse_bulb_tpu.stl` | `local/main` | plate_104 | 26.0×26.0×16.7 | OK | PASS | TPU 95A | 0.16mm / 2w / 0% | None |
-| `cad/hydraulics/stl/07_pulse_clamp_ring_petg.stl` | `local/main` | plate_101 | 28.0×28.0×4.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/07_pulse_housing_petg.stl` | `local/main` | plate_101 | 68.8×46.0×12.55 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/07_pulse_mold_core_petg.stl` | `local/main` | plate_101 | 39.0×39.0×21.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/07_pulse_mold_outer_petg.stl` | `local/main` | plate_101 | 39.0×39.0×21.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/hydraulics/stl/07_return_bend_guide_petg.stl` | `local/main` | plate_99 | 39.2×58.4×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/02_junction_cross.stl` | `local/main` | plate_77 | 52.0×75.8×26.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | Tree (auto, build plate only) |
+| `cad/hydraulics/stl/02_junction_end_barb.stl` | `local/main` | plate_79 | 51.9×44.0×26.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
+| `cad/hydraulics/stl/02_junction_gland_collar.stl` | `local/main` | plate_80 | 22.0×30.0×8.6 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
+| `cad/hydraulics/stl/02_junction_tee_detour.stl` | `local/main` | plate_78 | 62.0×59.9×26.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | Tree (auto, build plate only) |
+| `cad/hydraulics/stl/02_junction_tee_straight.stl` | `local/main` | plate_79 | 52.0×59.9×26.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | Tree (auto, build plate only) |
+| `cad/hydraulics/stl/02_junction_tpu_seal.stl` | `local/main` | plate_81 | 15.65×15.65×5.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/hydraulics/stl/03_valve_body.stl` | `local/main` | plate_78 | 78.8×44.0×17.55 | OK | PASS | PETG | 0.16mm / 4w / 25% | Tree (auto, build plate only) |
+| `cad/hydraulics/stl/03_valve_bonnet.stl` | `local/main` | plate_79 | 30.0×30.0×18.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
+| `cad/hydraulics/stl/03_valve_diaphragm_tpu.stl` | `local/main` | plate_81 | 30.0×30.0×2.6 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/hydraulics/stl/03_valve_handwheel.stl` | `local/main` | plate_79 | 43.4×43.4×7.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
+| `cad/hydraulics/stl/03_valve_stem.stl` | `local/main` | plate_78 | 11.2×11.2×26.3 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
+| `cad/hydraulics/stl/04_bulkhead_body.stl` | `local/main` | plate_80 | 25.4×22.0×66.8 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/04_bulkhead_gasket_tpu.stl` | `local/main` | plate_81 | 22.0×22.0×1.8 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/hydraulics/stl/04_bulkhead_nut.stl` | `local/main` | plate_80 | 25.4×22.0×7.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/04_pump_clamp_bar.stl` | `local/main` | plate_76 | 16.0×58.0×7.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/04_pump_cradle.stl` | `local/main` | plate_76 | 124.0×84.0×22.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/04_pump_grommet_tpu.stl` | `local/main` | plate_81 | 19.0×19.0×12.3 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/hydraulics/stl/05_drain_body.stl` | `local/main` | plate_78 | 71.8×36.0×27.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/05_drain_cap.stl` | `local/main` | plate_80 | 27.07×21.73×15.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/05_drain_gasket_tpu.stl` | `local/main` | plate_81 | 11.6×11.6×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/hydraulics/stl/05_fill_bleed_body.stl` | `local/main` | plate_78 | 71.8×38.0×27.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/05_fill_bleed_cap.stl` | `local/main` | plate_80 | 23.74×23.8×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/05_fill_bleed_gasket_tpu.stl` | `local/main` | plate_81 | 13.6×13.6×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/hydraulics/stl/05_reservoir_body.stl` | `local/main` | plate_77 | 117.8×64.0×22.6 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/05_reservoir_gasket_tpu.stl` | `local/main` | plate_81 | 76.0×54.0×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/hydraulics/stl/05_reservoir_lid.stl` | `local/main` | plate_77 | 76.0×54.0×4.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/06_drip_gutter_endcap.stl` | `local/main` | plate_80 | 16.5×36.0×22.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/06_drip_gutter_segment.stl` | `local/main` | plate_77 | 162.0×42.5×32.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/06_drip_sponge_carrier.stl` | `local/main` | plate_76 | 75.0×39.0×24.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/06_drip_sump_window.stl` | `local/main` | plate_78 | 92.0×73.4×54.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/06_pump_drip_tray.stl` | `local/main` | plate_76 | 145.9×74.0×27.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/07_pulse_bulb_tpu.stl` | `local/main` | plate_82 | 26.0×26.0×16.7 | OK | PASS | TPU 95A | 0.16mm / 2w / 0% | None |
+| `cad/hydraulics/stl/07_pulse_clamp_ring_petg.stl` | `local/main` | plate_79 | 28.0×28.0×4.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/07_pulse_housing_petg.stl` | `local/main` | plate_79 | 68.8×46.0×12.55 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/07_pulse_mold_core_petg.stl` | `local/main` | plate_79 | 39.0×39.0×21.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/07_pulse_mold_outer_petg.stl` | `local/main` | plate_79 | 39.0×39.0×21.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/hydraulics/stl/07_return_bend_guide_petg.stl` | `local/main` | plate_77 | 39.2×58.4×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/organs/stl/flesh/F1_web_master.stl` | `local/main` | *(skip)* | 97.5×69.0×9.1 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/flesh/F1_web_press_mould_lower.stl` | `local/main` | plate_81 | 125.7×97.2×13.5 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/flesh/F1_web_press_mould_upper.stl` | `local/main` | plate_82 | 125.7×97.2×14.1 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
+| `cad/organs/stl/flesh/F1_web_press_mould_lower.stl` | `local/main` | plate_59 | 125.7×97.2×13.5 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/flesh/F1_web_press_mould_upper.stl` | `local/main` | plate_60 | 125.7×97.2×14.1 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
 | `cad/organs/stl/flesh/F2_gearcap_master.stl` | `local/main` | *(skip)* | 89.7×81.6×11.36 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/flesh/F2_gearcap_press_mould_lower.stl` | `local/main` | plate_79 | 117.9×109.8×13.51 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/flesh/F2_gearcap_press_mould_upper.stl` | `local/main` | plate_80 | 117.9×109.8×16.38 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
+| `cad/organs/stl/flesh/F2_gearcap_press_mould_lower.stl` | `local/main` | plate_57 | 117.9×109.8×13.51 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/flesh/F2_gearcap_press_mould_upper.stl` | `local/main` | plate_58 | 117.9×109.8×16.38 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
 | `cad/organs/stl/flesh/F3_fatpad_master.stl` | `local/main` | *(skip)* | 75.6×59.7×8.25 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/flesh/F3_fatpad_press_mould_lower.stl` | `local/main` | plate_85 | 103.8×87.9×10.5 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/flesh/F3_fatpad_press_mould_upper.stl` | `local/main` | plate_86 | 103.8×87.9×13.26 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
+| `cad/organs/stl/flesh/F3_fatpad_press_mould_lower.stl` | `local/main` | plate_63 | 103.8×87.9×10.5 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/flesh/F3_fatpad_press_mould_upper.stl` | `local/main` | plate_64 | 103.8×87.9×13.26 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
 | `cad/organs/stl/flesh/F4_drape_master.stl` | `local/main` | *(skip)* | 75.6×78.6×9.13 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/flesh/F4_drape_press_mould_lower.stl` | `local/main` | plate_83 | 103.8×106.8×12.55 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/flesh/F4_drape_press_mould_upper.stl` | `local/main` | plate_84 | 103.8×106.8×13.4 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
+| `cad/organs/stl/flesh/F4_drape_press_mould_lower.stl` | `local/main` | plate_61 | 103.8×106.8×12.55 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/flesh/F4_drape_press_mould_upper.stl` | `local/main` | plate_62 | 103.8×106.8×13.4 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
 | `cad/organs/stl/heart/heart_master_hollow_6mm.stl` | `local/main` | *(skip)* | 94.4×140.0×40.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/organs/stl/heart/heart_master_solid.stl` | `local/main` | *(skip)* | 94.4×140.0×40.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/lungs/lung_L_small_backing_plate.stl` | `local/main` | plate_90 | 94.8×130.4×23.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/lungs/lung_L_small_clamp_collar.stl` | `local/main` | plate_91 | 83.2×132.4×8.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/organs/stl/lungs/lung_L_small_backing_plate.stl` | `local/main` | plate_68 | 94.8×130.4×23.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/organs/stl/lungs/lung_L_small_clamp_collar.stl` | `local/main` | plate_69 | 83.2×132.4×8.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/organs/stl/lungs/lung_L_small_master_hollow_2p5mm.stl` | `local/main` | *(skip)* | 81.6×130.8×26.03 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/organs/stl/lungs/lung_L_small_master_hollow_3p0mm.stl` | `local/main` | *(skip)* | 81.6×130.8×26.03 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/organs/stl/lungs/lung_L_small_master_solid.stl` | `local/main` | *(skip)* | 81.6×130.8×26.03 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/lungs/lung_R_big_backing_plate.stl` | `local/main` | plate_87 | 116.8×170.8×23.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/lungs/lung_R_big_clamp_collar.stl` | `local/main` | plate_88 | 105.2×172.8×8.0 | TIGHT_FIT | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/organs/stl/lungs/lung_R_big_backing_plate.stl` | `local/main` | plate_65 | 116.8×170.8×23.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/organs/stl/lungs/lung_R_big_clamp_collar.stl` | `local/main` | plate_66 | 105.2×172.8×8.0 | TIGHT_FIT | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/organs/stl/lungs/lung_R_big_master_hollow_2p5mm.stl` | `local/main` | *(skip)* | 103.6×171.2×30.02 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/organs/stl/lungs/lung_R_big_master_hollow_3p0mm.stl` | `local/main` | *(skip)* | 103.6×171.2×30.02 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/organs/stl/lungs/lung_R_big_master_solid.stl` | `local/main` | *(skip)* | 103.6×171.2×30.02 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/organs/stl/moulds_heart/heart_mould_block.stl` | `local/main` | plate_71 | 125.6×171.2×44.0 | OK | PASS | PLA+ | 0.12mm / 4w / 15% | None |
-| `cad/organs/stl/moulds_heart/heart_mould_lid_core_6mm.stl` | `local/main` | plate_72 | 125.6×171.2×38.61 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_heart/heart_mould_lid_solid.stl` | `local/main` | *(skip)* | 125.6×171.2×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_L_small/lung_L_small_mould_block.stl` | `local/main` | plate_73 | 112.8×162.0×30.04 | OK | PASS | PLA+ | 0.12mm / 4w / 15% | None |
-| `cad/organs/stl/moulds_lung_L_small/lung_L_small_mould_lid_core2p5.stl` | `local/main` | plate_74 | 112.8×162.0×29.53 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_L_small/lung_L_small_mould_lid_core3p0.stl` | `local/main` | *(skip)* | 112.8×162.0×29.03 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_L_small/lung_L_small_mould_lid_solid.stl` | `local/main` | *(skip)* | 112.8×162.0×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_block_A_top.stl` | `local/main` | plate_75 | 162.8×101.2×34.02 | OK | PASS | PLA+ | 0.12mm / 4w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_block_B_bottom.stl` | `local/main` | plate_76 | 162.8×101.2×34.02 | OK | PASS | PLA+ | 0.12mm / 4w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_dowel_pins_x2.stl` | `local/main` | plate_71 | 19.0×12.8×4.4 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_core2p5_A_top.stl` | `local/main` | plate_77 | 134.8×101.21×29.03 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_core2p5_B_bottom.stl` | `local/main` | plate_78 | 134.8×101.2×33.52 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_core3p0_A_top.stl` | `local/main` | *(skip)* | 134.8×101.2×28.42 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_core3p0_B_bottom.stl` | `local/main` | *(skip)* | 134.8×101.2×33.02 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_solid_A_top.stl` | `local/main` | *(skip)* | 134.8×101.2×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
-| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_solid_B_bottom.stl` | `local/main` | *(skip)* | 134.8×101.2×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
+| `cad/organs/stl/moulds_heart/heart_mould_block.stl` | `local/main` | plate_49 | 125.6×171.2×44.0 | OK | PASS | PLA+ | 0.12mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_heart/heart_mould_lid_core_6mm.stl` | `local/main` | plate_50 | 125.6×171.2×38.61 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_heart/heart_mould_lid_solid.stl` | `local/main` | *(skip)* | 125.6×171.2×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_L_small/lung_L_small_mould_block.stl` | `local/main` | plate_51 | 112.8×162.0×30.04 | OK | PASS | PLA+ | 0.12mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_L_small/lung_L_small_mould_lid_core2p5.stl` | `local/main` | plate_52 | 112.8×162.0×29.53 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_L_small/lung_L_small_mould_lid_core3p0.stl` | `local/main` | *(skip)* | 112.8×162.0×29.03 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_L_small/lung_L_small_mould_lid_solid.stl` | `local/main` | *(skip)* | 112.8×162.0×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_block_A_top.stl` | `local/main` | plate_53 | 162.8×101.2×34.02 | OK | PASS | PLA+ | 0.12mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_block_B_bottom.stl` | `local/main` | plate_54 | 162.8×101.2×34.02 | OK | PASS | PLA+ | 0.12mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_dowel_pins_x2.stl` | `local/main` | plate_49 | 19.0×12.8×4.4 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_core2p5_A_top.stl` | `local/main` | plate_55 | 134.8×101.21×29.03 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_core2p5_B_bottom.stl` | `local/main` | plate_56 | 134.8×101.2×33.52 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_core3p0_A_top.stl` | `local/main` | *(skip)* | 134.8×101.2×28.42 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_core3p0_B_bottom.stl` | `local/main` | *(skip)* | 134.8×101.2×33.02 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_solid_A_top.stl` | `local/main` | *(skip)* | 134.8×101.2×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
+| `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_solid_B_bottom.stl` | `local/main` | *(skip)* | 134.8×101.2×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 10% | None |
 | `cad/pneumatics/stl/assemblies/ASM_lung_drive_complete.stl` | `local/main` | *(skip)* | 273.03×252.73×31.0 | OVERSIZE_REDESIGN | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/assemblies/ASM_throat_voice_complete.stl` | `local/main` | *(skip)* | 84.0×72.15×32.1 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl` | `local/main` | plate_97 | 152.0×30.0×108.0 | OK | PASS | TPU 95A | 0.16mm / 3w / 100% | None |
-| `cad/pneumatics/stl/lung_drive/A02_bellows_base_frame_petg.stl` | `local/main` | plate_93 | 174.0×163.0×28.0 | TIGHT_FIT | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/lung_drive/A03_bellows_moving_platen_petg.stl` | `local/main` | plate_94 | 174.0×27.0×28.0 | TIGHT_FIT | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_m2_30t_petg.stl` | `local/main` | plate_95 | 63.8×63.78×20.0 | OK | PASS | PETG | 0.16mm / 4w / 35% | None |
-| `cad/pneumatics/stl/lung_drive/A05_motor_pinion_m2_15t_petg.stl` | `local/main` | plate_96 | 33.78×33.76×18.0 | OK | PASS | PETG | 0.16mm / 4w / 35% | None |
-| `cad/pneumatics/stl/lung_drive/A06_walking_beam_rocker_petg.stl` | `local/main` | plate_96 | 138.0×22.0×14.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/lung_drive/A07_conrod_and_pushrod_petg.stl` | `local/main` | plate_96 | 82.0×31.5×6.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/lung_drive/A08_airway_y_manifold_petg.stl` | `local/main` | plate_95 | 67.04×62.73×26.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | Tree (auto, build plate only) |
-| `cad/pneumatics/stl/lung_drive/A09_leak_valve_needle_knob_petg.stl` | `local/main` | plate_95 | 38.3×17.8×24.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
-| `cad/pneumatics/stl/lung_drive/A10_bellows_clamp_ring_petg.stl` | `local/main` | plate_95 | 152.0×30.0×4.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl` | `local/main` | plate_75 | 152.0×30.0×108.0 | OK | PASS | TPU 95A | 0.16mm / 3w / 100% | None |
+| `cad/pneumatics/stl/lung_drive/A02_bellows_base_frame_petg.stl` | `local/main` | plate_71 | 174.0×163.0×28.0 | TIGHT_FIT | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/lung_drive/A03_bellows_moving_platen_petg.stl` | `local/main` | plate_72 | 174.0×27.0×28.0 | TIGHT_FIT | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_m2_30t_petg.stl` | `local/main` | plate_73 | 63.8×63.78×20.0 | OK | PASS | PETG | 0.16mm / 3w / 20% | None |
+| `cad/pneumatics/stl/lung_drive/A05_motor_pinion_m2_15t_petg.stl` | `local/main` | plate_74 | 33.78×33.76×18.0 | OK | PASS | PETG | 0.16mm / 3w / 20% | None |
+| `cad/pneumatics/stl/lung_drive/A06_walking_beam_rocker_petg.stl` | `local/main` | plate_74 | 138.0×22.0×14.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/lung_drive/A07_conrod_and_pushrod_petg.stl` | `local/main` | plate_74 | 82.0×31.5×6.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/lung_drive/A08_airway_y_manifold_petg.stl` | `local/main` | plate_73 | 67.04×62.73×26.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | Tree (auto, build plate only) |
+| `cad/pneumatics/stl/lung_drive/A09_leak_valve_needle_knob_petg.stl` | `local/main` | plate_73 | 38.3×17.8×24.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
+| `cad/pneumatics/stl/lung_drive/A10_bellows_clamp_ring_petg.stl` | `local/main` | plate_73 | 152.0×30.0×4.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/throat_voice/B01_voice_chassis_base_petg.stl` | `local/main` | *(skip)* | 78.0×58.0×15.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | Tree (auto, build plate only) |
-| `cad/pneumatics/stl/throat_voice/B02_voice_mini_bellows_tpu.stl` | `local/main` | plate_97 | 30.0×20.0×34.0 | OK | PASS | TPU 95A | 0.16mm / 3w / 100% | None |
-| `cad/pneumatics/stl/throat_voice/B03_voice_reed_box_petg.stl` | `local/main` | plate_96 | 51.0×42.5×25.6 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/throat_voice/B04_voice_pulleys_and_linkage_petg.stl` | `local/main` | plate_95 | 67.5×55.0×13.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/throat_voice/B02_voice_mini_bellows_tpu.stl` | `local/main` | plate_75 | 30.0×20.0×34.0 | OK | PASS | TPU 95A | 0.16mm / 3w / 100% | None |
+| `cad/pneumatics/stl/throat_voice/B03_voice_reed_box_petg.stl` | `local/main` | plate_74 | 51.0×42.5×25.6 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/throat_voice/B04_voice_pulleys_and_linkage_petg.stl` | `local/main` | plate_73 | 67.5×55.0×13.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/throat_voice/B05_voice_slipped_belt_tpu.stl` | `local/main` | *(skip)* | 47.53×32.7×5.64 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/pneumatics/stl/throat_voice/B06_throat_strain_collar_petg.stl` | `local/main` | plate_95 | 54.0×70.4×42.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/throat_voice/B07_throat_servo_cam_mount_petg.stl` | `local/main` | plate_96 | 76.5×47.0×14.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/throat_voice/B08_alt_scalloped_handwheel_for_W11_petg.stl` | `local/main` | plate_96 | 33.0×32.91×7.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/throat_voice/B06_throat_strain_collar_petg.stl` | `local/main` | plate_73 | 54.0×70.4×42.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/throat_voice/B07_throat_servo_cam_mount_petg.stl` | `local/main` | plate_74 | 76.5×47.0×14.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/pneumatics/stl/throat_voice/B08_alt_scalloped_handwheel_for_W11_petg.stl` | `local/main` | plate_74 | 33.0×32.91×7.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/actuator_bar.stl` | `local/main` | *(skip)* | 23.25×94.5×6.2 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/bottom_tie.stl` | `local/main` | plate_89 | 106.0×10.0×8.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/cam_stack.stl` | `local/main` | plate_90 | 23.0×23.0×22.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/clamp_shoe_TPU.stl` | `local/main` | plate_92 | 12.0×12.0×3.3 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/ribcage/stl/comb_R5_R7.stl` | `local/main` | plate_87 | 76.5×38.0×11.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/drive_cover.stl` | `local/main` | plate_75 | 62.0×82.0×42.96 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/bottom_tie.stl` | `local/main` | plate_67 | 106.0×10.0×8.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/cam_stack.stl` | `local/main` | plate_68 | 23.0×23.0×22.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/clamp_shoe_TPU.stl` | `local/main` | plate_70 | 12.0×12.0×3.3 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/ribcage/stl/comb_R5_R7.stl` | `local/main` | plate_65 | 76.5×38.0×11.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/drive_cover.stl` | `local/main` | plate_53 | 62.0×82.0×42.96 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/endstop_bumper.stl` | `local/main` | *(skip)* | 9.0×9.0×9.95 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
 | `cad/ribcage/stl/heart_proxy_fitcheck.stl` | `local/main` | *(skip)* | 104.0×130.0×40.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/pivot_clevis.stl` | `local/main` | *(skip)* | 16.0×16.4×11.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
@@ -276,100 +300,100 @@
 | `cad/ribcage/stl/rib_R6.stl` | `local/main` | *(skip)* | 120.96×34.96×7.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/rib_R7_bent_misfit.stl` | `local/main` | *(skip)* | 117.47×33.96×7.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/ribcage_backplate.stl` | `local/main` | *(skip)* | 144.0×156.0×10.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/rocker_B.stl` | `local/main` | plate_90 | 76.5×12.0×11.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/rocker_B.stl` | `local/main` | plate_68 | 76.5×12.0×11.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/servo_dual_cam.stl` | `local/main` | *(skip)* | 26.31×27.43×9.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/servo_mount.stl` | `local/main` | plate_89 | 45.0×35.55×15.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/servo_mount.stl` | `local/main` | plate_67 | 45.0×35.55×15.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/servo_mount_rear.stl` | `local/main` | *(skip)* | 82.0×92.0×21.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/spine_plate.stl` | `local/main` | plate_89 | 104.0×146.0×19.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/spine_plate.stl` | `local/main` | plate_67 | 104.0×146.0×19.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/spring_compliance_stage.stl` | `local/main` | *(skip)* | 42.0×25.25×6.0 | OK | PASS | PLA+ | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/spring_preload_shims.stl` | `local/main` | plate_89 | 92.4×22.4×2.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/sternum_rail.stl` | `local/main` | plate_89 | 12.0×92.0×12.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/spring_preload_shims.stl` | `local/main` | plate_67 | 92.4×22.4×2.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/sternum_rail.stl` | `local/main` | plate_67 | 12.0×92.0×12.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/takeover_clamp_arm.stl` | `local/main` | *(skip)* | 40.6×14.95×7.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/ribcage/stl/takeover_clamp_pad.stl` | `local/main` | *(skip)* | 24.2×13.1×14.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/ribcage/stl/test_coupon_tolerances.stl` | `local/main` | plate_87 | 64.0×34.0×12.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/ribcage/stl/test_coupon_tolerances.stl` | `local/main` | plate_65 | 64.0×34.0×12.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/structure/01_frame_extension/frame_corner.stl` | `local/main` | plate_03 | 92.0×82.0×75.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
 | `cad/structure/01_frame_extension/frame_horiz.stl` | `local/main` | plate_03 | 160.0×18.0×75.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
 | `cad/structure/01_frame_extension/frame_horiz_cable.stl` | `local/main` | plate_03 | 160.0×18.0×75.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
 | `cad/structure/01_frame_extension/frame_horiz_vent.stl` | `local/main` | plate_03 | 160.0×18.0×75.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
 | `cad/structure/01_frame_extension/frame_retainer.stl` | `local/main` | plate_03 | 22.0×28.0×8.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
 | `cad/structure/01_frame_extension/frame_vert.stl` | `local/main` | plate_04 | 158.67×18.0×75.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
-| `cad/structure/02_layer_plates/bearing_carrier_608zz_single.stl` | `local/main` | plate_56 | 46.0×28.0×9.5 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/02_layer_plates/bearing_carrier_608zz_twin_32mm.stl` | `local/main` | plate_56 | 78.0×28.0×9.5 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/02_layer_plates/bearing_carrier_m4_624zz_single.stl` | `local/main` | plate_07 | 34.0×20.0×7.5 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/02_layer_plates/bearing_carrier_motor_pinion_608zz.stl` | `local/main` | plate_56 | 44.0×44.0×10.0 | OK | PASS | PETG | 0.16mm / 4w / 35% | None |
-| `cad/structure/02_layer_plates/main_board_drill_jig.stl` | `local/main` | plate_05 | 154.0×154.0×14.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/02_layer_plates/plate1_r0_c0.stl` | `local/main` | plate_06 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r0_c1.stl` | `local/main` | plate_07 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r0_c2.stl` | `local/main` | plate_08 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r0_c3.stl` | `local/main` | plate_09 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r0_c4.stl` | `local/main` | plate_10 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r0_c5.stl` | `local/main` | plate_11 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r1_c0.stl` | `local/main` | plate_12 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r1_c1.stl` | `local/main` | plate_13 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r1_c2.stl` | `local/main` | plate_14 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r1_c3.stl` | `local/main` | plate_15 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r1_c4.stl` | `local/main` | plate_16 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r1_c5.stl` | `local/main` | plate_17 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r2_c0.stl` | `local/main` | plate_18 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r2_c1.stl` | `local/main` | plate_19 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r2_c2.stl` | `local/main` | plate_20 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r2_c3.stl` | `local/main` | plate_21 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r2_c4.stl` | `local/main` | plate_22 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r2_c5.stl` | `local/main` | plate_23 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r3_c0.stl` | `local/main` | plate_24 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r3_c1.stl` | `local/main` | plate_25 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r3_c2.stl` | `local/main` | plate_26 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r3_c3.stl` | `local/main` | plate_27 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r3_c4.stl` | `local/main` | plate_28 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate1_r3_c5.stl` | `local/main` | plate_29 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r0_c0.stl` | `local/main` | plate_30 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r0_c1.stl` | `local/main` | plate_31 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r0_c2.stl` | `local/main` | plate_32 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r0_c3.stl` | `local/main` | plate_33 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r0_c4.stl` | `local/main` | plate_34 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r0_c5.stl` | `local/main` | plate_35 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r1_c0.stl` | `local/main` | plate_36 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r1_c1.stl` | `local/main` | plate_37 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r1_c2.stl` | `local/main` | plate_38 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r1_c3.stl` | `local/main` | plate_39 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r1_c4.stl` | `local/main` | plate_40 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r1_c5.stl` | `local/main` | plate_41 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r2_c0.stl` | `local/main` | plate_42 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r2_c1.stl` | `local/main` | plate_43 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r2_c2.stl` | `local/main` | plate_44 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r2_c3.stl` | `local/main` | plate_45 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r2_c4.stl` | `local/main` | plate_46 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r2_c5.stl` | `local/main` | plate_47 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r3_c0.stl` | `local/main` | plate_48 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r3_c1.stl` | `local/main` | plate_49 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r3_c2.stl` | `local/main` | plate_50 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r3_c3.stl` | `local/main` | plate_51 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r3_c4.stl` | `local/main` | plate_52 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate2_r3_c5.stl` | `local/main` | plate_53 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate_splice_key.stl` | `local/main` | plate_06 | 34.0×16.0×3.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/02_layer_plates/plate_standoff_spacer_pack.stl` | `local/main` | plate_56 | 84.0×29.0×11.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/02_layer_plates/bearing_carrier_608zz_single.stl` | `local/main` | plate_34 | 46.0×28.0×9.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/02_layer_plates/bearing_carrier_608zz_twin_32mm.stl` | `local/main` | plate_34 | 78.0×28.0×9.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/02_layer_plates/bearing_carrier_m4_624zz_single.stl` | `local/main` | plate_07 | 34.0×20.0×7.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/02_layer_plates/bearing_carrier_motor_pinion_608zz.stl` | `local/main` | plate_34 | 44.0×44.0×10.0 | OK | PASS | PETG | 0.16mm / 3w / 20% | None |
+| `cad/structure/02_layer_plates/main_board_drill_jig.stl` | `local/main` | plate_05 | 154.0×154.0×14.0 | OK | PASS | PETG | 0.2mm / 3w / 10% | None |
+| `cad/structure/02_layer_plates/plate1_r0_c0.stl` | `local/main` | plate_06 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r0_c1.stl` | `local/main` | plate_07 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r0_c2.stl` | `local/main` | plate_08 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r0_c3.stl` | `local/main` | plate_09 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r0_c4.stl` | `local/main` | plate_10 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r0_c5.stl` | `local/main` | plate_11 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r1_c0.stl` | `local/main` | plate_12 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r1_c1.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r1_c2.stl` | `local/main` | plate_13 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r1_c3.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r1_c4.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r1_c5.stl` | `local/main` | plate_14 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r2_c0.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r2_c1.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r2_c2.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r2_c3.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r2_c4.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r2_c5.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r3_c0.stl` | `local/main` | plate_15 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r3_c1.stl` | `local/main` | plate_16 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r3_c2.stl` | `local/main` | plate_17 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r3_c3.stl` | `local/main` | plate_18 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r3_c4.stl` | `local/main` | *(skip)* | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate1_r3_c5.stl` | `local/main` | plate_19 | 148.33×146.5×13.5 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r0_c0.stl` | `local/main` | plate_20 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r0_c1.stl` | `local/main` | plate_21 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r0_c2.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r0_c3.stl` | `local/main` | plate_22 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r0_c4.stl` | `local/main` | plate_23 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r0_c5.stl` | `local/main` | plate_24 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r1_c0.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r1_c1.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r1_c2.stl` | `local/main` | plate_25 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r1_c3.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r1_c4.stl` | `local/main` | plate_26 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r1_c5.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r2_c0.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r2_c1.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r2_c2.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r2_c3.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r2_c4.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r2_c5.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r3_c0.stl` | `local/main` | *(skip)* | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r3_c1.stl` | `local/main` | plate_27 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r3_c2.stl` | `local/main` | plate_28 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r3_c3.stl` | `local/main` | plate_29 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r3_c4.stl` | `local/main` | plate_30 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate2_r3_c5.stl` | `local/main` | plate_31 | 148.33×146.5×10.0 | OK | PASS | PETG | 0.2mm / 2w / 12% | None |
+| `cad/structure/02_layer_plates/plate_splice_key.stl` | `local/main` | plate_06 | 34.0×16.0×3.5 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
+| `cad/structure/02_layer_plates/plate_standoff_spacer_pack.stl` | `local/main` | plate_34 | 84.0×29.0×11.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/structure/02_layer_plates/standoff_30mm_cavity.stl` | `local/main` | plate_07 | 18.0×18.0×30.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/structure/03_rear_cavity/cable_raceway_140mm.stl` | `local/main` | plate_06 | 140.0×20.0×14.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
 | `cad/structure/03_rear_cavity/electronics_tray.stl` | `local/main` | *(skip)* | 169.0×110.0×16.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/03_rear_cavity/electronics_tray_logic.stl` | `local/main` | plate_54 | 169.0×110.0×16.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/03_rear_cavity/electronics_tray_power.stl` | `local/main` | plate_55 | 169.0×110.0×16.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/03_rear_cavity/motor_bracket_25mm.stl` | `local/main` | plate_54 | 68.0×44.0×27.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/03_rear_cavity/motor_bracket_28byj48.stl` | `local/main` | plate_56 | 54.0×42.0×6.95 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/03_rear_cavity/motor_bracket_37mm_horiz.stl` | `local/main` | plate_54 | 84.0×56.0×28.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/03_rear_cavity/motor_bracket_jgy370_rightangle.stl` | `local/main` | plate_55 | 86.0×52.0×15.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/structure/03_rear_cavity/motor_bracket_n20.stl` | `local/main` | plate_55 | 38.0×22.0×16.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/03_rear_cavity/electronics_tray_logic.stl` | `local/main` | plate_32 | 169.0×110.0×16.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
+| `cad/structure/03_rear_cavity/electronics_tray_power.stl` | `local/main` | plate_33 | 169.0×110.0×16.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
+| `cad/structure/03_rear_cavity/motor_bracket_25mm.stl` | `local/main` | plate_32 | 68.0×44.0×27.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/03_rear_cavity/motor_bracket_28byj48.stl` | `local/main` | plate_34 | 54.0×42.0×6.95 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/03_rear_cavity/motor_bracket_37mm_horiz.stl` | `local/main` | plate_32 | 84.0×56.0×28.5 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/03_rear_cavity/motor_bracket_jgy370_rightangle.stl` | `local/main` | plate_33 | 86.0×52.0×15.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/03_rear_cavity/motor_bracket_n20.stl` | `local/main` | plate_33 | 38.0×22.0×16.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/structure/04_wall_mounting/french_cleat_board.stl` | `local/main` | *(skip)* | 7.5×44.0×175.0 | OK | PASS | PETG | 0.2mm / 4w / 15% | None |
 | `cad/structure/04_wall_mounting/french_cleat_wall.stl` | `local/main` | *(skip)* | 7.5×44.0×175.0 | OK | PASS | PETG | 0.2mm / 4w / 15% | None |
-| `cad/structure/04_wall_mounting/safety_tether_anchor.stl` | `local/main` | plate_56 | 34.0×24.0×7.65 | OK | PASS | PETG | 0.2mm / 4w / 15% | None |
-| `cad/structure/04_wall_mounting/wall_spacer_pad.stl` | `local/main` | plate_57 | 32.0×32.0×7.5 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
-| `cad/structure/05_frame_adapter/frame_adapter_clip_corner.stl` | `local/main` | plate_55 | 49.8×49.8×14.95 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
+| `cad/structure/04_wall_mounting/safety_tether_anchor.stl` | `local/main` | plate_34 | 34.0×24.0×7.65 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
+| `cad/structure/04_wall_mounting/wall_spacer_pad.stl` | `local/main` | plate_35 | 32.0×32.0×7.5 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
+| `cad/structure/05_frame_adapter/frame_adapter_clip_corner.stl` | `local/main` | plate_33 | 49.8×49.8×14.95 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
 | `cad/structure/05_frame_adapter/frame_adapter_clip_straight.stl` | `local/main` | plate_06 | 16.0×26.0×14.95 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/05_frame_adapter/frame_service_foot.stl` | `local/main` | plate_56 | 48.0×48.0×32.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `cad/structure/05_frame_adapter/frame_spacer_shim_pack.stl` | `local/main` | plate_56 | 90.0×22.0×3.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
-| `print/fit_test_kit/fit_test_gear_carrier.stl` | `local/main` | plate_02 | 145.5×84.0×15.4 | OK | PASS | PETG | 0.16mm / 4w / 35% | None |
-| `print/fit_test_kit/fit_test_gears_m150.stl` | `local/main` | plate_01 | 69.57×36.09×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `print/fit_test_kit/fit_test_gears_m175.stl` | `local/main` | plate_01 | 80.5×42.11×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `print/fit_test_kit/fit_test_gears_m200.stl` | `local/main` | plate_01 | 82.68×43.72×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/structure/05_frame_adapter/frame_service_foot.stl` | `local/main` | plate_34 | 48.0×48.0×32.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
+| `cad/structure/05_frame_adapter/frame_spacer_shim_pack.stl` | `local/main` | plate_34 | 90.0×22.0×3.0 | OK | PASS | PETG | 0.2mm / 3w / 15% | None |
+| `print/fit_test_kit/fit_test_gear_carrier.stl` | `local/main` | plate_02 | 145.5×84.0×15.4 | OK | PASS | PETG | 0.16mm / 3w / 20% | None |
+| `print/fit_test_kit/fit_test_gears_m150.stl` | `local/main` | plate_01 | 69.57×36.09×8.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `print/fit_test_kit/fit_test_gears_m175.stl` | `local/main` | plate_01 | 80.5×42.11×8.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `print/fit_test_kit/fit_test_gears_m200.stl` | `local/main` | plate_01 | 82.68×43.72×8.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
 | `print/fit_test_kit/fit_test_inserts_holes.stl` | `local/main` | plate_02 | 136.0×48.0×10.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
 | `print/fit_test_kit/fit_test_pipe_clamps.stl` | `local/main` | plate_02 | 166.0×23.2×12.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
 | `print/fit_test_kit/fit_test_servo_pockets.stl` | `local/main` | plate_01 | 122.0×66.0×12.0 | OK | PASS | PLA+ | 0.16mm / 4w / 25% | None |

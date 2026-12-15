@@ -45,6 +45,11 @@ from mechanisms_gen import (
     make_sprocket,
     make_chain_link,
     make_timing_pulley,
+    make_flywheel,
+    make_needle_valve_body,
+    make_needle_valve_knob,
+    make_tumbling_counter_frame,
+    make_tumbling_counter_wheel,
 )
 
 
@@ -315,6 +320,11 @@ def main():
         ("mech_cam_follower_arm.stl", make_cam_follower_arm(), 1, ["MECH_cam_tapper"]),
         ("mech_worm_screw_m2.stl", make_worm_screw(), 1, ["MECH_worm_drive"]),
         ("mech_worm_bracket.stl", make_worm_bracket(), 1, ["MECH_worm_drive"]),
+        ("mech_flywheel_spoked_d72.stl", make_flywheel(), 1, ["MECH_flywheel"]),
+        ("mech_needle_valve_body.stl", make_needle_valve_body(), 1, ["MECH_needle_valve"]),
+        ("mech_needle_valve_knob.stl", make_needle_valve_knob(), 1, ["MECH_needle_valve"]),
+        ("mech_tumbling_counter_frame.stl", make_tumbling_counter_frame(), 1, ["MECH_tumbling_counter"]),
+        ("mech_tumbling_counter_wheel.stl", make_tumbling_counter_wheel(), 3, ["MECH_tumbling_counter"]),
         ("mech_chain_link_8mm.stl", make_chain_link(), 46, ["MECH_chain_run"]),
         ("pinion_28BYJ_clamp_m2.0_z12_n.stl",
          make_motor_pinion("28BYJ", module=2.0, teeth=12, thickness=7.0, helix_angle=-20.0, clamp=True),
