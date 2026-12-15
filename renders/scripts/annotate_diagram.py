@@ -65,10 +65,10 @@ def build_annotated_diagram():
     f_badge = _load_font(17, bold=True)
     f_foot = _load_font(15, bold=False)
 
-    draw.text((40, 28), "HUMAN ON DISPLAY — SYSTEM COMPOSITION & SUBSYSTEM MAP (v2 / R2)", fill=(238, 234, 226, 255), font=f_title)
+    draw.text((40, 28), "HUMAN ON DISPLAY — SYSTEM COMPOSITION & SUBSYSTEM MAP (v3 / W29 COMPRESSION PASS)", fill=(238, 234, 226, 255), font=f_title)
     draw.text(
         (40, 72),
-        "914 x 610 mm matte-black shadow box  |  ~90 mm depth  |  Real W8/W15/W9/W11/W7/W5/W6 CAD + R2 real-metal & restraint directives",
+        "914 x 610 mm matte-black shadow box  |  ~90 mm depth  |  140-gear compressed field + Flywheel/Valve/Counter + 4mm capillaries + R2 restraint",
         fill=(165, 160, 154, 255),
         font=f_sub,
     )

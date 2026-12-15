@@ -1,6 +1,12 @@
-# HUMAN ON DISPLAY — Final Beauty Renders v2 (Worker W18b / R2 Art Direction)
+# HUMAN ON DISPLAY — Final Beauty Renders v3 (W29 Compression Pass + R2 Art Direction)
 
-Photorealistic Cycles CPU renders of the **HUMAN ON DISPLAY** kinetic biomechanical horror wall installation (`914 × 610 × ~90 mm` landscape, continuous matte-black shadow-box perimeter) rebuilt around the **real W8/W15/W9/W11/W7/W5/W6 production CAD STLs**, canonical positions from `docs/integration_positions.json` and `docs/LAYOUT.md`, and the R2 restraint & real-material directives from `docs/ART_DIRECTION.md` and `docs/REAL_MATERIALS.md`.
+Photorealistic Cycles CPU renders of the **HUMAN ON DISPLAY** kinetic biomechanical horror wall installation (`914 × 610 × ~90 mm` landscape, continuous matte-black shadow-box perimeter) rebuilt around the **W29 Compression Pass** (140-gear edge-reaching field, Ø76 mm spoked flywheel, inline capillary needle valve, 3-drum tumbling counter, 4 mm silicone capillary network `C-1..C-9`, expanded flesh membranes `P-c..P-g`, and 4 perimeter Frame Pressure points `FP-1..FP-4`) plus all **real W8/W15/W9/W11/W7/W5/W6 production CAD STLs** and R2 restraint directives (`docs/ART_DIRECTION.md`, `docs/REAL_MATERIALS.md`).
+
+### W29 Compression Pass Coverage Verification
+- **Top edge band (`y≈14–77 mm`):** `M4` & `M2` gear roots, `MECH_flywheel_upper` `(544.9, 77.0)`, `P-e` membrane bulging into top frame rebate (`FP-2`), top capillary arc `C-3` pinned under dark steel clips, `P-g` throat fascia.
+- **Bottom edge band (`y≈486–598 mm`):** `M1` & `M3` south roots, `MECH_needle_valve` `(312, 512)`, `MECH_tumbling_counter` `(556, 534)`, `P-f` membrane web, `P-c` bottom-left corner press (`FP-1`), capillary bottom return `C-1a/b`, bottom-right jammed flesh cap (`FP-4`), clearing bottom-center radar `(457, 580)`.
+- **Left & right edges (`x≈16–65 mm` & `x≈855–885 mm`):** `M4` worm drive, `M1` left-edge gear roots, capillary `C-4` & `C-8` pinned against left wall (`FP-3`), `M3` right/bottom-right roots & capillary `C-6` crowded against right wall (`FP-4`).
+- **Art-direction restraint preserved:** Zero floating orphan gears, real-metal plates/ribs/chain/O-ring, buried eye faceplates, restrained focal blood + amber serous seepage.
 
 ---
 
@@ -25,15 +31,15 @@ Photorealistic Cycles CPU renders of the **HUMAN ON DISPLAY** kinetic biomechani
 
 Every run of `renders/scripts/render_all.py` writes `renders/cad_audit.json` enumerating every imported STL and every procedural/real-material stand-in.
 
-### Real Production CAD STLs Loaded (42 CAD groups / 121 STL instances)
+### Real Production CAD STLs Loaded (47 CAD groups / 212 STL instances)
 
 | Subsystem | Real CAD Files Loaded | Notes |
 |-----------|----------------------|-------|
-| **W8 Organs & Flesh** | `heart_master_solid.stl`, `lung_R_big_master_solid.stl`, `lung_R_big_clamp_collar.stl`, `lung_L_small_master_solid.stl`, `lung_L_small_clamp_collar.stl`, `F1_web_master.stl` (×2), `F2_gearcap_master.stl` (×2), `F3_fatpad_master.stl`, `F4_drape_master.stl` | Real NIH-derived anatomical half-relief organ masters & cast flesh patches |
+| **W8 Organs & Flesh** | `heart_master_solid.stl`, `lung_R_big_master_solid.stl`, `lung_R_big_clamp_collar.stl`, `lung_L_small_master_solid.stl`, `lung_L_small_clamp_collar.stl`, `F1_web_master.stl` (×4), `F2_gearcap_master.stl` (×3), `F3_fatpad_master.stl` (×2), `F4_drape_master.stl` (×2) | Real NIH-derived anatomical half-relief organ masters & W29 expanded cast flesh patches (`P-a..P-g`, `BR-Cap`) |
 | **W15 Ribcage** | `ribcage_backplate.stl`, `rocker_B.stl`, `comb_R5_R7.stl`, `clamp_shoe_TPU.stl` | Real W15 mounting/drive geometry paired with bent 6.3 mm mild-steel rod ribs per `docs/REAL_MATERIALS.md` |
 | **W9 Pneumatics** | `A01_lung_bellows_tpu.stl`, `A02_bellows_base_frame_petg.stl`, `A03_bellows_moving_platen_petg.stl`, `A04_crank_drive_gear_m2_30t_petg.stl`, `A05_motor_pinion_m2_15t_petg.stl`, `A06_walking_beam_rocker_petg.stl`, `B02_voice_mini_bellows_tpu.stl`, `B03_voice_reed_box_petg.stl`, `B04_voice_pulleys_and_linkage_petg.stl`, `B06_throat_strain_collar_petg.stl` | Bellows recessed behind `CP-2`; voice rig bolted directly onto `CP-3` (`B01` tray and `B05` rigid belt omitted per art direction) |
 | **W11 Hydraulics** | `01_clamp_dual_base.stl` (×6), `01_clamp_dual_cap.stl` (×6), `02_junction_tee_detour.stl` (×3), `02_junction_tee_straight.stl` (×2), `07_pulse_housing_petg.stl`, `07_pulse_bulb_tpu.stl`, `07_return_bend_guide_petg.stl`, `03_valve_body.stl`, `03_valve_bonnet.stl`, `03_valve_stem.stl`, `03_valve_handwheel.stl` | Placed at canonical `integration_positions.json` coordinates; printed thumbscrews replaced by blackened M3 socket-head cap screws |
-| **W5 Gear Field & Mechanisms** | 60 verified 3-plane gears from `cad/gears/stl/` + `mech_escapement_anchor.stl`, `mech_cam_lobe_2l.stl`, `mech_cam_follower_arm.stl`, `mech_worm_screw_m2.stl`, `mech_worm_bracket.stl` | Canonical Y-down -> Y-up; 4 floating orphan static gears (`STATIC_04..07`) deleted; REV4 5-paddle occluder replaced by asymmetric steel shutter wheel |
+| **W5 + W29 Gear Field & Mechanisms** | 139 verified 3-plane gears from `cad/gears/stl/` + `mech_escapement_anchor.stl`, `mech_cam_lobe_2l.stl`, `mech_cam_follower_arm.stl`, `mech_worm_screw_m2.stl`, `mech_worm_bracket.stl`, `mech_flywheel_spoked_d76.stl`, `mech_needle_valve_body.stl`, `mech_needle_valve_knob.stl`, `mech_tumbling_counter_frame.stl`, `mech_tumbling_counter_drum.stl` (×3) | Canonical Y-down -> Y-up; zero floating orphan gears; REV4 5-paddle occluder replaced by asymmetric steel shutter wheel |
 | **W7 Eye Housings** | `dominant_housing.stl`, `simple_housing.stl` (×2), `hidden_housing.stl` | Buried 100% beneath torn flesh collars / `CP-3` steel aperture / `CP-2` shadow cavity so zero bare square faceplates appear |
 | **W6 Structure** | `plate1_r1_c1.stl`, `plate1_r1_c3.stl`, `plate1_r2_c4.stl` | Recessed dark structural sub-plates |
 

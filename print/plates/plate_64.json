@@ -13,11 +13,11 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 101.6,
-    "time_formatted": "1h 42m",
-    "filament_grams": 16.8,
-    "filament_meters": 5.63,
-    "method": "prusa-slicer"
+    "time_minutes": 27.8,
+    "time_formatted": "28m",
+    "filament_grams": 11.6,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
@@ -34,23 +34,10 @@
       "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
     },
     {
-      "name": "mech_cam_follower_arm",
-      "rel_path": "cad/gears/stl/mech_cam_follower_arm.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 39.77,
-      "bed_y_mm": 4.0,
-      "footprint_x_mm": 55.2,
-      "footprint_y_mm": 14.5,
-      "height_z_mm": 8.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
-    },
-    {
       "name": "pinion_28BYJ_m2.0_z12_n_t7",
       "rel_path": "cad/gears/stl/pinion_28BYJ_m2.0_z12_n_t7.stl",
       "source_branch": "local/main",
-      "bed_x_mm": 99.97,
+      "bed_x_mm": 39.77,
       "bed_y_mm": 4.0,
       "footprint_x_mm": 28.0,
       "footprint_y_mm": 28.0,
@@ -63,7 +50,7 @@
       "name": "slip_clutch_flange_m4",
       "rel_path": "cad/gears/stl/slip_clutch_flange_m4.stl",
       "source_branch": "local/main",
-      "bed_x_mm": 132.97,
+      "bed_x_mm": 72.77,
       "bed_y_mm": 4.0,
       "footprint_x_mm": 26.0,
       "footprint_y_mm": 26.0,
@@ -76,8 +63,8 @@
       "name": "slip_clutch_spring_cap_m4",
       "rel_path": "cad/gears/stl/slip_clutch_spring_cap_m4.stl",
       "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 37.69,
+      "bed_x_mm": 103.77,
+      "bed_y_mm": 4.0,
       "footprint_x_mm": 25.8,
       "footprint_y_mm": 24.0,
       "height_z_mm": 6.5,
@@ -86,10 +73,23 @@
       "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
     },
     {
+      "name": "mech_needle_valve_knob",
+      "rel_path": "cad/gears/stl/mech_needle_valve_knob.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 134.57,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 28.0,
+      "footprint_y_mm": 20.78,
+      "height_z_mm": 21.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
       "name": "mech_voice_pulley_18t_htd3m",
       "rel_path": "cad/gears/stl/mech_voice_pulley_18t_htd3m.stl",
       "source_branch": "local/main",
-      "bed_x_mm": 34.8,
+      "bed_x_mm": 4.0,
       "bed_y_mm": 37.69,
       "footprint_x_mm": 22.19,
       "footprint_y_mm": 22.19,

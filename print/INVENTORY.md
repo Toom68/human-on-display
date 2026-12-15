@@ -1,11 +1,11 @@
 # Master Print Inventory — HUMAN ON DISPLAY (Bambu Lab A1 Mini)
 
-- **Total STLs catalogued:** 289
-- **Plate-eligible printable parts:** 241
+- **Total STLs catalogued:** 291
+- **Plate-eligible printable parts:** 243
 - **Excluded from build plates (real-materials, reference, superseded, optional):** 48
-- **Watertight / Manifold:** 289 / 289
+- **Watertight / Manifold:** 291 / 291
 - **Oversize (>180 mm cube, needs split/redesign):** 1
-- **Flagged parts (safety, integration, reference, exclusion, or fit notes):** 68
+- **Flagged parts (safety, integration, reference, exclusion, or fit notes):** 73
 
 ## Flagged Parts Requiring Attention
 
@@ -18,7 +18,12 @@
 | `cad/eyes/stl/trapped_rear_plate.stl` | 44.0×54.0×17.5 | OK | PASS | OPTIONAL_PENDING_USER_CONFIRM: W26/R2 recommends cutting Trapped Eye (4-eye default) pending user confirmation; kept plated until confirmed |
 | `cad/gears/stl/anchor_trapped_eye_m2.0_z32_p.stl` | 68.0×68.0×7.0 | OK | PASS | OPTIONAL_PENDING_USER_CONFIRM: W26/R2 recommends cutting Trapped Eye (4-eye default) pending user confirmation; kept plated until confirmed |
 | `cad/gears/stl/mech_chain_link_8mm.stl` | 12.68×8.6×5.2 | OK | PASS | EXCLUDED_REAL_MATERIALS_RM3: Printed PLA chain links replaced (W26/R2) by real steel chain (docs/REAL_MATERIALS.md RM-3) |
+| `cad/gears/stl/mech_flywheel_spoked_d76.stl` | 76.0×76.0×11.0 | OK | PASS | W29_MECHANISM: Compression pass mechanism (see cad/gears/GEARMAP.md §5) |
+| `cad/gears/stl/mech_needle_valve_body.stl` | 44.0×30.0×22.0 | OK | PASS | W29_MECHANISM: Inline 4mm capillary needle valve at (312, 512) — bleed/prop valve ONLY, keep open on live peristaltic loop |
+| `cad/gears/stl/mech_needle_valve_knob.stl` | 28.0×20.78×21.0 | OK | PASS | W29_MECHANISM: Compression pass mechanism (see cad/gears/GEARMAP.md §5) |
 | `cad/gears/stl/mech_sprocket_12t_p8.stl` | 33.63×33.63×6.5 | OK | PASS | EXCLUDED_REAL_MATERIALS_RM3: 8.0mm-pitch printed sprocket incompatible with 2mm jack / 12.7mm bike steel chain; use smooth V-grooved idler or matched-pitch sprocket (fallback only with mech_chain_link_8mm) |
+| `cad/gears/stl/mech_tumbling_counter_drum.stl` | 21.2×21.2×13.0 | OK | PASS | W29_MECHANISM: Print 3x drums for 3-digit tumbling counter at (556, 534) |
+| `cad/gears/stl/mech_tumbling_counter_frame.stl` | 67.3×29.0×27.0 | OK | PASS | W29_MECHANISM: Compression pass mechanism (see cad/gears/GEARMAP.md §5) |
 | `cad/hydraulics/stl/01_clamp_thumbscrew_m3.stl` | 14.74×14.8×10.8 | OK | PASS | EXCLUDED_REAL_MATERIALS_RM5: Printed PETG thumbscrews replaced (W26/R2) by real blackened M3/M4 socket-head cap screws |
 | `cad/hydraulics/stl/03_valve_body.stl` | 78.8×44.0×17.55 | OK | PASS | HYDRAULIC_SAFETY: Prop valve ONLY — never restrict live peristaltic series loop (W2) |
 | `cad/hydraulics/stl/03_valve_bonnet.stl` | 30.0×30.0×18.0 | OK | PASS | HYDRAULIC_SAFETY: Prop valve ONLY — never restrict live peristaltic series loop (W2) |
@@ -109,7 +114,7 @@
 | `cad/gears/stl/gear_hb_m2.0_z14_n_t5_b4.2.stl` | `local/main` | plate_63 | 32.0×31.76×5.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.0_z14_p_t5_b4.2.stl` | `local/main` | plate_63 | 32.0×31.76×5.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.0_z16_n_t7_b4.2.stl` | `local/main` | plate_62 | 36.0×36.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.0_z16_p_t7_b4.2.stl` | `local/main` | plate_63 | 36.0×36.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/gear_hb_m2.0_z16_p_t7_b4.2.stl` | `local/main` | plate_62 | 36.0×36.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.0_z18_n_t5_b4.2.stl` | `local/main` | plate_62 | 40.0×39.83×5.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.0_z18_n_t7_b4.2.stl` | `local/main` | plate_62 | 40.0×39.9×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.0_z18_p_t5_b4.2.stl` | `local/main` | plate_62 | 40.0×39.83×5.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
@@ -122,23 +127,25 @@
 | `cad/gears/stl/gear_hb_m2.0_z24_p_t7_b4.2.stl` | `local/main` | plate_60 | 52.0×52.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.0_z26_p_t7_b4.2.stl` | `local/main` | plate_59 | 56.0×55.94×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.5_z16_n_t7_b4.2.stl` | `local/main` | plate_59 | 45.0×45.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_hb_m2.5_z16_p_t7_b4.2.stl` | `local/main` | plate_61 | 45.0×45.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/gear_hb_m2.5_z16_p_t7_b4.2.stl` | `local/main` | plate_60 | 45.0×45.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.5_z20_n_t7_b4.2.stl` | `local/main` | plate_60 | 55.0×55.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.5_z22_p_t7_b4.2.stl` | `local/main` | plate_59 | 60.0×59.86×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_hb_m2.5_z32_p_t7_b5.2.stl` | `local/main` | plate_58 | 85.0×85.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/gear_jammed_broken_m2.0_z22.stl` | `local/main` | plate_60 | 48.0×47.68×7.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
 | `cad/gears/stl/gear_jammed_broken_m2.0_z26.stl` | `local/main` | plate_59 | 56.0×55.74×7.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
+| `cad/gears/stl/gear_jammed_broken_m2.0_z28.stl` | `local/main` | plate_59 | 60.0×59.39×7.0 | OK | PASS | PLA+ | 0.2mm / 3w / 15% | None |
 | `cad/gears/stl/gear_spur_m2.0_z14_0_t7_b4.2.stl` | `local/main` | plate_63 | 32.0×31.44×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_spur_m2.0_z22_0_t7_b4.2.stl` | `local/main` | plate_61 | 48.0×47.68×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_spur_m2.0_z24_0_t7_b4.2.stl` | `local/main` | plate_60 | 52.0×52.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_spur_m2.0_z26_0_t7_b4.2.stl` | `local/main` | plate_59 | 56.0×55.74×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/gear_spur_m2.0_z28_0_t7_b4.2.stl` | `local/main` | plate_58 | 60.0×60.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_cam_follower_arm.stl` | `local/main` | plate_64 | 55.2×14.5×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/mech_cam_follower_arm.stl` | `local/main` | plate_58 | 55.2×14.5×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/mech_cam_lobe_2l.stl` | `local/main` | plate_64 | 28.69×30.77×9.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/mech_chain_link_8mm.stl` | `local/main` | *(skip)* | 12.68×8.6×5.2 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/mech_escape_wheel_15t.stl` | `local/main` | plate_61 | 43.83×43.76×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/mech_escapement_anchor.stl` | `local/main` | plate_62 | 38.81×47.16×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/mech_escapement_anchor.stl` | `local/main` | plate_61 | 38.81×47.16×8.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/mech_flywheel_spoked_d76.stl` | `local/main` | plate_58 | 76.0×76.0×11.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/mech_needle_valve_body.stl` | `local/main` | plate_66 | 44.0×30.0×22.0 | OK | PASS | PETG | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/mech_needle_valve_knob.stl` | `local/main` | plate_64 | 28.0×20.78×21.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/mech_sprocket_12t_p8.stl` | `local/main` | *(skip)* | 33.63×33.63×6.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/mech_tumbling_counter_drum.stl` | `local/main` | plate_65 | 21.2×21.2×13.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/mech_tumbling_counter_frame.stl` | `local/main` | plate_61 | 67.3×29.0×27.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/mech_voice_pulley_18t_htd3m.stl` | `local/main` | plate_64 | 22.19×22.19×9.7 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/mech_worm_bracket.stl` | `local/main` | plate_66 | 45.2×26.0×18.5 | OK | PASS | PETG | 0.12mm / 4w / 35% | None |
 | `cad/gears/stl/mech_worm_screw_m2.stl` | `local/main` | plate_65 | 17.6×17.6×34.0 | OK | PASS | PLA+ | 0.12mm / 4w / 35% | None |
@@ -147,7 +154,7 @@
 | `cad/gears/stl/pinion_28BYJ_m2.0_z12_n_t7.stl` | `local/main` | plate_64 | 28.0×28.0×14.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/pinion_28BYJ_m2.0_z14_n_t7.stl` | `local/main` | plate_63 | 32.0×31.85×14.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/pinion_28BYJ_m2.5_z12_n_t7.stl` | `local/main` | plate_63 | 35.0×35.0×14.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
-| `cad/gears/stl/slip_clutch_flange_6mmD.stl` | `local/main` | plate_58 | 32.0×32.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
+| `cad/gears/stl/slip_clutch_flange_6mmD.stl` | `local/main` | plate_63 | 32.0×32.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/slip_clutch_flange_m4.stl` | `local/main` | plate_64 | 26.0×26.0×7.0 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/slip_clutch_spring_cap_m4.stl` | `local/main` | plate_64 | 25.8×24.0×6.5 | OK | PASS | PLA+ | 0.16mm / 4w / 35% | None |
 | `cad/gears/stl/slip_clutch_tpu_pad_24mm.stl` | `local/main` | plate_67 | 24.0×24.0×2.0 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |
