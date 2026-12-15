@@ -13,6 +13,7 @@ namespace hod {
 // ============================================================================
 
 inline float clampf(float v, float lo, float hi) {
+    if (isnan(v)) return lo;
     return v < lo ? lo : (v > hi ? hi : v);
 }
 

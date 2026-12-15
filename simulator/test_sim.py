@@ -120,7 +120,28 @@ def test_w25_reluctance_freeze_and_deep_idle():
     assert snap.servo_power_enabled and snap.motor_power_enabled
 
 
+def test_w28_takeover_uptime_during_deep_idle():
+    cfg = copy.deepcopy(load_config())
+    cfg["state_machine"]["deep_idle_timeout_s"] = 2.0
+    eng = HostBehaviourEngine(cfg, seed=28)
+
+    # Enter DEEP_IDLE
+    snap = None
+    for _ in range(60):  # 3.0s
+        snap = eng.step(0.05, [])
+    assert snap.state == "DEEP_IDLE"
+    i0 = eng.current_takeover_mean_interval_min()
+
+    # Stay in DEEP_IDLE for 125s -> uptime accumulates and escalates takeover interval
+    for _ in range(2500):  # 125.0s
+        snap = eng.step(0.05, [])
+    assert snap.state == "DEEP_IDLE"
+    assert snap.uptime_min >= 2
+    assert eng.current_takeover_mean_interval_min() < i0
+
+
 if __name__ == "__main__":
     test_full_behaviour_cycle()
     test_w25_reluctance_freeze_and_deep_idle()
+    test_w28_takeover_uptime_during_deep_idle()
     print("ALL PYTHON SIMULATOR BEHAVIOUR TESTS PASSED.")

@@ -31,7 +31,7 @@ public:
         : phase_(TakeoverPhase::INACTIVE),
           phase_timer_s_(0.0f),
           uptime_accum_s_(0.0f),
-          persist_accum_s_(0.0f),
+          mins_since_persist_(0),
           total_uptime_min_(0),
           takeover_count_(0),
           next_check_s_(10.0f) {}
@@ -56,19 +56,21 @@ public:
         phase_timer_s_ = 0.0f;
     }
 
-    void step(float dt, bool allow_new_trigger, const Config& cfg, IHal& hal, Rng& rng) {
+    // Account for cumulative wall-clock uptime independently of active state (e.g. DEEP_IDLE)
+    void accumulateUptime(float dt, IHal& hal) {
         // Track cumulative uptime and persist every 5 minutes (flash-wear friendly)
-        uptime_accum_s_  += dt;
-        persist_accum_s_ += dt;
-        if (uptime_accum_s_ >= 60.0f) {
+        uptime_accum_s_ += dt;
+        while (uptime_accum_s_ >= 60.0f) {
             uptime_accum_s_ -= 60.0f;
             ++total_uptime_min_;
+            if (++mins_since_persist_ >= 5) {
+                mins_since_persist_ = 0;
+                hal.nvsWriteU32("uptime_min", total_uptime_min_);
+            }
         }
-        if (persist_accum_s_ >= 300.0f) {
-            persist_accum_s_ = 0.0f;
-            hal.nvsWriteU32("uptime_min", total_uptime_min_);
-        }
+    }
 
+    void step(float dt, bool allow_new_trigger, const Config& cfg, IHal& hal, Rng& rng) {
         if (phase_ == TakeoverPhase::INACTIVE) {
             if (!allow_new_trigger) return;
             next_check_s_ -= dt;
@@ -138,7 +140,7 @@ private:
     TakeoverPhase phase_;
     float         phase_timer_s_;
     float         uptime_accum_s_;
-    float         persist_accum_s_;
+    uint8_t       mins_since_persist_;
     uint32_t      total_uptime_min_;
     uint32_t      takeover_count_;
     float         next_check_s_;

@@ -137,13 +137,14 @@ private:
 // Picks Secondary person (if present) for multi-person split-attention across eyes.
 class RadarTracker {
 public:
+    static constexpr uint32_t DEFAULT_TIMEOUT_MS = 3000;
+
     RadarTracker() : last_rx_ms_(0), sim_override_(false), sim_count_(0) {
-        frame_ = {};
-        frame_.primary_idx = -1;
-        frame_.secondary_idx = -1;
+        clearFrame(0);
     }
 
-    void updateFromHal(IHal& hal, const Config& cfg, uint32_t now_ms) {
+    void updateFromHal(IHal& hal, const Config& cfg, uint32_t now_ms,
+                       uint32_t timeout_ms = DEFAULT_TIMEOUT_MS) {
         if (sim_override_) {
             evaluateTargets(sim_targets_, cfg, now_ms);
             last_rx_ms_ = now_ms;
@@ -163,6 +164,11 @@ public:
         if (got_frame) {
             last_rx_ms_ = now_ms;
             evaluateTargets(parsed, cfg, now_ms);
+        } else if (isTimedOut(now_ms, timeout_ms) &&
+                   (frame_.count > 0 || frame_.primary_idx >= 0 || frame_.secondary_idx >= 0)) {
+            // Bounded hold expired without fresh UART frames: age out stale target
+            // so BehaviourEngine runs its normal target-lost -> RECOVER -> IDLE path.
+            clearFrame(now_ms);
         }
     }
 
@@ -183,9 +189,10 @@ public:
     void clearSimulatedTargets() {
         sim_override_ = false;
         sim_count_ = 0;
+        clearFrame(last_rx_ms_);
     }
 
-    bool isTimedOut(uint32_t now_ms, uint32_t timeout_ms = 3000) const {
+    bool isTimedOut(uint32_t now_ms, uint32_t timeout_ms = DEFAULT_TIMEOUT_MS) const {
         if (sim_override_) return false;
         return (now_ms - last_rx_ms_) > timeout_ms;
     }
@@ -215,12 +222,16 @@ public:
     }
 
 private:
-    void evaluateTargets(const RadarTarget raw[MAX_RADAR_TARGETS],
-                         const Config& cfg, uint32_t now_ms) {
+    void clearFrame(uint32_t now_ms) {
         frame_ = {};
         frame_.primary_idx   = -1;
         frame_.secondary_idx = -1;
         frame_.timestamp_ms  = now_ms;
+    }
+
+    void evaluateTargets(const RadarTarget raw[MAX_RADAR_TARGETS],
+                         const Config& cfg, uint32_t now_ms) {
+        clearFrame(now_ms);
 
         float best1 = -1.0f, best2 = -1.0f;
         for (uint8_t i = 0; i < MAX_RADAR_TARGETS; ++i) {

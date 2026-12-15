@@ -415,6 +415,151 @@ static void testSerialCliAndConfigPersistence() {
     printf("[PASS] testSerialCliAndConfigPersistence\n");
 }
 
+static void testRadarTimeoutClearsStaleTarget() {
+    MockHal hal;
+    BehaviourEngine eng;
+    eng.begin(hal);
+    eng.config().startle_skip_prob = 0.0f;
+
+    // Feed a real LD2450 UART frame with a target (no sim override)
+    uint8_t frame[30];
+    buildLd2450Frame(frame, 150, 900, 25, true, 0, 0, 0, false);
+    hal.pushRadarBytes(frame, 30);
+
+    stepSeconds(eng, hal, 0.2f);
+    assert(eng.snapshot().state == CreatureState::STARTLE);
+    assert(eng.snapshot().radar.primary_idx == 0);
+    assert((eng.snapshot().hardware_faults & FAULT_RADAR_TIMEOUT) == 0);
+
+    // Within 3.0s bounded hold, stale target is still held and no timeout fault yet
+    stepSeconds(eng, hal, 2.0f);
+    assert(eng.snapshot().radar.primary_idx == 0);
+    assert((eng.snapshot().hardware_faults & FAULT_RADAR_TIMEOUT) == 0);
+
+    // Past 3.0s with no UART frames -> timeout fault raised AND target frame cleared
+    stepSeconds(eng, hal, 1.2f);
+    assert((eng.snapshot().hardware_faults & FAULT_RADAR_TIMEOUT) != 0);
+    assert(eng.snapshot().radar.primary_idx == -1);
+    assert(eng.snapshot().radar.count == 0);
+
+    // Normal target_lost_timeout_s (1.8s) -> RECOVER -> IDLE (9.0s)
+    stepSeconds(eng, hal, 2.0f);
+    assert(eng.snapshot().state == CreatureState::RECOVER);
+    stepSeconds(eng, hal, 9.5f);
+    assert(eng.snapshot().state == CreatureState::IDLE);
+
+    // Fresh UART frame clears timeout fault and re-acquires target
+    hal.pushRadarBytes(frame, 30);
+    stepSeconds(eng, hal, 0.1f);
+    assert((eng.snapshot().hardware_faults & FAULT_RADAR_TIMEOUT) == 0);
+    assert(eng.snapshot().radar.primary_idx == 0);
+    assert(eng.snapshot().state == CreatureState::STARTLE);
+    printf("[PASS] testRadarTimeoutClearsStaleTarget\n");
+}
+
+static void testCliNonFiniteRejectionAndNvsValidation() {
+    MockHal hal;
+    BehaviourEngine eng;
+    SerialCli cli;
+    eng.begin(hal);
+
+    const float orig_crit = eng.config().thermal_crit_c;
+    const float orig_warn = eng.config().thermal_warn_c;
+    const float orig_die_crit = eng.config().thermal_die_crit_c;
+    const float orig_rev4 = eng.config().rev4_delay_s;
+
+    const char* bad_cmds[] = {
+        "CONFIG SET thermal_crit_c nan",
+        "CONFIG SET thermal_warn_c -nan",
+        "CONFIG SET thermal_die_crit_c inf",
+        "CONFIG SET thermal_die_warn_c -inf",
+        "CONFIG SET rev4_delay_s abc",
+        "RADAR SIM nan 1000 10",
+        "SERVO 0 inf"
+    };
+    for (const char* cmd : bad_cmds) {
+        hal.serial_lines.clear();
+        cli.executeLine(cmd, eng, hal);
+        assert(!hal.serial_lines.empty());
+        assert(hal.serial_lines.back().find("ERR invalid numeric value") != std::string::npos);
+    }
+    assert(eng.config().thermal_crit_c == orig_crit);
+    assert(eng.config().thermal_warn_c == orig_warn);
+    assert(eng.config().thermal_die_crit_c == orig_die_crit);
+    assert(eng.config().rev4_delay_s == orig_rev4);
+
+    // Inject corrupted NVS blob with NaN thermal_crit_c -> begin() must reject it
+    Config bad = makeDefaultConfig();
+    bad.thermal_crit_c = NAN;
+    assert(!isValidConfig(bad));
+    hal.nvsWriteBlob("hod_cfg", &bad, sizeof(Config));
+
+    BehaviourEngine eng2;
+    eng2.begin(hal);
+    assert(isfinite(eng2.config().thermal_crit_c));
+    assert(eng2.config().thermal_crit_c == orig_crit);
+
+    // Thermal protection still trips normally after rejecting corrupted NVS blob
+    hal.temp_source = TempSensorSource::EXTERNAL_NTC;
+    hal.temp_c = 72.0f;
+    stepSeconds(eng2, hal, 0.1f);
+    assert((eng2.snapshot().hardware_faults & FAULT_THERMAL_CRIT) != 0);
+    assert(!hal.servo_power_enabled && !hal.motor_power_enabled);
+
+    // Non-finite sensor reading must fail-safe into FAULT_THERMAL_CRIT
+    hal.temp_c = 25.0f;
+    stepSeconds(eng2, hal, 0.1f);
+    assert((eng2.snapshot().hardware_faults & FAULT_THERMAL_CRIT) == 0);
+    hal.temp_c = NAN;
+    stepSeconds(eng2, hal, 0.1f);
+    assert((eng2.snapshot().hardware_faults & FAULT_THERMAL_CRIT) != 0);
+    assert(!hal.servo_power_enabled && !hal.motor_power_enabled);
+
+    // saveConfig() refuses to persist invalid in-memory config
+    eng2.config().thermal_crit_c = NAN;
+    assert(!eng2.saveConfig(hal));
+    printf("[PASS] testCliNonFiniteRejectionAndNvsValidation\n");
+}
+
+static void testHeartPulseWrapSafety() {
+    // Case A: deadline wraps past 32-bit UINT32_MAX
+    HeartPulseTimer pt;
+    pt.start(0xFFFFFFE0u, 50u); // expires at 0x00000012u
+    assert(pt.active);
+    assert(!pt.service(0xFFFFFFFFu) && pt.active);
+    assert(!pt.service(0x00000000u) && pt.active);
+    assert(!pt.service(0x00000011u) && pt.active);
+    assert(pt.service(0x00000012u)  && !pt.active);
+    assert(!pt.service(0x00000013u) && !pt.active);
+
+    // Case B: wrapped deadline lands on exact 0x00000000u (former sentinel bug)
+    pt.start(0xFFFFFFD3u, 45u); // 0xFFFFFFD3u + 45u == 0x00000000u
+    assert(pt.active);
+    assert(!pt.service(0xFFFFFFFFu) && pt.active);
+    assert(pt.service(0x00000000u)  && !pt.active);
+    printf("[PASS] testHeartPulseWrapSafety\n");
+}
+
+static void testTakeoverUptimeDuringDeepIdle() {
+    MockHal hal;
+    BehaviourEngine eng;
+    eng.begin(hal);
+    eng.config().deep_idle_timeout_s = 2.0f;
+
+    // Enter DEEP_IDLE
+    stepSeconds(eng, hal, 3.0f, 0.05f);
+    assert(eng.snapshot().state == CreatureState::DEEP_IDLE);
+    const float i0 = eng.takeover().currentMeanIntervalMin(eng.config());
+
+    // Remain in DEEP_IDLE for > 5 minutes -> uptime advances and persists to NVS
+    stepSeconds(eng, hal, 305.0f, 0.05f);
+    assert(eng.snapshot().state == CreatureState::DEEP_IDLE);
+    assert(eng.snapshot().uptime_min >= 5);
+    assert(hal.nvs_u32["uptime_min"] >= 5);
+    assert(eng.takeover().currentMeanIntervalMin(eng.config()) < i0);
+    printf("[PASS] testTakeoverUptimeDuringDeepIdle\n");
+}
+
 int main() {
     testLd2450Parser();
     testStateMachineVariableFreezeAndCascade();
@@ -423,6 +568,10 @@ int main() {
     testHeartHrvVsTakeoverMetronome();
     testQuietServoThermalHysteresisAndEndstop();
     testSerialCliAndConfigPersistence();
-    printf("ALL 7 FIRMWARE C++ UNIT TEST SUITES PASSED.\n");
+    testRadarTimeoutClearsStaleTarget();
+    testCliNonFiniteRejectionAndNvsValidation();
+    testHeartPulseWrapSafety();
+    testTakeoverUptimeDuringDeepIdle();
+    printf("ALL 11 FIRMWARE C++ UNIT TEST SUITES PASSED.\n");
     return 0;
 }

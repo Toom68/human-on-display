@@ -87,7 +87,7 @@ public:
           pca_ok_(false),
           servo_pwr_enabled_(false),
           motor_pwr_enabled_(false),
-          heart_pulse_end_ms_(0) {}
+          heart_pulse_() {}
 
     bool begin() {
         // Watchdog: 4-second timeout, panic/reboot if main loop wedges
@@ -164,11 +164,10 @@ public:
         return pca_ok_;
     }
 
-    // Call each tick to clear finite-width heartbeat actuator pulse
+    // Call each tick to clear finite-width heartbeat actuator pulse (wrap-safe)
     void serviceHeartPulse() {
-        if (heart_pulse_end_ms_ != 0 && ::millis() >= heart_pulse_end_ms_) {
+        if (heart_pulse_.service(::millis())) {
             digitalWrite(Esp32Pins::HEART_PULSE_PIN, LOW);
-            heart_pulse_end_ms_ = 0;
         }
     }
 
@@ -245,9 +244,10 @@ public:
     }
 
     void triggerHeartBeat(float intensity, bool /*metronome*/) override {
+        float clamped = (intensity < 0.0f) ? 0.0f : ((intensity > 1.0f) ? 1.0f : intensity);
         digitalWrite(Esp32Pins::HEART_PULSE_PIN, HIGH);
-        uint32_t width_ms = 45u + static_cast<uint32_t>(intensity * 45.0f);
-        heart_pulse_end_ms_ = ::millis() + width_ms;
+        uint32_t width_ms = 45u + static_cast<uint32_t>(clamped * 45.0f);
+        heart_pulse_.start(::millis(), width_ms);
     }
 
     bool readRevealEndstopRetracted(bool active_low = true) const override {
@@ -316,7 +316,7 @@ private:
     bool                    pca_ok_;
     bool                    servo_pwr_enabled_;
     bool                    motor_pwr_enabled_;
-    uint32_t                heart_pulse_end_ms_;
+    HeartPulseTimer         heart_pulse_;
 };
 
 } // namespace hod
