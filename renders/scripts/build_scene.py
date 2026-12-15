@@ -1,9 +1,15 @@
-"""Procedural + Real-CAD 3D scene builder for HUMAN ON DISPLAY (Worker W18).
+"""Real-CAD + Art-Direction v2 3D scene builder for HUMAN ON DISPLAY (Worker W18b).
 
-Loads verified CAD STLs from cad/gears/stl/ and cad/structure/ (plus optional
-sibling-branch CAD in cad/eyes/stl/ and cad/pneumatics/stl/ when present), and
-builds detailed procedural stand-ins for silicone organs, ribcage, pipe highway,
-organic vessels, flesh patches/webs, blood, plaque, frame, and gallery room.
+Loads verified production CAD STLs across all subsystems:
+- W8 real organ masters (heart, big lung, small lung, lung clamp collars, F1..F4 flesh masters)
+- W15 real ribcage CAD (backplate, rocker_B, comb_R5_R7, clamp_shoe_TPU) + real bent hammered/blued steel ribs
+- W5 real 3-plane gear field (canonical Y-down -> Y-up, zero floating orphan gears) + mechanisms
+- W6 real structure layer plate tiles
+- W7 real eye housings (100% buried under flesh collars / CP-3 steel aperture / CP-2 shadow cavity)
+- W9 real lung bellows & crank drive (A01..A06, recessed behind CP-2) + voice rig (B02..B04, B06; no B01/B05)
+- W11 real hydraulics fittings (dual clamps, junction tees, pulse chamber, return bend, diaphragm valve)
+
+Applies docs/ART_DIRECTION.md & docs/REAL_MATERIALS.md directives throughout.
 """
 
 import json
@@ -13,23 +19,23 @@ from pathlib import Path
 
 import bmesh
 import bpy
-from mathutils import Euler, Matrix, Vector
+from mathutils import Vector
 
 from config import (
     BOARD_H,
     BOARD_THICK,
     BOARD_W,
-    EXT_DEPTH,
+    DELETED_ORPHAN_GEARS,
     FEATURES,
     FRAME_DEPTH,
     FRAME_W,
-    REAR_CAVITY,
     REPO_ROOT,
     SCALE,
     WALL_Z_CENTER,
     board_to_world,
     gear_signature_to_filename,
     resolve_cad,
+    svg_to_board,
 )
 from materials import build_all_materials
 
@@ -42,13 +48,14 @@ class SceneBuilder:
         self.root = None
         self.inlet_lights: list[bpy.types.Object] = []
         self.audit = {
+            "version": "v2 (W18b / R2 Art Direction)",
             "real_cad_loaded": [],
             "procedural_standins": [],
         }
 
     def _record_cad(self, label: str, path: Path, count: int = 1):
         self.audit["real_cad_loaded"].append(
-            {"label": label, "path": str(path), "count": count}
+            {"label": label, "path": str(path.relative_to(REPO_ROOT)) if path.is_relative_to(REPO_ROOT) else str(path), "count": count}
         )
 
     def _record_standin(self, label: str, notes: str):
@@ -119,9 +126,7 @@ class SceneBuilder:
         bmesh.ops.create_cube(bm, size=1.0)
         bmesh.ops.scale(bm, vec=Vector(size), verts=bm.verts)
         if bevel > 0:
-            bmesh.ops.bevel(
-                bm, geom=bm.edges[:], offset=bevel, segments=2, affect="EDGES"
-            )
+            bmesh.ops.bevel(bm, geom=bm.edges[:], offset=bevel, segments=2, affect="EDGES")
         bm.to_mesh(mesh)
         bm.free()
         obj = bpy.data.objects.new(name, mesh)
@@ -134,13 +139,8 @@ class SceneBuilder:
         mesh = bpy.data.meshes.new(name)
         bm = bmesh.new()
         bmesh.ops.create_cone(
-            bm,
-            cap_ends=True,
-            cap_tris=False,
-            segments=segs,
-            radius1=radius,
-            radius2=radius,
-            depth=depth,
+            bm, cap_ends=True, cap_tris=False, segments=segs,
+            radius1=radius, radius2=radius, depth=depth,
         )
         bm.to_mesh(mesh)
         bm.free()
@@ -151,6 +151,13 @@ class SceneBuilder:
         self._set_smooth(obj, True)
         return self._link(obj, self.root)
 
+    def _make_socket_bolt(self, name: str, bx: float, by: float, bz: float, radius: float = 2.6, height: float = 3.2, with_rust: bool = True):
+        """Real blackened DIN 912 socket-head cap screw + optional dry rust scale washer ring."""
+        self._make_cyl(f"{name}_head", radius, height, (bx, by, bz + height * 0.5), self.mats["blackened_bolt"], segs=12)
+        self._make_cyl(f"{name}_hex", radius * 0.52, 0.8, (bx, by, bz + height + 0.1), self.mats["inlet_void"], segs=6)
+        if with_rust:
+            self._make_cyl(f"{name}_rust", radius * 1.48, 0.45, (bx, by, bz + 0.2), self.mats["rust_scale"], segs=12)
+
     def _make_tube_curve(
         self,
         name: str,
@@ -158,15 +165,16 @@ class SceneBuilder:
         radius: float,
         mat: bpy.types.Material,
         radii: list[float] | None = None,
-        res: int = 12,
+        res: int = 14,
         bevel_res: int = 8,
+        cyclic: bool = False,
     ) -> bpy.types.Object:
         curve = bpy.data.curves.new(name, type="CURVE")
         curve.dimensions = "3D"
         curve.bevel_depth = radius
         curve.bevel_resolution = bevel_res
         curve.resolution_u = res
-        curve.use_fill_caps = True
+        curve.use_fill_caps = not cyclic
         spline = curve.splines.new("POLY" if len(points) == 2 else "NURBS")
         spline.points.add(len(points) - 1)
         for i, p in enumerate(points):
@@ -174,7 +182,8 @@ class SceneBuilder:
             if radii is not None:
                 spline.points[i].radius = radii[i]
         if spline.type == "NURBS":
-            spline.use_endpoint_u = True
+            spline.use_cyclic_u = cyclic
+            spline.use_endpoint_u = not cyclic
             spline.order_u = min(4, len(points))
         obj = bpy.data.objects.new(name, curve)
         self._assign_mat(obj, mat)
@@ -188,11 +197,10 @@ class SceneBuilder:
         mat: bpy.types.Material,
         rot: tuple[float, float, float] = (0, 0, 0),
         subdiv: int = 3,
-        disp_amp: float = 2.5,
-        disp_freq: float = 0.06,
+        disp_amp: float = 2.2,
+        disp_freq: float = 0.065,
         flatten_back: bool = True,
     ) -> bpy.types.Object:
-        """Create a sculpted half-relief organic mesh with multi-octave noise displacement."""
         mesh = bpy.data.meshes.new(name)
         bm = bmesh.new()
         bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=1.0)
@@ -202,8 +210,7 @@ class SceneBuilder:
         for v in bm.verts:
             p = Vector((v.co.x * scale[0], v.co.y * scale[1], v.co.z * scale[2]))
             if flatten_back and p.z < 0:
-                p.z *= 0.15  # half-relief sitting flush on board
-            # Multi-frequency organic lumps
+                p.z *= 0.15
             q = (p + seed_off) * disp_freq
             d = (
                 math.sin(q.x * 1.7 + q.y * 1.3) * math.cos(q.y * 1.9 - q.z * 1.1)
@@ -223,11 +230,94 @@ class SceneBuilder:
         self._set_smooth(obj, True)
         return self._link(obj, self.root)
 
+    def _make_plate_with_cutout(
+        self,
+        name: str,
+        outer_2d: list[tuple[float, float]],
+        hole_2d: list[tuple[float, float]],
+        z_bottom: float,
+        thickness: float,
+        mat: bpy.types.Material,
+        bolt_xy: list[tuple[float, float]] | None = None,
+        standoff_h: float = 0.0,
+    ) -> bpy.types.Object:
+        """Build a real 1.6mm sheet-metal cover plate with a clean geometric inspection cutout."""
+        mesh = bpy.data.meshes.new(name)
+        bm = bmesh.new()
+        n_out = len(outer_2d)
+        n_hole = len(hole_2d)
+
+        # Resample outer and hole to equal vertex counts so bridge_loops makes a clean quad ring!
+        def resample_loop(pts: list[tuple[float, float]], target_n: int) -> list[tuple[float, float]]:
+            # Perimeter-parameterized resampling
+            segs = []
+            total = 0.0
+            for i in range(len(pts)):
+                a = pts[i]
+                b = pts[(i + 1) % len(pts)]
+                L = math.hypot(b[0] - a[0], b[1] - a[1])
+                segs.append((a, b, L))
+                total += L
+            out = []
+            for k in range(target_n):
+                d = (k / target_n) * total
+                acc = 0.0
+                for a, b, L in segs:
+                    if acc + L >= d or L < 1e-6:
+                        t = 0.0 if L < 1e-6 else (d - acc) / L
+                        out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+                        break
+                    acc += L
+            return out
+
+        m_n = max(n_out, n_hole, 36)
+        o_pts = resample_loop(outer_2d, m_n)
+        h_pts = resample_loop(hole_2d, m_n)
+
+        # Align start vertex of hole to closest vertex of outer so bridge_loops never twists
+        best_shift = 0
+        best_d2 = 1e18
+        for sh in range(m_n):
+            d2 = (o_pts[0][0] - h_pts[sh][0]) ** 2 + (o_pts[0][1] - h_pts[sh][1]) ** 2
+            if d2 < best_d2:
+                best_d2 = d2
+                best_shift = sh
+        h_pts = h_pts[best_shift:] + h_pts[:best_shift]
+
+        v_out = [bm.verts.new((x, y, z_bottom)) for x, y in o_pts]
+        v_hol = [bm.verts.new((x, y, z_bottom)) for x, y in h_pts]
+        bm.verts.ensure_lookup_table()
+        for i in range(m_n):
+            ni = (i + 1) % m_n
+            bm.faces.new((v_out[i], v_out[ni], v_hol[ni], v_hol[i]))
+
+        # Extrude upward by sheet-metal thickness
+        ret = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:])
+        ext_verts = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMVert)]
+        bmesh.ops.translate(bm, verts=ext_verts, vec=Vector((0.0, 0.0, thickness)))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        bm.to_mesh(mesh)
+        bm.free()
+
+        obj = bpy.data.objects.new(name, mesh)
+        self._assign_mat(obj, mat)
+        self._link(obj, self.root)
+
+        if bolt_xy:
+            for i, (bx, by) in enumerate(bolt_xy):
+                self._make_socket_bolt(f"{name}_bolt_{i}", bx, by, z_bottom + thickness, radius=2.7, height=3.0)
+                if standoff_h > 0:
+                    self._make_cyl(
+                        f"{name}_standoff_{i}", 3.6, standoff_h,
+                        (bx, by, z_bottom - standoff_h * 0.5), self.mats["matte_black"], segs=12,
+                    )
+        return obj
+
     # ------------------------------------------------------------------
-    # 1. Room, Frame, Wood Backing Board, Dark Inlets & Structure Plates
+    # 1. Room, Continuous Matte-Black Shadow-Box Frame, Industrial Board & Cover Plates
     # ------------------------------------------------------------------
     def build_room_and_frame(self):
-        # Dark gallery plaster wall behind artwork (world coordinates, meters)
+        # Dark gallery plaster wall behind artwork
         wall_mesh = bpy.data.meshes.new("GalleryWall")
         bm = bmesh.new()
         bmesh.ops.create_cube(bm, size=1.0)
@@ -251,140 +341,199 @@ class SceneBuilder:
         self._assign_mat(floor, self.mats["wood_board"])
         self._link(floor)
 
-        # Vertical timber planks forming the 914x610 main backing board (z = -9..0mm)
-        n_planks = 28
-        plank_w = BOARD_W / n_planks
-        for i in range(n_planks):
-            px = (i + 0.5) * plank_w
+        # Solid dark oiled industrial backing board (NO 1970s brown wood slats!)
+        self._make_box(
+            "MainChassisBoard",
+            (BOARD_W, BOARD_H, BOARD_THICK),
+            (BOARD_W * 0.5, BOARD_H * 0.5, -BOARD_THICK * 0.5),
+            self.mats["wood_board"],
+            bevel=0.4,
+        )
+        # Subtle recessed industrial panel seam grooves (3 asymmetric dark machine chassis panels)
+        for sx in (310.0, 640.0):
             self._make_box(
-                f"BoardPlank_{i:02d}",
-                (plank_w - 0.9, BOARD_H, BOARD_THICK),
-                (px, BOARD_H * 0.5, -BOARD_THICK * 0.5),
-                self.mats["wood_board"],
-                bevel=0.4,
+                f"ChassisSeamV_{sx:.0f}", (1.8, BOARD_H - 12, 1.2),
+                (sx, BOARD_H * 0.5, 0.2), self.mats["inlet_void"],
             )
-        # Solid dark sub-backing behind plank grooves
         self._make_box(
-            "BoardSubBack",
-            (BOARD_W, BOARD_H, 4.0),
-            (BOARD_W * 0.5, BOARD_H * 0.5, -BOARD_THICK - 2.0),
-            self.mats["inlet_void"],
+            "ChassisSeamH", (BOARD_W - 12, 1.8, 1.2),
+            (BOARD_W * 0.5, 310.0, 0.2), self.mats["inlet_void"],
         )
 
-        # Matte-black 3D-printed depth extension box behind frame (z = -45..+14mm)
-        ext_z_center = (-45.0 + 14.0) * 0.5
-        ext_depth = 59.0
-        wall_t = 12.0
-        # Top, Bottom, Left, Right extension walls
-        self._make_box(
-            "ExtTop", (BOARD_W + 2 * wall_t, wall_t, ext_depth),
-            (BOARD_W * 0.5, BOARD_H + wall_t * 0.5, ext_z_center),
-            self.mats["matte_black"], bevel=0.8,
-        )
-        self._make_box(
-            "ExtBot", (BOARD_W + 2 * wall_t, wall_t, ext_depth),
-            (BOARD_W * 0.5, -wall_t * 0.5, ext_z_center),
-            self.mats["matte_black"], bevel=0.8,
-        )
-        self._make_box(
-            "ExtLeft", (wall_t, BOARD_H, ext_depth),
-            (-wall_t * 0.5, BOARD_H * 0.5, ext_z_center),
-            self.mats["matte_black"], bevel=0.8,
-        )
-        self._make_box(
-            "ExtRight", (wall_t, BOARD_H, ext_depth),
-            (BOARD_W + wall_t * 0.5, BOARD_H * 0.5, ext_z_center),
-            self.mats["matte_black"], bevel=0.8,
-        )
-
-        # Kmart 61x91.5cm dark gel-stained wood poster frame at front perimeter (z = +10..+32mm)
-        fz = 21.0
-        fd = 22.0
+        # Continuous matte-black shadow-box frame perimeter (seamless black alu angle / bookcloth wrap!)
+        # Single continuous deep perimeter from z = -45mm (wall) to z = +36mm (front lip) = 81mm + board
         fw = FRAME_W
+        z_back = -45.0
+        z_front = 36.0
+        box_d = z_front - z_back
+        box_zc = (z_back + z_front) * 0.5
+
         self._make_box(
-            "FrameTop", (BOARD_W + 2 * fw, fw, fd),
-            (BOARD_W * 0.5, BOARD_H + fw * 0.5 - 4.0, fz),
-            self.mats["wood_frame"], bevel=2.2,
+            "ShadowBoxTop", (BOARD_W + 2 * fw, fw, box_d),
+            (BOARD_W * 0.5, BOARD_H + fw * 0.5 - 3.0, box_zc),
+            self.mats["frame_matte_black"], bevel=1.4,
         )
         self._make_box(
-            "FrameBot", (BOARD_W + 2 * fw, fw, fd),
-            (BOARD_W * 0.5, -fw * 0.5 + 4.0, fz),
-            self.mats["wood_frame"], bevel=2.2,
+            "ShadowBoxBot", (BOARD_W + 2 * fw, fw, box_d),
+            (BOARD_W * 0.5, -fw * 0.5 + 3.0, box_zc),
+            self.mats["frame_matte_black"], bevel=1.4,
         )
         self._make_box(
-            "FrameLeft", (fw, BOARD_H + 8.0, fd),
-            (-fw * 0.5 + 4.0, BOARD_H * 0.5, fz),
-            self.mats["wood_frame"], bevel=2.2,
+            "ShadowBoxLeft", (fw, BOARD_H + 6.0, box_d),
+            (-fw * 0.5 + 3.0, BOARD_H * 0.5, box_zc),
+            self.mats["frame_matte_black"], bevel=1.4,
         )
         self._make_box(
-            "FrameRight", (fw, BOARD_H + 8.0, fd),
-            (BOARD_W + fw * 0.5 - 4.0, BOARD_H * 0.5, fz),
-            self.mats["wood_frame"], bevel=2.2,
+            "ShadowBoxRight", (fw, BOARD_H + 6.0, box_d),
+            (BOARD_W + fw * 0.5 - 3.0, BOARD_H * 0.5, box_zc),
+            self.mats["frame_matte_black"], bevel=1.4,
         )
 
-        # Real CAD structure layer plates (dark recessed mechanical sub-plates)
-        plate_placements = [
-            ("cad/structure/02_layer_plates/plate1_tile_A_heart.stl", (110.0, 290.0, 2.0)),
-            ("cad/structure/02_layer_plates/plate1_tile_B_eyes_center.stl", (380.0, 260.0, 2.0)),
-            ("cad/structure/02_layer_plates/plate1_tile_C_lungs_right.stl", (640.0, 250.0, 2.0)),
+        # Real W6 Structure Layer Plate tiles (recessed dark sub-plates anchoring gear clusters)
+        w6_tiles = [
+            ("cad/structure/02_layer_plates/plate1_r1_c1.stl", (160.0, 170.0, -10.5)),
+            ("cad/structure/02_layer_plates/plate1_r1_c3.stl", (465.0, 210.0, -10.5)),
+            ("cad/structure/02_layer_plates/plate1_r2_c4.stl", (610.0, 310.0, -10.5)),
         ]
-        loaded_plates = 0
-        for rel, pos in plate_placements:
+        for rel, pos in w6_tiles:
             p = resolve_cad(rel)
             if p:
-                self._place_stl(
-                    p.stem, p, pos, mat=self.mats["dark_plate"]
-                )
-                self._record_cad(f"Structure plate ({p.name})", p, 1)
-                loaded_plates += 1
+                self._place_stl(p.stem, p, pos, mat=self.mats["dark_plate"])
+                self._record_cad(f"W6 Structure Layer Plate ({p.name})", p, 1)
 
-        # Industrial dark metal accent plates with corner bolts (matches D5_final.png)
-        metal_plates = [
-            ("PlateTopCenter", (78, 52, 5.0), (475, 490, 5.0), 0.08),
-            ("PlateTopRight", (76, 46, 5.0), (725, 505, 5.0), -0.07),
-            ("PlateBotLeft", (84, 54, 5.0), (225, 78, 5.0), 0.06),
-            ("PlateHeartBack", (110, 120, 4.0), (185, 375, 2.5), -0.04),
-            ("PlateThroatBack", (88, 175, 4.0), (855, 435, 3.0), 0.0),
+        # 3 Real Weathered Sheet-Metal Cover Plates (CP-1, CP-2, CP-3) per docs/LAYOUT.md & REAL_MATERIALS.md
+        # CP-1: (60..175, 180..330) Y-up — irregular notched L-plate with rough Ø55mm inspection cutout
+        # half-burying STATIC_08 (120, 240) and framing Crossed-Out shroud!
+        cp1_outer = [(60, 180), (172, 184), (176, 260), (145, 268), (142, 328), (62, 330)]
+        cp1_hole = [
+            (118 + (27.5 + 2.2 * math.sin(k * 1.9)) * math.cos(2 * math.pi * k / 24),
+             238 + (26.5 + 2.0 * math.cos(k * 2.3)) * math.sin(2 * math.pi * k / 24))
+            for k in range(24)
         ]
-        for pname, sz, loc, rz in metal_plates:
-            self._make_box(pname, sz, loc, self.mats["dark_plate"], rot=(0, 0, rz), bevel=0.8)
-            # Corner hex rivets
-            for sx in (-0.42, 0.42):
-                for sy in (-0.40, 0.40):
-                    bx = loc[0] + sx * sz[0] * math.cos(rz) - sy * sz[1] * math.sin(rz)
-                    by = loc[1] + sx * sz[0] * math.sin(rz) + sy * sz[1] * math.cos(rz)
-                    self._make_cyl(
-                        f"{pname}_bolt_{sx}_{sy}", 2.2, 3.5,
-                        (bx, by, loc[2] + sz[2] * 0.5 + 1.0),
-                        self.mats["silver_hardware"], segs=6,
-                    )
+        self._make_plate_with_cutout(
+            "CoverPlate_CP1", cp1_outer, cp1_hole, z_bottom=16.5, thickness=1.6,
+            mat=self.mats["sheet_metal_plate"],
+            bolt_xy=[(72, 192), (160, 195), (132, 316), (72, 318)],
+            standoff_h=16.5,
+        )
 
-        # 4 Dark Inlet shadow cavities + internal dim-red accent lights (toggled for Lighting Study)
+        # CP-2: (465..635, 195..415) Y-up — stepped cutaway shroud on P2 standoffs (z=35.5)
+        # RECESSES W9 bellows at (554, 330), casts shadow lip over Hidden Eye (440, 280),
+        # and SWALLOWS the bare Pipe Highway at x=550..620 (notched clear of (520,245) tee)!
+        cp2_outer = [
+            (545, 195), (635, 196), (634, 412), (466, 415), (465, 262), (542, 258),
+        ]
+        # Ragged vertical inspection slot (~76 x 106 mm) exposing black pleated W9 bellows + crank rod
+        cp2_hole = [
+            (518, 280), (556, 276), (594, 282), (598, 332), (592, 384), (552, 388), (514, 382), (512, 330),
+        ]
+        self._make_plate_with_cutout(
+            "CoverPlate_CP2", cp2_outer, cp2_hole, z_bottom=35.5, thickness=1.6,
+            mat=self.mats["sheet_metal_plate"],
+            bolt_xy=[(478, 402), (622, 400), (622, 208), (556, 208), (478, 274)],
+            standoff_h=35.5,
+        )
+        # Deep shadow lip baffle behind CP-2 left edge framing Hidden Eye (440, 280)
+        self._make_box(
+            "CP2_HiddenEyeBaffle", (28.0, 92.0, 1.8), (458.0, 284.0, 31.0),
+            self.mats["sheet_metal_plate"], rot=(0.0, -0.22, 0.04), bevel=0.3,
+        )
+
+        # CP-3: (745..895, 225..365) Y-up — oxidised steel aperture plate with bevelled Ø30mm cutout at REV4 (795, 280)
+        # Buries REV4 square bezel + provides direct steel backing for W9 voice machine (872, 350)!
+        cp3_outer = [(745, 228), (894, 225), (895, 368), (748, 364)]
+        cp3_hole = [
+            (795.0 + 16.5 * math.cos(2 * math.pi * k / 28),
+             280.0 + 16.5 * math.sin(2 * math.pi * k / 28))
+            for k in range(28)
+        ]
+        self._make_plate_with_cutout(
+            "CoverPlate_CP3", cp3_outer, cp3_hole, z_bottom=21.5, thickness=1.6,
+            mat=self.mats["sheet_metal_plate"],
+            bolt_xy=[(758, 240), (882, 238), (882, 354), (758, 352)],
+            standoff_h=21.5,
+        )
+
+        # 3 Dark Inlet shadow cavities + internal dim-red accent lights (toggled for Lighting Study)
         for inlet in FEATURES["dark_inlets"]:
             ix, iy, ir = inlet["x"], inlet["y"], inlet["r"]
-            # Pitch-black recessed disc + bevelled dark shroud rim
+            if inlet["name"] == "top_center_inlet":
+                ix, iy, ir = 508.0, 444.0, 22.0
             self._make_cyl(
-                f"InletVoid_{inlet['name']}", ir, 2.5, (ix, iy, 0.8),
+                f"InletVoid_{inlet['name']}", ir, 0.8, (ix, iy, 0.2),
                 self.mats["inlet_void"], segs=32,
             )
-            # Internal red accent point light (default power=0 for hero; switched on for lighting study)
             ldata = bpy.data.lights.new(name=f"InletRed_{inlet['name']}", type="POINT")
-            ldata.color = (1.0, 0.045, 0.025)
+            ldata.color = (1.0, 0.04, 0.02)
             ldata.energy = 0.0
-            ldata.shadow_soft_size = 0.035
+            ldata.shadow_soft_size = 0.032
             lobj = bpy.data.objects.new(name=f"InletRed_{inlet['name']}", object_data=ldata)
-            lobj.location = board_to_world(ix, iy, 7.0)
+            lobj.location = board_to_world(ix, iy, 9.0)
             self._link(lobj)
             self.inlet_lights.append(lobj)
 
         self._record_standin(
-            "Backing board & Kmart wood frame + matte-black extension",
-            "Procedural planked dark timber board + mitered frame profile matching 914x610x90mm spec",
+            "Continuous matte-black shadow-box frame, dark industrial chassis backing & CP-1..3 sheet-metal cover plates",
+            "Matches docs/ART_DIRECTION.md & docs/REAL_MATERIALS.md (0.95-1.6mm oxidised steel plates with inspection cutouts)",
         )
 
     # ------------------------------------------------------------------
-    # 2. Real CAD Gear Field (65 Gears + 4 Mechanisms from W5)
+    # 2. Real CAD Gear Field (W5 Canonical Y-down -> Y-up, Zero Floating Orphans)
     # ------------------------------------------------------------------
+    def _build_asymmetric_shutter_wheel(self, rx: float, ry: float, rz: float):
+        """Asymmetric industrial slotted steel shutter wheel replacing W5's 5-paddle ninja star (R2 P0-1)."""
+        mesh = bpy.data.meshes.new("REV4_AsymmetricShutterWheel")
+        bm = bmesh.new()
+        r_in = 8.0
+        r_out = 33.5
+        thick = 2.4
+        n_seg = 72
+        # 4 asymmetric solid vanes separated by varying aperture slots (18, 44, 24, 56 deg)
+        # Solid angular spans (degrees):
+        solid_spans = [(0, 42), (60, 128), (172, 224), (248, 304)]
+
+        def in_solid(deg):
+            d = deg % 360.0
+            return any(a <= d <= b for a, b in solid_spans)
+
+        # Continuous thin outer bezel ring + inner hub + asymmetric solid shutter sectors
+        for i in range(n_seg):
+            a0 = 2.0 * math.pi * i / n_seg
+            a1 = 2.0 * math.pi * (i + 1) / n_seg
+            mid_deg = (i + 0.5) * 360.0 / n_seg
+
+            # Outer structural rim (always present, 3.2mm wide)
+            r_rim_in = r_out - 3.4
+            v0 = bm.verts.new((r_rim_in * math.cos(a0), r_rim_in * math.sin(a0), 0.0))
+            v1 = bm.verts.new((r_out * math.cos(a0), r_out * math.sin(a0), 0.0))
+            v2 = bm.verts.new((r_out * math.cos(a1), r_out * math.sin(a1), 0.0))
+            v3 = bm.verts.new((r_rim_in * math.cos(a1), r_rim_in * math.sin(a1), 0.0))
+            bm.faces.new((v0, v1, v2, v3))
+
+            # Asymmetric shutter vane sectors (intermittently blinding REV4!)
+            if in_solid(mid_deg):
+                u0 = bm.verts.new((r_in * math.cos(a0), r_in * math.sin(a0), 0.0))
+                u1 = bm.verts.new((r_rim_in * math.cos(a0), r_rim_in * math.sin(a0), 0.0))
+                u2 = bm.verts.new((r_rim_in * math.cos(a1), r_rim_in * math.sin(a1), 0.0))
+                u3 = bm.verts.new((r_in * math.cos(a1), r_in * math.sin(a1), 0.0))
+                bm.faces.new((u0, u1, u2, u3))
+
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.05)
+        ret = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:])
+        ext_v = [g for g in ret["geom"] if isinstance(g, bmesh.types.BMVert)]
+        bmesh.ops.translate(bm, verts=ext_v, vec=Vector((0.0, 0.0, thick)))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        bm.to_mesh(mesh)
+        bm.free()
+
+        obj = bpy.data.objects.new("REV4_AsymmetricShutterWheel", mesh)
+        # Offset hub slightly so one wide aperture frames the cloudy REV4 iris cleanly!
+        obj.location = (rx + 18.0, ry + 6.0, rz)
+        obj.rotation_euler = (0.0, 0.0, 0.35)
+        self._assign_mat(obj, self.mats["sheet_metal_plate"])
+        self._link(obj, self.root)
+        self._make_socket_bolt("REV4_ShutterHubBolt", rx + 18.0, ry + 6.0, rz + thick, radius=3.0, height=3.2)
+
     def build_gear_field(self):
         layout_path = REPO_ROOT / "cad/gears/layout/gear_layout.json"
         with open(layout_path) as f:
@@ -393,53 +542,67 @@ class SceneBuilder:
         planes = data["planes"]
         stl_dir = REPO_ROOT / "cad/gears/stl"
         gears = data["gears"]
+        is_y_down = data.get("board_mm", {}).get("coord_sys") == "Y-down"
         loaded = 0
 
         for idx, g in enumerate(gears):
+            gid = g["id"]
+            # Delete floating orphan static gears per ART_DIRECTION.md & LAYOUT.md
+            if gid in DELETED_ORPHAN_GEARS:
+                continue
+
+            gx, gy = float(g["x"]), float(g["y"])
+            if is_y_down:
+                gx, gy = svg_to_board(gx, gy)
+
+            # Replace 5-paddle ninja star with asymmetric slotted steel shutter wheel (R2 P0-1)
+            if g["gear_type"] == "occluder":
+                self._build_asymmetric_shutter_wheel(gx, gy, 29.0)
+                continue
+
             fname = gear_signature_to_filename(g)
             fpath = stl_dir / fname
             if not fpath.exists():
                 continue
+
             pinfo = planes[str(g["plane"])]
             z_base = float(pinfo["z_base"])
-            gx, gy = float(g["x"]), float(g["y"])
-
-            # Choose varied physically plausible metal material by plane & role
             gtype = g["gear_type"]
-            if gtype in ("escape_wheel", "worm_wheel", "pulley") or g["role"] == "anchor" and g["teeth"] == 30:
+
+            # Gunmetal-dominant palette (restrained brass only on escapement/worm — NOT steampunk!)
+            if gtype in ("escape_wheel", "worm_wheel"):
                 mat = self.mats["gear_brass"]
             elif g["role"] == "jammed":
                 mat = self.mats["gear_deep"]
             elif g["plane"] == 0:
                 mat = self.mats["gear_deep"]
             elif g["plane"] == 1:
-                mat = self.mats["gear_mid"] if (idx % 5 != 0) else self.mats["gear_brass"]
+                mat = self.mats["gear_mid"]
             else:
                 mat = self.mats["gear_front"]
 
             rot_z = (idx * 0.37) % (2 * math.pi)
-            self._place_stl(
-                f"Gear_{g['id']}", fpath, (gx, gy, z_base), rot=(0, 0, rot_z), mat=mat
-            )
+            self._place_stl(f"Gear_{gid}", fpath, (gx, gy, z_base), rot=(0, 0, rot_z), mat=mat)
             loaded += 1
 
-            # Center axle pin / hex nut so gears are mechanically mounted
-            if g["bore_type"] != "trapped_eye_ring" and gtype != "occluder":
-                pin_h = z_base + float(g["thickness"]) + 2.5
-                self._make_cyl(
-                    f"Axle_{g['id']}", 2.6, pin_h, (gx, gy, pin_h * 0.5),
-                    self.mats["silver_hardware"], segs=6,
-                )
+            # Blackened socket-head axle bolt + dry rust scale ring
+            if g["bore_type"] != "trapped_eye_ring":
+                pin_top = z_base + float(g["thickness"])
+                self._make_socket_bolt(f"Axle_{gid}", gx, gy, pin_top, radius=2.5, height=2.6, with_rust=(idx % 2 == 0))
 
-        self._record_cad("W5 Verified 3-Plane Gear Field (65 gears)", stl_dir, loaded)
+        self._record_cad(
+            f"W5 Verified 3-Plane Gear Field ({loaded} gears; 4 floating orphans removed, REV4 shutter upgraded)",
+            stl_dir,
+            loaded,
+        )
 
-        # Real CAD Mechanisms from W5
+        # Real CAD Mechanisms from W5 (converted from canonical Y-down -> Board Y-up)
         mech_files = [
-            ("MECH_escapement_anchor", "cad/gears/stl/mech_escapement_anchor.stl", (280.0, 331.0, 24.0), (0, 0, 0.12), "gear_brass"),
-            ("MECH_cam_lobe", "cad/gears/stl/mech_cam_lobe_2l.stl", (596.7, 182.1, 24.0), (0, 0, 0.4), "gear_front"),
-            ("MECH_cam_arm", "cad/gears/stl/mech_cam_follower_arm.stl", (618.0, 152.0, 24.0), (0, 0, -0.35), "gear_mid"),
-            ("MECH_worm_screw", "cad/gears/stl/mech_worm_screw_m2.stl", (47.85, 310.0, 14.0), (math.pi * 0.5, 0, 0), "gear_brass"),
-            ("MECH_worm_bracket", "cad/gears/stl/mech_worm_bracket.stl", (47.85, 310.0, 4.0), (0, 0, 0), "dark_plate"),
+            ("MECH_escapement_anchor", "cad/gears/stl/mech_escapement_anchor.stl", (*svg_to_board(280.0, 279.0), 26.5), (0, 0, 0.12), "gear_brass"),
+            ("MECH_cam_lobe", "cad/gears/stl/mech_cam_lobe_2l.stl", (*svg_to_board(663.24, 488.59), 26.5), (0, 0, 0.4), "gear_front"),
+            ("MECH_cam_arm", "cad/gears/stl/mech_cam_follower_arm.stl", (*svg_to_board(655.0, 500.0), 26.5), (0, 0, -0.35), "gear_mid"),
+            ("MECH_worm_screw", "cad/gears/stl/mech_worm_screw_m2.stl", (*svg_to_board(47.85, 110.0), 14.5), (math.pi * 0.5, 0, 0), "gear_brass"),
+            ("MECH_worm_bracket", "cad/gears/stl/mech_worm_bracket.stl", (*svg_to_board(47.85, 110.0), 4.0), (0, 0, 0), "dark_plate"),
         ]
         for mname, rel, pos, rot, mkey in mech_files:
             p = resolve_cad(rel)
@@ -447,253 +610,205 @@ class SceneBuilder:
                 self._place_stl(mname, p, pos, rot=rot, mat=self.mats[mkey])
                 self._record_cad(f"W5 Mechanism ({p.name})", p, 1)
 
-        # Chain run between bottom-right sprockets (665, 58) -> (801, 68) using real chain link STL
-        link_p = resolve_cad("cad/gears/stl/mech_chain_link_8mm.stl")
-        if link_p:
-            x1, y1, x2, y2 = 665.0, 58.0, 801.0, 68.0
-            dx, dy = x2 - x1, y2 - y1
-            dist = math.hypot(dx, dy)
-            ang = math.atan2(dy, dx)
-            n_links = 16
-            for side in (-1, 1):
-                for k in range(n_links):
-                    t = k / max(1, n_links - 1)
-                    lx = x1 + dx * t - side * 14.5 * math.sin(ang)
-                    ly = y1 + dy * t + side * 14.5 * math.cos(ang)
-                    self._place_stl(
-                        f"ChainLink_{side}_{k}", link_p, (lx, ly, 25.0),
-                        rot=(0, 0, ang), mat=self.mats["gear_front"],
-                    )
-            self._record_cad("W5 Printable Chain Run", link_p, n_links * 2)
+        # Real Steel Roller/Jack Chain Run (RM-3) between bottom-right sprockets (665, 58) -> (801, 68)
+        x1, y1 = FEATURES["chain_run"]["p1"]
+        x2, y2 = FEATURES["chain_run"]["p2"]
+        dx, dy = x2 - x1, y2 - y1
+        ang = math.atan2(dy, dx)
+        n_links = 18
+        for side in (-1, 1):
+            for k in range(n_links):
+                t = k / max(1, n_links - 1)
+                lx = x1 + dx * t - side * 14.2 * math.sin(ang)
+                ly = y1 + dy * t + side * 14.2 * math.cos(ang)
+                # Real steel outer/inner roller-chain link plates + steel pin
+                self._make_box(
+                    f"SteelChainLink_{side}_{k}", (8.6, 3.8, 3.6), (lx, ly, 28.5),
+                    self.mats["steel_chain"], rot=(0, 0, ang), bevel=0.5,
+                )
+                self._make_cyl(
+                    f"SteelChainPin_{side}_{k}", 1.35, 5.2, (lx, ly, 28.5),
+                    self.mats["blackened_bolt"], segs=10,
+                )
+        self._record_standin("Real steel roller/jack chain run (RM-3)", "Interlocking oiled steel chain links replacing printed PLA links")
 
     # ------------------------------------------------------------------
-    # 3. Heart + Half-Built Metal Ribcage
+    # 3. Real W8 Heart Master + Real W15 Ribcage + Bent Hammered/Blued Steel Ribs
     # ------------------------------------------------------------------
     def build_heart_and_ribcage(self):
         hx, hy = FEATURES["heart"]  # (190, 370)
 
-        # Main sculpted ventricular mass (tapered apex pointing down-left)
-        self._make_organic_blob(
-            "HeartVentricleMain", (hx - 4, hy - 8, 22.0), (42.0, 54.0, 26.0),
-            self.mats["heart_flesh"], rot=(0.08, -0.06, 0.34),
-            subdiv=4, disp_amp=2.6, disp_freq=0.055,
-        )
-        # Apex lower tip
-        self._make_organic_blob(
-            "HeartApex", (hx - 20, hy - 44, 17.0), (23.0, 28.0, 18.0),
-            self.mats["heart_flesh"], rot=(0.0, 0.0, 0.45),
-            subdiv=3, disp_amp=1.8, disp_freq=0.07,
-        )
-        # Right & left auricles (upper lobes)
-        self._make_organic_blob(
-            "HeartRightAtrium", (hx + 22, hy + 18, 20.0), (24.0, 26.0, 18.0),
-            self.mats["heart_flesh"], subdiv=3, disp_amp=1.8, disp_freq=0.08,
-        )
-        self._make_organic_blob(
-            "HeartLeftAuricle", (hx - 18, hy + 26, 21.0), (20.0, 22.0, 16.0),
-            self.mats["heart_flesh"], subdiv=3, disp_amp=1.6, disp_freq=0.08,
-        )
+        # Real W15 Ribcage Backplate (centered on heart (0,0), z=0..10mm, base plate 5mm)
+        bp_stl = resolve_cad("cad/ribcage/stl/ribcage_backplate.stl")
+        if bp_stl:
+            self._place_stl("W15_RibcageBackplate", bp_stl, (hx, hy, 0.0), mat=self.mats["dark_plate"])
+            self._record_cad("W15 Ribcage Backplate", bp_stl, 1)
 
-        # Aortic arch + 3 branching great-vessel stubs at top
-        self._make_tube_curve(
-            "HeartAorticArch",
-            [
-                (hx - 2, hy + 30, 28),
-                (hx - 10, hy + 62, 30),
-                (hx + 8, hy + 78, 26),
-                (hx + 26, hy + 64, 20),
-                (hx + 26, hy + 32, 16),
-            ],
-            radius=10.5, mat=self.mats["vessel_artery"], res=16,
-        )
-        for idx, ox in enumerate((-8, 5, 18)):
-            self._make_tube_curve(
-                f"AortaBranch_{idx}",
-                [(hx + ox, hy + 72, 26), (hx + ox + (idx - 1) * 4, hy + 94, 22)],
-                radius=4.2, mat=self.mats["vessel_artery"],
+        # Real W15 Pivot/Drive hardware visible beside left rail
+        for rname, rel, off, rot, mkey in [
+            ("W15_RockerB", "cad/ribcage/stl/rocker_B.stl", (hx - 74, hy - 38, 6.0), (0, 0, 0.0), "gear_mid"),
+            ("W15_CombR5R7", "cad/ribcage/stl/comb_R5_R7.stl", (hx - 74, hy - 14, 6.0), (0, 0, 0.0), "gear_mid"),
+            ("W15_ClampShoeTPU", "cad/ribcage/stl/clamp_shoe_TPU.stl", (hx - 6, hy + 20, 44.5), (0, 0, 0.0), "tpu_bellows"),
+        ]:
+            p = resolve_cad(rel)
+            if p:
+                self._place_stl(rname, p, off, rot=rot, mat=self.mats[mkey])
+                self._record_cad(f"W15 Ribcage ({p.name})", p, 1)
+
+        # REAL W8 Anatomical Heart Master (60,782 tris, NIH 3DPX-022787 half-relief, z=0..40mm)
+        heart_stl = resolve_cad("cad/organs/stl/heart/heart_master_solid.stl")
+        if heart_stl:
+            self._place_stl(
+                "W8_HeartMaster_CAD", heart_stl, (hx, hy, 5.0),
+                mat=self.mats["heart_flesh"], smooth=True,
             )
-        # Pulmonary trunk
-        self._make_tube_curve(
-            "HeartPulmonaryTrunk",
-            [(hx + 8, hy + 24, 30), (hx - 14, hy + 52, 34), (hx - 34, hy + 60, 24)],
-            radius=8.0, mat=self.mats["vessel_vein"],
-        )
+            self._record_cad("W8 Real Anatomical Heart Master (heart_master_solid.stl)", heart_stl, 1)
+        else:
+            self._make_organic_blob("HeartFallback", (hx, hy, 22.0), (44, 62, 24), self.mats["heart_flesh"])
+            self._record_standin("Heart", "Fallback procedural blob (W8 STL missing)")
 
-        # Coronary surface vessels snaking across the heart
-        coronaries = [
-            ([(hx - 2, hy + 26, 44), (hx - 12, hy + 4, 48), (hx - 18, hy - 22, 42), (hx - 24, hy - 46, 32)], 2.2, "vessel_artery"),
-            ([(hx + 10, hy + 16, 42), (hx + 22, hy - 6, 42), (hx + 12, hy - 28, 36)], 1.8, "vessel_vein"),
-            ([(hx - 14, hy + 12, 42), (hx - 30, hy - 12, 36), (hx - 24, hy - 34, 32)], 1.6, "vessel_artery"),
-        ]
-        for idx, (pts, r, mkey) in enumerate(coronaries):
-            self._make_tube_curve(f"HeartCoronary_{idx}", pts, radius=r, mat=self.mats[mkey])
+        # REAL BENT 6.3 mm MILD-STEEL ROD RIBS (RM-1: hammered, heat-blued, clearing heart by 5-7mm!)
+        # Exact W15 active rib planes from cad/ribcage/scad/ribcage_params.scad: ACTIVE_RIB_YS = [46, 20, -6, -32]
+        active_rib_ys = [46.0, 20.0, -6.0, -32.0]
+        rib_apex_zs = [52.0, 54.5, 53.0, 49.0]
+        rib_spans = [0.95, 1.00, 0.94, 0.80]   # 4th rib R7 is shorter/bent misfit
+        rib_tilts = [0.0, 0.02, -0.05, -0.10]
 
-        # HALF-BUILT METAL RIBCAGE (4 curved steel ribs arching OVER heart with 5-7mm clearance, NEVER piercing!)
-        # Central vertical spine/sternum strut offset slightly left of heart center (carries "V1" marker)
+        # Left vertical steel spine strut carrying clinical "V1" marker
         self._make_box(
-            "RibSternumStrut", (22.0, 96.0, 5.5), (hx - 34, hy + 2, 49.0),
-            self.mats["rib_steel"], rot=(0.0, 0.14, 0.12), bevel=1.0,
+            "RibSpineStrutSteel", (16.0, 118.0, 4.5), (hx - 54.0, hy + 6.0, 14.0),
+            self.mats["rib_steel"], bevel=0.7,
         )
-        # Mounting bolts on sternum strut
-        for by_off in (-36, -12, 12, 36):
-            self._make_cyl(
-                f"SternumBolt_{by_off}", 2.4, 4.0,
-                (hx - 34 - by_off * 0.12, hy + 2 + by_off, 52.5),
-                self.mats["silver_hardware"], segs=6,
-            )
-
-        # 4 curved steel ribs arching cleanly over the heart (one slightly bent/asymmetric)
-        rib_specs = [
-            (hy + 34, 56.0, 0.0, 1.0),
-            (hy + 10, 58.0, 0.03, 1.0),
-            (hy - 14, 57.0, -0.08, 0.92),  # slightly bent/shorter rib
-            (hy - 38, 52.0, 0.04, 0.85),
-        ]
-        for idx, (ry, apex_z, tilt, span) in enumerate(rib_specs):
+        for idx, (dy_loc, apex_z, span, tilt) in enumerate(zip(active_rib_ys, rib_apex_zs, rib_spans, rib_tilts)):
+            ry = hy + dy_loc
             pts = [
-                (hx - 62, ry - 4, 14.0),
-                (hx - 48, ry + 2, apex_z * 0.82),
-                (hx - 12, ry + 6 + idx * 1.2, apex_z),
-                (hx + 34 * span, ry + 2 + tilt * 30, apex_z * 0.86),
-                (hx + 58 * span, ry - 6 + tilt * 40, 14.0),
+                (hx - 54.0, ry, 14.0),
+                (hx - 46.0, ry + 1.5, apex_z * 0.80),
+                (hx - 6.0, ry + 3.0 + tilt * 18.0, apex_z),
+                (hx + 34.0 * span, ry + 1.0 + tilt * 28.0, apex_z * 0.84),
+                (hx + 52.0 * span, ry - 4.0 + tilt * 36.0, 15.0),
             ]
-            # Flat-bar rib profile via curved ribbon
-            curve = bpy.data.curves.new(f"MetalRib_{idx}", type="CURVE")
-            curve.dimensions = "3D"
-            curve.bevel_depth = 3.2
-            curve.extrude = 2.4
-            curve.bevel_resolution = 2
-            curve.resolution_u = 16
-            spline = curve.splines.new("NURBS")
-            spline.points.add(len(pts) - 1)
-            for j, p in enumerate(pts):
-                spline.points[j].co = (p[0], p[1], p[2], 1.0)
-            spline.use_endpoint_u = True
-            obj = bpy.data.objects.new(f"MetalRib_{idx}", curve)
-            self._assign_mat(obj, self.mats["rib_steel"])
-            self._link(obj, self.root)
-
-            # Side mounting brackets where ribs anchor to board (outside flesh)
-            self._make_box(
-                f"RibMountL_{idx}", (12.0, 14.0, 14.0), (hx - 64, ry - 4, 10.0),
-                self.mats["dark_plate"], bevel=0.8,
+            # 6.3 mm Ø cold-bent mild steel round bar (radius 3.15 mm)
+            self._make_tube_curve(
+                f"SteelRibRod_R{idx + 4}", pts, radius=3.15, mat=self.mats["rib_steel"], res=20, bevel_res=10,
             )
-            self._make_box(
-                f"RibMountR_{idx}", (12.0, 14.0, 14.0), (hx + 60 * span, ry - 6 + tilt * 40, 10.0),
-                self.mats["dark_plate"], bevel=0.8,
-            )
+            # Pivot clevis bolt on left spine rail
+            self._make_socket_bolt(f"RibPivotBolt_L{idx}", hx - 54.0, ry, 16.5, radius=2.6, height=3.2)
 
-        # Empty planned rib mounts (half-finished story!)
-        for idx, ry in enumerate((hy - 60, hy + 56)):
+        # Printed PETG takeover clamp saddle collar on Rib R4 (second rib, dy=+20) holding clamp_shoe_TPU
+        self._make_cyl(
+            "R4_TakeoverSaddleCollar", 5.2, 10.0, (hx - 6.0, hy + 20.0, 52.5),
+            self.mats["matte_black"], rot=(0, math.pi * 0.5, 0), segs=16,
+        )
+
+        # Empty planned rib mount stations on right rail & station L5 (half-finished story!)
+        for idx, ry in enumerate([hy + 46.0, hy + 20.0, hy - 6.0, hy - 32.0, hy - 56.0]):
             self._make_box(
-                f"RibEmptyMount_{idx}", (14.0, 14.0, 10.0), (hx + 58, ry, 8.0),
-                self.mats["dark_plate"], bevel=0.6,
+                f"RibEmptyMountR_{idx}", (11.0, 11.0, 7.0), (hx + 54.0, ry, 8.5),
+                self.mats["dark_plate"], bevel=0.5,
             )
             self._make_cyl(
-                f"RibEmptyHole_{idx}", 2.5, 11.0, (hx + 58, ry, 8.2),
+                f"RibEmptyHoleR_{idx}", 2.2, 8.0, (hx + 54.0, ry, 8.8),
                 self.mats["inlet_void"], segs=12,
             )
+        self._make_cyl("RibEmptyHoleL5", 2.2, 12.0, (hx - 54.0, hy - 56.0, 9.0), self.mats["inlet_void"], segs=12)
 
         self._record_standin(
-            "Anatomical silicone heart + half-built metal ribcage",
-            "Sculpted multi-lobe procedural stand-in (no heart/ribcage STL in repo yet); ribs clear flesh by 5-7mm",
+            "Bent 6.3mm mild-steel ribcage rods (RM-1)",
+            "Hammered/heat-blued round steel bars at exact W15 ACTIVE_RIB_YS planes over real W8 heart",
         )
 
     # ------------------------------------------------------------------
-    # 4. Lungs, Bellows & Violently Torn Trachea
+    # 4. Real W8 Lungs + Real W9 Bellows (Recessed Behind CP-2) + Torn Trachea
     # ------------------------------------------------------------------
     def build_lungs_and_airway(self):
-        # Big Lung at (710, 170) — primary organ mass, lower-right
-        lbx, lby = FEATURES["lung_big"]
-        self._make_organic_blob(
-            "LungBigUpperLobe", (lbx + 4, lby + 28, 22.0), (42.0, 48.0, 24.0),
-            self.mats["lung_flesh"], rot=(0.04, 0.05, -0.18),
-            subdiv=4, disp_amp=2.6, disp_freq=0.055,
-        )
-        self._make_organic_blob(
-            "LungBigLowerLobe", (lbx - 4, lby - 28, 21.0), (46.0, 52.0, 23.0),
-            self.mats["lung_flesh"], rot=(-0.03, 0.04, -0.10),
-            subdiv=4, disp_amp=2.8, disp_freq=0.052,
-        )
+        lbx, lby = FEATURES["lung_big"]    # (710, 170)
+        lsx, lsy = FEATURES["lung_small"]  # (400, 140)
 
-        # Small Lung at (400, 140) — lying nearly sideways, lower-center-left
-        lsx, lsy = FEATURES["lung_small"]
-        self._make_organic_blob(
-            "LungSmallLeftLobe", (lsx - 22, lsy - 2, 19.0), (42.0, 30.0, 20.0),
-            self.mats["lung_flesh"], rot=(0.0, 0.04, 0.22),
-            subdiv=4, disp_amp=2.2, disp_freq=0.06,
-        )
-        self._make_organic_blob(
-            "LungSmallRightLobe", (lsx + 26, lsy + 8, 19.0), (36.0, 27.0, 19.0),
-            self.mats["lung_flesh"], rot=(0.0, -0.04, 0.14),
-            subdiv=4, disp_amp=2.0, disp_freq=0.065,
-        )
+        # REAL W8 Big Lung Master (90,926 tris, NIH 3DPX-023883) + Clamp Collar
+        lung_r_stl = resolve_cad("cad/organs/stl/lungs/lung_R_big_master_solid.stl")
+        lung_r_col = resolve_cad("cad/organs/stl/lungs/lung_R_big_clamp_collar.stl")
+        rot_r = (0.0, 0.0, -0.16)  # ~9 deg off vertical per ORGANS.md
+        if lung_r_col:
+            self._place_stl("W8_LungBig_Collar", lung_r_col, (lbx, lby, 0.0), rot=rot_r, mat=self.mats["dark_plate"])
+            self._record_cad("W8 Big Lung Clamp Collar", lung_r_col, 1)
+        if lung_r_stl:
+            self._place_stl("W8_LungBig_CAD", lung_r_stl, (lbx, lby, 4.0), rot=rot_r, mat=self.mats["lung_flesh"], smooth=True)
+            self._record_cad("W8 Real Big Lung Master (lung_R_big_master_solid.stl)", lung_r_stl, 1)
 
-        # Pleated TPU accordion bellows unit at (475, 315)
-        bx, by = FEATURES["bellows"]
-        self._make_box("BellowsBase", (56.0, 56.0, 8.0), (bx, by, 7.0), self.mats["matte_black"], bevel=1.2)
-        for k in range(6):
-            r = 25.0 if k % 2 == 0 else 19.0
-            self._make_cyl(
-                f"BellowsPleat_{k}", r, 4.2, (bx, by, 13.0 + k * 4.0),
-                self.mats["tpu_bellows"], segs=28,
-            )
-        self._make_cyl("BellowsCap", 27.0, 4.5, (bx, by, 37.5), self.mats["gear_mid"], segs=28)
-        self._make_cyl("BellowsPivotPin", 3.5, 8.0, (bx, by, 41.0), self.mats["silver_hardware"], segs=12)
-        self._record_standin(
-            "Lung accordion bellows",
-            "Procedural vertical pleated TPU bellows (W9 A01/A02 STL uses a larger side-mounted envelope)",
-        )
+        # REAL W8 Small Lung Master (51,968 tris, lying ~sideways) + Clamp Collar
+        lung_l_stl = resolve_cad("cad/organs/stl/lungs/lung_L_small_master_solid.stl")
+        lung_l_col = resolve_cad("cad/organs/stl/lungs/lung_L_small_clamp_collar.stl")
+        rot_l = (0.0, 0.0, 1.38)  # ~79 deg sideways per ORGANS.md
+        if lung_l_col:
+            self._place_stl("W8_LungSmall_Collar", lung_l_col, (lsx, lsy, 0.0), rot=rot_l, mat=self.mats["dark_plate"])
+            self._record_cad("W8 Small Lung Clamp Collar", lung_l_col, 1)
+        if lung_l_stl:
+            self._place_stl("W8_LungSmall_CAD", lung_l_stl, (lsx, lsy, 4.0), rot=rot_l, mat=self.mats["lung_flesh"], smooth=True)
+            self._record_cad("W8 Real Small Lung Master (lung_L_small_master_solid.stl)", lung_l_stl, 1)
 
-        # Crank linkage rod from bellows crank gear (430, 330) to bellows (475, 315)
-        self._make_tube_curve(
-            "BellowsCrankRod", [(430, 330, 26), (bx, by, 30)],
-            radius=3.0, mat=self.mats["silver_hardware"],
-        )
+        # REAL W9 Lung Bellows & Crank Drive (recessed behind sheet-metal cutaway plate CP-2!)
+        bx, by = FEATURES["bellows"]          # (554, 330)
+        cx, cy = FEATURES["bellows_crank"]    # (430, 330)
+        px, py = FEATURES["bellows_pinion"]   # (384.85, 330)
+        rx, ry = FEATURES["bellows_rocker"]   # (492, 400)
 
-        # Ribbed cartilage bronchi + TORN TRACHEA
-        # Bronchus to small lung
-        bronchus_s = [(lsx + 12, lsy + 14, 34), (470, 230, 34), (545, 255, 34)]
-        self._make_tube_curve("BronchusSmall", bronchus_s, radius=5.5, mat=self.mats["trachea_cartilage"])
-        # Bronchus to big lung
-        bronchus_b = [(lbx - 16, lby + 62, 34), (625, 252, 34), (545, 255, 34)]
-        self._make_tube_curve("BronchusBig", bronchus_b, radius=6.2, mat=self.mats["trachea_cartilage"])
-        # Main trachea running up-right from Y-junction (545, 255) to VIOLENT TORN END at (755, 382)
-        tx, ty = FEATURES["trachea_torn_pt"]
-        trachea_pts = [(545, 255, 34), (620, 298, 35), (695, 345, 36), (tx, ty, 35)]
-        self._make_tube_curve("TracheaMain", trachea_pts, radius=7.2, mat=self.mats["trachea_cartilage"])
+        w9_parts = [
+            # A01 bellows pleats lie along local Z (0..108mm) -> rotate +90deg around X so pleats run along Y in-plane!
+            ("W9_A01_LungBellows_TPU", "cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl", (bx, by + 52.0, 15.0), (math.pi * 0.5, 0.0, 0.0), "tpu_bellows"),
+            ("W9_A02_BellowsBaseFrame", "cad/pneumatics/stl/lung_drive/A02_bellows_base_frame_petg.stl", (bx, by - 55.0, 0.0), (0, 0, 0), "matte_black"),
+            ("W9_A03_BellowsMovingPlaten", "cad/pneumatics/stl/lung_drive/A03_bellows_moving_platen_petg.stl", (bx, by + 50.0, 0.0), (0, 0, 0), "dark_plate"),
+            ("W9_A04_CrankDriveGear30T", "cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_m2_30t_petg.stl", (cx, cy, 4.0), (0, 0, 0.25), "gear_mid"),
+            ("W9_A05_MotorPinion15T", "cad/pneumatics/stl/lung_drive/A05_motor_pinion_m2_15t_petg.stl", (px, py, 4.0), (0, 0, -0.5), "gear_deep"),
+            ("W9_A06_WalkingBeamRocker", "cad/pneumatics/stl/lung_drive/A06_walking_beam_rocker_petg.stl", (rx, ry, 12.0), (0, 0, -0.10), "gear_front"),
+        ]
+        for wname, rel, loc, rot, mkey in w9_parts:
+            p = resolve_cad(rel)
+            if p:
+                self._place_stl(wname, p, loc, rot=rot, mat=self.mats[mkey])
+                self._record_cad(f"W9 Lung Drive ({p.name})", p, 1)
 
-        # Cartilage rings along trachea for unmistakable anatomical texture
-        ang_tr = math.atan2(ty - 255, tx - 545)
+        # Exposed steel crank pushrod glimpsed through CP-2 cutaway slot
+        self._make_tube_curve("BellowsSteelPushrodL", [(cx + 16, cy + 12, 24.0), (rx - 56, ry + 5, 24.0)], radius=2.6, mat=self.mats["silver_hardware"])
+        self._make_tube_curve("BellowsSteelPushrodR", [(rx + 56, ry - 5, 24.0), (bx, by + 54, 24.0)], radius=2.6, mat=self.mats["silver_hardware"])
+        self._make_socket_bolt("BellowsRockerPivot", rx, ry, 26.0, radius=3.2, height=3.5)
+
+        # Ribbed cartilage bronchi + VIOLENTLY TORN TRACHEA
+        bronchus_s = [(lsx + 18, lsy + 20, 29.0), (475, 212, 31.0), (548, 242, 32.0)]
+        self._make_tube_curve("BronchusSmall", bronchus_s, radius=5.2, mat=self.mats["trachea_cartilage"])
+        bronchus_b = [(lbx - 18, lby + 68, 30.0), (625, 244, 32.0), (548, 242, 32.0)]
+        self._make_tube_curve("BronchusBig", bronchus_b, radius=6.0, mat=self.mats["trachea_cartilage"])
+
+        tx, ty = FEATURES["trachea_torn_pt"]  # (760, 380)
+        trachea_pts = [(548, 242, 32.0), (632, 294, 38.5), (702, 344, 37.0), (tx, ty, 35.0)]
+        self._make_tube_curve("TracheaMain", trachea_pts, radius=6.8, mat=self.mats["trachea_cartilage"])
+
+        ang_tr = math.atan2(ty - 242.0, tx - 548.0)
         for k in range(18):
             t = k / 17.0
-            rx = 545 + (tx - 545) * t
-            ry = 255 + (ty - 255) * t
+            rx_t = 548.0 + (tx - 548.0) * t
+            ry_t = 242.0 + (ty - 242.0) * t
+            rz_t = 32.0 + 6.5 * math.sin(t * math.pi)
             self._make_cyl(
-                f"TracheaRing_{k}", 8.3, 2.8, (rx, ry, 35.0),
-                self.mats["trachea_cartilage"],
-                rot=(0.0, math.pi * 0.5, ang_tr), segs=16,
+                f"TracheaRing_{k}", 7.9, 2.6, (rx_t, ry_t, rz_t),
+                self.mats["trachea_cartilage"], rot=(0.0, math.pi * 0.5, ang_tr), segs=16,
             )
-
-        # Jagged torn dark lumen + bloodied frayed end at (755, 382)
+        # Torn bloodied lumen at violent break point
         self._make_cyl(
-            "TracheaTornLumen", 5.2, 4.0, (tx + 2, ty + 1, 35.0),
+            "TracheaTornLumen", 5.0, 4.0, (tx + 2, ty + 1, 35.0),
             self.mats["blood_dried"], rot=(0.0, math.pi * 0.5, ang_tr), segs=12,
         )
-        # Upper severed stub hanging from the exiled throat (855, 470) -> (825, 430)
+        # Upper severed stub hanging from exiled throat
         thx, thy = FEATURES["throat"]
         self._make_tube_curve(
-            "TracheaUpperStub", [(thx - 4, thy - 22, 30), (826, 424, 32)],
-            radius=6.8, mat=self.mats["throat_dead"],
+            "TracheaUpperStub", [(thx - 4, thy - 24, 30.0), (826, 424, 32.0)],
+            radius=6.4, mat=self.mats["throat_dead"],
         )
 
-        self._record_standin(
-            "Silicone lungs + ribbed cartilage bronchi & torn trachea",
-            "Sculpted multi-lobe procedural stand-ins (no lung/trachea STL in repo yet)",
-        )
+        self._record_standin("Ribbed cartilage bronchi & torn trachea", "Procedural anatomical airway tubing connecting real W8 lungs to severed throat")
 
     # ------------------------------------------------------------------
-    # 5. Five Revision-Differentiated Eyes
+    # 5. Four Eyes (Realistic 24mm Acrylic Doll-Eye Shading, ZERO Bare Square Faceplates)
     # ------------------------------------------------------------------
     def _build_eyeball(
         self,
@@ -703,15 +818,20 @@ class SceneBuilder:
         iris_mat: bpy.types.Material,
         look_euler: tuple[float, float, float] = (0.0, 0.0, 0.0),
     ) -> bpy.types.Object:
+        """Realistic 24mm acrylic doll-eye optics: veined sclera, recessed concave fibrous iris,
+        deep black pupil, and refractive optical corneal bulge (IOR 1.49)."""
         pivot = bpy.data.objects.new(f"{name}_Pivot", None)
         pivot.location = loc
         pivot.rotation_euler = look_euler
         self._link(pivot, self.root)
 
-        # Sclera sphere
+        # 1. Sclera sphere with recessed anterior chamber (flattened at 0.72 so sclera NEVER pokes through concave iris!)
         mesh = bpy.data.meshes.new(f"{name}_Sclera")
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=18, radius=radius)
+        bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=22, radius=radius)
+        for v in bm.verts:
+            if v.co.z > radius * 0.72:
+                v.co.z = radius * 0.72
         bm.to_mesh(mesh)
         bm.free()
         sclera = bpy.data.objects.new(f"{name}_Sclera", mesh)
@@ -719,44 +839,47 @@ class SceneBuilder:
         self._set_smooth(sclera, True)
         self._link(sclera, pivot)
 
-        # Iris disc cleanly protruding on +Z front pole of sclera (inside clear cornea)
+        # 2. Concave fibrous iris disc recessed inside the anterior chamber (Object-space radial shader!)
+        iris_r = radius * 0.54
         iris_mesh = bpy.data.meshes.new(f"{name}_Iris")
         bm = bmesh.new()
-        bmesh.ops.create_cone(
-            bm, cap_ends=True, segments=32,
-            radius1=radius * 0.48, radius2=radius * 0.44, depth=radius * 0.24,
-        )
+        n_ring = 40
+        # Outer rim at z=0.25, inner pupil rim recessed to z=-0.95mm for deep acrylic doll-eye parallax!
+        v_out = [bm.verts.new((iris_r * math.cos(2 * math.pi * i / n_ring), iris_r * math.sin(2 * math.pi * i / n_ring), 0.25)) for i in range(n_ring)]
+        v_mid = [bm.verts.new((iris_r * 0.55 * math.cos(2 * math.pi * i / n_ring), iris_r * 0.55 * math.sin(2 * math.pi * i / n_ring), -0.45)) for i in range(n_ring)]
+        v_in = [bm.verts.new((iris_r * 0.30 * math.cos(2 * math.pi * i / n_ring), iris_r * 0.30 * math.sin(2 * math.pi * i / n_ring), -0.95)) for i in range(n_ring)]
+        for i in range(n_ring):
+            ni = (i + 1) % n_ring
+            bm.faces.new((v_out[i], v_out[ni], v_mid[ni], v_mid[i]))
+            bm.faces.new((v_mid[i], v_mid[ni], v_in[ni], v_in[i]))
         bm.to_mesh(iris_mesh)
         bm.free()
         iris = bpy.data.objects.new(f"{name}_Iris", iris_mesh)
-        iris.location = (0, 0, radius * 0.90)
+        iris.location = (0.0, 0.0, radius * 0.84)
         self._assign_mat(iris, iris_mat)
         self._set_smooth(iris, True)
         self._link(iris, pivot)
 
-        # Jet-black pupil centered on front of iris
+        # 3. Deep jet-black pupil seated cleanly behind iris inner rim (zero gap!)
         pupil_mesh = bpy.data.meshes.new(f"{name}_Pupil")
         bm = bmesh.new()
-        bmesh.ops.create_cone(
-            bm, cap_ends=True, segments=28,
-            radius1=radius * 0.21, radius2=radius * 0.20, depth=radius * 0.14,
-        )
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=iris_r * 0.38, radius2=iris_r * 0.36, depth=0.7)
         bm.to_mesh(pupil_mesh)
         bm.free()
         pupil = bpy.data.objects.new(f"{name}_Pupil", pupil_mesh)
-        pupil.location = (0, 0, radius * 0.97)
+        pupil.location = (0.0, 0.0, radius * 0.84 - 0.82)
         self._assign_mat(pupil, self.mats["eye_pupil"])
         self._link(pupil, pivot)
 
-        # Glossy clear cornea dome arching over iris & pupil
+        # 4. Optical acrylic corneal bulge arching over anterior chamber (sharp specular catchlights!)
         cornea_mesh = bpy.data.meshes.new(f"{name}_Cornea")
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=18, radius=radius * 0.56)
+        bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=22, radius=radius * 0.58)
         bm.to_mesh(cornea_mesh)
         bm.free()
         cornea = bpy.data.objects.new(f"{name}_Cornea", cornea_mesh)
-        cornea.location = (0, 0, radius * 0.72)
-        cornea.scale = (1.0, 1.0, 0.78)
+        cornea.location = (0.0, 0.0, radius * 0.72)
+        cornea.scale = (1.0, 1.0, 0.72)
         self._assign_mat(cornea, self.mats["eye_cornea"])
         self._set_smooth(cornea, True)
         self._link(cornea, pivot)
@@ -766,139 +889,200 @@ class SceneBuilder:
     def build_eyes(self):
         eyes = FEATURES["eyes"]
 
-        # (a) DOMINANT EYE — (370, 470): realistic, eyelids, smooth precise tracking
+        # (a) DOMINANT EYE — (370, 470): 24mm acrylic doll eye, W7 housing 100% BURIED under torn flesh collar!
         dx, dy = eyes["dominant"]
-        dom_housing = resolve_cad("cad/eyes/stl/dominant_housing.stl")
-        if dom_housing:
-            self._place_stl("EyeDom_Housing_CAD", dom_housing, (dx, dy, 2.0), mat=self.mats["matte_black"])
-            self._record_cad("W7 Dominant Eye Housing", dom_housing, 1)
-        else:
-            self._make_cyl("EyeDom_Housing", 28.0, 26.0, (dx, dy, 13.0), self.mats["matte_black"])
+        dom_h = resolve_cad("cad/eyes/stl/dominant_housing.stl")
+        if dom_h:
+            self._place_stl("EyeDom_Housing_Buried", dom_h, (dx, dy, -24.0), mat=self.mats["matte_black"])
+            self._record_cad("W7 Dominant Eye Housing (buried under torn flesh collar)", dom_h, 1)
 
-        self._build_eyeball("EyeDominant", (dx, dy, 26.0), 18.0, self.mats["iris_dominant"], look_euler=(0.06, -0.05, 0.0))
-        # Sculpted fleshy upper & lower eyelids wrapping tightly around the dominant eye
-        self._make_organic_blob(
-            "EyeDom_UpperLid", (dx, dy + 15.5, 33.5), (24.0, 8.5, 9.5),
-            self.mats["eyelid_flesh"], rot=(0.28, 0.0, 0.0), subdiv=4, disp_amp=0.65, disp_freq=0.11,
+        self._build_eyeball("EyeDominant", (dx, dy, 25.0), 15.0, self.mats["iris_dominant"], look_euler=(0.05, -0.06, 0.0))
+
+        # Continuous anatomical almond-shaped fleshy eyelid collar + organic torn silicone socket (NO sausage lips!)
+        lid_pts = []
+        lid_radii = []
+        n_lid = 28
+        for k in range(n_lid):
+            a = 2.0 * math.pi * k / n_lid
+            # Almond eye opening: wider horizontally (20.5mm), tighter vertically (13.8mm), recessed at inner/outer canthus
+            lx = dx + 20.5 * math.cos(a)
+            ly = dy + 13.8 * math.sin(a)
+            lz = 29.0 + 4.8 * (math.sin(a) ** 2)
+            lid_pts.append((lx, ly, lz))
+            lid_radii.append(0.85 + 0.35 * abs(math.sin(a)))
+        self._make_tube_curve(
+            "EyeDom_EyelidAperture", lid_pts, radius=4.6, mat=self.mats["eyelid_flesh"],
+            radii=lid_radii, res=24, bevel_res=12, cyclic=True,
         )
-        self._make_organic_blob(
-            "EyeDom_LowerLid", (dx, dy - 15.0, 32.5), (23.0, 8.0, 8.5),
-            self.mats["eyelid_flesh"], rot=(-0.25, 0.0, 0.0), subdiv=4, disp_amp=0.60, disp_freq=0.11,
+        # Outer irregular torn adipose flesh socket swallowing the 60x60 housing seamlessly
+        outer_pts = []
+        outer_radii = []
+        for k in range(24):
+            a = 2.0 * math.pi * k / 24
+            r_x = 30.0 + 5.5 * math.sin(a * 3.0 + 0.6)
+            r_y = 26.0 + 4.5 * math.cos(a * 2.0 - 0.4)
+            outer_pts.append((dx + r_x * math.cos(a), dy + r_y * math.sin(a), 19.5 + 3.0 * math.sin(a * 4.0)))
+            outer_radii.append(0.9 + 0.35 * math.cos(a * 3.0))
+        self._make_tube_curve(
+            "EyeDom_TornFleshCollar", outer_pts, radius=11.5, mat=self.mats["gunky_flesh"],
+            radii=outer_radii, res=24, bevel_res=10, cyclic=True,
         )
-        # Dark recessed crimson eye socket surround
+        # Amber serous seepage at flesh-metal socket margin
         self._make_organic_blob(
-            "EyeDom_Socket", (dx, dy, 17.0), (31.0, 26.0, 13.0),
-            self.mats["heart_flesh"], subdiv=3, disp_amp=1.4, disp_freq=0.09,
+            "EyeDom_SerousSeep", (dx - 18, dy - 22, 17.0), (9.5, 6.5, 3.2),
+            self.mats["serous_amber"], subdiv=3, disp_amp=0.8, disp_freq=0.15,
         )
 
-        # (b) REV4 EYE — (795, 330): older cloudy eye behind real 5-tooth occluding gear!
+        # (b) REV4 EYE — (795, 280): cloudy blue-grey macro eye buried behind CP-3 steel aperture & asymmetric shutter!
         rx, ry = eyes["rev4"]
-        self._make_cyl("EyeREV4_Housing", 20.0, 18.0, (rx, ry, 9.0), self.mats["dark_plate"])
-        self._build_eyeball("EyeREV4", (rx, ry, 14.0), 13.5, self.mats["iris_rev4"], look_euler=(0.12, -0.18, 0.0))
+        sim_h = resolve_cad("cad/eyes/stl/simple_housing.stl")
+        if sim_h:
+            self._place_stl("EyeREV4_Housing_Buried", sim_h, (rx, ry, -24.0), mat=self.mats["matte_black"])
+            self._record_cad("W7 Simple Eye Housing (REV4, buried behind CP-3)", sim_h, 1)
+        self._build_eyeball("EyeREV4", (rx, ry, 14.0), 13.0, self.mats["iris_rev4"], look_euler=(0.10, -0.15, 0.0))
 
-        # (c) CROSSED-OUT EYE — (110, 140): X-cuts + 4 rusted staples + dried blood, aiming OFF-target
+        # (c) CROSSED-OUT EYE — (110, 140): 24mm acrylic eye peering through an X-STAPLED FLESHY SILICONE SHROUD!
         cx, cy = eyes["crossed"]
-        self._make_cyl("EyeCrossed_Housing", 21.0, 18.0, (cx, cy, 9.0), self.mats["dark_plate"])
-        self._make_organic_blob(
-            "EyeCrossed_Socket", (cx, cy, 14.0), (25.0, 23.0, 10.0),
-            self.mats["heart_flesh"], subdiv=3, disp_amp=1.5, disp_freq=0.09,
-        )
-        # Aimed visibly off-target (tilted up-left!)
-        piv = self._build_eyeball("EyeCrossed", (cx, cy, 20.0), 14.5, self.mats["iris_crossed"], look_euler=(-0.24, -0.28, 0.0))
-        # X-shaped deep dark bloodied cuts spanning the entire 29 mm eye edge-to-edge
-        for ang in (math.pi * 0.25, -math.pi * 0.25):
-            cut = self._make_box(
-                f"EyeCrossed_Cut_{ang:.2f}", (30.0, 1.8, 2.4),
-                (cx, cy, 34.0), self.mats["blood_dried"], rot=(0, 0, ang),
+        if sim_h:
+            self._place_stl("EyeCrossed_Housing_Buried", sim_h, (cx, cy, -24.0), mat=self.mats["matte_black"])
+            self._record_cad("W7 Simple Eye Housing (Crossed-Out, buried under X-stapled shroud)", sim_h, 1)
+
+        # Eyeball shifted behind the stapled fleshy shroud, staring visibly OFF-target!
+        self._build_eyeball("EyeCrossed", (cx, cy, 19.5), 13.5, self.mats["iris_crossed"], look_euler=(-0.22, -0.26, 0.0))
+
+        # 4 high-res fleshy silicone membrane flaps meeting in an X-incision partially sutured shut!
+        flap_specs = [
+            (cx, cy + 16.0, 29.0, (24.0, 11.5, 7.5), (0.22, 0.0, 0.0)),   # top flap
+            (cx, cy - 16.0, 29.0, (24.0, 11.5, 7.5), (-0.22, 0.0, 0.0)),  # bottom flap
+            (cx - 17.0, cy, 28.5, (12.0, 22.0, 7.5), (0.0, -0.22, 0.0)),  # left flap
+            (cx + 17.0, cy, 28.5, (12.0, 22.0, 7.5), (0.0, 0.22, 0.0)),   # right flap
+        ]
+        for fi, (fx, fy, fz, fsc, frot) in enumerate(flap_specs):
+            self._make_organic_blob(
+                f"EyeCrossed_ShroudFlap_{fi}", (fx, fy, fz), fsc,
+                self.mats["eyelid_flesh"], rot=frot, subdiv=4, disp_amp=1.1, disp_freq=0.11,
             )
-            # 2 rusted wire staples bridging each cut
-            for off in (-6.5, 6.5):
+        # Outer torn flesh surround completely hiding the 58x58 housing
+        self._make_organic_blob(
+            "EyeCrossed_OuterCollar", (cx, cy, 14.0), (36.0, 34.0, 11.0),
+            self.mats["gunky_flesh"], subdiv=4, disp_amp=2.2, disp_freq=0.08,
+        )
+
+        # Real rusted steel staples spanning the X-incision + surgical wet blood at staple punctures!
+        for ang in (math.pi * 0.25, -math.pi * 0.25):
+            for off in (-9.5, 9.5):
                 sx = cx + off * math.cos(ang)
                 sy = cy + off * math.sin(ang)
+                # Wire staple bridge + two bent legs
                 self._make_box(
-                    f"EyeStaple_{ang:.2f}_{off:.1f}", (1.1, 6.2, 1.4),
-                    (sx, sy, 35.4), self.mats["rusted_staple"], rot=(0, 0, ang),
+                    f"EyeStapleBridge_{ang:.2f}_{off:.1f}", (1.2, 7.8, 1.3),
+                    (sx, sy, 35.8), self.mats["rusted_staple"], rot=(0, 0, ang), bevel=0.2,
                 )
-                # Dried blood crust at staple punctures
-                for side in (-2.8, 2.8):
+                for side in (-3.4, 3.4):
                     px = sx - side * math.sin(ang)
                     py = sy + side * math.cos(ang)
                     self._make_cyl(
-                        f"StapleBlood_{ang:.2f}_{off:.1f}_{side:.1f}", 1.7, 1.0,
-                        (px, py, 34.4), self.mats["blood_fresh"], segs=10,
+                        f"EyeStapleLeg_{ang:.2f}_{off:.1f}_{side:.1f}", 0.6, 3.5,
+                        (px, py, 34.2), self.mats["rusted_staple"], segs=8,
+                    )
+                    self._make_cyl(
+                        f"StapleBlood_{ang:.2f}_{off:.1f}_{side:.1f}", 1.6, 0.9,
+                        (px, py, 34.0), self.mats["blood_fresh"], segs=10,
                     )
 
-        # (d) TRAPPED EYE — (505, 360): inside real W5 anchor_trapped_eye ring gear!
-        tx, ty = eyes["trapped"]
-        trap_h = resolve_cad("cad/eyes/stl/trapped_housing.stl")
-        if trap_h:
-            self._place_stl("EyeTrapped_Housing_CAD", trap_h, (tx, ty, 0.0), mat=self.mats["matte_black"])
-            self._record_cad("W7 Trapped Eye Housing", trap_h, 1)
-        self._build_eyeball("EyeTrapped", (tx, ty, 20.0), 12.5, self.mats["iris_trapped"], look_euler=(0.05, 0.22, 0.0))
-
-        # (e) HIDDEN EYE — (440, 280): recessed deep inside the dark inlet cavity!
+        # (d) HIDDEN EYE — (440, 280): recessed deep inside matte-black shadow cavity behind CP-2 lip!
         hix, hiy = eyes["hidden"]
-        self._build_eyeball("EyeHidden", (hix, hiy, 8.0), 11.5, self.mats["iris_hidden"], look_euler=(0.0, 0.08, 0.0))
+        hid_h = resolve_cad("cad/eyes/stl/hidden_housing.stl")
+        if hid_h:
+            self._place_stl("EyeHidden_Housing_Buried", hid_h, (hix, hiy, -18.0), mat=self.mats["matte_black"])
+            self._record_cad("W7 Hidden Eye Housing (deep recessed behind CP-2)", hid_h, 1)
+        self._build_eyeball("EyeHidden", (hix, hiy, 9.0), 11.5, self.mats["iris_hidden"], look_euler=(0.0, 0.08, 0.0))
 
         self._record_standin(
-            "5 Eyeballs (sclera, procedural iris, clear cornea, fleshy lids, X-cut staples)",
-            "Procedural optical eyeballs fitted inside W7 housings and W5 occluding/trapped gear rings",
+            "4 Optical Eyeballs (24mm acrylic doll-eye shading for Dominant & Crossed-Out; macro iris for REV4 & Hidden; X-stapled flesh shroud)",
+            "Trapped eye cut per docs/ART_DIRECTION.md default; all W7 square faceplates buried under flesh/metal",
         )
 
     # ------------------------------------------------------------------
-    # 6. Pipe Highway, Flange Clamps, Organic Splices & Closed Valve
+    # 6. Pipe Highway (Real W11 Hydraulics Fittings, Frosted Supply, Smoked Return, Swallowed!)
     # ------------------------------------------------------------------
     def build_pipe_highway(self):
         hw = FEATURES["highway"]
         x0, x1 = hw["x0"], hw["x1"]
-        ys, yr = hw["supply_y"], hw["return_y"]
-        zs, zr = hw["z_supply"], hw["z_return"]
+        ys, yr = hw["supply_y"], hw["return_y"]  # 245.0, 219.0 (26mm W11 spacing)
+        zs, zr = hw["z_supply"], hw["z_return"]  # 28.0, 28.0
         length = x1 - x0
         xc = (x0 + x1) * 0.5
+        yc = (ys + yr) * 0.5
 
-        # Straight rigid clear acrylic mains (12mm OD) + inner fluid cores (8.6mm OD)
+        # Supply main: frosted lab sight-glass (12mm OD) + deep oxblood arterial fluid (NO neon glow!)
         self._make_cyl(
-            "PipeSupply_Glass", 6.0, length, (xc, ys, zs),
+            "PipeSupply_FrostedGlass", 6.0, length, (xc, ys, zs),
             self.mats["clear_pipe"], rot=(0, math.pi * 0.5, 0), segs=28,
         )
         self._make_cyl(
-            "PipeSupply_Fluid", 4.3, length - 1.0, (xc, ys, zs),
+            "PipeSupply_OxbloodFluid", 4.3, length - 1.0, (xc, ys, zs),
             self.mats["fluid_artery"], rot=(0, math.pi * 0.5, 0), segs=24,
         )
+        # Return main: dark smoked/tinted glass (12mm OD) + dark venous fluid
         self._make_cyl(
-            "PipeReturn_Glass", 6.0, length, (xc, yr, zr),
-            self.mats["clear_pipe"], rot=(0, math.pi * 0.5, 0), segs=28,
+            "PipeReturn_SmokedGlass", 6.0, length, (xc, yr, zr),
+            self.mats["smoked_pipe"], rot=(0, math.pi * 0.5, 0), segs=28,
         )
         self._make_cyl(
-            "PipeReturn_Fluid", 4.3, length - 1.0, (xc, yr, zr),
+            "PipeReturn_VenousFluid", 4.3, length - 1.0, (xc, yr, zr),
             self.mats["fluid_vein"], rot=(0, math.pi * 0.5, 0), segs=24,
         )
 
-        # End U-loop at x1 connecting supply to return
-        loop_pts = [(x1, ys, zs), (x1 + 16, (ys + yr) * 0.5, zs - 1), (x1, yr, zr)]
-        self._make_tube_curve("PipeEndLoop_Glass", loop_pts, radius=5.5, mat=self.mats["clear_pipe"])
+        # End U-loop at x1 + REAL W11 return bend guide
+        loop_pts = [(x1, ys, zs), (x1 + 16, yc, zs - 0.5), (x1, yr, zr)]
+        self._make_tube_curve("PipeEndLoop_Glass", loop_pts, radius=5.6, mat=self.mats["smoked_pipe"])
         self._make_tube_curve("PipeEndLoop_Fluid", loop_pts, radius=3.8, mat=self.mats["fluid_vein"])
+        bend_stl = resolve_cad("cad/hydraulics/stl/07_return_bend_guide_petg.stl")
+        if bend_stl:
+            self._place_stl("W11_ReturnBendGuide", bend_stl, (x1 + 6.0, yc, 18.0), mat=self.mats["matte_black"])
+            self._record_cad("W11 Return Bend Guide", bend_stl, 1)
 
-        # Dual flange clamps + silver hex bolts along pipe highway
-        for idx, cx in enumerate(hw["clamps_x"]):
-            self._make_box(
-                f"FlangeClamp_{idx}", (14.0, 48.0, 18.0), (cx, (ys + yr) * 0.5, zr - 2.0),
-                self.mats["matte_black"], bevel=1.2,
-            )
-            # Top & bottom silver M3 hex bolts
-            for by in (ys + 14.0, (ys + yr) * 0.5, yr - 14.0):
-                self._make_cyl(
-                    f"ClampBolt_{idx}_{by:.0f}", 2.0, 5.0, (cx, by, zs + 6.5),
-                    self.mats["silver_hardware"], segs=6,
-                )
+        # REAL W11 Dual Pipe Clamps (base + cap) with REAL BLACKENED SOCKET-HEAD SCREWS (NO printed thumbscrews!)
+        clamp_base = resolve_cad("cad/hydraulics/stl/01_clamp_dual_base.stl")
+        clamp_cap = resolve_cad("cad/hydraulics/stl/01_clamp_dual_cap.stl")
+        if clamp_base and clamp_cap:
+            for idx, cx in enumerate(hw["clamps_x"]):
+                self._place_stl(f"W11_ClampBase_{idx}", clamp_base, (cx, yc, zs - 13.7), mat=self.mats["matte_black"])
+                self._place_stl(f"W11_ClampCap_{idx}", clamp_cap, (cx, yc, zs), mat=self.mats["dark_plate"])
+                for by in (ys + 14.0, yc, yr - 14.0):
+                    self._make_socket_bolt(f"W11_ClampBolt_{idx}_{by:.0f}", cx, by, zs + 13.2, radius=2.1, height=2.6)
+            self._record_cad("W11 Dual Pipe Clamps (base + cap)", clamp_base, len(hw["clamps_x"]) * 2)
 
-        # Biology-to-plumbing splices (brass barb + silver jubilee worm-drive clamp + organic vessels)
+        # REAL W11 Compliant Silicone Pulse Chamber beside heart feed (165, 245)
+        pcx, pcy = hw["pulse_chamber_xy"]
+        p_housing = resolve_cad("cad/hydraulics/stl/07_pulse_housing_petg.stl")
+        p_bulb = resolve_cad("cad/hydraulics/stl/07_pulse_bulb_tpu.stl")
+        if p_housing and p_bulb:
+            self._place_stl("W11_PulseHousing", p_housing, (pcx, pcy, zs - 6.0), mat=self.mats["dark_plate"])
+            self._place_stl("W11_PulseBulb", p_bulb, (pcx, pcy, zs + 1.0), mat=self.mats["vessel_artery"], smooth=True)
+            self._record_cad("W11 Compliant Pulse Chamber (housing + bulb)", p_housing, 2)
+
+        # REAL W11 Junction Tees at organic splice stations
+        tee_det = resolve_cad("cad/hydraulics/stl/02_junction_tee_detour.stl")
+        tee_str = resolve_cad("cad/hydraulics/stl/02_junction_tee_straight.stl")
+        if tee_det:
+            for idx, tx in enumerate(hw["tees_supply_x"]):
+                self._place_stl(f"W11_TeeSupply_{idx}", tee_det, (tx, ys, zs - 13.0), mat=self.mats["dark_plate"])
+            self._record_cad("W11 Junction Tee Detour (supply)", tee_det, len(hw["tees_supply_x"]))
+        if tee_str:
+            for idx, tx in enumerate(hw["tees_return_x"]):
+                self._place_stl(f"W11_TeeReturn_{idx}", tee_str, (tx, yr, zr - 13.0), mat=self.mats["dark_plate"])
+            self._record_cad("W11 Junction Tee Straight (return)", tee_str, len(hw["tees_return_x"]))
+
+        # Real Brass Barbs + Stainless Jubilee Clips + Organic Vessel Splices (RM-4)
         def add_splice(name, sx, sy, sz, target_pts, is_artery=True):
-            # Brass tee collar + silver jubilee clamp band
-            self._make_cyl(f"{name}_Barb", 7.2, 12.0, (sx, sy, sz), self.mats["gear_brass"], segs=18)
-            self._make_cyl(f"{name}_Jubilee", 7.6, 5.0, (sx, sy + (8 if target_pts[1][1] > sy else -8), sz), self.mats["silver_hardware"], segs=18)
+            dy_dir = 1.0 if target_pts[1][1] > sy else -1.0
+            self._make_cyl(f"{name}_BrassBarb", 6.5, 11.0, (sx, sy + dy_dir * 6.0, sz), self.mats["gear_brass"], rot=(math.pi * 0.5, 0, 0), segs=18)
+            self._make_cyl(f"{name}_SSJubilee", 7.3, 5.2, (sx, sy + dy_dir * 12.0, sz), self.mats["silver_hardware"], rot=(math.pi * 0.5, 0, 0), segs=18)
+            self._make_box(f"{name}_JubileeScrew", (5.5, 3.8, 3.8), (sx + 6.8, sy + dy_dir * 12.0, sz + 2.0), self.mats["silver_hardware"], bevel=0.3)
             self._make_tube_curve(
-                f"{name}_Vessel", target_pts, radius=3.6 if is_artery else 3.2,
+                f"{name}_Vessel", target_pts, radius=3.5 if is_artery else 3.1,
                 mat=self.mats["vessel_artery"] if is_artery else self.mats["vessel_vein"],
             )
 
@@ -906,231 +1090,217 @@ class SceneBuilder:
         lsx, lsy = FEATURES["lung_small"]
         lbx, lby = FEATURES["lung_big"]
 
-        # Heart feed & return vessels
-        add_splice("Splice_HeartFeed", 125.0, ys, zs, [(125, ys, zs), (145, 290, 26), (hx - 12, hy - 30, 26)], True)
-        add_splice("Splice_HeartReturn", 180.0, yr, zr, [(180, yr, zr), (195, 280, 22), (hx + 16, hy - 25, 22)], False)
-        # Small lung arterial & venous splices
-        add_splice("Splice_LungSmallA", 300.0, ys, zs, [(300, ys, zs), (325, 195, 28), (lsx - 10, lsy + 18, 28)], True)
-        add_splice("Splice_LungSmallV", 430.0, yr, zr, [(430, yr, zr), (435, 175, 24), (lsx + 30, lsy + 8, 24)], False)
-        # Big lung arterial & venous splices
-        add_splice("Splice_LungBigA", 520.0, ys, zs, [(520, ys, zs), (585, 220, 28), (lbx - 28, lby + 30, 28)], True)
-        add_splice("Splice_LungBigV", 650.0, yr, zr, [(650, yr, zr), (660, 175, 24), (lbx - 20, lby - 15, 24)], False)
-        # Organic arterial vessel meandering from heart -> ratchet -> lower gear field (stays clear of trapped eye)
+        add_splice("Splice_HeartFeed", 125.0, ys, zs, [(125, ys + 10, zs), (146, 294, 27), (hx - 14, hy - 34, 24)], True)
+        add_splice("Splice_HeartReturn", 185.0, yr, zr, [(185, yr + 10, zr), (198, 282, 22), (hx + 16, hy - 28, 22)], False)
+        add_splice("Splice_LungSmallA", 300.0, ys, zs, [(300, ys - 10, zs), (332, 195, 27), (lsx - 12, lsy + 18, 26)], True)
+        add_splice("Splice_LungSmallV", 430.0, yr, zr, [(430, yr - 10, zr), (434, 174, 24), (lsx + 28, lsy + 10, 23)], False)
+        add_splice("Splice_LungBigA", 520.0, ys, zs, [(520, ys - 10, zs), (586, 218, 27), (lbx - 28, lby + 30, 26)], True)
+        add_splice("Splice_LungBigV", 650.0, yr, zr, [(650, yr - 10, zr), (662, 174, 24), (lbx - 20, lby - 15, 23)], False)
+
+        # Organic artery meandering from heart -> ratchet
         self._make_tube_curve(
             "Artery_HeartToRatchet",
-            [(hx + 24, hy - 22, 24), (242, 312, 22), (282, 286, 21), (345, 265, 20), (410, 255, 20)],
-            radius=2.6, mat=self.mats["vessel_artery"],
+            [(hx + 24, hy - 22, 24), (242, 314, 22), (282, 288, 21), (345, 266, 20)],
+            radius=2.5, mat=self.mats["vessel_artery"],
         )
 
-        # THROAT ARTERY BRANCH + CLOSED VALVE WHEEL at (770, 310)
-        vx, vy = hw["valve"]
-        # Vertical clear pipe from supply main (770, 245) up to valve (770, 310)
+        # THROAT ARTERY BRANCH + REAL W11 CLOSED DIAPHRAGM VALVE at canonical (715, 320)!
+        vx, vy = hw["valve"]  # (715, 320)
         self._make_cyl(
             "ThroatPipeLower_Glass", 5.0, vy - ys, (vx, (ys + vy) * 0.5, zs),
             self.mats["clear_pipe"], rot=(math.pi * 0.5, 0, 0), segs=20,
         )
         self._make_cyl(
-            "ThroatPipeLower_Fluid", 3.4, vy - ys - 2.0, (vx, (ys + vy) * 0.5, zs),
+            "ThroatPipeLower_Fluid", 3.3, vy - ys - 2.0, (vx, (ys + vy) * 0.5, zs),
             self.mats["fluid_artery"], rot=(math.pi * 0.5, 0, 0), segs=18,
         )
-        # Dry/starved empty clear tube continuing above CLOSED valve to exiled throat!
+        # Dry/starved empty frosted tube continuing above CLOSED valve to exiled throat
         thx, thy = FEATURES["throat"]
         self._make_tube_curve(
             "ThroatPipeDryUpper",
-            [(vx, vy + 10, zs), (vx + 10, 385, 24), (thx - 16, thy - 15, 22)],
-            radius=4.0, mat=self.mats["clear_pipe"],
+            [(vx, vy + 12, zs), (vx + 32, 396, 25), (thx - 16, thy - 16, 23)],
+            radius=3.9, mat=self.mats["clear_pipe"],
         )
-        # Real W9 valve wheel if available, else detailed spoked red handwheel
-        valve_stl = resolve_cad("cad/pneumatics/stl/assemblies/ASM_artery_valve_complete.stl")
-        if valve_stl:
-            self._place_stl(
-                "ThroatValve_CAD",
-                valve_stl,
-                (vx, vy, zs - 6.0),
-                rot=(0.0, 0.0, math.pi * 0.5),
-                mat=self.mats["valve_red"],
-            )
-            self._record_cad("W9 Artery Valve Complete", valve_stl, 1)
-        else:
-            self._make_cyl("ValveBody", 9.0, 14.0, (vx, vy, zs), self.mats["gear_brass"], segs=16)
-            self._make_cyl("ValveStem", 3.0, 16.0, (vx, vy, zs + 10.0), self.mats["silver_hardware"], segs=12)
-            # Torus handwheel + 4 spokes
-            bpy.ops.mesh.primitive_torus_add(
-                major_radius=13.5, minor_radius=2.2, location=(vx, vy, zs + 18.0)
-            )
-            wheel = bpy.context.active_object
-            wheel.name = "ValveHandwheel"
-            wheel.parent = self.root
-            self._assign_mat(wheel, self.mats["valve_red"])
-            for k in range(4):
-                self._make_box(
-                    f"ValveSpoke_{k}", (24.0, 2.2, 2.2), (vx, vy, zs + 18.0),
-                    self.mats["valve_red"], rot=(0, 0, k * math.pi * 0.25),
-                )
-            self._record_standin("Throat artery valve wheel", "Procedural spoked red valve handwheel")
+
+        # Load REAL W11 Valve assembly (body + bonnet + stem + handwheel)
+        v_body = resolve_cad("cad/hydraulics/stl/03_valve_body.stl")
+        v_bonnet = resolve_cad("cad/hydraulics/stl/03_valve_bonnet.stl")
+        v_stem = resolve_cad("cad/hydraulics/stl/03_valve_stem.stl")
+        v_wheel = resolve_cad("cad/hydraulics/stl/03_valve_handwheel.stl")
+        if v_body and v_bonnet and v_stem and v_wheel:
+            self._place_stl("W11_ValveBody", v_body, (vx, vy, zs - 8.5), rot=(0, 0, math.pi * 0.5), mat=self.mats["dark_plate"])
+            self._place_stl("W11_ValveBonnet", v_bonnet, (vx, vy, zs + 6.0), mat=self.mats["gear_brass"])
+            self._place_stl("W11_ValveStem", v_stem, (vx, vy, zs + 10.0), mat=self.mats["silver_hardware"])
+            self._place_stl("W11_ValveHandwheel", v_wheel, (vx, vy, zs + 30.0), mat=self.mats["valve_red"])
+            self._record_cad("W11 Diaphragm Artery Valve (body, bonnet, stem, handwheel)", v_body, 4)
 
         self._record_standin(
-            "Pipe highway (clear acrylic mains + red/venous fluid + flange clamps + organic splices)",
-            "Procedural clear rigid mains with internal fluid cylinders and barbed organic transitions",
+            "Frosted lab-glass supply main, smoked return main, brass barbs, stainless jubilee clips & organic vessels",
+            "Paired with real W11 CAD clamps, tees, pulse chamber, bend guide, and closed diaphragm valve",
         )
 
     # ------------------------------------------------------------------
-    # 7. Exiled Plated-Shut Throat & Disengaged Voice Machinery
+    # 7. Exiled Plated-Shut Throat & Disengaged Voice Machinery (NO B01 tray, NO B05 rigid belt)
     # ------------------------------------------------------------------
     def build_throat_and_voice(self):
         thx, thy = FEATURES["throat"]  # (855, 470)
         # Under-perfused greyed anatomical throat column
         self._make_organic_blob(
-            "ThroatColumn", (thx, thy, 22.0), (22.0, 56.0, 20.0),
-            self.mats["throat_dead"], rot=(0.0, 0.0, -0.08),
+            "ThroatColumn", (thx, thy, 22.0), (21.0, 52.0, 19.0),
+            self.mats["throat_dead"], rot=(0.0, 0.0, -0.06),
             subdiv=4, disp_amp=2.0, disp_freq=0.07,
         )
-        # 3 bolted dark metal suppression plates clamping the throat shut
-        for idx, y_off in enumerate((-28, 0, 28)):
+        # Real W9 Throat Strain Collar (B06)
+        b06 = resolve_cad("cad/pneumatics/stl/throat_voice/B06_throat_strain_collar_petg.stl")
+        if b06:
+            self._place_stl("W9_B06_ThroatStrainCollar", b06, (thx, thy + 6.0, 4.0), mat=self.mats["rib_steel"])
+            self._record_cad("W9 Throat Strain Collar (B06)", b06, 1)
+
+        # 3 bolted blued-steel suppression plates clamping the throat shut
+        for idx, y_off in enumerate((-26, 0, 26)):
             self._make_box(
-                f"ThroatPlate_{idx}", (52.0, 14.0, 5.0),
-                (thx, thy + y_off, 40.0), self.mats["rib_steel"],
-                rot=(0, 0, -0.08), bevel=0.8,
+                f"ThroatPlate_{idx}", (50.0, 13.0, 4.2),
+                (thx, thy + y_off, 40.5), self.mats["rib_steel"],
+                rot=(0, 0, -0.06), bevel=0.7,
             )
-            for sx in (-20, 20):
-                self._make_cyl(
-                    f"ThroatBolt_{idx}_{sx}", 2.2, 4.0,
-                    (thx + sx, thy + y_off, 43.0), self.mats["silver_hardware"], segs=6,
-                )
+            for sx in (-19, 19):
+                self._make_socket_bolt(f"ThroatBolt_{idx}_{sx}", thx + sx, thy + y_off, 42.6, radius=2.3, height=2.6)
 
-        # Voice machinery (real W9 CAD if available, else procedural bellows + reed + slipped belt)
-        vx, vy = FEATURES["voice_machine"]  # (858, 385)
-        voice_stl = resolve_cad("cad/pneumatics/stl/assemblies/ASM_throat_voice_complete.stl")
-        if voice_stl:
-            self._place_stl("VoiceMachine_CAD", voice_stl, (vx, vy, 8.0), mat=self.mats["gear_mid"])
-            self._record_cad("W9 Throat Voice Machine Complete (with slipped belt)", voice_stl, 1)
-        else:
-            self._make_box("VoiceChassis", (52, 62, 10), (vx, vy, 10), self.mats["dark_plate"], bevel=1.0)
-            for k in range(5):
-                self._make_cyl(f"VoiceBellows_{k}", 15 if k % 2 == 0 else 11, 3.5, (vx, vy, 18 + k * 3.2), self.mats["tpu_bellows"])
-            self._make_box("VoiceReedBox", (22, 16, 12), (vx - 18, vy + 18, 22), self.mats["gear_brass"], bevel=0.6)
-            self._record_standin("Voice machinery", "Procedural mini-bellows + reed box")
+        # Real W9 Voice Machinery bolted DIRECTLY to steel plate CP-3 (NO B01 rounded tray, NO B05 rigid belt!)
+        vx, vy = FEATURES["voice_machine"]  # (872, 350)
+        voice_parts = [
+            ("W9_B02_VoiceMiniBellows", "cad/pneumatics/stl/throat_voice/B02_voice_mini_bellows_tpu.stl", (vx - 6, vy - 18, 23.2), (0, 0, 0), "tpu_bellows"),
+            ("W9_B03_VoiceReedBox", "cad/pneumatics/stl/throat_voice/B03_voice_reed_box_petg.stl", (vx - 12, vy - 48, 23.2), (0, 0, 0), "gear_brass"),
+            ("W9_B04_VoicePulleys", "cad/pneumatics/stl/throat_voice/B04_voice_pulleys_and_linkage_petg.stl", (vx - 34, vy - 16, 23.2), (0, 0, 0), "gear_front"),
+        ]
+        for vname, rel, loc, rot, mkey in voice_parts:
+            p = resolve_cad(rel)
+            if p:
+                self._place_stl(vname, p, loc, rot=rot, mat=self.mats[mkey])
+                self._record_cad(f"W9 Voice Machine ({p.name}; bolted direct to CP-3)", p, 1)
 
-        # Explicitly visible SLIPPED BLACK TPU DRIVE BELT hanging loose off the voice pulley!
+        # REAL BLACK RUBBER O-RING BELT (RM-2) draped slack & slipped off the voice pulley!
+        belt_pts = [
+            (818.0, 368.0, 32.0),  # resting loosely on W5 MECH_voice_pulley (818, 360)
+            (842.0, 362.0, 34.0),
+            (866.0, 344.0, 33.0),
+            (876.0, 316.0, 27.0),  # sagging down onto CP-3 steel plate!
+            (852.0, 304.0, 25.5),
+            (826.0, 324.0, 28.0),
+        ]
         self._make_tube_curve(
-            "VoiceSlippedBelt",
-            [(vx - 8, vy + 36, 26), (vx + 16, vy + 24, 24), (vx + 26, vy - 12, 18), (vx + 4, vy - 28, 16), (vx - 12, vy + 6, 20)],
-            radius=2.2, mat=self.mats["tpu_bellows"],
+            "RealRubberSlippedBelt_RM2", belt_pts, radius=1.8, mat=self.mats["rubber_belt"],
+            res=20, bevel_res=10, cyclic=True,
         )
 
         self._record_standin(
-            "Plated-shut mechanical throat column",
-            "Procedural greyed under-perfused throat tissue with 3 bolted steel suppression plates",
+            "Plated-shut throat column & real black rubber O-ring slipped belt (RM-2)",
+            "Replaces rigid printed B05 belt and B01 rounded tray per docs/ART_DIRECTION.md",
         )
 
     # ------------------------------------------------------------------
-    # 8. Gunky Wet Flesh Patches/Webs & Physically Plausible Blood
+    # 8. Real W8 Flesh Masters (F1..F4), Amber Serous Seepage & Focal-Only Blood
     # ------------------------------------------------------------------
     def build_flesh_and_blood(self):
-        # Flesh patch P-a: upper-center around dominant eye (330-450, 450-550)
-        for i, (px, py, sx, sy, sz) in enumerate([
-            (370, 505, 42, 24, 12),
-            (415, 488, 28, 20, 10),
-            (335, 480, 24, 18, 10),
-        ]):
-            self._make_organic_blob(
-                f"FleshPatch_Pa_{i}", (px, py, 10.0), (sx, sy, sz),
-                self.mats["gunky_flesh"], subdiv=3, disp_amp=2.6, disp_freq=0.09,
-            )
+        f1 = resolve_cad("cad/organs/stl/flesh/F1_web_master.stl")
+        f2 = resolve_cad("cad/organs/stl/flesh/F2_gearcap_master.stl")
+        f3 = resolve_cad("cad/organs/stl/flesh/F3_fatpad_master.stl")
+        f4 = resolve_cad("cad/organs/stl/flesh/F4_drape_master.stl")
 
-        # Flesh patch P-b: lower-right over gears near big lung (tapped by cam-tapper!)
-        for i, (px, py, sx, sy, sz) in enumerate([
-            (635, 130, 38, 30, 14),
-            (665, 105, 32, 24, 12),
-            (612, 155, 22, 18, 12),
-        ]):
-            self._make_organic_blob(
-                f"FleshPatch_Pb_{i}", (px, py, 16.0), (sx, sy, sz),
-                self.mats["gunky_flesh"], subdiv=3, disp_amp=2.8, disp_freq=0.085,
-            )
+        # P-a: upper-center around Dominant Eye using real W8 F1_web_master
+        if f1:
+            self._place_stl("W8_Flesh_Pa_Web", f1, (382.0, 502.0, 8.0), rot=(0, 0, -0.18), mat=self.mats["gunky_flesh"], smooth=True)
+            # P-d: flesh web PARTIALLY SWALLOWING Pipe Highway at x=225..285 (crossing 1 of 2!)
+            self._place_stl("W8_Flesh_Pd_PipeSwallow", f1, (254.0, 236.0, 31.5), rot=(0, 0, 0.35), scale=(0.95, 1.05, 1.0), mat=self.mats["gunky_flesh"], smooth=True)
+            self._record_cad("W8 Flesh Web Master (F1_web_master.stl — P-a & P-d pipe swallow)", f1, 2)
 
-        # Flesh patch P-c: bottom-left corner spilling toward frame edge
-        for i, (px, py, sx, sy, sz) in enumerate([
-            (135, 62, 46, 28, 13),
-            (175, 44, 34, 22, 11),
-            (105, 90, 28, 24, 11),
-        ]):
-            self._make_organic_blob(
-                f"FleshPatch_Pc_{i}", (px, py, 10.0), (sx, sy, sz),
-                self.mats["gunky_flesh"], subdiv=3, disp_amp=2.5, disp_freq=0.08,
-            )
+        # P-b: lower-right over gears near big lung (tapped by cam-tapper) using real W8 F3_fatpad_master
+        if f3:
+            self._place_stl("W8_Flesh_Pb_Fatpad", f3, (644.0, 126.0, 14.0), rot=(0, 0, 0.24), mat=self.mats["gunky_flesh"], smooth=True)
+            self._record_cad("W8 Flesh Fatpad Master (F3_fatpad_master.stl — P-b)", f3, 1)
 
-        # Flesh webs P-d: stretched sinew strands bridging heart -> ratchet -> gears
-        webs = [
-            [(224, 355, 26), (255, 330, 24), (275, 308, 24)],
-            [(220, 342, 22), (250, 305, 20), (268, 290, 20)],
-            [(195, 316, 20), (220, 275, 18), (248, 232, 18)],
-            [(345, 455, 20), (315, 425, 18), (295, 405, 18)],
-            [(660, 145, 22), (690, 165, 24), (710, 180, 22)],
+        # P-c: bottom-left merging with Crossed-Out shroud & crushing STATIC_03 (175, 85) using real W8 F4_drape_master
+        if f4:
+            self._place_stl("W8_Flesh_Pc_Drape", f4, (152.0, 84.0, 10.0), rot=(0, 0, -0.25), scale=(1.15, 1.05, 1.15), mat=self.mats["gunky_flesh"], smooth=True)
+            self._record_cad("W8 Flesh Drape Master (F4_drape_master.stl — P-c)", f4, 1)
+
+        # STATIC_01 (255, 215) & STATIC_02 (664, 376): real W8 F2_gearcap_master choking dead gears
+        # + SURGICAL FOCAL BLOOD ZONES (ONLY 2-3 focal points per ART_DIRECTION.md!)
+        if f2:
+            for idx, (jx, jy, jr) in enumerate(FEATURES["jammed_gears"]):
+                self._place_stl(
+                    f"W8_Flesh_JammedCap_{idx}", f2, (jx + 4, jy + 2, 17.0),
+                    rot=(0, 0, idx * 1.1), scale=(0.72, 0.72, 0.90),
+                    mat=self.mats["gunky_flesh"], smooth=True,
+                )
+            self._record_cad("W8 Flesh Gearcap Master (F2_gearcap_master.stl — jammed gears)", f2, 2)
+
+        # Pulled fascia strands bridging heart -> ratchet -> P-d pipe crossing
+        fascia_strands = [
+            [(218, 344, 24), (244, 310, 26), (266, 272, 32), (258, 240, 35)],
+            [(204, 328, 22), (232, 286, 26), (242, 244, 34)],
+            [(648, 146, 22), (682, 166, 24), (702, 178, 22)],
         ]
-        for idx, pts in enumerate(webs):
+        for idx, pts in enumerate(fascia_strands):
             self._make_tube_curve(
-                f"FleshWeb_{idx}", pts, radius=2.4, mat=self.mats["gunky_flesh"],
-                radii=[1.4, 0.65, 1.3],
+                f"FasciaStrand_{idx}", pts, radius=1.9, mat=self.mats["gunky_flesh"],
+                radii=[1.3, 0.55, 0.7, 1.2][:len(pts)],
             )
 
-        # Jammed gears: wet flesh oozing into broken teeth + fresh glossy crimson blood!
+        # AMBER-YELLOW SEROUS SEEPAGE (B4-serous) at flesh-to-metal junctions!
+        serous_sites = [
+            (256, 250, 34.5, (14, 7, 2.8)),    # P-d flesh clamping frosted supply pipe
+            (652, 118, 22.0, (11, 8, 2.5)),    # P-b cam-tapper serous bruise
+            (132, 108, 18.0, (12, 7, 2.6)),    # P-c / Crossed-Out shroud margin
+            (184, 310, 12.0, (10, 8, 2.4)),    # heart base / ribcage backplate junction
+            (395, 488, 16.0, (9, 6, 2.2)),     # P-a flesh / gear border
+        ]
+        for si, (sx, sy, sz, sc) in enumerate(serous_sites):
+            self._make_organic_blob(
+                f"SerousSeep_{si}", (sx, sy, sz), sc,
+                self.mats["serous_amber"], subdiv=2, disp_amp=0.9, disp_freq=0.14,
+            )
+
+        # SURGICAL FOCAL BLOOD ONLY (cut ~65% per ART_DIRECTION.md — dark oxblood, mostly matte dried)
+        # Focal Zone 1 & 2: Jammed gears STATIC_01 (255, 215) & STATIC_02 (664, 376)
         for idx, (jx, jy, jr) in enumerate(FEATURES["jammed_gears"]):
             self._make_organic_blob(
-                f"JammedFlesh_{idx}", (jx + 6, jy + 4, 20.0), (jr * 0.78, jr * 0.68, 10.0),
-                self.mats["gunky_flesh"], subdiv=3, disp_amp=2.4, disp_freq=0.11,
+                f"FocalBlood_JammedDried_{idx}", (jx - 5, jy - 4, 21.5), (jr * 0.48, jr * 0.38, 4.2),
+                self.mats["blood_dried"], subdiv=3, disp_amp=1.2, disp_freq=0.12,
             )
+            # Selective tiny fresh wet gloss strictly in recessed gear-tooth crush point
             self._make_organic_blob(
-                f"JammedFreshBlood_{idx}", (jx - 4, jy - 5, 21.0), (jr * 0.58, jr * 0.48, 6.5),
-                self.mats["blood_fresh"], subdiv=3, disp_amp=1.5, disp_freq=0.12,
+                f"FocalBlood_JammedWet_{idx}", (jx - 2, jy - 1, 22.5), (jr * 0.24, jr * 0.20, 2.8),
+                self.mats["blood_fresh"], subdiv=2, disp_amp=0.8, disp_freq=0.14,
             )
-
-        # Physically plausible blood: gravity runs (dried matte black-brown) down board from key sources
-        drip_sources = [
-            (185, 320, 110, 4.2),   # below heart
-            (205, 315, 85, 3.0),
-            (168, 325, 70, 2.5),
-            (255, 195, 95, 3.8),    # below jammed gear 1
-            (720, 195, 90, 3.4),    # below jammed gear 2
-            (110, 122, 68, 2.8),    # below crossed-out eye
-            (755, 372, 65, 2.6),    # below torn trachea
-            (370, 448, 55, 2.2),    # below dominant eye
-        ]
-        for idx, (dx, dy, drop_len, w) in enumerate(drip_sources):
-            pts = [
-                (dx, dy, 1.8),
-                (dx + self.rng.uniform(-3, 3), dy - drop_len * 0.45, 1.4),
-                (dx + self.rng.uniform(-4, 4), dy - drop_len, 1.1),
-            ]
+            # Subtle single dried gravity streak below each jammed gear
             self._make_tube_curve(
-                f"BloodGravityDrip_{idx}", pts, radius=w,
-                mat=self.mats["blood_dried"], radii=[1.2, 0.75, 0.45],
+                f"FocalBlood_Drip_{idx}",
+                [(jx - 3, jy - 14, 1.5), (jx - 1, jy - 48, 1.2), (jx - 2, jy - 76, 0.9)],
+                radius=2.4, mat=self.mats["blood_dried"], radii=[1.1, 0.7, 0.35],
             )
 
-        # Centrifugal spatter arcs radiating around fast gears (subtle dried droplets on wood board)
-        spatter_centers = [(300, 430, 56), (505, 360, 46), (795, 330, 48), (280, 300, 36)]
-        for ci, (cx, cy, r_ring) in enumerate(spatter_centers):
-            for k in range(14):
-                ang = self.rng.uniform(0, 2 * math.pi)
-                rr = r_ring + self.rng.uniform(4, 24)
-                sx = cx + rr * math.cos(ang)
-                sy = cy + rr * math.sin(ang)
-                if 20 < sx < BOARD_W - 20 and 20 < sy < BOARD_H - 20:
-                    self._make_cyl(
-                        f"BloodSpatter_{ci}_{k}",
-                        self.rng.uniform(1.0, 2.8), 0.7, (sx, sy, 0.5),
-                        self.mats["blood_dried"], segs=8,
-                    )
+        # Focal Zone 3: Subtle dried drip under Crossed-Out X-stapled slit & torn trachea
+        self._make_tube_curve(
+            "FocalBlood_CrossedDrip",
+            [(110, 120, 1.6), (112, 92, 1.2), (109, 68, 0.9)],
+            radius=2.1, mat=self.mats["blood_dried"], radii=[1.1, 0.65, 0.3],
+        )
+        self._make_tube_curve(
+            "FocalBlood_TracheaDrip",
+            [(760, 374, 23.5), (761, 352, 23.2), (759, 332, 23.0)],
+            radius=1.8, mat=self.mats["blood_dried"], radii=[1.1, 0.6, 0.3],
+        )
 
         self._record_standin(
-            "Flesh patches (P-a..P-d), jammed-gear flesh, gravity blood runs & centrifugal spatter",
-            "Procedural sculpted silicone flesh blobs + dried/fresh blood geometry (finishing stage)",
+            "Pulled fascia strands, amber serous seepage & 3 surgical focal blood zones",
+            "Paired with real W8 F1..F4 flesh master STLs; blood cut ~65% per docs/ART_DIRECTION.md",
         )
 
     # ------------------------------------------------------------------
-    # 9. Engraved Plaque ("STOP TALKING") & Maker's Marker Notes
+    # 9. Tarnished Equipment Tag ("STOP TALKING") & Strictly 4 Clinical Shop Marks
     # ------------------------------------------------------------------
-    def _add_text(self, name, body, loc, size, mat, rot=(0, 0, 0), extrude=0.6):
+    def _add_text(self, name, body, loc, size, mat, rot=(0, 0, 0), extrude=0.35):
         tcurve = bpy.data.curves.new(name=name, type="FONT")
         tcurve.body = body
         tcurve.size = size
@@ -1144,49 +1314,47 @@ class SceneBuilder:
         return self._link(obj, self.root)
 
     def build_plaque_and_markers(self):
-        px, py = FEATURES["plaque_center"]  # (677.5, 29.0)
-        # Brushed silver aluminium plaque (155 x 26 x 3.5 mm)
+        # Small tarnished stamped brass/alu equipment tag (72 x 20 mm) near severed throat (850, 402)
+        # Replaces 155mm bright silver trophy plaque per docs/ART_DIRECTION.md!
+        tx, ty = FEATURES["equipment_tag"]
+        tag_rz = -0.045  # slightly crookedly riveted!
         self._make_box(
-            "StopTalkingPlaque", (155.0, 26.0, 4.0), (px, py, 18.0),
-            self.mats["plaque_metal"], bevel=0.8,
+            "EquipmentTag_StopTalking", (72.0, 20.0, 2.2), (tx, ty, 24.5),
+            self.mats["tag_tarnished"], rot=(0, 0, tag_rz), bevel=0.4,
         )
-        # 4 corner rivets
-        for sx in (-69.0, 69.0):
-            for sy in (-8.5, 8.5):
-                self._make_cyl(
-                    f"PlaqueRivet_{sx}_{sy}", 1.8, 3.0, (px + sx, py + sy, 20.5),
-                    self.mats["silver_hardware"], segs=12,
-                )
-        # Dark engraved lettering
+        for sx in (-30.0, 30.0):
+            rx_b = tx + sx * math.cos(tag_rz)
+            ry_b = ty + sx * math.sin(tag_rz)
+            self._make_socket_bolt(f"TagRivet_{sx:.0f}", rx_b, ry_b, 25.6, radius=1.7, height=1.6)
         self._add_text(
-            "PlaqueText", "STOP TALKING", (px, py, 20.3),
-            size=13.5, mat=self.mats["engraved_dark"], extrude=0.35,
+            "EquipmentTag_Text", "STOP TALKING", (tx, ty, 25.8),
+            size=6.8, mat=self.mats["engraved_dark"], rot=(0, 0, tag_rz), extrude=0.18,
         )
 
-        # Maker's industrial paint-marker notes on metal
+        # Strictly 4 clinical shop marks ONLY (zero tally marks, zero "v2?", zero hard lines!)
         hx, hy = FEATURES["heart"]
-        self._add_text("Marker_V1", "V1", (hx - 34, hy + 2, 52.3), 10.5, self.mats["marker_white"], rot=(0, 0.14, 0.12), extrude=0.2)
-        self._add_text("Marker_REV4", "REV 4", (752, 275, 10.0), 9.5, self.mats["marker_white"], rot=(0, 0, -0.05), extrude=0.2)
-        self._add_text("Marker_Drill", "drill 4mm x2 ->", (132, 448, 6.0), 7.2, self.mats["marker_white"], rot=(0, 0, 0.04), extrude=0.2)
-        self._add_text("Marker_Tally", "|||| |||", (470, 192, 6.0), 8.5, self.mats["marker_white"], rot=(0, 0, -0.04), extrude=0.2)
-        self._add_text("Marker_v2", "v2?", (225, 78, 8.2), 9.5, self.mats["marker_white"], rot=(0, 0, 0.06), extrude=0.2)
+        # 1. V1 on ribcage spine strut
+        self._add_text("Marker_V1", "V1", (hx - 54.0, hy + 6.0, 16.6), 8.2, self.mats["marker_white"], rot=(0, 0, 0.04), extrude=0.15)
+        # 2. Ø4.0 x2 -> pointing to empty planned rib mount
+        self._add_text("Marker_Dim", "Ø4.0 x2 ->", (130.0, 452.0, 2.2), 6.4, self.mats["marker_white"], rot=(0, 0, 0.03), extrude=0.15)
+        # 3. REV 4 on CP-3 steel aperture near cloudy eye
+        self._add_text("Marker_REV4", "REV 4", (770.0, 252.0, 23.4), 7.6, self.mats["marker_white"], rot=(0, 0, -0.04), extrude=0.15)
+        # 4. CLOSED beside throat artery valve (715, 320) — offset right of pipe for 100% legibility
+        self._add_text("Marker_CLOSED", "CLOSED", (739.0, 298.0, 15.0), 6.2, self.mats["marker_white"], rot=(0, 0, 0.02), extrude=0.15)
 
         self._record_standin(
-            "Engraved STOP TALKING plaque & maker's marker notes",
-            "Procedural brushed silver plate + 3D engraved/paint-marker typography",
+            "Tarnished 72x20mm STOP TALKING equipment tag & 4 clinical shop marks",
+            "Per docs/ART_DIRECTION.md (V1, Ø4.0 x2 ->, REV 4, CLOSED; trophy plaque/tallies/v2? deleted)",
         )
 
     # ------------------------------------------------------------------
-    # 10. Lighting Rig & Cycles Configuration
+    # 10. Moody Warm-Cool Gallery Lighting & Optional Dim-Red Dark Inlets
     # ------------------------------------------------------------------
     def build_lighting(self, mode: str = "gallery"):
-        """Set up cinematic museum/gallery lighting or dim-red dark-inlet lighting study."""
-        # Remove any existing studio lights (keep inlet_lights!)
         for obj in list(bpy.data.objects):
             if obj.type == "LIGHT" and obj not in self.inlet_lights:
                 bpy.data.objects.remove(obj, do_unlink=True)
 
-        # Dark atmospheric world background
         world = bpy.context.scene.world
         if world is None:
             world = bpy.data.worlds.new("DarkGalleryWorld")
@@ -1195,14 +1363,14 @@ class SceneBuilder:
         bg = world.node_tree.nodes.get("Background")
         if bg:
             if mode == "inlets_red":
-                bg.inputs["Color"].default_value = (0.002, 0.002, 0.003, 1.0)
-                bg.inputs["Strength"].default_value = 0.04
+                bg.inputs["Color"].default_value = (0.0015, 0.002, 0.0035, 1.0)
+                bg.inputs["Strength"].default_value = 0.03
             elif mode == "diagram":
-                bg.inputs["Color"].default_value = (0.04, 0.04, 0.045, 1.0)
-                bg.inputs["Strength"].default_value = 0.75
+                bg.inputs["Color"].default_value = (0.045, 0.045, 0.050, 1.0)
+                bg.inputs["Strength"].default_value = 0.85
             else:
-                bg.inputs["Color"].default_value = (0.003, 0.004, 0.006, 1.0)
-                bg.inputs["Strength"].default_value = 0.07
+                bg.inputs["Color"].default_value = (0.002, 0.003, 0.005, 1.0)
+                bg.inputs["Strength"].default_value = 0.045
 
         def add_area(name, loc, target, energy, color, size_x, size_y):
             ldata = bpy.data.lights.new(name=name, type="AREA")
@@ -1217,7 +1385,7 @@ class SceneBuilder:
             self._link(lobj)
             return lobj
 
-        def add_spot(name, loc, target, energy, color, spot_deg=44.0, blend=0.55, radius=0.14):
+        def add_spot(name, loc, target, energy, color, spot_deg=44.0, blend=0.58, radius=0.11):
             ldata = bpy.data.lights.new(name=name, type="SPOT")
             ldata.energy = energy
             ldata.color = color
@@ -1232,33 +1400,33 @@ class SceneBuilder:
             return lobj
 
         if mode == "diagram":
-            add_area("DiagKey", (0.0, -1.6, 1.55), (0.0, 0.0, WALL_Z_CENTER), 165.0, (1.0, 0.98, 0.96), 1.5, 1.1)
-            add_area("DiagRake", (-0.8, -0.9, 2.0), (0.0, 0.0, WALL_Z_CENTER), 55.0, (1.0, 0.96, 0.92), 0.6, 0.6)
+            add_area("DiagKey", (0.0, -1.6, 1.55), (0.0, 0.0, WALL_Z_CENTER), 210.0, (1.0, 0.98, 0.96), 1.6, 1.1)
+            add_area("DiagRake", (-0.8, -0.9, 2.0), (0.0, 0.0, WALL_Z_CENTER), 65.0, (0.95, 0.97, 1.0), 0.7, 0.7)
             for lobj in self.inlet_lights:
                 lobj.data.energy = 0.0
             return
 
-        # Focused museum halogen track spotlight from upper-left (dramatic vignette on dark wall!)
-        key_energy = 115.0 if mode == "gallery" else 24.0
+        # 1. Warm raking gallery track spotlight from upper-left (sculpts 90mm depth & metal edges)
+        key_energy = 128.0 if mode == "gallery" else 28.0
         add_spot(
-            "GalleryTrackSpot", (-0.52, -0.95, 2.38), (0.02, 0.0, WALL_Z_CENTER - 0.03),
-            key_energy, (1.0, 0.89, 0.76), spot_deg=48.0, blend=0.62, radius=0.12,
+            "GalleryWarmKey", (-0.56, -0.92, 2.40), (0.01, 0.0, WALL_Z_CENTER - 0.02),
+            key_energy, (1.0, 0.86, 0.70), spot_deg=46.0, blend=0.62, radius=0.10,
         )
-        # Very subtle cool ambient room fill so deep gear cavities stay readable
-        fill_energy = 7.5 if mode == "gallery" else 2.2
+        # 2. Cool gallery ambient fill from right-low (warm-cool cinematic contrast!)
+        fill_energy = 14.0 if mode == "gallery" else 4.2
         add_area(
-            "RoomFillCool", (0.90, -1.35, 1.05), (-0.05, 0.0, WALL_Z_CENTER),
-            fill_energy, (0.58, 0.72, 1.0), 0.85, 0.65,
+            "GalleryCoolFill", (0.92, -1.25, 1.02), (-0.06, 0.0, WALL_Z_CENTER),
+            fill_energy, (0.46, 0.68, 1.0), 0.90, 0.65,
         )
-        # Tight specular kicker from upper-right to catch wet flesh, clear acrylic pipes & cornea glints
-        rim_energy = 26.0 if mode == "gallery" else 8.0
+        # 3. Tight cool-neutral specular rim kicker from upper-right (catches wet crevices, steel plates & corneal domes)
+        rim_energy = 32.0 if mode == "gallery" else 9.5
         add_spot(
-            "WetSpecKicker", (0.72, -0.60, 2.15), (0.06, 0.0, WALL_Z_CENTER),
-            rim_energy, (0.98, 0.88, 0.84), spot_deg=52.0, blend=0.55, radius=0.08,
+            "CoolSpecRim", (0.76, -0.56, 2.18), (0.05, 0.0, WALL_Z_CENTER),
+            rim_energy, (0.82, 0.90, 1.0), spot_deg=48.0, blend=0.54, radius=0.07,
         )
 
-        # Toggle internal dim-red accent lights inside the 4 dark inlets
-        inlet_power = 2.6 if mode == "inlets_red" else 0.0
+        # Toggle internal dim-red accent LEDs in the 3 dark inlets
+        inlet_power = 2.8 if mode == "inlets_red" else 0.0
         for lobj in self.inlet_lights:
             lobj.data.energy = inlet_power
 
@@ -1266,7 +1434,7 @@ class SceneBuilder:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         self.mats = build_all_materials()
 
-        # Root transform: board mm -> wall-mounted world meters
+        # Root transform: board mm (Y-up) -> wall-mounted world meters
         self.root = bpy.data.objects.new("BoardRoot", None)
         self.root.location = (
             -BOARD_W * 0.5 * SCALE,
@@ -1288,7 +1456,6 @@ class SceneBuilder:
         self.build_plaque_and_markers()
         self.build_lighting("gallery")
 
-        # Configure Cycles CPU + OpenImageDenoise + AgX filmic color management
         scene = bpy.context.scene
         scene.render.engine = "CYCLES"
         scene.cycles.device = "CPU"
@@ -1307,7 +1474,7 @@ class SceneBuilder:
             scene.view_settings.look = "AgX - Medium High Contrast"
         except Exception:
             pass
-        scene.view_settings.exposure = -0.10
+        scene.view_settings.exposure = -0.05
         scene.render.image_settings.file_format = "PNG"
         scene.render.image_settings.color_depth = "8"
 

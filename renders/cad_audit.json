@@ -1,112 +1,253 @@
 {
+  "version": "v2 (W18b / R2 Art Direction)",
   "real_cad_loaded": [
     {
-      "label": "Structure plate (plate1_tile_A_heart.stl)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/structure/02_layer_plates/plate1_tile_A_heart.stl",
+      "label": "W6 Structure Layer Plate (plate1_r1_c1.stl)",
+      "path": "cad/structure/02_layer_plates/plate1_r1_c1.stl",
       "count": 1
     },
     {
-      "label": "Structure plate (plate1_tile_B_eyes_center.stl)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/structure/02_layer_plates/plate1_tile_B_eyes_center.stl",
+      "label": "W6 Structure Layer Plate (plate1_r1_c3.stl)",
+      "path": "cad/structure/02_layer_plates/plate1_r1_c3.stl",
       "count": 1
     },
     {
-      "label": "Structure plate (plate1_tile_C_lungs_right.stl)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/structure/02_layer_plates/plate1_tile_C_lungs_right.stl",
+      "label": "W6 Structure Layer Plate (plate1_r2_c4.stl)",
+      "path": "cad/structure/02_layer_plates/plate1_r2_c4.stl",
       "count": 1
     },
     {
-      "label": "W5 Verified 3-Plane Gear Field (65 gears)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl",
-      "count": 65
+      "label": "W5 Verified 3-Plane Gear Field (60 gears; 4 floating orphans removed, REV4 shutter upgraded)",
+      "path": "cad/gears/stl",
+      "count": 60
     },
     {
       "label": "W5 Mechanism (mech_escapement_anchor.stl)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_escapement_anchor.stl",
+      "path": "cad/gears/stl/mech_escapement_anchor.stl",
       "count": 1
     },
     {
       "label": "W5 Mechanism (mech_cam_lobe_2l.stl)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_cam_lobe_2l.stl",
+      "path": "cad/gears/stl/mech_cam_lobe_2l.stl",
       "count": 1
     },
     {
       "label": "W5 Mechanism (mech_cam_follower_arm.stl)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_cam_follower_arm.stl",
+      "path": "cad/gears/stl/mech_cam_follower_arm.stl",
       "count": 1
     },
     {
       "label": "W5 Mechanism (mech_worm_screw_m2.stl)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_worm_screw_m2.stl",
+      "path": "cad/gears/stl/mech_worm_screw_m2.stl",
       "count": 1
     },
     {
       "label": "W5 Mechanism (mech_worm_bracket.stl)",
-      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_worm_bracket.stl",
+      "path": "cad/gears/stl/mech_worm_bracket.stl",
       "count": 1
     },
     {
-      "label": "W5 Printable Chain Run",
-      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_chain_link_8mm.stl",
-      "count": 32
-    },
-    {
-      "label": "W7 Dominant Eye Housing",
-      "path": "/tmp/extra_cad/cad/eyes/stl/dominant_housing.stl",
+      "label": "W15 Ribcage Backplate",
+      "path": "cad/ribcage/stl/ribcage_backplate.stl",
       "count": 1
     },
     {
-      "label": "W7 Trapped Eye Housing",
-      "path": "/tmp/extra_cad/cad/eyes/stl/trapped_housing.stl",
+      "label": "W15 Ribcage (rocker_B.stl)",
+      "path": "cad/ribcage/stl/rocker_B.stl",
       "count": 1
     },
     {
-      "label": "W9 Artery Valve Complete",
-      "path": "/tmp/extra_cad/cad/pneumatics/stl/assemblies/ASM_artery_valve_complete.stl",
+      "label": "W15 Ribcage (comb_R5_R7.stl)",
+      "path": "cad/ribcage/stl/comb_R5_R7.stl",
       "count": 1
     },
     {
-      "label": "W9 Throat Voice Machine Complete (with slipped belt)",
-      "path": "/tmp/extra_cad/cad/pneumatics/stl/assemblies/ASM_throat_voice_complete.stl",
+      "label": "W15 Ribcage (clamp_shoe_TPU.stl)",
+      "path": "cad/ribcage/stl/clamp_shoe_TPU.stl",
       "count": 1
+    },
+    {
+      "label": "W8 Real Anatomical Heart Master (heart_master_solid.stl)",
+      "path": "cad/organs/stl/heart/heart_master_solid.stl",
+      "count": 1
+    },
+    {
+      "label": "W8 Big Lung Clamp Collar",
+      "path": "cad/organs/stl/lungs/lung_R_big_clamp_collar.stl",
+      "count": 1
+    },
+    {
+      "label": "W8 Real Big Lung Master (lung_R_big_master_solid.stl)",
+      "path": "cad/organs/stl/lungs/lung_R_big_master_solid.stl",
+      "count": 1
+    },
+    {
+      "label": "W8 Small Lung Clamp Collar",
+      "path": "cad/organs/stl/lungs/lung_L_small_clamp_collar.stl",
+      "count": 1
+    },
+    {
+      "label": "W8 Real Small Lung Master (lung_L_small_master_solid.stl)",
+      "path": "cad/organs/stl/lungs/lung_L_small_master_solid.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Lung Drive (A01_lung_bellows_tpu.stl)",
+      "path": "cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Lung Drive (A02_bellows_base_frame_petg.stl)",
+      "path": "cad/pneumatics/stl/lung_drive/A02_bellows_base_frame_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Lung Drive (A03_bellows_moving_platen_petg.stl)",
+      "path": "cad/pneumatics/stl/lung_drive/A03_bellows_moving_platen_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Lung Drive (A04_crank_drive_gear_m2_30t_petg.stl)",
+      "path": "cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_m2_30t_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Lung Drive (A05_motor_pinion_m2_15t_petg.stl)",
+      "path": "cad/pneumatics/stl/lung_drive/A05_motor_pinion_m2_15t_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Lung Drive (A06_walking_beam_rocker_petg.stl)",
+      "path": "cad/pneumatics/stl/lung_drive/A06_walking_beam_rocker_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W7 Dominant Eye Housing (buried under torn flesh collar)",
+      "path": "cad/eyes/stl/dominant_housing.stl",
+      "count": 1
+    },
+    {
+      "label": "W7 Simple Eye Housing (REV4, buried behind CP-3)",
+      "path": "cad/eyes/stl/simple_housing.stl",
+      "count": 1
+    },
+    {
+      "label": "W7 Simple Eye Housing (Crossed-Out, buried under X-stapled shroud)",
+      "path": "cad/eyes/stl/simple_housing.stl",
+      "count": 1
+    },
+    {
+      "label": "W7 Hidden Eye Housing (deep recessed behind CP-2)",
+      "path": "cad/eyes/stl/hidden_housing.stl",
+      "count": 1
+    },
+    {
+      "label": "W11 Return Bend Guide",
+      "path": "cad/hydraulics/stl/07_return_bend_guide_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W11 Dual Pipe Clamps (base + cap)",
+      "path": "cad/hydraulics/stl/01_clamp_dual_base.stl",
+      "count": 12
+    },
+    {
+      "label": "W11 Compliant Pulse Chamber (housing + bulb)",
+      "path": "cad/hydraulics/stl/07_pulse_housing_petg.stl",
+      "count": 2
+    },
+    {
+      "label": "W11 Junction Tee Detour (supply)",
+      "path": "cad/hydraulics/stl/02_junction_tee_detour.stl",
+      "count": 3
+    },
+    {
+      "label": "W11 Junction Tee Straight (return)",
+      "path": "cad/hydraulics/stl/02_junction_tee_straight.stl",
+      "count": 2
+    },
+    {
+      "label": "W11 Diaphragm Artery Valve (body, bonnet, stem, handwheel)",
+      "path": "cad/hydraulics/stl/03_valve_body.stl",
+      "count": 4
+    },
+    {
+      "label": "W9 Throat Strain Collar (B06)",
+      "path": "cad/pneumatics/stl/throat_voice/B06_throat_strain_collar_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Voice Machine (B02_voice_mini_bellows_tpu.stl; bolted direct to CP-3)",
+      "path": "cad/pneumatics/stl/throat_voice/B02_voice_mini_bellows_tpu.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Voice Machine (B03_voice_reed_box_petg.stl; bolted direct to CP-3)",
+      "path": "cad/pneumatics/stl/throat_voice/B03_voice_reed_box_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Voice Machine (B04_voice_pulleys_and_linkage_petg.stl; bolted direct to CP-3)",
+      "path": "cad/pneumatics/stl/throat_voice/B04_voice_pulleys_and_linkage_petg.stl",
+      "count": 1
+    },
+    {
+      "label": "W8 Flesh Web Master (F1_web_master.stl \u2014 P-a & P-d pipe swallow)",
+      "path": "cad/organs/stl/flesh/F1_web_master.stl",
+      "count": 2
+    },
+    {
+      "label": "W8 Flesh Fatpad Master (F3_fatpad_master.stl \u2014 P-b)",
+      "path": "cad/organs/stl/flesh/F3_fatpad_master.stl",
+      "count": 1
+    },
+    {
+      "label": "W8 Flesh Drape Master (F4_drape_master.stl \u2014 P-c)",
+      "path": "cad/organs/stl/flesh/F4_drape_master.stl",
+      "count": 1
+    },
+    {
+      "label": "W8 Flesh Gearcap Master (F2_gearcap_master.stl \u2014 jammed gears)",
+      "path": "cad/organs/stl/flesh/F2_gearcap_master.stl",
+      "count": 2
     }
   ],
   "procedural_standins": [
     {
-      "label": "Backing board & Kmart wood frame + matte-black extension",
-      "notes": "Procedural planked dark timber board + mitered frame profile matching 914x610x90mm spec"
+      "label": "Continuous matte-black shadow-box frame, dark industrial chassis backing & CP-1..3 sheet-metal cover plates",
+      "notes": "Matches docs/ART_DIRECTION.md & docs/REAL_MATERIALS.md (0.95-1.6mm oxidised steel plates with inspection cutouts)"
     },
     {
-      "label": "Anatomical silicone heart + half-built metal ribcage",
-      "notes": "Sculpted multi-lobe procedural stand-in (no heart/ribcage STL in repo yet); ribs clear flesh by 5-7mm"
+      "label": "Real steel roller/jack chain run (RM-3)",
+      "notes": "Interlocking oiled steel chain links replacing printed PLA links"
     },
     {
-      "label": "Lung accordion bellows",
-      "notes": "Procedural vertical pleated TPU bellows (W9 A01/A02 STL uses a larger side-mounted envelope)"
+      "label": "Bent 6.3mm mild-steel ribcage rods (RM-1)",
+      "notes": "Hammered/heat-blued round steel bars at exact W15 ACTIVE_RIB_YS planes over real W8 heart"
     },
     {
-      "label": "Silicone lungs + ribbed cartilage bronchi & torn trachea",
-      "notes": "Sculpted multi-lobe procedural stand-ins (no lung/trachea STL in repo yet)"
+      "label": "Ribbed cartilage bronchi & torn trachea",
+      "notes": "Procedural anatomical airway tubing connecting real W8 lungs to severed throat"
     },
     {
-      "label": "5 Eyeballs (sclera, procedural iris, clear cornea, fleshy lids, X-cut staples)",
-      "notes": "Procedural optical eyeballs fitted inside W7 housings and W5 occluding/trapped gear rings"
+      "label": "4 Optical Eyeballs (24mm acrylic doll-eye shading for Dominant & Crossed-Out; macro iris for REV4 & Hidden; X-stapled flesh shroud)",
+      "notes": "Trapped eye cut per docs/ART_DIRECTION.md default; all W7 square faceplates buried under flesh/metal"
     },
     {
-      "label": "Pipe highway (clear acrylic mains + red/venous fluid + flange clamps + organic splices)",
-      "notes": "Procedural clear rigid mains with internal fluid cylinders and barbed organic transitions"
+      "label": "Frosted lab-glass supply main, smoked return main, brass barbs, stainless jubilee clips & organic vessels",
+      "notes": "Paired with real W11 CAD clamps, tees, pulse chamber, bend guide, and closed diaphragm valve"
     },
     {
-      "label": "Plated-shut mechanical throat column",
-      "notes": "Procedural greyed under-perfused throat tissue with 3 bolted steel suppression plates"
+      "label": "Plated-shut throat column & real black rubber O-ring slipped belt (RM-2)",
+      "notes": "Replaces rigid printed B05 belt and B01 rounded tray per docs/ART_DIRECTION.md"
     },
     {
-      "label": "Flesh patches (P-a..P-d), jammed-gear flesh, gravity blood runs & centrifugal spatter",
-      "notes": "Procedural sculpted silicone flesh blobs + dried/fresh blood geometry (finishing stage)"
+      "label": "Pulled fascia strands, amber serous seepage & 3 surgical focal blood zones",
+      "notes": "Paired with real W8 F1..F4 flesh master STLs; blood cut ~65% per docs/ART_DIRECTION.md"
     },
     {
-      "label": "Engraved STOP TALKING plaque & maker's marker notes",
-      "notes": "Procedural brushed silver plate + 3D engraved/paint-marker typography"
+      "label": "Tarnished 72x20mm STOP TALKING equipment tag & 4 clinical shop marks",
+      "notes": "Per docs/ART_DIRECTION.md (V1, \u00d84.0 x2 ->, REV 4, CLOSED; trophy plaque/tallies/v2? deleted)"
     }
   ]
 }
