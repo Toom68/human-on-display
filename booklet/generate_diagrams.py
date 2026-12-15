@@ -205,9 +205,10 @@ def make_wiring_master() -> None:
   <text x="226" y="321" font-size="8.2" fill="#334155">Ch 11: Throat Strain Cam (B07)</text>
   <text x="226" y="333" font-size="8.2" fill="#334155">Ch 9, 12–15: Spare / Future</text>
 
-  <!-- Arrows from Buck A/B to PCA9685 -->
+  <!-- Arrows from Buck A (to PCA9685 V+ Bank A) and Buck B (DIRECT to Bank B servo red wires, isolated!) -->
   <line x1="110" y1="200" x2="110" y2="232" stroke="#0369a1" stroke-width="2"/>
-  <line x1="315" y1="200" x2="315" y2="232" stroke="#0369a1" stroke-width="2"/>
+  <line x1="315" y1="200" x2="315" y2="278" stroke="#b45309" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="315" y="218" font-size="7.4" font-weight="bold" text-anchor="middle" fill="#92400e">Direct Wago V+ (DO NOT tie to Bank A!)</text>
 
   <!-- ESP32-S3-DevKitC-1 -->
   <rect x="434" y="232" width="388" height="160" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>

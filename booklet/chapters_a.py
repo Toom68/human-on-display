@@ -444,11 +444,16 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
     </ol>
   </div>
 
+  <div class="box box-warn">
+    <div class="box-title">HONEST STATUS — FULL-SIZE ORGAN MOULD STLs NOT YET IN CHECKOUT</div>
+    <p style="margin-bottom:0;">Only the Phase 0 mini-lung mould (<code>study-piece/cad/stl/membrane_master_mould.stl</code>) is currently in this repository; full-size Heart &amp; Lung mould STLs (W8) are not yet shipped in <code>print/plates/</code>. Until W8 moulds land, use <strong>Path B below</strong> (hand-sculpt full-size forms in sulfur-free Monster Clay over foam/PLA cores) or complete Phase 0 &amp; Phase 1 first.</p>
+  </div>
+
   {step_card(
-    "5.1", "Smooth, Prime, Seal Hero Moulds &amp; Pass Gate G1 (Cure Test)",
-    "Printed Heart &amp; Lung moulds (0.08–0.12 mm adaptive PLA/PETG), Timbermate filler (<code>MAT-A13</code>), Polycraft Primer Filler (<code>MAT-A11</code>), 400/600 wet &amp; dry (<code>MAT-A12</code>), Rust-Oleum Ultra Matt Clear (<code>MAT-A10</code>), release (Ease Release 200 OR 1:3 Vaseline/turps)",
+    "5.1", "Prepare Hero Moulds (Path A Printed W8 or Path B Clay) &amp; Pass Gate G1",
+    "Full-size Heart &amp; Lung moulds (<strong>Path A:</strong> W8 printed moulds when available; <strong>Path B available now:</strong> sulfur-free Monster Clay sculpted over foam/PLA core), Timbermate filler (<code>MAT-A13</code>), Polycraft Primer Filler (<code>MAT-A11</code>), 400/600 wet &amp; dry (<code>MAT-A12</code>), Rust-Oleum Ultra Matt Clear (<code>MAT-A10</code>), release (Ease Release 200 OR 1:3 Vaseline/turps)",
     '''<ol>
-      <li>Wet-sand mould cavities 400→600 grit. Fill seams with Timbermate, apply 2–3 coats of Primer Filler (cure 24 h), and wet-sand until zero layer lines show under raking light. <em>(Alt Path B: sculpt over an undersized PLA core with sulfur-free Monster Clay.)</em></li>
+      <li><strong>Path A (Printed Moulds):</strong> Wet-sand cavities 400→600 grit, fill seams with Timbermate, apply 2–3 coats of Primer Filler (cure 24 h), and wet-sand until zero layer lines show under raking light. <strong>Path B (Available Now):</strong> Sculpt half-relief Heart &amp; Lungs in sulfur-free Monster Clay, brush 3 coats of plaster/silicone jacket or direct-brush Ecoflex over a sealed clay positive.</li>
       <li>Mist 2–3 thin coats of Ultra Matt Clear sealer (cure 24 h), then apply whisper-thin release (15 min flash).</li>
       <li><strong>GATE G1 (MANDATORY):</strong> Mix <strong>10 g Ecoflex 00-30</strong> (5 g A + 5 g B) and smear onto a scrap of the exact primed/sealed/released mould. Wait <strong>4 h</strong>. Peel: must be 100% dry and non-sticky. If tacky, re-seal with clear acrylic, dry 24 h, and re-test.</li>
     </ol>''',

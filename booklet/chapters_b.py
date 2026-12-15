@@ -57,22 +57,22 @@ def build_chapters_7_to_appendix(
     </div>
     <div class="fig">
       <img src="{img('cad/eyes/renders/rev4_occluding_open.png')}" alt="REV4 occluding eye"/>
-      <div class="fig-cap"><strong>REV4 Older Eye <code>(710, 125)</code>:</strong> 1× FS90MG pan-only behind 6-tooth wide occluder gear driven passively by Train M3.</div>
+      <div class="fig-cap"><strong>REV4 Older Eye <code>(795, 330)</code>:</strong> 1× FS90MG pan-only aligned directly behind <code>M3_01_rev4_occluder</code> wide gear driven passively by Train M3.</div>
     </div>
     <div class="fig">
       <img src="{img('cad/eyes/renders/hidden_peeking.png')}" alt="Hidden eye peeking"/>
-      <div class="fig-cap"><strong>Hidden Eye <code>(105, 535)</code>:</strong> 1× FS90MG rack-and-pinion drawer (20 mm travel); hides in dark hood when approached.</div>
+      <div class="fig-cap"><strong>Hidden Eye <code>(105, 535)</code>:</strong> 1× FS90MG pivoting <code>hidden_swing_arm</code> reveal (<code>plate_23</code>); hides in dark hood when approached.</div>
     </div>
   </div>
 
-  <h2>7.1 Eye Roster &amp; Servo Assignments (4-Eye Default, 7 Servos)</h2>
+  <h2>7.1 Eye Roster &amp; Servo Assignments (4-Eye Default, Matches <code>hal.h</code>)</h2>
   <table class="compact-table">
-    <tr><th>Eye</th><th>Board (X, Y)</th><th>Eyeball Optic (W26 Art Direction)</th><th>Servos</th><th>PCA9685 Ch</th><th>Personality</th></tr>
-    <tr><td><strong>Dominant</strong></td><td><code>(600, 180)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> (<code>RM-8</code>)</td><td>3× FS90MG</td><td><code>0, 1, 2</code></td><td>Silky-smooth tracking + natural blink</td></tr>
-    <tr><td><strong>REV4</strong></td><td><code>(710, 125)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>3</code></td><td>Laggy/jerky; wide gear tooth sweeps across</td></tr>
-    <tr><td><strong>Crossed-Out</strong></td><td><code>(200, 185)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> + rusted staples</td><td>2× FS90MG</td><td><code>4, 5</code></td><td>Tracks <strong>+9° off-target</strong> (never quite meets your gaze)</td></tr>
-    <tr><td><strong>Hidden</strong></td><td><code>(105, 535)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>7</code></td><td>Peeks out ONLY in deep idle when alone</td></tr>
-    <tr><td><em>Trapped (opt.)</em></td><td><em>(470, 500)</em></td><td><em>Disabled by default (W26) — set <code>ENABLE_EYE_TRAPPED=0</code></em></td><td><em>0 (opt. 1)</em></td><td><em>6 (spare)</em></td><td><em>Half-buried in gears if enabled</em></td></tr>
+    <tr><th>Eye</th><th>Board (X, Y)</th><th>Eyeball Optic (W26 Art Direction)</th><th>Servos</th><th>PCA9685 Ch (<code>hal.h</code>)</th><th>Personality</th></tr>
+    <tr><td><strong>Dominant</strong></td><td><code>(600, 180)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> (<code>RM-8</code>)</td><td>3× FS90MG</td><td><code>0</code> pan, <code>1</code> tilt, <code>2</code> lids</td><td>Silky-smooth tracking + natural blink</td></tr>
+    <tr><td><strong>REV4</strong></td><td><code>(795, 330)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>3</code> pan (<code>4</code> tilt unused)</td><td>Laggy/jerky; Train M3 occluder sweeps across</td></tr>
+    <tr><td><strong>Crossed-Out</strong></td><td><code>(200, 185)</code></td><td><strong>24 mm acrylic reborn doll eye</strong> + rusted staples</td><td>2× FS90MG</td><td><code>5</code> pan, <code>6</code> tilt</td><td>Tracks <strong>+9° off-target</strong> (never quite meets your gaze)</td></tr>
+    <tr><td><strong>Hidden</strong></td><td><code>(105, 535)</code></td><td>10 mm glass cabochon + macro iris print</td><td>1× FS90MG</td><td><code>8</code> reveal (<code>9</code> pan opt.)</td><td>Peeks out ONLY in deep idle when alone</td></tr>
+    <tr><td><em>Trapped (opt.)</em></td><td><em>(470, 500)</em></td><td><em>Disabled by default (W26) — set <code>ENABLE_EYE_TRAPPED=0</code></em></td><td><em>0 (opt. 1)</em></td><td><em><code>7</code> pan (spare)</em></td><td><em>Half-buried in gears if enabled</em></td></tr>
   </table>
 
   {step_card(
@@ -80,7 +80,7 @@ def build_chapters_7_to_appendix(
     "7× Feetech FS90MG servos, PCA9685 or servo tester, small Phillips screwdriver",
     '''<ol>
       <li><strong>Never force a servo horn by hand!</strong> Power each FS90MG at 5 V and command <code>1500 µs</code> (90° neutral) using the firmware test mode or a $5 servo tester.</li>
-      <li>Label each servo cable with masking tape (<code>CH0 DOM-PAN</code> … <code>CH7 HID-SLIDE</code>) before bolting it into its printed mount.</li>
+      <li>Label each servo cable with masking tape matching <code>hal.h</code> (<code>CH0 DOM-PAN</code>, <code>CH1 DOM-TILT</code>, <code>CH2 DOM-LIDS</code>, <code>CH3 REV4-PAN</code>, <code>CH5 XEYE-PAN</code>, <code>CH6 XEYE-TILT</code>, <code>CH8 HID-REVEAL</code>) before bolting it into its mount.</li>
     </ol>''',
     tools="Phillips #0 screwdriver, masking tape, fine pen"
   )}
@@ -101,8 +101,8 @@ def build_chapters_7_to_appendix(
     "Eye gimbals &amp; rear mounts (<code>plate_23</code>–<code>plate_25</code>), M2/M3 bolts, 1.0 mm paperclip/music wire pushrods, cast Dominant eyelid skins (Step 5.3)",
     '''<ol>
       <li><strong>Dominant Eye:</strong> Mount rear yaw/pitch servo yoke behind the Main Board at <code>(600, 180)</code>. Link upper &amp; lower eyelids via the scissor gear so CH2 opens/closes smoothly with <strong>0.8–1.0 mm clearance</strong> to the eyeball.</li>
-      <li><strong>REV4 Eye:</strong> Bolt rear mount at <code>(710, 125)</code>. Verify the 6-tooth wide occluder gear driven by Train M3 clears the eyeball front by ≥3 mm as teeth sweep past.</li>
-      <li><strong>Hidden Eye:</strong> Assemble the rack-and-pinion sled at <code>(105, 535)</code> inside its matte-black shadow hood. Check 20 mm smooth travel by hand before attaching servo horn.</li>
+      <li><strong>REV4 Eye:</strong> Bolt rear mount at <code>(795, 330)</code> — directly concentric with <code>M3_01_rev4_occluder</code> from Train M3. Verify the wide occluder gear clears the eyeball front by ≥3 mm as teeth sweep past.</li>
+      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_23</code>) at <code>(105, 535)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth swing-out and retracted endstop contact by hand before attaching servo horn.</li>
       <li><strong>Socket Dressing (No Naked Plastic!):</strong> Wrap every eye cutout rim with torn adipose silicone membrane so eyeballs sit inside wet recessed sockets rather than exposed 3D-printed circles.</li>
     </ol>''',
     tools="M2/M3 hex keys, side cutters, silicone adhesive"
@@ -143,15 +143,16 @@ def build_chapters_7_to_appendix(
     <tr><td><code>GPIO 4, 5, 6</code></td><td>ADC1 Safety Monitors</td><td><code>4</code> = 12 V divider (47k/10k), <code>5</code> = 6 V divider (10k/10k), <code>6</code> = drip-tray leak strip (100k pull-up)</td></tr>
     <tr><td><code>GPIO 2 / 1</code></td><td>Test Button / Status LED</td><td><code>GPIO 2</code> active-LOW bench test button; <code>GPIO 1</code> → 330 Ω status LED</td></tr>
   </table>
-  <p class="small"><strong>Note on Stepper vs DC Gear Drivers:</strong> Use TB6612FNG #1 for the 12 V Lung Crank &amp; Kamoer Pump. For the 4× 28BYJ-48 gear steppers (Option B), drive 4× ULN2003 boards via one I²C MCP23017 expander (<code>0x20</code>) off Buck C (5.10 V); or use 3× TB6612FNG for DC gearmotors (Option A). See <code>docs/WIRING.md §4</code>.</p>
+  <p class="small"><strong>Important Firmware Note (DC vs Stepper Gear Drives):</strong> The supplied <code>Esp32Hal</code> (<code>hal_esp32.h</code>) drives <strong>Option A (DC gearmotors on 3× TB6612FNG via PWM GPIO 10–14 / DIR GPIO 38–42)</strong> out of the box. If you build <strong>Option B</strong> (4× 28BYJ-48 steppers via ULN2003 + I²C MCP23017 <code>0x20</code>), you must first add an MCP23017 stepper driver to <code>hal_esp32.h</code> — otherwise <code>test gears</code> will leave the steppers idle (see <code>docs/WIRING.md §4</code>).</p>
 
   {step_card(
-    "8.1", "Pre-Set All 3 XL4015 Buck Converters on the Bench",
+    "8.1", "Pre-Set All 3 XL4015 Bucks &amp; Keep Bank A / Bank B V+ Isolated!",
     "Mean Well GST60A12-P1M 12 V 5 A PSU (verify RCM mark!), DC barrel jack, 5 A inline blade fuse, 16 A panel rocker OFF switch, 3× XL4015 buck converters, 2× 2200 µF ≥10 V caps + 470 µF 16 V cap, 1N5819 diode, 18 AWG red/black wire, Wago 221-415 lever nuts",
     '''<ol>
       <li>Wire <code>12 V+ → 5 A Fuse → 16 A Rocker Switch → 12 V+ Wago Bus</code>, and <code>12 V GND → Star Ground Wago Bus</code>.</li>
       <li>Connect all three XL4015 buck inputs to the 12 V buses and flip the rocker switch ON.</li>
-      <li>Probe each buck output with a digital multimeter and adjust its brass screw: <strong>Buck A = 5.50 V</strong> (Eye Servos), <strong>Buck B = 6.00 V</strong> (Utility Servos), <strong>Buck C = 5.10 V</strong> (ESP32-S3 + Radar). Label all three, then flip rocker OFF.</li>
+      <li>Probe each buck output with a digital multimeter and adjust its brass screw: <strong>Buck A = 5.50 V</strong> (Eye Servos Ch 0–8), <strong>Buck B = 6.00 V</strong> (Utility Servos Ch 9–12), <strong>Buck C = 5.10 V</strong> (ESP32-S3 + Radar). Label all three, then flip rocker OFF.</li>
+      <li><strong>NEVER TIE BUCK A (5.50 V) AND BUCK B (6.00 V) TOGETHER ON PCA9685 V+!</strong> A stock PCA9685 has ONE shared V+ trace. Wire <strong>Buck A → PCA9685 V+</strong> (powers Ch 0–8), and route Ch 9–12 servo <strong>red wires directly to Buck B's Wago bus</strong> (keeping only yellow Signal + brown GND on PCA9685) — or cut the PCA9685 V+ trace between Ch 8 and Ch 9.</li>
       <li>Fit <strong>2200 µF ≥10 V capacitors</strong> on Buck A &amp; Buck B outputs and <strong>470 µF 16 V</strong> on the 12 V motor VM rail (watch polarity: white stripe = GND!) to eliminate servo brownouts.</li>
     </ol>''',
     tools="Digital multimeter, small flat screwdriver, wire strippers"
@@ -180,28 +181,28 @@ def build_chapters_7_to_appendix(
 
   <div class="box box-gate">
     <div class="box-title">SOFTWARE VALIDATION STATUS</div>
-    <p style="margin-bottom:0;">✓ <strong>Digitally Verified:</strong> All 20 native unit tests pass (<code>pio test -e native</code>) and the ESP32-S3 binary compiles cleanly (4.6% RAM, 10.9% Flash). <strong>⚠ Untested on Hardware:</strong> First live boot with physical servos, motors, and Rd-03D radar.</p>
+    <p style="margin-bottom:0;">✓ <strong>Digitally Verified (<code>firmware/COMPILE.md</code>):</strong> Host C++17 unit tests pass <strong>7/7 suites</strong> and <code>firmware/human_on_display/human_on_display.ino</code> compiles cleanly for <code>esp32:esp32:esp32s3</code> with zero warnings (30% Flash, 8% RAM). <strong>⚠ Untested on Hardware:</strong> First live boot with physical servos, motors, and HLK-LD2450 radar.</p>
   </div>
 
   {step_card(
-    "9.1", "Install PlatformIO &amp; Flash Firmware via USB-C",
-    "ESP32-S3 DevKitC-1, USB-C data cable, computer with VS Code + PlatformIO (or CLI <code>pip install platformio</code>)",
+    "9.1", "Install Arduino IDE 2.x (or <code>arduino-cli</code>) &amp; Flash ESP32-S3",
+    "ESP32-S3-DevKitC-1, data-capable USB-C cable, PC with Arduino IDE 2.x (see <code>firmware/COMPILE.md</code>)",
     '''<ol>
       <li><strong>UNPLUG the 12 V wall brick first</strong> (or turn the rocker switch OFF) so motors cannot spin while flashing.</li>
-      <li>Plug USB-C into the ESP32-S3's native USB port and open a terminal in <code>firmware/</code>.</li>
-      <li>Verify unit tests pass: <code>pio test -e native</code> (expect <code>20 passed</code>).</li>
-      <li>Build and upload to ESP32-S3: <code>pio run -e esp32s3 -t upload</code>.</li>
-      <li>Open the serial monitor at 115200 baud: <code>pio device monitor -b 115200</code>. You should see the startup banner and <code>state=IDLE</code>.</li>
+      <li>In Arduino IDE 2.x: install <strong>esp32 by Espressif Systems v4.0.0</strong> (Boards Manager) and <strong>Adafruit PWM Servo Driver Library v3.0.3</strong> + BusIO (Library Manager).</li>
+      <li>Open <code>firmware/human_on_display/human_on_display.ino</code> (keep all <code>.h</code> files in the same folder). Select Board: <strong>ESP32S3 Dev Module</strong>, plug USB-C into the board's <strong>UART</strong> port, and click <strong>Upload</strong> (or CLI: <code>arduino-cli compile --fqbn esp32:esp32:esp32s3 firmware/human_on_display &amp;&amp; arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32s3 firmware/human_on_display</code>).</li>
+      <li><em>Optional host unit test check:</em> <code>g++ -std=c++17 -Wall -Wextra -Werror -I firmware/human_on_display -I firmware/tests firmware/tests/test_firmware.cpp -o /tmp/test_fw &amp;&amp; /tmp/test_fw</code> (expect <strong>7/7 suites PASS</strong>).</li>
+      <li>Open Serial Monitor at <strong>115200 baud</strong>. You should see the startup banner and <code>state=IDLE</code>.</li>
     </ol>''',
     untested=False,
-    tools="PC/Mac/Linux, USB-C data cable"
+    tools="PC/Mac/Linux, USB-C data cable, Arduino IDE 2.x"
   )}
 
   {step_card(
     "9.2", "Check <code>config.h</code> Flags &amp; Run Interactive Test Modes",
-    "Serial Monitor (115200 baud), <code>firmware/include/config.h</code>",
+    "Serial Monitor (115200 baud), <code>firmware/human_on_display/config.h</code>",
     '''<ol>
-      <li>Confirm <code>ENABLE_EYE_TRAPPED</code> is set to <code>0</code> in <code>firmware/include/config.h</code> (4-eye default) and <code>ENABLE_HEART_MOTOR / ENABLE_PUMP</code> match what you have installed in your current phase.</li>
+      <li>Confirm Trapped Eye is disabled in <code>firmware/human_on_display/config.h</code> (4-eye default) and motor/pump options match your current build phase.</li>
       <li>Turn the 12 V rocker switch ON with one hand ready on the switch. Type <code>help</code> in the Serial Monitor and run each isolated test in order:
         <ul>
           <li><code>test eyes</code> — sweeps each eye smoothly through pan/tilt/blink; verify zero binding!</li>
@@ -277,16 +278,16 @@ def build_chapters_7_to_appendix(
 
   <div class="fig">
     <img src="{svg('wall_mount_tether.svg')}" alt="Wall mount and safety tether diagram"/>
-    <div class="fig-cap"><strong>Zero-Plastic-Creep Wall Mount (W24):</strong> 45 kg aluminium French cleat engages 2 wall studs (450 mm AU centres); two 1.5 mm stainless steel safety tethers bolt directly to the Fixed Upper Cleat Rail.</div>
+    <div class="fig-cap"><strong>Zero-Plastic-Creep Wall Mount (W24):</strong> 305 mm Hangman 45 kg aluminium French cleat (<code>p0390342</code>) anchored into ≥1 wall stud + Ramset hollow-wall anchors; two 1.5 mm stainless steel safety tethers bolt directly to the Fixed Upper Cleat Rail.</div>
   </div>
 
   {step_card(
     "11.1", "Mount the Hangman 45 kg Cleat &amp; Dual Stainless Safety Tethers",
-    "Hangman 45 kg Aluminium French Cleat (Bunnings), 2× <code>1.5 mm</code> 316 stainless steel wire rope tethers + thimbles/ferrules + eye-bolts + rated M4 quick-links, <code>cad/structure/templates/wall_drilling_template.pdf</code>, 8G×65 mm timber stud screws (or M6 masonry anchors)",
+    "Hangman 45 kg 305 mm Aluminium French Cleat (Bunnings <code>p0390342</code>, or optional 457 mm 18&quot; track), 10G×50 mm stud screws + Ramset Zinc Hollow Wall Anchors (<code>p1160857</code>), 2× <code>1.5 mm</code> 316 stainless steel wire rope tethers + thimbles/ferrules + eye-bolts + rated M4 quick-links, <code>cad/structure/templates/wall_drilling_template.svg</code>",
     '''<ol>
-      <li>Bolt the artwork-side aluminium cleat rail to the <strong>Fixed Upper Cleat Rail</strong> (<code>890 × 110 mm</code> top strip of Backing Board) using 6× M5×25 mm bolts + penny washers through into the frame extension. Install two M5 eye-bolts beside it for the safety tethers.</li>
-      <li>Locate <strong>two timber wall studs</strong> (Australian standard 450 mm or 600 mm centres) using a stud finder. Tape <code>wall_drilling_template.pdf</code> (100% scale, levelled with a spirit level) onto the wall.</li>
-      <li>Drive 8G×65 mm screws through the wall-side aluminium cleat into the studs (or M6 Ramset masonry anchors into brick/concrete — <strong>NEVER use plain plasterboard plugs!</strong>).</li>
+      <li>Bolt the artwork-side aluminium cleat rail to the <strong>Fixed Upper Cleat Rail</strong> (<code>890 × 110 mm</code> top strip of Backing Board) using 6× M5×25 mm bolts + penny washers through into the frame extension. Install two M5 eye-bolts beside it (<code>X=160</code> &amp; <code>X=754, Y=70</code>) for the safety tethers.</li>
+      <li>Locate a timber wall stud (Australian 450 mm centres) using a stud finder. Print <code>wall_drilling_template.svg</code> at <strong>100% scale</strong> (verify the 100 mm scale bar), level it on the wall, and align the 305 mm cleat over <strong>at least one timber stud</strong> (or use the wider 457 mm 18&quot; track to span two 450 mm studs).</li>
+      <li>Drive <code>10G×50 mm</code> screws into the timber stud(s) and install <strong>Ramset Zinc Hollow Wall Anchors (<code>p1160857</code>)</strong> in the remaining plasterboard holes (or M6 Ramset masonry anchors into brick/concrete — <strong>NEVER use plain plastic plugs!</strong>).</li>
       <li><strong>Two-Person Lift:</strong> Clip both stainless safety tethers to the wall anchor points first, then lower the artwork straight down until the aluminium cleat seats fully. Check that the cable exits cleanly out the bottom-right notch.</li>
     </ol>''',
     tools="Stud finder, spirit level, cordless drill, helper (2-person lift!)"
