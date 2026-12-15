@@ -1,0 +1,9 @@
+Running the 6 connectivity and environment checks now.
+
+1. **GitHub CLI (`gh auth status`)**: Authenticated to `github.com` as `devin-ai-integration[bot]` via `GH_TOKEN` (HTTPS).
+2. **Private repo (`Toom68/human-on-display`)**: Reachable; `HEAD` and `refs/heads/main` are at `d2eb56bb65d6bb4d9d67767d0b9ad227cc498775`.
+3. **Working environment**: `pwd` is `/home/ubuntu`; `~/repos` contains `cadence`.
+4. **CAD tools**: `python3` is installed (`/usr/bin/python3`, Python 3.10.12); `openscad`, `freecad`, and `blender` are not installed.
+5. **Python CAD packages**: None of `cadquery`, `build123d`, `trimesh`, or `numpy-stl` are installed.
+6. **Home directory**: `/home/ubuntu`.
+done
