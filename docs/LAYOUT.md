@@ -1,4 +1,7 @@
-# MASTER LAYOUT — single source of truth (mm, origin bottom-left of 914x610 board face, X right, Y up)
+# MASTER LAYOUT — single source of truth (mm, origin TOP-LEFT of 914x610 board face, X right, Y DOWN — image-style)
+CONVENTION FIXED 2026-12-16: positions in this file were always written Y-down; the header was wrong.
+NOTE: cad/gears/GEARMAP.md uses Y-UP (origin bottom-left). Convert: y_thisfile = 610 - y_gearmap.
+Gravity/“down” in the real world = increasing y in this file.
 All positions are FACE positions. Depth planes: P0 main board (z=0), front machinery planes P1=+12mm, P2=+24mm,
 organ relief P3=+30-45mm, rear cavity z=-9..-39mm behind board.
 

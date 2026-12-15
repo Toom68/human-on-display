@@ -1,0 +1,20 @@
+On it — I'll check the repo and firmware files, install `arduino-cli` with the ESP32-S3 core and required libraries, compile `firmware/human_on_display/human_on_display.ino`, fix any compile errors on branch `w21-compile-fixes`, and write `firmware/COMPILE.md`.
+
+Compiled <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/human_on_display.ino"/> cleanly for **ESP32S3 Dev Module** (`esp32:esp32:esp32s3`) with `--warnings all` — zero errors, zero warnings, no firmware source changes needed. Committed and pushed <ref_file file="/home/ubuntu/repos/human-on-display/firmware/COMPILE.md"/> to branch `w21-compile-fixes` (`0bfba6d`).
+
+**Verified toolchain & library versions**
+- `arduino-cli`: `1.6.0`
+- `esp32:esp32` core: `4.0.0` (includes bundled `Wire`, `Preferences`)
+- `Adafruit PWM Servo Driver Library`: `3.0.3`
+- `Adafruit BusIO`: `1.17.4` (auto-installed dependency)
+
+**Memory usage (4 MB default partition: 1,310,720 B flash, 327,680 B dynamic RAM)**
+
+| Target FQBN | Flash | Global RAM | Free RAM |
+|---|---|---|---|
+| `esp32:esp32:esp32s3` (UART0 / HWCDC) | 393,519 B (30%) | 28,044 B (8%) | 299,636 B |
+| `esp32:esp32:esp32s3:CDCOnBoot=cdc` (Native USB) | 399,467 B (30%) | 28,268 B (8%) | 299,412 B |
+| `esp32:esp32:esp32` (classic ESP32) | 372,203 B (28%) | 28,468 B (8%) | 299,212 B |
+
+**Hardware caveat:** `Esp32Pins` in <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/hal_esp32.h"/> still uses classic-ESP32 GPIO numbers (GPIOs `22–25` do not exist on ESP32-S3, `26–32` are internal flash/PSRAM, `19–20` are native USB D-/D+). Left untouched per scope; flagged in <ref_file file="/home/ubuntu/repos/human-on-display/firmware/COMPILE.md"/> for the pin-reconciliation fixer pass.
+W21 EXITED code 0

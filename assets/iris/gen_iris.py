@@ -1,7 +1,8 @@
 """Procedural iris texture generator for HUMAN ON DISPLAY eyes.
-Outputs print-ready PNGs (circular iris image, pupil hole cut for backlighting optional).
-Size: 1200x1200px for a 25mm cabochon (≈1220dpi) — print at exact size.
-Variants: dominant, rev4 (clouded), crossed (damaged), trapped (muted), hidden (pale).
+PRINT SIZE: 11mm diameter iris for the 24mm printed eyeballs (W7) under 10-12mm cabochons (W19 correction).
+1200px = ~2800dpi at 11mm — more than print resolution, downscale-free.
+Dominant+crossed eyes use complete acrylic reborn doll eyes (materials research); printed irises are
+for REV4, trapped, hidden. Variants still generated for all five in case plans change.
 """
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
