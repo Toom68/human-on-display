@@ -1,0 +1,566 @@
+{
+ "all_pass": true,
+ "n": 40,
+ "files": [
+  {
+   "file": "flesh/F1_web_master.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 5.93,
+   "bbox_mm": [
+    97.5,
+    69.0,
+    9.1
+   ],
+   "triangles": 37564,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F1_web_press_mould_lower.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 89.704,
+   "bbox_mm": [
+    125.7,
+    97.2,
+    13.5
+   ],
+   "triangles": 20356,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F1_web_press_mould_upper.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 150.356,
+   "bbox_mm": [
+    125.7,
+    97.2,
+    14.1
+   ],
+   "triangles": 30894,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F2_gearcap_master.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 7.955,
+   "bbox_mm": [
+    89.7,
+    81.6,
+    11.36
+   ],
+   "triangles": 32348,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F2_gearcap_press_mould_lower.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 104.41,
+   "bbox_mm": [
+    117.9,
+    109.8,
+    13.51
+   ],
+   "triangles": 19926,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F2_gearcap_press_mould_upper.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 177.988,
+   "bbox_mm": [
+    117.9,
+    109.8,
+    16.38
+   ],
+   "triangles": 24822,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F3_fatpad_master.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 9.961,
+   "bbox_mm": [
+    75.6,
+    59.7,
+    8.25
+   ],
+   "triangles": 26740,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F3_fatpad_press_mould_lower.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 60.614,
+   "bbox_mm": [
+    103.8,
+    87.9,
+    10.5
+   ],
+   "triangles": 7686,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F3_fatpad_press_mould_upper.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 105.187,
+   "bbox_mm": [
+    103.8,
+    87.9,
+    13.26
+   ],
+   "triangles": 28730,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F4_drape_master.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 6.951,
+   "bbox_mm": [
+    75.6,
+    78.6,
+    9.13
+   ],
+   "triangles": 33360,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F4_drape_press_mould_lower.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 72.772,
+   "bbox_mm": [
+    103.8,
+    106.8,
+    12.55
+   ],
+   "triangles": 18710,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "flesh/F4_drape_press_mould_upper.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 130.591,
+   "bbox_mm": [
+    103.8,
+    106.8,
+    13.4
+   ],
+   "triangles": 26536,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "heart/heart_master_hollow_6mm.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 88.651,
+   "bbox_mm": [
+    94.4,
+    140.0,
+    39.91
+   ],
+   "triangles": 94672,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "heart/heart_master_solid.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 168.07,
+   "bbox_mm": [
+    94.4,
+    140.0,
+    39.91
+   ],
+   "triangles": 60796,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_L_small_backing_plate.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 47.679,
+   "bbox_mm": [
+    94.8,
+    130.4,
+    23.0
+   ],
+   "triangles": 5968,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_L_small_clamp_collar.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 28.442,
+   "bbox_mm": [
+    83.2,
+    132.4,
+    8.0
+   ],
+   "triangles": 6438,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_L_small_master_hollow_2p5mm.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 37.937,
+   "bbox_mm": [
+    81.6,
+    130.8,
+    26.03
+   ],
+   "triangles": 92406,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_L_small_master_hollow_3p0mm.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 41.709,
+   "bbox_mm": [
+    81.6,
+    130.8,
+    26.03
+   ],
+   "triangles": 90666,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_L_small_master_solid.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 91.473,
+   "bbox_mm": [
+    81.6,
+    130.8,
+    26.03
+   ],
+   "triangles": 51968,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_R_big_backing_plate.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 76.911,
+   "bbox_mm": [
+    116.8,
+    170.8,
+    23.0
+   ],
+   "triangles": 7396,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_R_big_clamp_collar.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 36.679,
+   "bbox_mm": [
+    105.2,
+    172.8,
+    8.0
+   ],
+   "triangles": 8302,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_R_big_master_hollow_2p5mm.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 58.787,
+   "bbox_mm": [
+    103.6,
+    171.2,
+    30.02
+   ],
+   "triangles": 170408,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_R_big_master_hollow_3p0mm.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 65.811,
+   "bbox_mm": [
+    103.6,
+    171.2,
+    30.02
+   ],
+   "triangles": 168172,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "lungs/lung_R_big_master_solid.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 186.768,
+   "bbox_mm": [
+    103.6,
+    171.2,
+    30.02
+   ],
+   "triangles": 90926,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_heart/heart_mould_block.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 739.26,
+   "bbox_mm": [
+    125.6,
+    171.2,
+    43.91
+   ],
+   "triangles": 66162,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_heart/heart_mould_lid_core_6mm.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 206.213,
+   "bbox_mm": [
+    125.6,
+    171.2,
+    38.29
+   ],
+   "triangles": 38410,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_heart/heart_mould_lid_solid.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 127.951,
+   "bbox_mm": [
+    125.6,
+    171.2,
+    11.0
+   ],
+   "triangles": 4912,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_L_small/lung_L_small_mould_block.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 434.283,
+   "bbox_mm": [
+    112.8,
+    162.0,
+    30.04
+   ],
+   "triangles": 56920,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_L_small/lung_L_small_mould_lid_core2p5.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 161.206,
+   "bbox_mm": [
+    112.8,
+    162.0,
+    29.53
+   ],
+   "triangles": 45036,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_L_small/lung_L_small_mould_lid_core3p0.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 157.46,
+   "bbox_mm": [
+    112.8,
+    162.0,
+    29.03
+   ],
+   "triangles": 43330,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_L_small/lung_L_small_mould_lid_solid.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 108.577,
+   "bbox_mm": [
+    112.8,
+    162.0,
+    11.0
+   ],
+   "triangles": 4894,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_block_A_top.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 380.488,
+   "bbox_mm": [
+    162.8,
+    101.2,
+    34.02
+   ],
+   "triangles": 47784,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_block_B_bottom.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 355.058,
+   "bbox_mm": [
+    162.8,
+    101.2,
+    34.02
+   ],
+   "triangles": 49662,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_dowel_pins_x2.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 0.657,
+   "bbox_mm": [
+    19.0,
+    12.8,
+    4.4
+   ],
+   "triangles": 216,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_lid_core2p5_A_top.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 134.762,
+   "bbox_mm": [
+    134.8,
+    101.21,
+    29.03
+   ],
+   "triangles": 41006,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_lid_core2p5_B_bottom.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 154.987,
+   "bbox_mm": [
+    134.8,
+    101.2,
+    33.52
+   ],
+   "triangles": 43168,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_lid_core3p0_A_top.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 131.904,
+   "bbox_mm": [
+    134.8,
+    101.2,
+    28.42
+   ],
+   "triangles": 39968,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_lid_core3p0_B_bottom.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 150.845,
+   "bbox_mm": [
+    134.8,
+    101.2,
+    33.02
+   ],
+   "triangles": 41918,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_lid_solid_A_top.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 81.523,
+   "bbox_mm": [
+    134.8,
+    101.2,
+    11.0
+   ],
+   "triangles": 2296,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  },
+  {
+   "file": "moulds_lung_R_big/lung_R_big_mould_lid_solid_B_bottom.stl",
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 81.112,
+   "bbox_mm": [
+    134.8,
+    101.2,
+    11.0
+   ],
+   "triangles": 2610,
+   "fits_a1_mini": true,
+   "manifold3d_ok": true
+  }
+ ]
+}

@@ -17,9 +17,13 @@ R = trimesh.transformations.rotation_matrix
 YFLIP = np.diag([1.0, -1.0, 1.0, 1.0])  # grid frame (Y down) -> STL frame (Y up)
 
 
+SIMPLIFY_TOL = 0.02   # mm, manifold-preserving decimation (far below FDM resolution)
+
+
 def export(mesh, sub, name, grid_frame=True):
     """Write binary STL. Grid-frame meshes (Y down) are mirrored to Y-up for slicers."""
-    m = mesh.copy()
+    import hf
+    m = hf.from_mf(hf.to_mf(mesh).simplify(SIMPLIFY_TOL))
     if grid_frame:
         m.apply_transform(YFLIP)
     p = os.path.join(STL, sub)

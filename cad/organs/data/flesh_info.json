@@ -1,0 +1,209 @@
+[
+ {
+  "name": "F1_web",
+  "silicone_cm3": 5.93,
+  "target_cm3": 6.0,
+  "size_mm": [
+   97.5,
+   69.0,
+   9.1
+  ],
+  "min_edge_thickness_mm": 0.6,
+  "max_thickness_mm": 2.63,
+  "thickness_scale": 1.103,
+  "note": "Membrane stretched between 4 posts (M4 standoffs / gear axles). Post holes 4.2 mm.",
+  "feed": {
+   "sprue": [
+    18.9,
+    9.0
+   ],
+   "vents": [
+    [
+     -32.1,
+     -18.0
+    ],
+    [
+     -36.9,
+     18.0
+    ],
+    [
+     33.9,
+     -17.1
+    ],
+    [
+     27.0,
+     18.9
+    ],
+    [
+     -3.0,
+     3.0
+    ]
+   ]
+  },
+  "anchors": [
+   {
+    "x": -36,
+    "y": -18,
+    "post_hole_d": 4.2,
+    "height": 7.0
+   },
+   {
+    "x": 34,
+    "y": -21,
+    "post_hole_d": 4.2,
+    "height": 7.0
+   },
+   {
+    "x": 31,
+    "y": 19,
+    "post_hole_d": 4.2,
+    "height": 7.0
+   },
+   {
+    "x": -33,
+    "y": 18,
+    "post_hole_d": 4.2,
+    "height": 7.0
+   }
+  ]
+ },
+ {
+  "name": "F2_gearcap",
+  "silicone_cm3": 7.96,
+  "target_cm3": 8.0,
+  "size_mm": [
+   89.7,
+   81.6,
+   11.4
+  ],
+  "min_edge_thickness_mm": 0.6,
+  "max_thickness_mm": 4.38,
+  "thickness_scale": 1.461,
+  "note": "Drapes over a ~52 mm OD gear (7 mm face) - underside is a gear-shaped socket; flesh \"grown into\" a jammed gear.",
+  "feed": {
+   "sprue": [
+    -10.8,
+    -0.4
+   ],
+   "vents": [
+    [
+     -5.7,
+     13.7
+    ],
+    [
+     18.3,
+     -0.1
+    ]
+   ]
+  },
+  "gear": {
+   "root_r": 22.0,
+   "tip_r": 26.0,
+   "teeth": 14,
+   "face_height": 7.0,
+   "axle_hole_d": 6.0
+  }
+ },
+ {
+  "name": "F3_fatpad",
+  "silicone_cm3": 9.96,
+  "target_cm3": 10.0,
+  "size_mm": [
+   75.6,
+   59.7,
+   8.2
+  ],
+  "min_edge_thickness_mm": 0.6,
+  "max_thickness_mm": 7.06,
+  "thickness_scale": 1.489,
+  "note": "Adipose pad: lobulated fat lumps, lies over a flat plate/gear-field gap; translucent yellow fat pigment.",
+  "feed": {
+   "sprue": [
+    24.0,
+    -2.8
+   ],
+   "vents": [
+    [
+     -2.4,
+     -12.1
+    ],
+    [
+     14.4,
+     11.9
+    ],
+    [
+     -25.8,
+     0.5
+    ],
+    [
+     3.9,
+     2.0
+    ],
+    [
+     -16.5,
+     17.2
+    ]
+   ]
+  }
+ },
+ {
+  "name": "F4_drape",
+  "silicone_cm3": 6.95,
+  "target_cm3": 7.0,
+  "size_mm": [
+   75.6,
+   78.6,
+   9.1
+  ],
+  "min_edge_thickness_mm": 0.6,
+  "max_thickness_mm": 3.17,
+  "thickness_scale": 1.397,
+  "note": "Hangs from 2 posts at the top edge, gravity folds + ragged lobed lower edge (mount with Y-down = down).",
+  "feed": {
+   "sprue": [
+    -25.3,
+    14.4
+   ],
+   "vents": [
+    [
+     30.2,
+     -28.5
+    ],
+    [
+     -31.9,
+     -30.9
+    ],
+    [
+     7.4,
+     30.0
+    ],
+    [
+     -30.4,
+     30.0
+    ],
+    [
+     20.0,
+     20.7
+    ],
+    [
+     -6.4,
+     22.5
+    ]
+   ]
+  },
+  "anchors": [
+   {
+    "x": -28,
+    "y": -31,
+    "post_hole_d": 4.2,
+    "height": 6.0
+   },
+   {
+    "x": 27,
+    "y": -31,
+    "post_hole_d": 4.2,
+    "height": 6.0
+   }
+  ]
+ }
+]
