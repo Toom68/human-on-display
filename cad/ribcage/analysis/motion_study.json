@@ -1,0 +1,85 @@
+{
+  "poses": {
+    "rest": {
+      "servo_deg": 0.0,
+      "cam_a_lift_mm": 0.0,
+      "cam_b_lift_mm": 0.0,
+      "bar_disp_mm": 0.0,
+      "rib_close_deg": 0.0,
+      "rib2_crest_inward_mm": 0.0,
+      "rib2_tip_inward_mm": 0.0,
+      "clamp_press_deg": 0.0,
+      "clamp_pad_travel_mm": 0.0,
+      "clamp_pad_gap_to_heart_mm": 6.74,
+      "rib_clearances_mm": {
+        "Rib 1 (Upper, L1)": 5.94,
+        "Rib 2 (Main+Clamp, L2)": 5.77,
+        "Rib 3 (Mid, L3)": 4.59,
+        "Rib 4 (Bent/Misfit, L4)": 4.57
+      }
+    },
+    "tightened": {
+      "servo_deg": 38.5,
+      "cam_a_lift_mm": 6.4,
+      "cam_b_lift_mm": 0.0,
+      "bar_disp_mm": 1.6,
+      "rib_close_deg": 3.52,
+      "rib2_crest_inward_mm": 2.52,
+      "rib2_tip_inward_mm": 5.87,
+      "clamp_press_deg": 0.0,
+      "clamp_pad_travel_mm": 4.0,
+      "clamp_pad_gap_to_heart_mm": 3.17,
+      "rib_clearances_mm": {
+        "Rib 1 (Upper, L1)": 1.68,
+        "Rib 2 (Main+Clamp, L2)": 2.03,
+        "Rib 3 (Mid, L3)": 0.78,
+        "Rib 4 (Bent/Misfit, L4)": 0.68
+      }
+    },
+    "clamped": {
+      "servo_deg": 55.0,
+      "cam_a_lift_mm": 6.9,
+      "cam_b_lift_mm": 7.5,
+      "bar_disp_mm": 1.73,
+      "rib_close_deg": 3.8,
+      "rib2_crest_inward_mm": 2.72,
+      "rib2_tip_inward_mm": 6.32,
+      "clamp_press_deg": 19.0,
+      "clamp_pad_travel_mm": 11.54,
+      "clamp_pad_gap_to_heart_mm": -4.55,
+      "rib_clearances_mm": {
+        "Rib 1 (Upper, L1)": 1.33,
+        "Rib 2 (Main+Clamp, L2)": 1.74,
+        "Rib 3 (Mid, L3)": 0.47,
+        "Rib 4 (Bent/Misfit, L4)": 0.36
+      }
+    }
+  },
+  "force_analysis": {
+    "steel_spring_6x15mm_0.5wire": {
+      "k_N_per_mm": 0.45,
+      "worst_case_bar_compression_mm": 1.6,
+      "bar_force_N": 0.72,
+      "rib_crest_contact_force_N": 0.31,
+      "rib_crest_contact_force_gf": 32.0,
+      "servo_torque_Nmm_est": 15.0,
+      "sg90_stall_margin_pct": 89.8
+    },
+    "printed_petg_flexure_1.25mm": {
+      "k_analytical_N_per_mm": 10.71,
+      "k_fdm_effective_N_per_mm": 6.96,
+      "overtravel_0.8mm_bar_force_N": 5.57,
+      "overtravel_0.8mm_rib_crest_force_N": 2.41,
+      "overtravel_0.8mm_rib_crest_force_gf": 246.0,
+      "servo_torque_Nmm_est": 35.0,
+      "sg90_stall_margin_pct": 76.2,
+      "note": "Printed PETG flexure is stiffer than a 0.5mm wire spring (~7 N/mm vs 0.45 N/mm); safe for small over-travel (<0.8 mm) and zero extra parts, or drop in an optional \u00d86x15mm steel spring for ultra-soft <0.4 N compliance."
+    },
+    "takeover_clamp_tpu95a_pad": {
+      "k_pad_N_per_mm": 2.31,
+      "nominal_silicone_depression_mm": 4.55,
+      "contact_force_N": 1.38,
+      "contact_force_gf": 141.0
+    }
+  }
+}
