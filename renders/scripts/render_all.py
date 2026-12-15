@@ -163,6 +163,7 @@ def parse_args():
     p.add_argument("--shots", nargs="+", default=["all"])
     p.add_argument("--samples", type=int, default=64)
     p.add_argument("--scale", type=int, default=100, help="Resolution percentage (e.g. 50 for fast test)")
+    p.add_argument("--save-blend", type=Path, default=None, help="Optional path to save assembled .blend file")
     return p.parse_args(argv)
 
 
@@ -174,6 +175,12 @@ def main():
     audit_path = RENDERS_ROOT / "cad_audit.json"
     audit_path.write_text(json.dumps(audit, indent=2))
     print(f"[W18] Scene built. Real CAD groups: {len(audit['real_cad_loaded'])}, Stand-ins: {len(audit['procedural_standins'])}")
+
+    if args.save_blend is not None:
+        blend_path = args.save_blend.resolve()
+        blend_path.parent.mkdir(parents=True, exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+        print(f"[W18] Saved Blender scene -> {blend_path}")
 
     shot_keys = list(SHOTS.keys()) if "all" in args.shots else args.shots
     scene = bpy.context.scene
