@@ -1,91 +1,73 @@
-# HUMAN ON DISPLAY — Beauty Renders, Lighting Study & Composition Diagram (W18)
+# HUMAN ON DISPLAY — Final Beauty Renders v2 (Worker W18b / W26 Art Direction)
 
-Headless Blender 4.2.5 LTS (Cycles CPU + OpenImageDenoise) visualization pipeline for **HUMAN ON DISPLAY** (`914 x 610 mm` landscape wall-mounted biomechanical installation, `~90 mm` total depth).
-
----
-
-## 1. Render Inventory
-
-All renders are generated reproducibly by `renders/scripts/render_all.py` and `renders/scripts/annotate_diagram.py`.
-
-| # | File | Resolution | Description |
-|---|------|------------|-------------|
-| 01 | `renders/hero/01_hero_gallery_3quarter.png` | 1920 x 1280 | **Hero 3/4 Gallery View** — Wall-mounted on dark charcoal gallery wall, warm raking track spotlight showing 90 mm depth, 3-plane gear field, half-relief silicone organs, and clear pipe highway. |
-| 02 | `renders/hero/02_hero_front_moody.png` | 1920 x 1280 | **Hero Front Moody View** — Straight-on gallery lighting matching the D5 composition (`914 x 610 mm` face). |
-| 03 | `renders/closeups/03_closeup_heart_ribcage.png` | 1600 x 1200 | **Heart & Half-Built Ribcage Close-up** — Glossy silicone heart, 4 curved steel ribs clearing flesh by 5–7 mm, `V1` strut marker note, empty mount holes, W5 heartbeat escapement ratchet, and arterial splices. |
-| 04 | `renders/closeups/04_closeup_dominant_eye.png` | 1600 x 1200 | **Dominant Eye Close-up** — Newest revision eye (no REV stamp): clear cornea, green iris, fleshy lids, real W7 eye housing standoffs, glistening adipose flesh, and adjacent W5 steel/brass gears. |
-| 05 | `renders/closeups/05_closeup_pipe_highway.png` | 1600 x 1200 | **Pipe Highway & Splice Close-up** — Clear rigid supply (bright red) + return (dark venous) mains in black flange clamps, barb/jubilee-clip organic vessel splices, and flesh-jammed dead gear (`G10`). |
-| 06 | `renders/closeups/06_closeup_throat_corner.png` | 1600 x 1200 | **Exiled Throat Corner Close-up** — Plated-shut greyed throat, real W9 voice machine with drive belt slipped off its pulley, real W9 red valve wheel turned CLOSED, empty dry throat artery, torn ribbed trachea, and REV 4 cloudy eye behind the W5 5-tooth occluding gear. |
-| 07 | `renders/lighting_study/07_lighting_dark_inlets_red.png` | 1920 x 1280 | **Internal Dim-Red Accent Lighting Study** — Same board in low evening room ambient with 4 dim crimson LEDs recessed inside dark inlets (hidden-eye cavity, throat recess, top-center plate cavity, lower-left `v2?` cavity). |
-| 08 | `renders/lighting_study/08_lighting_comparison_split.png` | 1920 x 1356 | **Side-by-Side Lighting Comparison** — Split frame comparing standard gallery track spotlight (left) vs. internal dim-red dark-inlet lighting (right). |
-| 09 | `renders/diagrams/09_annotated_composition_diagram.png` | 2480 x 1460 | **Annotated Top-View Composition Diagram (Booklet)** — Clean orthographic top-view render with 16 numbered callouts, subsystem legend, dependency chain (`HEART -> MACHINE -> LUNGS`), and silencing summary. |
+Photorealistic Cycles CPU renders of the **HUMAN ON DISPLAY** 914 × 610 mm landscape biomechanical wall installation, updated for **v2 (`w18b-final-renders-v2`)** with real CAD masters across six subsystems (`W5`, `W7`, `W8`, `W9`, `W11`, `W15`), reconciled positions from `docs/integration_positions.json` and `docs/LAYOUT.md`, and the corrected **Quiet Dread** art direction from `docs/ART_DIRECTION.md` and `REVIEW_R2.md`.
 
 ---
 
-## 2. Honest CAD vs. Procedural Stand-In Audit
+## Render Inventory (10 Final Images — all ≥ 1600 px)
 
-Every object in the scene is tracked programmatically in `renders/cad_audit.json` at render time. Nothing procedural is presented as final production CAD.
+### Hero Angles (`renders/hero/`)
+| File | Resolution | Description |
+|---|---|---|
+| `01_hero_gallery_3quarter.png` | 1920 × 1280 | Gallery 3/4 view showing ~90 mm wall relief, continuous matte-black shadow-box perimeter (`RM-7`), sheet-metal cover plates (`CP-1..3`), hammered steel ribs over real W8 heart, and recessed W9 bellows. |
+| `02_hero_front_moody.png` | 1920 × 1280 | Straight-on moody gallery shot under warm-cool museum track lighting (2900K raking warm key + cool slate ambient fill + metallic specular kicker). |
 
-### Real CAD STLs Loaded (14 groups, 109 STL instances)
+### Detail Closeups (`renders/closeups/`)
+| File | Resolution | Description |
+|---|---|---|
+| `03_closeup_heart_ribcage.png` | 1600 × 1200 | Real W8 NIH anatomical heart (`heart_master_solid.stl`) with SSS adipose shading, W15 backplate / sternum rail / TPU takeover shoe, 4 bent hammered/blued 6.3 mm mild-steel ribs (`RM-1`) clearing flesh by 5–7 mm, `V1` spine mark, and W5 gunmetal gears + brass escapement. |
+| `04_closeup_dominant_eye.png` | 1600 × 1200 | Dominant 24 mm acrylic doll-eye optic (deep radial fibrous iris, collarette, dark limbal ring, corneal bulge) in a torn silicone flesh socket with crescent eyelids and thin amber serous seepage — W7 housing completely buried (zero bare square faceplate). |
+| `05_closeup_pipe_highway.png` | 1600 × 1200 | Frosted lab-glass supply main + smoked dark-tinted return main, real W11 dual clamps (`01_clamp_dual_*`) with blackened M3 socket bolts (`RM-5`), W11 detour junction tees (`02_junction_*`), stainless jubilee clips (`RM-4`), brass barbs, and W8 `F4_drape_master.stl` flesh swallowing the highway. |
+| `06_closeup_throat_corner.png` | 1600 × 1200 | Exiled plated-shut throat, real W9 voice machinery (`B02/B03/B04`) bolted directly to oxidised sheet-steel `CP-3` (no `B01` tray), real matte-black rubber O-ring belt (`RM-2`) draped slack off pulley, tarnished 72 × 20 mm `STOP TALKING` equipment tag (`RM-8`), real W11 `CLOSED` diaphragm valve (`03_valve_*`), severed trachea gap, and REV 4 cloudy eye behind the asymmetric steel shutter wheel. |
+| `06b_closeup_crossed_eye_shroud.png` | 1600 × 1200 | Crossed-Out 24 mm acrylic eye aimed slightly off-target inside a continuous sculpted fleshy socket crossed by dark X-cuts and 4 curved rusted steel wire staples with focal dried oxblood at puncture points. |
 
-| Subsystem | Source | Files / Count |
-|-----------|--------|---------------|
-| **W5 Verified 3-Plane Gear Field** | `cad/gears/layout/gear_layout.json` + `cad/gears/stl/` (`main`) | **65 gears** across Planes 1, 2, and 3 (43 verified meshes, including 5-tooth REV4 occluding gear, z32 trapped-eye ring gear, escapement wheel, and broken-tooth jammed gears) |
-| **W5 Little Mechanisms** | `cad/gears/stl/` (`main`) | `mech_escapement_anchor.stl`, `mech_cam_lobe_2l.stl`, `mech_cam_follower_arm.stl`, `mech_worm_screw_m2.stl`, `mech_worm_bracket.stl`, plus **32x** `mech_chain_link_8mm.stl` |
-| **W6 Structure Layer Plates** | `cad/structure/02_layer_plates/` (`main`) | `plate1_tile_A_heart.stl`, `plate1_tile_B_eyes_center.stl`, `plate1_tile_C_lungs_right.stl` |
-| **W7 Eye Housings** | Sibling branch `origin/w7-eyes` (resolved via `cad/eyes/stl/` or `HOD_EXTRA_CAD_DIR`) | `dominant_housing.stl`, `trapped_housing.stl` |
-| **W9 Pneumatics / Throat Assemblies** | Sibling branch `origin/w9-pneumatics` (resolved via `cad/pneumatics/stl/` or `HOD_EXTRA_CAD_DIR`) | `ASM_artery_valve_complete.stl`, `ASM_throat_voice_complete.stl` (includes mini bellows, reed box, pulleys, and slipped belt) |
+### Lighting Study (`renders/lighting_study/`)
+| File | Resolution | Description |
+|---|---|---|
+| `07_lighting_dark_inlets_red.png` | 1920 × 1280 | Evening dim-room study with 3 optional dim-red internal cavity LEDs (`hidden_eye_inlet`, `throat_inlet`, `top_center_inlet`). |
+| `08_lighting_comparison_split.png` | 1920 × 1356 | 50/50 split comparison of standard warm-cool gallery lighting (left) vs optional dim-red dark-inlet lighting (right). |
 
-> **Note on sibling-branch CAD (W7 & W9):** When `w18-renders` was generated, `origin/w7-eyes` and `origin/w9-pneumatics` had not yet been merged into `main`. Their STLs were extracted locally into `/tmp/extra_cad` and loaded via `config.resolve_cad()`. Once those branches merge into `main`, `config.py` will automatically load them directly from `cad/eyes/stl/` and `cad/pneumatics/stl/` with zero script changes.
-
-### Procedural Stand-Ins (9 groups — NOT final CAD)
-
-| Subsystem | Why Stand-In | Notes |
-|-----------|-------------|-------|
-| **Backing board, Kmart poster frame & matte-black depth extension** | No frame STL yet | Procedural dark-stained planked timber backing + mitered walnut frame + matte-black PETG rear depth extension matching `914 x 610 x 90 mm` spec. |
-| **Anatomical silicone heart & half-built steel ribcage** | No heart/ribcage STL in repo yet | Sculpted multi-lobe half-relief silicone heart + 4 curved steel ribs clearing flesh by 5–7 mm + empty bolt mounts. |
-| **Lung accordion bellows** | W9 `A01/A02` STL uses a larger side-mounted envelope that did not fit the central composition footprint | Procedural vertical pleated matte-black TPU bellows at `(475, 298)` with crank linkage. |
-| **Silicone lungs, bronchi & torn trachea** | No organ/airway STL in repo yet | Sculpted half-relief multi-lobe big + small lungs (`(710, 170)` and `(400, 140)`), ribbed cartilage bronchi, and violently torn trachea mid-run. |
-| **5 Optical Eyeballs & lids** | W7 provides housings/gimbals, not eyeball optics/silicone lids | Procedural sclera, shaded iris, pupil, clear refractive cornea dome, fleshy lids (dominant), rusted X-cut staples (crossed-out), and clouded iris (REV4). |
-| **Pipe highway & organic vessel splices** | No W11 pipe STL merged into `main` yet | Clear acrylic supply/return mains (`Y = 245 / 218 mm`) with internal arterial-red & dark-venous fluid cylinders, matte-black flange clamps, brass barb/jubilee-clip transitions, and organic vessels. |
-| **Plated-shut throat column** | W9 provides the voice machine & valve, not the silicone larynx | Procedural greyed under-perfused throat tissue with 3 bolted steel suppression plates. |
-| **Gunky flesh patches, jammed-gear flesh & blood** | Finishing/hand-sculpting stage | Procedural wet glistening adipose flesh blobs (`P-a`..`P-d`), flesh choking dead gears, gravity blood runs, seam pools, and centrifugal spatter dots. |
-| **STOP TALKING plaque & maker's marker notes** | Finishing/engraving stage | Procedural brushed silver plate (`STOP TALKING`) + white industrial-marker notes (`V1`, `REV 4`, `v2?`, `drill 4mm x2 ->`, tally marks). Marker wording remains placeholder per `AGENTS.md`. |
+### Booklet Diagram (`renders/diagrams/`)
+| File | Resolution | Description |
+|---|---|---|
+| `09_annotated_composition_diagram.png` | 2560 × 1500 | Annotated composition & CAD-honesty map v2 with 16 numbered callouts, `[CAD]` vs `[RM]`/`[STAND-IN]` badges, dependency chain, W26 subtraction summary, and live audit footer. |
 
 ---
 
-## 3. Reproducing & Updating Renders as CAD Evolves
+## Honest CAD vs. Stand-In / Real-Material Audit (`renders/cad_audit.json`)
 
-### Prerequisites
-- **Blender 4.2+ LTS** (headless CPU; Cycles + OpenImageDenoise). On Linux:
-  ```bash
-  curl -LO https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz
-  tar -xf blender-4.2.5-linux-x64.tar.xz
-  ```
-- **Python 3 + Pillow** (`pip install pillow`) for `annotate_diagram.py`.
+Every render run writes `renders/cad_audit.json` directly from the loaded Blender scene.
 
-### Render All Shots
+### Real CAD STLs Loaded (36 groups)
+- **W5 Gear Field & Mechanisms (`cad/gears/stl/`)**: 59 verified 3-plane gears converted from canonical Y-down `gear_layout.json` to Y-up board space (5 floating corner orphan static gears `STATIC_03..07` and the old 5-paddle REV4 occluder intentionally excluded per `docs/ART_DIRECTION.md`), plus 5 W5 mechanisms (`mech_escapement_anchor.stl`, `mech_cam_lobe_2l.stl`, `mech_cam_follower_arm.stl`, `mech_worm_screw_m2.stl`, `mech_worm_bracket.stl`).
+- **W7 Eye Housings (`cad/eyes/stl/`)**: `dominant_housing.stl` (buried under torn flesh collar), `simple_housing.stl` (buried behind `CP-3`), `hidden_housing.stl` (tucked under `CP-2` overhang lip). Trapped eye omitted per W26 4-eye default.
+- **W8 Anatomical Organs & Flesh (`cad/organs/stl/`)**: `heart_master_solid.stl`, `lung_R_big_master_solid.stl` + `lung_R_big_clamp_collar.stl`, `lung_L_small_master_solid.stl` + `lung_L_small_clamp_collar.stl`, and all 4 adipose flesh masters (`F1_web_master.stl`, `F2_gearcap_master.stl`, `F3_fatpad_master.stl`, `F4_drape_master.stl`).
+- **W9 Pneumatics (`cad/pneumatics/stl/`)**: Lung bellows & crank drive (`A01_lung_bellows_tpu.stl` through `A06_walking_beam_rocker_petg.stl` + `A08_airway_y_manifold_petg.stl`, recessed behind `CP-2`) and Throat voice machinery (`B02_voice_mini_bellows_tpu.stl`, `B03_voice_reed_box_petg.stl`, `B04_voice_pulleys_and_linkage_petg.stl`, bolted directly to `CP-3`; `B01` tray and `B05` rigid TPU belt omitted per W26).
+- **W11 Hydraulics (`cad/hydraulics/stl/`)**: Dual pipe clamps (`01_clamp_dual_base/cap.stl`), series detour & straight junction tees (`02_junction_tee_detour/straight.stl`), compliant pulse chamber (`07_pulse_housing_petg.stl`, `07_pulse_bulb_tpu.stl`), and throat artery diaphragm valve (`03_valve_body.stl`, `03_valve_bonnet.stl`, `03_valve_handwheel.stl`).
+- **W15 Ribcage Hardware (`cad/ribcage/stl/`)**: `ribcage_backplate.stl`, `sternum_rail.stl`, `rocker_B.stl`, and `clamp_shoe_TPU.stl`.
+
+### Real-Material Elements & Procedural Stand-Ins (9 groups)
+- **RM-1**: 4 bent 6.3 mm mild-steel rod ribs (hammered, heat-blued, lightly rusted) mounted on exact W15 active rib planes `Y = [+46, +20, -6, -32]`.
+- **RM-2**: Real matte-black Buna-N rubber O-ring belt draped genuinely slack off the W9 `B04` voice pulley.
+- **RM-3**: Real oiled matte-black steel chain run over V-grooved pulleys (bottom-right).
+- **RM-4 / RM-5**: Stainless steel jubilee worm-drive clips, tarnished brass barbs, and blackened M3/M4 socket-head cap screws across all plates, gears, and pipe clamps.
+- **RM-6 / RM-7**: 3 oxidised sheet-steel cover plates (`CP-1`, `CP-2`, `CP-3`) with boolean inspection cutouts and continuous matte-black shadow-box perimeter frame over a dark industrial chassis board.
+- **RM-8**: 72 × 20 mm tarnished `STOP TALKING` industrial equipment tag riveted near the severed throat + strictly 4 clinical paint-marker shop marks (`V1`, `Ø4.0 x2 ->`, `REV 4`, `CLOSED`).
+- **Optical & Organic Stand-ins**: 4 acrylic 24 mm doll-eye optical spheres, sculpted flesh eye sockets/eyelids & asymmetric steel REV4 shutter wheel, ribbed cartilage bronchi & severed trachea, frosted/smoked 12 mm OD acrylic mains & silicone vessels, plated-shut throat column, fascia strands, 3-zone focal oxblood, translucent amber serous seepage, and dark machine oil.
+
+---
+
+## Reproducing the v2 Renders
+
+Requires **Blender 4.2+** (Cycles CPU + OpenImageDenoise) and **Python Pillow**:
+
 ```bash
-# Full-resolution (1920x1280 heroes/lighting/topview, 1600x1200 closeups) at 64 Cycles samples:
-/path/to/blender --background \
-  --python renders/scripts/render_all.py -- \
-  --shots all --samples 64 --scale 100
+# Full-resolution v2 render set (1600px–1920px, 64 samples, denoised)
+blender --background --python renders/scripts/render_all.py -- --samples 64 --scale 100
 
-# Generate the annotated booklet diagram + side-by-side lighting comparison:
+# Quick 40% verification draft
+blender --background --python renders/scripts/render_all.py -- --shots hero_front closeup_heart --samples 24 --scale 40
+
+# Regenerate annotated diagram v2 and lighting comparison split
 python3 renders/scripts/annotate_diagram.py
 ```
-
-### Useful CLI Flags (`render_all.py`)
-- `--shots <list|all>` — subset of `hero_3q`, `hero_front`, `closeup_heart`, `closeup_eye`, `closeup_pipe`, `closeup_throat`, `lighting_red`, `topview_base`.
-- `--samples <int>` — Cycles samples (e.g. `24` for quick draft checks, `64` for review, `128+` for print).
-- `--scale <int>` — resolution percentage (`50` for fast iteration, `100` for full 1920x1280 / 1600x1200).
-- `--save-blend <path>` — optionally dump the assembled `.blend` file for interactive inspection.
-- `HOD_EXTRA_CAD_DIR` — optional env var pointing to a directory containing sibling-branch STLs before they merge into `main`.
-
----
-
-## 4. Honest Limitations & Next Visual Polish Opportunities
-
-- **Nothing here has been physically tested yet.** Materials (especially silicone translucency, gel-stained Kmart MDF frame finish, and biocide-treated red fluid appearance in clear acrylic tubing) are physically plausible Cycles approximations, not measured optical samples.
-- **Coordinate unification:** `docs/LAYOUT.md` uses bottom-left Y-up coordinates while `concepts/sketches/D5_final.png` uses SVG Y-down. `renders/scripts/config.py` converts between them explicitly (`svg_to_board` / `board_to_world`) so real W5/W6 CAD aligns with the D5 composition.
-- **Replacing stand-ins:** As W7 (eyes), W8 (heart/ribcage), W9 (pneumatics/bellows), W10 (silicone organs), and W11 (hydraulics) merge final STLs into `cad/`, update `build_scene.py` to load them via `self._place_stl(...)` and re-run `render_all.py` — `renders/cad_audit.json` will automatically update to reflect the newly integrated CAD.
