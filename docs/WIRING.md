@@ -31,8 +31,9 @@ AU Wall GPO (230–240 V AC, Type I)
          2200 µF ┤                  2200 µF ┤                   │       │            │
                  ▼ V+ Bank A                ▼ V+ Bank B         │       │            │
    ┌──────────────────────── PCA9685 @ 0x40 (50 Hz) ──────┐     │       │            │
-   │ Ch 0–8: 9× Eye Servos  │ Ch 9–12: Rib/Throat/Heart   │     │       │            │
-   │ OE ◄── GPIO 21 (10 kΩ pull-up to 3V3 = OFF on boot)  │     │       │            │
+   │ Ch 0–8: 9× Eye Servos  │ Ch 9–12: Util/Opt Servos    │     │       │            │
+   │ VCC ◄── ESP32-S3 3V3 (3.3 V logic — NEVER 5 V!)      │     │       │            │
+   │ OE  ◄── GPIO 21 (10 kΩ pull-up to 3V3 = OFF on boot) │     │       │            │
    └──────────────▲───────────────────────────────────────┘     │       │            │
                   │ I2C: SDA GPIO 8 / SCL GPIO 9 (3.3 V)        │       │            │
    ┌──────────────┴───────────────────────────────────────┐     │       │            │
@@ -151,7 +152,7 @@ Reconciles `research/electronics.md` (14 servos incl. MG996R), `cad/eyes/EYES.md
 | **12 V Direct** | WAGO bus | 12.0 V | 4× Gear/Lung motors (under-volted PWM) + 1× Peristaltic pump | 3.0 | 8.5 | 14.0 | 470 µF @ TB6612 VM |
 | **Buck A** | XL4015 #1 | **5.5 V** | PCA9685 Bank A: 9× Eye micro servos (Ch 0–8) | 1.5 | 5.0 | 10.0 | **2200 µF ≥10 V low-ESR** |
 | **Buck B** | XL4015 #2 | **6.0 V** | PCA9685 Bank B: 4× Utility micro servos (Ch 9–12: heart, ribcage, throat, escapement) | 1.0 | 3.5 | 7.0 | **2200 µF ≥10 V low-ESR** |
-| **Buck C** | XL4015 #3 | **5.1 V** | ESP32-S3-DevKitC-1 (via Schottky to 5V pin), HLK-LD2450 radar (≤200 mA), PCA9685 VCC, status LED | 1.5 | 1.8 | 2.5 | 470 µF @ 5 V bus |
+| **Buck C** | XL4015 #3 | **5.1 V** | ESP32-S3-DevKitC-1 (via Schottky to 5V pin; its 3V3 regulator powers PCA9685 `VCC` <10 mA), HLK-LD2450 radar (≤200 mA), status LED | 1.5 | 1.8 | 2.5 | 470 µF @ 5 V bus |
 | **Conversion Losses** | ~12% on Bucks A–C | — | Thermal dissipation inside 30 mm rear cavity | 0.5 | 1.4 | 2.6 | Mount bucks on PETG standoffs |
 | **TOTAL** | — | — | **All subsystems active** | **7.5 W** | **20.2 W** | **36.1 W** | **40% headroom vs 60 W PSU** |
 
@@ -160,4 +161,5 @@ Reconciles `research/electronics.md` (14 servos incl. MG996R), `cad/eyes/EYES.md
 2. **W22 High-Side P-MOSFET Servo Kill (`GPIO 47`)**: Wire a logic-level P-channel MOSFET (e.g., IRF9540N / AO3401A / high-side switch module, driven via an NPN/2N2222 inverter from `GPIO 47`) between Buck A/B outputs and the servo V+ rails. Guarantees **0 dB / 0 mA** during `DEEP_IDLE` or sleep hours even if a servo batch ignores `pulse_us = 0` auto-detach.
 3. **USB + External 5 V Back-Feed Protection**: Insert a **1N5819 / SS14 Schottky diode** in series between Buck C (`5.1 V`) and ESP32-S3 `5V` pin so plugging in USB-C for Serial CLI tuning never back-feeds Buck C.
 4. **Pre-Set XL4015 Trim Pots**: Set Buck A = `5.50 V`, Buck B = `6.00 V`, Buck C = `5.10 V` with a multimeter **before** connecting any load, then lock each potentiometer with a drop of hot glue or nail polish.
-5. **Firmware Staggering**: Never accelerate more than 4 servos within the same 50 ms window; keep `motor_max_duty <= 0.72` (default in `config.h`) for acoustic quietness and thermal margin.
+5. **PCA9685 Logic `VCC` = 3.3 V Only**: Power PCA9685 `VCC` from the ESP32-S3 `3V3` output (never Buck C `5.1 V`). Breakout boards pull `SDA`/`SCL` up to `VCC`, so 5 V on `VCC` overvolts ESP32-S3 `GPIO 8/9`.
+6. **Firmware Staggering**: Never accelerate more than 4 servos within the same 50 ms window; keep `motor_max_duty <= 0.72` (default in `config.h`) for acoustic quietness and thermal margin.
