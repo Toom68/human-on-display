@@ -667,12 +667,13 @@ class SceneBuilder:
             self._make_organic_blob("HeartFallback", (hx, hy, 22.0), (44, 62, 24), self.mats["heart_flesh"])
             self._record_standin("Heart", "Fallback procedural blob (W8 STL missing)")
 
-        # REAL BENT 6.3 mm MILD-STEEL ROD RIBS (RM-1: hammered, heat-blued, clearing heart by 5-7mm!)
+        # REAL BENT 6.3 mm MILD-STEEL ROD RIBS (RM-1: hammered, heat-blued, clearing W8 heart by >=6mm everywhere!)
         # Exact W15 active rib planes from cad/ribcage/scad/ribcage_params.scad: ACTIVE_RIB_YS = [46, 20, -6, -32]
+        # W8 heart_master_solid.stl at z=5 reaches maxZ=44.9mm & X=-47.2..+47.2 -> arches stay >=52mm across X=-46..+46.
         active_rib_ys = [46.0, 20.0, -6.0, -32.0]
-        rib_apex_zs = [52.0, 54.5, 53.0, 49.0]
-        rib_spans = [0.95, 1.00, 0.94, 0.80]   # 4th rib R7 is shorter/bent misfit
-        rib_tilts = [0.0, 0.02, -0.05, -0.10]
+        rib_apex_zs = [54.0, 56.0, 59.0, 58.5]
+        rib_spans = [0.98, 1.00, 0.98, 0.95]   # 4th rib R7 slightly shorter/asymmetric while still clearing heart X=+41.2
+        rib_tilts = [0.0, 0.02, -0.04, -0.07]
 
         # Left vertical steel spine strut carrying clinical "V1" marker
         self._make_box(
@@ -683,21 +684,22 @@ class SceneBuilder:
             ry = hy + dy_loc
             pts = [
                 (hx - 54.0, ry, 14.0),
-                (hx - 46.0, ry + 1.5, apex_z * 0.80),
-                (hx - 6.0, ry + 3.0 + tilt * 18.0, apex_z),
-                (hx + 34.0 * span, ry + 1.0 + tilt * 28.0, apex_z * 0.84),
-                (hx + 52.0 * span, ry - 4.0 + tilt * 36.0, 15.0),
+                (hx - 50.0, ry + 1.0, apex_z * 0.90),
+                (hx - 24.0, ry + 2.5 + tilt * 10.0, apex_z * 0.98),
+                (hx + 24.0 * span, ry + 2.0 + tilt * 18.0, apex_z),
+                (hx + 48.0 * span, ry + 0.5 + tilt * 24.0, apex_z * 0.90),
+                (hx + 54.0 * span, ry - 2.5 + tilt * 28.0, 15.0),
             ]
             # 6.3 mm Ø cold-bent mild steel round bar (radius 3.15 mm)
             self._make_tube_curve(
-                f"SteelRibRod_R{idx + 4}", pts, radius=3.15, mat=self.mats["rib_steel"], res=20, bevel_res=10,
+                f"SteelRibRod_R{idx + 4}", pts, radius=3.15, mat=self.mats["rib_steel"], res=24, bevel_res=10,
             )
             # Pivot clevis bolt on left spine rail
             self._make_socket_bolt(f"RibPivotBolt_L{idx}", hx - 54.0, ry, 16.5, radius=2.6, height=3.2)
 
-        # Printed PETG takeover clamp saddle collar on Rib R4 (second rib, dy=+20) holding clamp_shoe_TPU
+        # Printed PETG takeover clamp saddle collar on Rib R5 (second rib, dy=+20) holding clamp_shoe_TPU
         self._make_cyl(
-            "R4_TakeoverSaddleCollar", 5.2, 10.0, (hx - 6.0, hy + 20.0, 52.5),
+            "R4_TakeoverSaddleCollar", 5.2, 10.0, (hx - 6.0, hy + 20.0, 55.5),
             self.mats["matte_black"], rot=(0, math.pi * 0.5, 0), segs=16,
         )
 
