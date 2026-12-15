@@ -100,12 +100,15 @@ class SceneBuilder:
         smooth: bool = False,
     ) -> bpy.types.Object:
         mesh = self._import_stl_mesh(path)
+        if mat is not None and not mesh.materials:
+            mesh.materials.append(None)
         obj = bpy.data.objects.new(name, mesh)
         obj.location = loc
         obj.rotation_euler = rot
         obj.scale = scale
         if mat is not None:
-            self._assign_mat(obj, mat)
+            obj.material_slots[0].link = "OBJECT"
+            obj.material_slots[0].material = mat
         if smooth:
             self._set_smooth(obj, True)
         return self._link(obj, self.root)
