@@ -1,0 +1,54 @@
+[
+ {
+  "name": "lung_R_big",
+  "scale_from_source_pair240": 0.75,
+  "depth_compression_k": 0.5359688791548576,
+  "organ_w": 82.80000000000001,
+  "organ_h": 150.4,
+  "max_protrusion": 30.01901424734585,
+  "flange_bolts": 19,
+  "inflatable_area_cm2": {
+   "2.5": 71.5,
+   "3.0": 69.4
+  },
+  "inflation_volume_paraboloid_ml_at_15mm": {
+   "2.5": 53.7,
+   "3.0": 52.1
+  },
+  "air_inlet_local_mm": [
+   -1.4,
+   -14.0
+  ],
+  "board_centre": [
+   710,
+   440
+  ],
+  "placement_note": "LAYOUT lungBIG (710,440): rotate slightly off vertical when mounting (suggest 8-12 deg)"
+ },
+ {
+  "name": "lung_L_small",
+  "scale_from_source_pair240": 0.55,
+  "depth_compression_k": 0.6180828874197273,
+  "organ_w": 60.800000000000004,
+  "organ_h": 110.0,
+  "max_protrusion": 26.034493832266858,
+  "flange_bolts": 14,
+  "inflatable_area_cm2": {
+   "2.5": 34.6,
+   "3.0": 33.3
+  },
+  "inflation_volume_paraboloid_ml_at_15mm": {
+   "2.5": 26.0,
+   "3.0": 24.9
+  },
+  "air_inlet_local_mm": [
+   4.4,
+   -1.0
+  ],
+  "board_centre": [
+   400,
+   470
+  ],
+  "placement_note": "LAYOUT lungSMALL (400,470): lying ~sideways (rotate ~70-90 deg when mounting)"
+ }
+]
