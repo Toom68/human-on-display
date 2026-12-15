@@ -121,9 +121,9 @@ SHOTS = {
         "mode": "gallery",
         "cam": lambda: setup_camera(
             "Cam_ThroatCorner",
-            board_to_world(710, 365, 380),
-            board_to_world(812, 405, 24),
-            lens=50.0,
+            board_to_world(710, 358, 445),
+            board_to_world(808, 378, 24),
+            lens=42.0,
             dof_fstop=4.5,
         ),
     },
