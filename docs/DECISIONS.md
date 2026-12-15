@@ -24,3 +24,26 @@ Updated continuously by the Orchestrator as research lands.
 - W5 gears must follow the 3-sub-train topology + module/backlash decisions above (was launched pre-research
   with correct-but-generic guidance; review at integration, adjust if conflicting).
 - W7 eye modules: eyeball shell must fit 25mm cabochon iris dome process from W3.
+
+## From W1 electronics research (2026-12-16)
+- Radar: Ai-Thinker Rd-03D (Core Electronics A$17.25) primary; HLK-LD2450 fallback. NOTE: W10 firmware was
+  launched assuming LD2450-style protocol — integration must confirm Rd-03D protocol support or adjust.
+- MCU: Raspberry Pi Pico 2 WH (RP2350) primary. PCA9685 servo rails. Feetech FS90MG x13 + MG996R x1 ribcage.
+- Power: 12V main rail, bucks to 6V servos/5V logic; Mean Well GST60A12 60W certified PSU A$46.
+  Rocker kill switch + fuse.
+
+## ORCHESTRATOR RESOLUTION: motors (W1 vs W4 conflict)
+W1 recommended GA12-N20 DC gearmotors; W4 recommended 28BYJ-48 steppers. RESOLVED:
+- Continuous gear sub-trains: GA12-N20 12V DC gearmotors (smoother continuous motion, cheap) x2-3.
+- Heart escapement TICK: 28BYJ-48 stepper x1 (precise single-step-per-beat, holds position quietly).
+- Lung crank: 12V 37mm gearmotor under-volted (torque) — W4 stands.
+## ORCHESTRATOR RESOLUTION: fluids design (from W2)
+- Series loop ONLY (parallel branches starve). No tees feeding parallel organs.
+- Pump does not fit 30mm cavity → backing board gets a slot cutout OR local cavity bump-out behind pump zone.
+  W6 structure must accommodate (integration note).
+- Fluid: Thermaltake T1000 red coolant PG-based; NO non-staining fluid exists → leak containment is the strategy.
+## BUDGET CRISIS (flagged for user morning brief)
+Lean totals: materials+fx ~$174 + mechanical lean ~$195-245 + fluids lean ~$159-251 + electronics TBD +
+frame/board ~$40 → realistic full-build total ~$600-800, NOT $350. Options to present to user:
+(a) expand budget, (b) defer liquid loop to a later phase (pipe-highway-ready design), (c) trim organ realism,
+(d) phased spending. Phase 0 study piece unaffected (~A$50).
