@@ -131,3 +131,5 @@ plates/wall-mount, W25 firmware reluctant-eyes/deepidle/pinout, W26 art directio
 before pushing TWICE (cloud instability) - third attempt armored with retries. Booklet launched. Remaining:
 organs, re-render v2, zip, brief. Remaining user decisions: organ depth >90mm options, trapped eye cut confirm,
 frame finish, budget path.
+08:15 FINAL: everything merged. Repo PUBLIC. Export zip 120MB in project root. W28 firmware codex-fixes
+running (2 high findings: radar stuck-target, NaN thermal). v2 renders in renders/. MORNING_BRIEF final.

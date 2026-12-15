@@ -24,12 +24,12 @@ gore, pipe highway, eyes and story all survive — but refined. Read section 3 b
 | Lung pneumatics + throat voice machine | cad/pneumatics/ | validated; 122mL bellows math verified; NOT printed |
 | Hydraulics (pipe highway fittings, pulse chambers, valve) | cad/hydraulics/ | 43 parts validated; NOT pressure-tested |
 | Heart ribcage + takeover clamp | cad/ribcage/ | validated; ribs now specified as REAL BENT STEEL |
-| Silicone organ masters + moulds | cad/organs/ | [status depends on W8 completion - check] |
+| Silicone organ masters + moulds | cad/organs/ | COMPLETE — real NIH CC0/CC-BY anatomy adapted, 40 STLs validated |
 | Firmware + behaviour engine | firmware/, simulator/ | C++ tests 6/6 pass; compiles clean for ESP32-S3; sim demos behaviours; NOT bench-tested |
 | Fabrication + art finishing manual | docs/FABRICATION.md + ART_DIRECTION.md | detailed procedures, untested |
 | Print package (inventory, plates, fit-test kit) | print/, PRINTING.md | ~35 plates, ~199h print time, 2.4kg filament — pipeline regenerable |
 | Assembly booklet 30pg A4 PDF | booklet/assembly-booklet.pdf | LEGO-style steps, untested steps flagged |
-| Beauty renders | renders/ | v1; v2 final renders [check] |
+| Beauty renders v2 | renders/ | FINAL — real organ CAD + corrected materials |
 | Phase-0 A4 study piece | study-piece/ | complete design + A$53 verified shopping list |
 | Budget truth + phasing | docs/BUDGET.md | consolidated |
 | Community validation (reddit/maker wisdom) | docs/COMMUNITY_VALIDATION.md | 9 risk items, sources cited |
@@ -88,7 +88,15 @@ docs/ART_DIRECTION.md:
 - The mesh math is verified, but printed-plastic real-world mesh noise/friction is not.
 - Cloud usage cost: not directly measurable from CLI; priority-model workers were used for CAD-heavy tasks
   only, free SWE slots did the rest. Estimate moderate, not extreme.
-- Organs CAD was cursed: two cloud VMs died mid-task. [final status here]
+- Organs CAD was cursed: two cloud VMs died mid-task; third attempt succeeded with push-early discipline.
+- Codex firmware review found 2 high-severity bugs (radar stuck-target on signal loss, NaN thermal bypass)
+  — a fixer worker (W28) was patching them as this brief was written; check firmware/CHANGELOG.md.
 
 # 7. OVERNIGHT METRICS
-[fill at end: workers run, commits, files, lines]
+- ~25 cloud workers run (research x4, CAD x8, firmware, print x2, fabrication, community, integration+fixers x5,
+  reviewers x3, renders x2, booklet, compile-verify) + 1 Codex review + orchestrator.
+- 289 STLs catalogued, 100% watertight; 104 print plates validated for A1 Mini.
+- Repo: github.com/Toom68/human-on-display (PUBLIC). Full history, prompts, logs included.
+- Export zip: human-on-display_export_20261216.zip (120MB) in project folder.
+- Cost note: free SWE concurrency did most work; priority models used for heavy CAD. Moderate spend.
+- Cloud instability note: 4 worker VMs died to infra dropouts overnight; all relaunched with retry armor.
