@@ -9,15 +9,15 @@
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.16,
     "wall_loops": 4,
-    "infill_pct": 35,
+    "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 548.7,
-    "time_formatted": "9h 09m",
-    "filament_grams": 108.2,
-    "filament_meters": 35.42,
-    "method": "prusa-slicer"
+    "time_minutes": 170.2,
+    "time_formatted": "2h 50m",
+    "filament_grams": 70.9,
+    "filament_meters": 23.21,
+    "method": "w29_shell_model"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 15.4,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
     },
     {
       "name": "fit_test_inserts_holes",

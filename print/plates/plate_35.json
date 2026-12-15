@@ -2,36 +2,101 @@
   "plate_id": "plate_35",
   "plate_num": 35,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 1,
-  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
-  "material": "PETG",
+  "phase_num": 2,
+  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
+  "material": "PLA+",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.2,
+    "layer_height_mm": 0.16,
     "wall_loops": 4,
-    "infill_pct": 25,
+    "infill_pct": 20,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 108.1,
-    "time_formatted": "1h 48m",
-    "filament_grams": 41.8,
-    "filament_meters": 13.69,
-    "method": "prusa-slicer"
+    "time_minutes": 31.9,
+    "time_formatted": "32m",
+    "filament_grams": 13.3,
+    "filament_meters": 4.46,
+    "method": "w29_shell_model"
   },
   "parts": [
     {
-      "name": "plate2_r0_c5",
-      "rel_path": "cad/structure/02_layer_plates/plate2_r0_c5.stl",
+      "name": "slip_clutch_flange_6mmD",
+      "rel_path": "cad/gears/stl/slip_clutch_flange_6mmD.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 148.33,
-      "footprint_y_mm": 146.5,
-      "height_z_mm": 10.0,
+      "footprint_x_mm": 32.0,
+      "footprint_y_mm": 32.0,
+      "height_z_mm": 7.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+    },
+    {
+      "name": "pinion_28BYJ_m2.0_z14_n_t7",
+      "rel_path": "cad/gears/stl/pinion_28BYJ_m2.0_z14_n_t7.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 41.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 32.0,
+      "footprint_y_mm": 31.85,
+      "height_z_mm": 14.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+    },
+    {
+      "name": "gear_hb_m2.0_z14_n_t5_b4.2",
+      "rel_path": "cad/gears/stl/gear_hb_m2.0_z14_n_t5_b4.2.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 78.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 32.0,
+      "footprint_y_mm": 31.76,
+      "height_z_mm": 5.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+    },
+    {
+      "name": "gear_hb_m2.0_z14_p_t5_b4.2",
+      "rel_path": "cad/gears/stl/gear_hb_m2.0_z14_p_t5_b4.2.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 115.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 32.0,
+      "footprint_y_mm": 31.76,
+      "height_z_mm": 5.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+    },
+    {
+      "name": "gear_spur_m2.0_z14_0_t7_b4.2",
+      "rel_path": "cad/gears/stl/gear_spur_m2.0_z14_0_t7_b4.2.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 41.0,
+      "footprint_x_mm": 32.0,
+      "footprint_y_mm": 31.44,
+      "height_z_mm": 7.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+    },
+    {
+      "name": "mech_cam_lobe_2l",
+      "rel_path": "cad/gears/stl/mech_cam_lobe_2l.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 41.0,
+      "bed_y_mm": 41.0,
+      "footprint_x_mm": 28.69,
+      "footprint_y_mm": 30.77,
+      "height_z_mm": 9.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
     }
   ]
 }

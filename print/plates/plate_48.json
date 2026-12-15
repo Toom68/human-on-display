@@ -2,36 +2,49 @@
   "plate_id": "plate_48",
   "plate_num": 48,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 1,
-  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
-  "material": "PETG",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
+  "material": "PLA+",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.2,
+    "layer_height_mm": 0.16,
     "wall_loops": 4,
     "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 86.0,
-    "time_formatted": "1h 26m",
-    "filament_grams": 28.4,
-    "filament_meters": 9.3,
-    "method": "prusa-slicer"
+    "time_minutes": 300.7,
+    "time_formatted": "5h 01m",
+    "filament_grams": 125.3,
+    "filament_meters": 42.01,
+    "method": "w29_shell_model"
   },
   "parts": [
     {
-      "name": "plate2_r3_c0",
-      "rel_path": "cad/structure/02_layer_plates/plate2_r3_c0.stl",
+      "name": "lung_R_big_mould_block_A_top",
+      "rel_path": "cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_block_A_top.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 148.33,
-      "footprint_y_mm": 146.5,
-      "height_z_mm": 10.0,
+      "footprint_x_mm": 162.8,
+      "footprint_y_mm": 101.2,
+      "height_z_mm": 34.02,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Cavity face UP (W29 lightweight shell: 3 walls, 10% lightning infill, 0.12-0.16mm adaptive; wet-sand + filler-primer + Gate G1 before casting)"
+    },
+    {
+      "name": "drive_cover",
+      "rel_path": "cad/ribcage/stl/drive_cover.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 110.2,
+      "footprint_x_mm": 82.0,
+      "footprint_y_mm": 62.0,
+      "height_z_mm": 42.96,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed (MUST STAY STRONG: structural ribcage drive per RIBCAGE.md \u00a73)"
     }
   ]
 }

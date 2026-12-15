@@ -8,21 +8,21 @@
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
-    "wall_loops": 4,
-    "infill_pct": 25,
+    "wall_loops": 3,
+    "infill_pct": 10,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 118.7,
-    "time_formatted": "1h 59m",
-    "filament_grams": 38.6,
-    "filament_meters": 12.64,
-    "method": "prusa-slicer"
+    "time_minutes": 28.1,
+    "time_formatted": "28m",
+    "filament_grams": 11.7,
+    "filament_meters": 3.83,
+    "method": "w29_shell_model"
   },
   "parts": [
     {
-      "name": "plate1_r2_c3",
-      "rel_path": "cad/structure/02_layer_plates/plate1_r2_c3.stl",
+      "name": "plate1_r3_c4",
+      "rel_path": "cad/structure/02_layer_plates/plate1_r3_c4.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
@@ -31,7 +31,7 @@
       "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (W29 lightweight 1.6-2mm shell: 3 walls, 10% gyroid)"
     }
   ]
 }

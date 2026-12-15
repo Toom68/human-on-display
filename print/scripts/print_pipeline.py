@@ -92,7 +92,49 @@ class PartRecord:
     supports: str
     orientation: str
     qty: int
+    est_grams: float = 0.0
     plate_id: str = ""
+
+
+def estimate_part_grams(
+    volume_cm3: float,
+    material: str,
+    walls: int,
+    infill_pct: int,
+    infill_pattern: str,
+    ext_mm: Tuple[float, float, float],
+) -> float:
+    """Estimate printed filament mass (g) from volume, wall count, infill %, pattern, and part thickness."""
+    density = DENSITY.get(material, 1.24)
+    if infill_pct >= 100:
+        eff_fill = 1.0
+    elif infill_pct == 0:
+        # Thin-wall hollow TPU dome (0.8 mm wall)
+        eff_fill = 0.32
+    elif infill_pattern == "lightning":
+        # Short-use shell casting mould: 3 walls (1.2mm) + 10% lightning only under upper cavity surfaces
+        eff_fill = 0.24
+    else:
+        # Surface-to-volume shell factor: thin parts (<=6mm) have higher wall/top/bottom fraction than chunky blocks
+        min_dim = max(1.0, min(ext_mm))
+        shell_frac = min(0.65, max(0.16, (walls * 0.8 + 1.2) / max(min_dim * 1.6, 4.0)))
+        eff_fill = min(0.95, shell_frac + (1.0 - shell_frac) * (infill_pct / 100.0))
+    return round(volume_cm3 * eff_fill * density, 1)
+
+
+# W29 Lightweighting: 28 layer-plate tiles 100% hidden beneath dense W29 gear field, hero organs & CP-1..3 plates
+W29_HIDDEN_TILES = {
+    # Row 0 (top band): front Plane-2 tiles buried under W29 top-edge gears, Flywheel & P-a
+    "plate2_r0_c1.stl", "plate2_r0_c2.stl", "plate2_r0_c3.stl", "plate2_r0_c4.stl",
+    # Row 1 (upper-mid): all 6 Plane-2 tiles + 4 interior Plane-1 tiles buried under Heart/Ribcage, CP-2/Bellows, CP-3/Voice
+    "plate2_r1_c0.stl", "plate2_r1_c1.stl", "plate2_r1_c2.stl", "plate2_r1_c3.stl", "plate2_r1_c4.stl", "plate2_r1_c5.stl",
+    "plate1_r1_c0.stl", "plate1_r1_c1.stl", "plate1_r1_c3.stl", "plate1_r1_c5.stl",
+    # Row 2 (lower-mid): all 6 Plane-2 tiles + 3 Plane-1 tiles under CP-1, CP-2, CP-3, Pipe Highway & Lungs
+    "plate2_r2_c0.stl", "plate2_r2_c1.stl", "plate2_r2_c2.stl", "plate2_r2_c3.stl", "plate2_r2_c4.stl", "plate2_r2_c5.stl",
+    "plate1_r2_c0.stl", "plate1_r2_c3.stl", "plate1_r2_c5.stl",
+    # Row 3 (bottom band): 5 Plane-2 tiles buried under P-c, Needle Valve, Small Lung, P-f, Big Lung, P-b & Chain
+    "plate2_r3_c0.stl", "plate2_r3_c1.stl", "plate2_r3_c2.stl", "plate2_r3_c4.stl", "plate2_r3_c5.stl",
+}
 
 
 def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
@@ -173,6 +215,11 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
     if "cad/organs/" in p and ("_lid_solid" in fname or "_lid_core3p0" in fname):
         plate_eligible = False
         flags.append("EXCLUDED_OPTIONAL_ALT_LID: Optional solid or 3.0mm Gate-G2 fallback lid — default schedule prints primary hollow moulds (heart 6mm, lungs 2.5mm)")
+
+    # W29 Lightweighting: eliminate 28 layer-plate tiles 100% hidden beneath dense machinery, hero organs, and CP-1..3 steel plates
+    if fname in W29_HIDDEN_TILES:
+        plate_eligible = False
+        flags.append("EXCLUDED_W29_HIDDEN_TILE: Layer-plate tile fully occluded beneath W29 compressed gear field / organs / CP-1..3 sheet-metal cover plates (saves ~960g)")
 
     # Subsystem & Phase
     if "fit_test_kit" in p:
@@ -258,56 +305,56 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
             orientation = "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
     elif subsystem == "organs_heart":
         if "mould_block" in fname:
-            layer_height = 0.12
-            walls = 4
-            infill_pct = 15
-            infill_pattern = "gyroid"
-            supports = "None"
-            orientation = "Cavity face UP (0.08-0.12mm adaptive; mandatory wet-sand + filler-primer + matte clear + Gate G1 before casting)"
-        elif "mould_lid" in fname or "press_mould" in fname or "dowel_pins" in fname:
             layer_height = 0.16
             walls = 3
-            infill_pct = 15
-            infill_pattern = "gyroid"
+            infill_pct = 10
+            infill_pattern = "lightning"
             supports = "None"
-            orientation = "Flat bottom down (cavity/core face UP, support-free)"
+            orientation = "Cavity face UP (W29 lightweight shell: 3 walls, 10% lightning infill, 0.12-0.16mm adaptive; wet-sand + filler-primer + Gate G1 before casting)"
+        elif "mould_lid" in fname or "press_mould" in fname or "dowel_pins" in fname:
+            layer_height = 0.20
+            walls = 3
+            infill_pct = 10
+            infill_pattern = "lightning"
+            supports = "None"
+            orientation = "Flat bottom down (W29 lightweight shell: 3 walls, 10% lightning infill; support-free)"
         elif "backing_plate" in fname or "clamp_collar" in fname:
             layer_height = 0.20
             walls = 4
             infill_pct = 25
             infill_pattern = "gyroid"
             supports = "None"
-            orientation = "Flat on bed (M3 nut traps / flange face flat, support-free)"
+            orientation = "Flat on bed (MUST STAY STRONG: M3 nut traps / flange face flat, support-free)"
         else:
-            # Canonical W15 ribcage mechanical parts (PETG/PLA+)
+            # Canonical W15 ribcage mechanical parts (PETG/PLA+) — MUST STAY STRONG
             layer_height = 0.20
             walls = 4
             infill_pct = 25
             infill_pattern = "gyroid"
             supports = "None"
-            orientation = "Flat on bed (as exported per RIBCAGE.md §3, support-free)"
+            orientation = "Flat on bed (MUST STAY STRONG: structural ribcage drive per RIBCAGE.md §3)"
     elif subsystem == "gears" or "gears_m" in fname or "occluding_gear" in fname or "gear_" in fname or "pinion" in fname or "escapement" in fname:
         if "worm" in fname:
             layer_height = 0.12
             walls = 4
-            infill_pct = 35
+            infill_pct = 30
             infill_pattern = "gyroid"
             supports = "None"
             orientation = "Upright (worm axis Z, asymmetric flanks print support-free)"
         elif "static" in fname or "jammed" in fname:
             layer_height = 0.20
-            walls = 3
-            infill_pct = 15
+            walls = 2
+            infill_pct = 10
             infill_pattern = "gyroid"
             supports = "None"
-            orientation = "Flat on bed (cosmetic static gear)"
+            orientation = "Flat on bed (cosmetic static/fossil gear — W29 lightweight)"
         else:
             layer_height = 0.16
             walls = 4
-            infill_pct = 35
+            infill_pct = 20
             infill_pattern = "gyroid"
             supports = "None"
-            orientation = "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+            orientation = "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
     elif subsystem == "eyes":
         if "servo_horn" in fname:
             layer_height = 0.12
@@ -352,12 +399,29 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
         supports = "Tree (auto, build plate only)" if ("manifold" in fname or "chassis" in fname) else "None"
         orientation = "Flat on bed"
     elif subsystem == "structure":
-        layer_height = 0.20
-        walls = 4 if any(k in fname for k in ("bracket", "mount", "cleat", "tether", "plate", "standoff")) else 3
-        infill_pct = 25 if any(k in fname for k in ("bracket", "mount", "plate", "standoff")) else 15
-        infill_pattern = "gyroid"
-        supports = "None"
-        orientation = "Flat on bed (dovetails/slots facing up)"
+        if fname.startswith("plate1_") or fname.startswith("plate2_"):
+            # W29 Lightweighting: 1.6-2.0mm shell, 10% gyroid on the 20 kept layer-plate tiles
+            layer_height = 0.20
+            walls = 3
+            infill_pct = 10
+            infill_pattern = "gyroid"
+            supports = "None"
+            orientation = "Flat on bed (W29 lightweight 1.6-2mm shell: 3 walls, 10% gyroid)"
+        elif any(k in fname for k in ("bracket", "mount", "cleat", "tether", "standoff", "carrier", "splice", "adapter")):
+            # MUST STAY STRONG: structural brackets, motor mounts, bearing carriers, standoffs, splice keys
+            layer_height = 0.20
+            walls = 4
+            infill_pct = 25
+            infill_pattern = "gyroid"
+            supports = "None"
+            orientation = "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
+        else:
+            layer_height = 0.20
+            walls = 3
+            infill_pct = 15
+            infill_pattern = "gyroid"
+            supports = "None"
+            orientation = "Flat on bed (dovetails/slots facing up)"
     else:
         layer_height = 0.16 if subsystem == "fit_test_kit" else 0.20
         walls = 4
@@ -467,6 +531,9 @@ def inspect_stl(abs_path: Path, rel_path: str, source_branch: str) -> PartRecord
         supports=meta["supports"],
         orientation=meta["orientation"],
         qty=meta["qty"],
+        est_grams=estimate_part_grams(
+            vol_cm3, meta["material"], meta["walls"], meta["infill_pct"], meta["infill_pattern"], ext
+        ),
     )
 
 
@@ -771,18 +838,16 @@ def slice_plate_headless(plate: BuildPlate, threemf_path: Path) -> None:
         if os.path.exists(gcode_path):
             os.remove(gcode_path)
 
-    # Volumetric fallback if headless slicer fails
-    total_vol = sum(it.part.volume_cm3 for it in plate.items)
-    eff_fill = 0.55 if plate.material != "TPU 95A" else 0.45
-    cm3 = total_vol * eff_fill
-    grams = cm3 * density
+    # Volumetric fallback if headless slicer fails — uses per-part W29 shell/infill/lightning mass model
+    grams = sum(it.part.est_grams for it in plate.items)
+    cm3 = grams / density
     g_per_hr = {"PLA+": 28.0, "PETG": 24.0, "TPU 95A": 11.0}[plate.material]
     mins = max(15.0, (grams / g_per_hr) * 60.0)
     plate.est_time_min = round(mins, 1)
     plate.est_time_str = format_minutes(mins)
     plate.est_filament_g = round(grams, 1)
     plate.est_filament_m = round((cm3 * 1000.0 / (math.pi * (1.75 / 2) ** 2)) / 1000.0, 2)
-    plate.est_method = "volumetric_fallback"
+    plate.est_method = "w29_shell_model"
 
 
 def export_plate_svg(plate: BuildPlate, out_path: Path) -> None:
@@ -975,12 +1040,14 @@ def main() -> int:
         if not args.skip_slicer:
             slice_plate_headless(pl, p_3mf)
         else:
-            # Volumetric only
+            # Per-part shell/infill/lightning volumetric model
             density = DENSITY[pl.material]
-            cm3 = sum(it.part.volume_cm3 for it in pl.items) * 0.55
-            pl.est_filament_g = round(cm3 * density, 1)
+            pl.est_filament_g = round(sum(it.part.est_grams for it in pl.items), 1)
+            cm3 = pl.est_filament_g / density
+            pl.est_filament_m = round((cm3 * 1000.0 / (math.pi * (1.75 / 2) ** 2)) / 1000.0, 2)
             pl.est_time_min = round(max(15.0, (pl.est_filament_g / 25.0) * 60.0), 1)
             pl.est_time_str = format_minutes(pl.est_time_min)
+            pl.est_method = "w29_shell_model"
         export_plate_svg(pl, p_svg)
         export_plate_json(pl, p_json)
         print(
@@ -992,7 +1059,7 @@ def main() -> int:
     csv_path = out_print / "inventory.csv"
     fields = [
         "rel_path", "source_branch", "subsystem", "phase_name", "plate_id",
-        "dim_x", "dim_y", "dim_z", "volume_cm3", "triangles",
+        "dim_x", "dim_y", "dim_z", "volume_cm3", "est_grams", "triangles",
         "watertight", "winding_ok", "bed_fit", "material",
         "layer_height", "walls", "infill_pct", "infill_pattern",
         "supports", "orientation", "qty", "flags",

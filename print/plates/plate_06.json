@@ -13,11 +13,11 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 218.2,
-    "time_formatted": "3h 38m",
-    "filament_grams": 67.3,
-    "filament_meters": 22.05,
-    "method": "prusa-slicer"
+    "time_minutes": 54.2,
+    "time_formatted": "54m",
+    "filament_grams": 22.6,
+    "filament_meters": 7.4,
+    "method": "w29_shell_model"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (W29 lightweight 1.6-2mm shell: 3 walls, 10% gyroid)"
     },
     {
       "name": "cable_raceway_140mm",
@@ -57,7 +57,7 @@
       "height_z_mm": 3.5,
       "rot_z_deg": 90,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
     },
     {
       "name": "frame_adapter_clip_straight",
@@ -70,7 +70,7 @@
       "height_z_mm": 14.95,
       "rot_z_deg": 90,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
     }
   ]
 }
