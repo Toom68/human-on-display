@@ -1,0 +1,15 @@
+Starting R2 artistic & anti-tackiness review of `Toom68/human-on-display`. I'll inspect the repo, design docs, concept sketches, iris assets, CAD renders, and simulator demo, then push `REVIEW_R2.md` to branch `review-r2`.
+
+Pushed <ref_file file="/home/ubuntu/repos/human-on-display/REVIEW_R2.md" live="true"/> to branch `review-r2` (commit `163258f`, zero design files modified).
+
+**Verdict:** As currently documented and CAD'd, the piece will **mildly amuse** as an ambitious 3D-printed animatronic/steampunk prop rather than genuinely disturb — despite an extraordinary conceptual core (startle-freeze, hidden empty-room eye, metronomic takeover fight-back).
+
+**Top P0/P1 findings:**
+- **Eyes & procedural irises (P0):** `gen_iris.py` produces wineglass-shaped crypts and a hard pie-chart red slice on the crossed eye; W7's `60 × 60 mm` 4-bolt square PLA bezels and 5-paddle ninja-star REV4 occluder scream hobby robot kit. Use real 24 mm reborn eyes + lab-printed macro iris photos, bury every bezel in flesh/metal, and staple a fleshy X-incision shroud over the crossed eye.
+- **Literalism (P0):** The 155 mm silver `STOP TALKING` plaque and 10 marker notes (including tally marks and `"v2?"`) read as Escape Room / video-game clichés. Downsize the plaque to a tarnished industrial equipment tag near the throat and cut notes to 3–4 cold clinical marks.
+- **PC-watercooling pipe highway (P0):** Two identical 12 mm clear acrylic pipes with T1000 Red coolant won't visibly pulse and have identical supply/return colour, reading as a custom gaming PC loop. Frost/age the mains, differentiate return colour, add throbbing soft-silicone pulse chambers — or defer the A$250 live loop in Phase 1.
+- **Plastic uniformity & silhouette (P1):** Hide the 20-segment printed frame extension behind a continuous matte-black shadow-box wrap (drop the fake-wood foil), replace the rigid printed "slack belt" on the throat with a real rubber O-ring, and use real bent steel for the ribcage + real metal fasteners/clamps/cover plates.
+- **Blood & silicone realism (P1):** Cut blood coverage by 60–70% (replace with oil, rust, and amber serous seepage), fix the Tamiya X-27 water-acrylic solvent mismatch, upgrade to PV19 crimson, and never cast hero organs in un-smoothed FDM moulds.
+- **Composition & behaviour (P2/P3):** Delete floating orphan gears (`STATIC_03..07`), recess the 273 mm bellows housing, cut from 5 eyes to 4, make eye-tracking reluctant/staggered, and cap tense breathing at 16–20 bpm.File   REVIEW_R2.md
+
+R2 EXITED code 0

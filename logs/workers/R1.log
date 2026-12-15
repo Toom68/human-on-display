@@ -1,0 +1,18 @@
+Starting the R1 buildability review of `Toom68/human-on-display`; I'll inspect the repo, audit printability, tolerances, assembly, wiring, weight, and AU costs, and push `REVIEW_R1.md` to branch `review-r1`.
+
+Pushed the R1 buildability review to branch `review-r1` (<ref_file file="/home/ubuntu/repos/human-on-display/REVIEW_R1.md" live="true"/>; commit `0f44a11`). No design files were modified.
+
+**Verdict:** **No** — a careful beginner cannot build the full piece from the current docs/CAD alone. Individual subsystems are digitally clean in isolation, but cross-worker integration is broken (6 blockers, 7 majors, 5 minors, 4 nits). The Phase-0 A4 study piece is close to buildable once its MCU (`Pico 2 WH` -> `ESP32-S3`) and cabochon size (`25 mm` -> `10–12 mm`) are aligned.
+
+**Single most dangerous assumption:** That independently validated worker packages assemble onto one `914 × 610 × 90 mm` board without a master integration model.
+
+**Top Blockers:**
+- **B1 (Captured-channel frame):** `frame_extension.scad` leaves `878 × 574 mm` / `886 × 582 mm` openings for `900 × 600 mm` MDF boards — neither board can be inserted or removed for service.
+- **B2 (Missing CAD):** `cad/organs/` is completely absent, `cad/ribcage/` is unmerged on `origin/w15-ribcage`, and 43 of 48 front layer-plate tiles have no STLs.
+- **B3 (No gear carrier plates):** `cad/gears/` has zero bearing-carrier plates despite `DECISIONS.md` ruling out hand-drilling 65 precision shafts in MDF.
+- **B4 (Coordinate chaos & clashes):** Y-up and Y-down are mixed across/within docs; the `12 mm` acrylic supply main (`Y=365`) runs through the Trapped Eye (`505, 360`), and W9's bellows collides with W5's M2 gear cluster.
+- **B5 (Firmware/hardware crash):** `hal_esp32.h` still uses classic-ESP32 GPIOs (`22, 25, 26–32, 19`) that crash/hang ESP32-S3, lacks 28BYJ-48 stepper + TB6612FNG 3-pin + servo-MOSFET support, and has no ESP32-S3 wiring schematic.
+- **B6 (Duplicate incompatible parts):** REV4 occluder (`m=2.0` vs `m=1.0`), lung crank (`30T m=2.0` vs `24T m=2.5`), pump mount, and throat valve each have two conflicting STLs in `PLATES.md`.
+
+Full findings, real weight (`~15–16.5 kg` vs `8–12 kg` spec), true print volume (`~6.5–7.5 kg` / `400–500 h` vs `2.42 kg` / `199 h`), honest AU cost (`~A$1,250–1,550+` with shipping/tools), and concrete fixes are in <ref_snippet file="/home/ubuntu/repos/human-on-display/REVIEW_R1.md" lines="1-219" live="true"/>.
+R1 EXITED code 0
