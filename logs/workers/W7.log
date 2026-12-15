@@ -1,1 +1,26 @@
 Starting W7 eye mechanisms CAD package: checking repo access, CAD/validation tools, and researching existing open-source animatronic eye mechanisms first.
+
+W7 eye mechanisms CAD package complete and pushed to branch `w7-eyes` on `https://github.com/Toom68/human-on-display` (also mirrored to `/home/ubuntu/work/eyes/`).
+
+**1. Completion summary**
+- **Open-source research**: Evaluated Will Cogley's EyeMech ε3.2 (CC BY-NC-SA 4.0), MorganManly's Single/Double Compact Eyes (CC BY-NC-SA), and ParksPrinter's Singular Eye. Adapted Will Cogley's concentric gimbal + rear pushrod architecture into custom parametric OpenSCAD single-eye modules (attributed in <ref_file file="/home/ubuntu/repos/human-on-display/cad/eyes/EYES.md"/>) to hit ≤ 39.5 mm depth behind `Z = 0` and ≤ 60 mm width.
+- **Five eye modules (9× 9g servos total)**: Dominant (`60 × 60 × 39.5 mm`, 3 servos, pan ±35°, tilt ±25°, 1-servo asymmetric blink/squint/wide eyelid cores), Simple Pan/Tilt for REV4 & Crossed-Out (`58 × 58 × 39.5 mm`, 2 servos), Trapped pan-only (`38 × 38 mm` front bezel, `38.5 mm` depth, 1 servo, ±32°), Hidden rotate-out swing-arm reveal (`60 × 56 × 39.0 mm`, 1 servo, 86° swing behind opaque shroud), plus REV4 5-tooth Ø72 mm thin occluding gear on offset hub with rear 24T mod-1.0 passive drive pinion and 3 printable 24 mm eyeball shell variants.
+- **Documentation**: <ref_snippet file="/home/ubuntu/repos/human-on-display/cad/eyes/EYES.md" lines="1-202" live="true"/> covers research, hidden-eye trade-off matrix, linkage throw math & PWM table, A1 Mini print settings, BOM, quietness/lubrication, rear-service assembly, and calibration.
+
+**2. Files produced** (in `/home/ubuntu/repos/human-on-display/cad/eyes/` on `w7-eyes` and mirrored to `/home/ubuntu/work/eyes/`)
+- Docs & script: `EYES.md`, `build_and_validate.py`, `validation_report.json`
+- OpenSCAD (`scad/`): `eye_params.scad`, `eyeball_24mm.scad`, `eye_dominant.scad`, `eye_simple_pantilt.scad`, `rev4_occluding_gear.scad`, `eye_trapped.scad`, `eye_hidden.scad`
+- Validated STLs (`stl/`, 20 files): `eyeball_24mm_gimbal.stl`, `eyeball_24mm_trapped.stl`, `eyeball_24mm_hidden.stl`, `dominant_housing.stl`, `dominant_pan_yoke.stl`, `dominant_eyelid_upper.stl`, `dominant_eyelid_lower.stl`, `dominant_rear_plate.stl`, `servo_horn_single_10mm.stl`, `servo_horn_eyelid_dual.stl`, `simple_housing.stl`, `simple_rear_plate.stl`, `rev4_gear_mount.stl`, `rev4_occluding_gear.stl`, `rev4_gear_cap.stl`, `trapped_housing.stl`, `trapped_rear_plate.stl`, `hidden_housing.stl`, `hidden_swing_arm.stl`, `hidden_rear_plate.stl`
+- Multi-pose renders (`renders/`, 10 PNGs): `dominant_neutral.png`, `dominant_look_squint.png`, `dominant_blink_rear.png`, `rev4_occluding_open.png`, `rev4_occluding_covered.png`, `trapped_pan_left.png`, `trapped_pan_right.png`, `hidden_retracted.png`, `hidden_peeking.png`, `hidden_rear_service.png`
+
+**3. Validation results**
+- **20 / 20 STLs PASSED** `trimesh` + `admesh` validation: `watertight=True`, `is_volume=True`, `components=1`, zero OpenSCAD warnings, all bounding boxes ≤ `71.9 × 69.6 × 36.0 mm` (well within the 180 × 180 × 180 mm Bambu A1 Mini build volume).
+
+**4. Unfinished / needs physical print testing**
+- All parts are CAD- and mesh-validated only — **not yet physically printed on an A1 Mini**.
+- Test-print one Dominant module first to verify: (a) 20T Ø4.8 mm printed horn spline press-fit vs stock SG90/MG90S horns, (b) `TOL_PRESS = 0.12 mm` cradle fit against the specific SG90/MG90S batch bought, (c) MG90S torque margin under stretched thin silicone eyelid skin, and (d) exact center distance of REV4's 24T mod-1.0 passive drive pinion against W5's adjacent gear train. Live AU supplier BOM prices are marked UNVERIFIED estimates in `EYES.md`.File   EYES.md
+Image  dominant_neutral.png
+Image  rev4_occluding_covered.png
+Image  hidden_peeking.png
+
+W7 EXITED code 0

@@ -1,1 +1,28 @@
 Starting W9 (Lung Drive + Throat Voice Machinery CAD). Checking repo access and CAD toolchain, then designing and validating all printable STLs, renders, and `PNEUMATICS.md`.
+
+W9 (Lung Drive + Throat Voice Machinery CAD) complete and pushed to branch [`w9-pneumatics`](https://github.com/Toom68/human-on-display/tree/w9-pneumatics) (commit `c0d50d4`).
+
+**1. Completion Summary**
+- **Part A (Lung Drive):** Flat 7-pleat in-plane TPU bellows (`152 x 30 x 108 mm`, `28 mm` Z-layer depth, `44 mm` stroke, exact CAD-verified **`122.23 mL`** swept volume vs `83.1 mL` paraboloid / `110.7 mL` ellipsoid lung pair + compliance/bleed margin), dual M4-guided PETG frame shifted `+14 mm` to `(554, 280)` for `4.6 mm` clear radial gap from the `24T m2.5` herringbone crank gear at `(430, 330)`, `12T` motor pinion (2:1 reduction, `3.1x–3.8x` torque margin at `35%` PWM crawl), walking-beam rocker at `(492, 400)`, and Y-manifold with M6 baffled slow-leak needle valve, M5 small-lung phase-lag restrictor, and sealed torn-trachea stub.
+- **Part B (Throat Voice Machinery):** Compact `84.0 x 72.1 x 32.1 mm` steampunk-organ voice machine (chassis, 5-pleat TPU mini bellows, 4-pipe reed windchest with `10 mm` torn-trachea airway port, V-groove pulleys + linkage, draped slipped-off slack TPU belt), silent rear-mounted 9g servo + `3.5 mm` eccentric cam driving a pivoting jaw-like throat constriction collar (`B06–B07`), and closed throat-artery valve wheel (`B08`) for `12 mm` OD pipe.
+- **Documentation & Renders:** Full math, breathing-cycle shaping, torque/noise analysis, BOM, assembly steps, and pre-lung bench test procedure in <ref_file file="/home/ubuntu/work/human-on-display/cad/pneumatics/PNEUMATICS.md" live="true"/>.
+
+**2. Files Produced (33 files under `/home/ubuntu/work/human-on-display/cad/pneumatics/`)**
+- Docs: <ref_file file="/home/ubuntu/work/human-on-display/cad/pneumatics/PNEUMATICS.md"/>
+- Part A STLs (`stl/lung_drive/`): `A01_lung_bellows_tpu.stl`, `A02_bellows_base_frame_petg.stl`, `A03_bellows_moving_platen_petg.stl`, `A04_crank_drive_gear_24t_petg.stl`, `A05_motor_pinion_12t_petg.stl`, `A06_walking_beam_rocker_petg.stl`, `A07_conrod_and_pushrod_petg.stl`, `A08_airway_y_manifold_petg.stl`, `A09_leak_valve_needle_knob_petg.stl`, `A10_bellows_clamp_ring_petg.stl`, `part_a_validation.json`
+- Part B STLs (`stl/throat_voice/`): `B01_voice_chassis_base_petg.stl`, `B02_voice_mini_bellows_tpu.stl`, `B03_voice_reed_box_petg.stl`, `B04_voice_pulleys_and_linkage_petg.stl`, `B05_voice_slipped_belt_tpu.stl`, `B06_throat_strain_collar_petg.stl`, `B07_throat_servo_cam_mount_petg.stl`, `B08_artery_valve_wheel_petg.stl`, `part_b_validation.json`
+- Reference Assembly STLs (`stl/assemblies/`): `ASM_lung_drive_complete.stl`, `ASM_throat_voice_complete.stl`, `ASM_artery_valve_complete.stl`
+- Renders (`renders/`): `ASM_lung_drive_views.png`, `part_a_components.png`, `ASM_throat_voice_views.png`, `part_b_components.png`, `engineering_plots.png`
+- Parametric CAD scripts (`scripts/`): `cad_utils.py`, `build_lung_drive.py`, `build_throat_voice.py`, `render_and_plot.py`
+
+**3. Validation Results**
+- **21 / 21 STLs PASS** independent `trimesh 5.2.5` + `manifold3d 4.0.0` validation: `is_watertight=True`, `is_winding_consistent=True`, `is_volume=True`, positive volume.
+- **18 / 18 printable STLs PASS** Bambu Lab A1 Mini `180 x 180 x 180 mm` fit check (largest part `174.0 x 163.0 x 28.0 mm`).
+
+**4. Unfinished / Needs Physical Print Testing**
+- **All parts are `NEEDS PRINT TEST` / `NEEDS PHYSICAL TEST`** — nothing has been physically printed yet.
+- First-article tests required: (1) TPU 95A pleat airtightness & fatigue on `A01`, (2) `0.25 mm` herringbone mesh quietness between `A04`/`A05`, (3) M6/M5 thread tapping or heat-set inserts in `A08` for `A09` needle/phase screws, (4) verifying `A05` pinion position `(384.85, 330)` against W5's final gear field (rotatable around `(430, 330)` at `45.15 mm` radius with zero CAD changes), and (5) live Australian supplier/price verification for the BOM items marked `UNVERIFIED` in `PNEUMATICS.md`.Image  ASM_lung_drive_views.png
+Image  ASM_throat_voice_views.png
+Image  engineering_plots.png
+
+W9 EXITED code 0

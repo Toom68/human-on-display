@@ -1,1 +1,29 @@
 On it — checking GitHub push access and repo specs (including `research/electronics.md`) before designing and building the W10 firmware, Python 2D host simulator, serial config protocol, and `FIRMWARE.md`.
+
+**1. Completion Summary**
+Pushed branch [`w10-firmware`](https://github.com/Toom68/human-on-display/tree/w10-firmware) with the complete ESP32 behaviour firmware (Arduino-ESP32, portable C++17 core behind `IHal`), editable JSON config + serial CLI, Python 2D host simulator aligned to the D5 914×610 mm board layout, C++ & Python test suites, and `docs/FIRMWARE.md`.
+
+Key implemented behaviours:
+- State machine (`IDLE` / `STARTLE` / `TENSE` / `RECOVER` + `TAKEOVER` overlay) with proximity-scaled tension, slow motionless habituation, and sudden-movement spikes.
+- Hi-Link HLK-LD2450 binary UART parser (exact 30-byte frame + sign-magnitude decoding), multi-target priority scoring, per-eye parallax math, and multi-person split attention.
+- 5 eye personalities (Dominant spring-damper + blinks/double-blinks, REV4 450 ms delay buffer + quantized steps, Crossed-out off-target bias, Trapped ±18° clamp + edge-strain microtremor, Hidden alone-timer reveal with endstop/timeout safety).
+- Staged fear cascade (`HEART 0.0s → RATCHET/TRAIN A +0.45s → GEARS B/C +0.90s → LUNGS +1.35s`), chaotic physiologic HRV (RSA + Mayer + logistic map) vs dead-flat metronome takeover + fight-back, asymmetric out-of-phase lung shaping (sighs/hitches/startle hold), quiet auto-detaching servo manager, 20 kHz ultrasonic motor PWM, watchdog, brownout/thermal protection, and per-subsystem serial test modes.
+
+**2. Files Produced (on branch `w10-firmware`, local checkout `/home/ubuntu/work/human-on-display/`)**
+- Firmware sketch & HAL: <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/human_on_display.ino"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/hal.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/hal_esp32.h"/>
+- Firmware core modules: <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/config.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/motion.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/radar.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/eyes.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/heart.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/lungs.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/takeover.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/servo_mgr.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/behaviour.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/human_on_display/serial_cli.h"/>
+- Config & C++ tests: <ref_file file="/home/ubuntu/work/human-on-display/firmware/config/default_config.json"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/tests/hal_mock.h"/>, <ref_file file="/home/ubuntu/work/human-on-display/firmware/tests/test_firmware.cpp"/>
+- Python 2D host simulator & renders: <ref_file file="/home/ubuntu/work/human-on-display/simulator/behaviour_engine.py"/>, <ref_file file="/home/ubuntu/work/human-on-display/simulator/sim.py"/>, <ref_file file="/home/ubuntu/work/human-on-display/simulator/test_sim.py"/>, and 5 keyframe PNGs in `/home/ubuntu/work/human-on-display/simulator/demo_output/` (`01_idle_hidden_peek.png` through `05_recover_settling.png`)
+- Documentation: <ref_file file="/home/ubuntu/work/human-on-display/docs/FIRMWARE.md"/>
+
+**3. Validation Results**
+- **C++17 Firmware Core (DIGITALLY VALIDATED):** `g++ -std=c++17 -Wall -Wextra -Werror -O2 firmware/tests/test_firmware.cpp` compiled cleanly with zero warnings; all 6 unit test suites passed (`testLd2450Parser`, `testStateMachineAndFearCascade`, `testEyePersonalitiesAndMultiPerson`, `testHeartHrvVsTakeoverMetronome`, `testQuietServoAutoDetachAndSafety`, `testSerialCliAndConfigPersistence`).
+- **Python 2D Host Simulator (DIGITALLY VALIDATED):** `python3 simulator/test_sim.py` passed; headless 38 s multi-state demo exported 5 keyframe PNGs (2 attached) + 190-frame GIF verifying fear cascade delays, multi-person split attention, hidden-eye peeking, and HRV-to-metronome takeover.
+
+**4. Unfinished / Needs Physical Bench Testing**
+- **ESP32 Arduino IDE compilation (`hal_esp32.h` + `.ino`):** UNTESTED — `arduino-cli` / ESP32 SDK is not installed on this VM (code is guarded for both ESP32 Core 2.x and 3.x LEDC/WDT APIs, but needs a real compile in Arduino IDE 2.x).
+- **Physical hardware bring-up:** UNTESTED — HLK-LD2450 tracking through MDF/PLA, actual 9g servo microsecond trims/deadband under mechanical load (especially ribcage/eyelid sag when auto-detached), hidden-eye endstop polarity/travel timeout, 20 kHz motor acoustics, and rear-cavity thermal behaviour all need physical bench testing using the built-in `TEST <SUBSYSTEM>` and `DIAG` serial commands.
+- Note: `research/electronics.md` was not yet merged on `main` when cloned, so pinouts in `Esp32Pins` (`hal_esp32.h`) are hardware-agnostic defaults ready to align with W1's final wiring table.Image  03_tense_multiperson.png
+Image  04_takeover_metronome.png
+
+W10 EXITED code 0

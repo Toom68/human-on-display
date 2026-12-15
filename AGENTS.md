@@ -111,3 +111,18 @@ Source brief: /home/thomas/Downloads/masterprompt.md (treat as inspiration, not 
   plumbing boundary detail). Throat artery becomes a pipe branch with a tiny VALVE WHEEL turned CLOSED (blood
   cut off administratively) while trachea is torn (air cut violently) - two different acts. Hydraulics: series
   loop preferred for flow balance; parallel mains are supply/return pair. Watch total fluid volume; bleed air.
+
+## OVERNIGHT BUILD 2026-12-16 (orchestration state)
+Repo: github.com/Toom68/human-on-display (private, everything pushed incl logs/prompts)
+Pipeline: cloud workers push branches -> orchestrator merges to main. Session IDs not recoverable in print mode;
+follow-ups = fresh workers. Worker prompts in prompts/, logs in logs/workers/.
+COMPLETED: W1 electronics research (research/electronics.md - Rd-03D radar, Pico 2 WH, PCA9685, full pin arch);
+W2 fluids (series loop only, Kamoer pump, T1000 fluid, no non-staining dye exists);
+W3 materials (Ecoflex, cabochon iris trick, permanent blood system); W4 mechanical (BOSL2/no serial chain/3 sub-trains).
+W5 GEARS CAD done+merged (cad/gears: 65 gears, 43 verified meshes, 46 watertight STLs, 8 print plates).
+W6 STRUCTURE CAD done+merged (cad/structure: frame ext, layer plates, rear cavity, wall mount, drilling template).
+RUNNING: W7 eyes, W8 organs(gpt), W9 pneumatics, W10 firmware, W11 hydraulics, W12 printpkg, W15 ribcage,
+W17 study piece, W18 renders.
+ORCHESTRATOR NOTES: LAYOUT.md positions drifted vs W5 reality - reconcile at integration. Density gaps bottom-center
+and top-center of gear field - filler pass needed. Budget truth in docs/BUDGET.md: full vision ~$970-1095 NOT $350 -
+user must choose phased/trimmed/expanded in morning. Iris textures generated in assets/iris/.

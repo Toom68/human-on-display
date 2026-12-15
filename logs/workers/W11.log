@@ -1,1 +1,39 @@
 Checking GitHub repo access, `research/fluids.md`, and available CAD/mesh validation tools on the VM before designing and validating the W11 hydraulics hardware deliverables.
+
+### 1. Completion Summary
+All 8 W11 hydraulics deliverables are designed, parametrically generated (`manifold3d`), validated (`trimesh`), documented in <ref_file file="/home/ubuntu/work/hydraulics/HYDRAULICS.md" live="true"/>, and pushed to GitHub branch `w11-hydraulics` (`9019069`) at [Toom68/human-on-display/tree/w11-hydraulics](https://github.com/Toom68/human-on-display/tree/w11-hydraulics) (aligned with `research/fluids.md`, `docs/LAYOUT.md`, and `docs/DECISIONS.md`):
+
+- **Pipe Flange Clamps (`01_clamp_*`):** Dual-rail (26 mm centre-to-centre, 14 mm datum height) and single-rail two-part PETG clamps with dual O-ring grooves, printed TPU 95A split C-sleeve gaskets, side-slotted keyhole caps, captive M3 hex nuts, and knurled M3 thumbscrew caps for tool-free-ish service.
+- **Chunky Industrial Junction Blocks (`02_junction_*`):** Series-detour block (`02_junction_tee_detour`, internal 5 mm septum solving W2's parallel-starvation physics), straight-through tee, cross, end-barb adapter, 2-bolt compression gland collars, and conical TPU 95A packing seals — with visible 3-tier 4 mm barbs, octagonal collars, and 9.5 mm jubilee-clip lands.
+- **Throat Artery Valve (`03_valve_*`):** Two-part bolted PETG diaphragm shutoff valve + TPU 95A diaphragm (zero dynamic stem-seal leak path; holds <0.3 bar dead-tight) + M10×1.75 rising stem + 8-spoke industrial handwheel. Documented as dead-end branch / sealed prop only (never inline downstream of the positive-displacement pump).
+- **Pump Mount & Bulkheads (`04_pump_*`, `04_bulkhead_*`):** Universal horizontal cradle (fits both generic 60×40×40 mm and Kamoer KPHM100 ~79×42.5×42.5 mm pumps, recessed-slot compatible for the 30 mm rear cavity) on 4× TPU 95A hourglass isolation grommets, plus M14×2.0 through-board barbed bulkheads with dual TPU washers.
+- **Fill/Bleed & Drain Ports (`05_fill_bleed_*`, `05_drain_*`):** High-point inline tee with M16×2.0 syringe-funnel riser and 1-turn bleed-relief vent slot; low-point inline tee with protected internal 4 mm drain-hose barb and tethered M14×2.0 knurled cap.
+- **Drip Containment (`06_drip_*`, `06_pump_drip_tray`):** Modular 150 mm sloped (1.8°) gutters with overlapping lap + dovetail interlocking joints and M3 bolt tabs draining into a visible front tell-tale white-sponge window sump (`06_drip_sump_window` + slide-out `06_drip_sponge_carrier`), plus a rear pump catchment tray with a 36 mm electronics splash shield and 4 mm front-routed weep spout.
+- **Reservoir Decision (`05_reservoir_*`):** Implemented a compact ~42 mL baffled rear-cavity header/expansion reservoir (76 × 54 × 28.3 mm total — fits 30 mm cavity) on the return side ahead of the pump inlet for de-aeration, 3–6 month evaporation buffering, and thermal expansion compliance.
+- **Plumbing Manual:** <ref_file file="/home/ubuntu/work/hydraulics/HYDRAULICS.md"/> covers slicer settings, assembly order, 24 h water + food-dye pressure test, fill/bleed steps, torque/clamp specs, service schedule, and W2's zero-printed-wetted-parts hybrid fallback.
+
+### 2. File Paths Produced
+Mirrored identically in `/home/ubuntu/work/hydraulics/` and `/home/ubuntu/repos/human-on-display/cad/hydraulics/` (branch `w11-hydraulics`):
+- Manual & Report: `HYDRAULICS.md`, `validation_report.json`
+- Parametric CAD Source (`src/`): `params.py`, `cad_lib.py`, `01_pipe_clamps.py`, `02_junction_blocks.py`, `03_throat_valve.py`, `04_pump_and_bulkhead.py`, `05_fill_drain_reservoir.py`, `06_drip_containment.py`, `build_all.py`
+- Preview Renders (`renders/`): `sheet_1_clamps_junctions.png`, `sheet_2_valve_pump_bulkhead.png`, `sheet_3_fill_drain_reservoir_drip.png`
+- 37 Validated Parts (both `stl/<name>.stl` and `3mf/<name>.3mf`):
+  - `01_clamp_dual_base`, `01_clamp_dual_cap`, `01_clamp_single_base`, `01_clamp_single_cap`, `01_clamp_gasket_tpu`, `01_clamp_thumbscrew_m3`
+  - `02_junction_tee_straight`, `02_junction_tee_detour`, `02_junction_cross`, `02_junction_end_barb`, `02_junction_gland_collar`, `02_junction_tpu_seal`
+  - `03_valve_body`, `03_valve_bonnet`, `03_valve_diaphragm_tpu`, `03_valve_stem`, `03_valve_handwheel`
+  - `04_pump_cradle`, `04_pump_clamp_bar`, `04_pump_grommet_tpu`, `04_bulkhead_body`, `04_bulkhead_nut`, `04_bulkhead_gasket_tpu`
+  - `05_fill_bleed_body`, `05_fill_bleed_cap`, `05_fill_bleed_gasket_tpu`, `05_drain_body`, `05_drain_cap`, `05_drain_gasket_tpu`, `05_reservoir_body`, `05_reservoir_lid`, `05_reservoir_gasket_tpu`
+  - `06_drip_gutter_segment`, `06_drip_gutter_endcap`, `06_drip_sump_window`, `06_drip_sponge_carrier`, `06_pump_drip_tray`
+
+### 3. Validation Results (`trimesh`, re-loaded from exported STLs)
+- **37 / 37 PASS** — every STL is `is_watertight=True`, `is_winding_consistent=True`, `is_volume=True` (positive volume), `body_count=1` (single connected solid), and fits inside the **180 × 180 × 180 mm** Bambu Lab A1 Mini volume (largest part: `06_drip_gutter_segment` at `162.0 × 42.5 × 32.0 mm`). Full per-part metrics are in <ref_file file="/home/ubuntu/work/hydraulics/validation_report.json"/>.
+
+### 4. Unfinished / Needs Physical Print & Pressure Testing
+- **Print-tolerance coupons (UNTESTED):** Printable thread clearance (`0.40 mm`), 12 mm acrylic pipe O-ring socket fit (`12.35 mm`), 4 mm silicone barb interference (`5.4 mm` crest), and gutter dovetail clearance (`0.30 mm`) must be test-printed on the actual A1 Mini + PETG spool before batch printing.
+- **Watertightness & 0.3 bar shutoff (UNTESTED):** FDM PETG fluid-contact chambers and the TPU diaphragm valve are digitally validated geometry only — physical watertightness MUST be verified with the 24-hour water + food-dye bench test in `HYDRAULICS.md §6` (with W2's vinyl-sleeve + brass-reducer hybrid fallback documented if any printed wet-part weeps).
+- **Pump physical dimensions (UNVERIFIED):** Kamoer KPHM100 dimensions (~79×42.5×42.5 mm) are unverified per `research/fluids.md`; measure the physical pump before having the backing-board slot cut.File   HYDRAULICS.md
+Image  sheet_1_clamps_junctions.png
+Image  sheet_2_valve_pump_bulkhead.png
+Image  sheet_3_fill_drain_reservoir_drip.png
+
+W11 EXITED code 0

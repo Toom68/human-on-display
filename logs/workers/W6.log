@@ -1,1 +1,36 @@
 Starting W6 structural CAD package: I'll first check GitHub push access and installed CAD/validation tools, then design, export, and manifold-validate all frame, plate, rear-cavity, mounting, and adapter parts.
+
+### 1. Completion Summary (W6 — Structure, Frame & Mounting)
+Completed the full zero-woodwork structural CAD package for the 914 × 610 × 90 mm landscape installation (8–12 kg, Bambu Lab A1 Mini 180 × 180 × 180 mm bed) and pushed 50 files to branch [`w6-structure`](https://github.com/Toom68/human-on-display/tree/w6-structure) (commit `ff0f905`) as well as `/home/ubuntu/work/structure/`.
+
+- **Frame extension (`01_frame_extension`)**: 20 modular perimeter segments (4 identical corners + 10 horizontal incl. 5 chimney-vented + 1 cable-notch + 6 vertical) with sliding dovetails + M3 locking bolts, hidden 12 mm rear cleat recess, backing-board capture channel with 12 removable M3 retainer clips, and main-board support ledge.
+- **Layer plate system (`02_layer_plates`)**: Parametric tile generator with 25 mm M3/insert/pilot grid, D5-matched organ/eye cutouts, 2 mm perimeter stiffening rim, puzzle-tab joints, bolted `plate_splice_key.stl`, `10 / 20 / 30 mm` standoffs, and `main_board_drill_jig.stl` for drilling store-cut MDF without woodwork.
+- **Rear cavity modules (`03_rear_cavity`)**: All ≤27.5 mm tall (fit 30 mm cavity) and mounted to the back of the main board so removing the 9 mm backing board gives full service access: N20 bracket, low-profile horizontal 25 mm motor bracket, drip-shielded electronics tray (ESP32 + PCA9685 + 12V/5V power bay, right dry zone), drip-contained peristaltic pump mount (left wet zone), and 140 mm slotted cable raceway.
+- **Wall mounting (`04_wall_mounting`)**: Modular 150 mm French cleat sections (4× = 600 mm span covering 450/600 mm Australian studs), secondary safety tether anchor, bottom leveling pads, and 1:1 scale `wall_drilling_template.svg` + 3-page A4 tiled `wall_drilling_template.pdf` (with 100.0 mm calibration bar).
+- **Kmart frame face adapter (`05_frame_adapter`)**: Adjustable ±5 mm slotted straight clips, miter-reinforcing corner gusset clips, and 1/2/3 mm shim pack.
+- **Drawings & documentation (`06_drawings`, `STRUCTURE.md`)**: Exploded assembly, Z-stack cross-section, and 914 × 610 layout map (PNG + SVG), plus <ref_file file="/home/ubuntu/work/structure/STRUCTURE.md" live="true"/> with sandwich-box deflection analysis (~0.33 mm mid-span at 12 kg), fastener BOM, AU plasterboard/brick anchor logic, and assembly sequence.
+
+### 2. File Paths Produced
+Mirrored identically at `/home/ubuntu/work/structure/` and `cad/structure/` on branch `w6-structure`:
+- **01_frame_extension**: `frame_extension.scad`, `frame_corner.stl`, `frame_horiz.stl`, `frame_horiz_vent.stl`, `frame_horiz_cable.stl`, `frame_vert.stl`, `frame_retainer.stl`, `frame_extension_starter_plate.3mf`
+- **02_layer_plates**: `layer_plate_generator.scad`, `plate1_tile_A_heart.stl`, `plate1_tile_B_eyes_center.stl`, `plate1_tile_C_lungs_right.stl`, `plate2_tile_A_front_left.stl`, `plate2_tile_B_front_right.stl`, `main_board_drill_jig.stl`, `plate_splice_key.stl`, `standoff_10mm.stl`, `standoff_20mm.stl`, `standoff_30mm_cavity.stl`, `standoffs_and_keys_kit.3mf`
+- **03_rear_cavity**: `rear_cavity_modules.scad`, `motor_bracket_n20.stl`, `motor_bracket_25mm.stl`, `electronics_tray.stl`, `peristaltic_pump_mount.stl`, `cable_raceway_140mm.stl`
+- **04_wall_mounting**: `wall_mounting.scad`, `french_cleat_wall_section.stl`, `french_cleat_piece_section.stl`, `safety_tether_anchor.stl`, `wall_spacer_pad.stl`, `wall_mounting_kit.3mf`, `wall_drilling_template.svg`, `wall_drilling_template.pdf`
+- **05_frame_adapter**: `frame_adapter.scad`, `frame_adapter_clip_straight.stl`, `frame_adapter_clip_corner.stl`, `frame_spacer_shim_pack.stl`, `frame_adapter_kit.3mf`
+- **06_drawings & Docs**: `exploded_assembly.{png,svg}`, `cross_section_z_stack.{png,svg}`, `layout_zones_914x610.{png,svg}`, `STRUCTURE.md`, `validation_report.json`, `scripts/{make_drilling_template.py,validate_and_bundle_3mf.py,make_drawings.py}`
+
+### 3. Validation Results
+- **28/28 STLs PASS** (`trimesh` + `admesh`): 100% watertight, consistent winding, positive volume, 0 degenerate/removed/fixed/backwards facets. Largest single part is `electronics_tray.stl` at `169.0 × 110.0 × 16.0 mm` (all ≤ 180 mm A1 Mini limit).
+- **4/4 3MF Bundles PASS** (`trimesh` reload): all sub-meshes watertight; largest plate is `169.0 × 131.0 × 8.9 mm`. Full JSON report in <ref_file file="/home/ubuntu/work/structure/validation_report.json"/>.
+
+### 4. Unfinished / Needs Physical Print Testing
+- **Zero physical prints done**: dovetail (`0.25 mm`) and puzzle-tab (`0.22 mm`) clearances must be test-printed on one joint pair before printing all 20 perimeter segments.
+- **Kmart frame & store-cut board dims**: measure actual frame outer/rebate dims and Bunnings board thickness before printing the perimeter; update top parameters in `frame_extension.scad` if off by >1.5 mm.
+- **Printed PETG French cleat creep**: untested under sustained 12 kg load — use PETG (6 walls, ≥40% gyroid) or swap in a Bunnings 40 × 12 mm aluminium French cleat inside the same 12 mm rear recess.
+- **Fastener retail prices/SKUs**: marked `UNVERIFIED` in `STRUCTURE.md` (verify current Bunnings/Core Electronics/AliExpress AU pricing before buying).
+- **Peristaltic pump head fit**: designed for 27 mm motor OD / 48 mm 2-hole flange; confirm against the exact pump unit selected by the circulation worker.Image  exploded_assembly.png
+Image  cross_section_z_stack.png
+Image  layout_zones_914x610.png
+File   wall_drilling_template.pdf
+
+W6 EXITED code 0

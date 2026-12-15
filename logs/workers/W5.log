@@ -1,1 +1,29 @@
 Starting on the W5 gear system CAD package — checking repo push access and available CAD/Python tools on the VM first.
+
+W5 Gear System CAD package is complete and pushed to branch [`w5-gears`](https://github.com/Toom68/human-on-display/tree/w5-gears) (commit `4c922ee`).
+
+**1. Completion summary**
+- Built parametric ISO 53 involute gear generator (spur, helical, herringbone with FDM backlash, D-shafts, keyways, set-screws/nut-traps, split-clamp hubs, spokes, broken-tooth static variants) in both Python (`manifold3d` + `trimesh`) and OpenSCAD.
+- Placed **65 gears** across 3 depth planes (Z=4–11, 14–21, 24–29 mm) on the 914×610 mm board around all required anchors (`(280,310)` heart ratchet, `(300,430)` m=2.5 big drive, `(430,330)` bellows crank, `(505,360)` hollow trapped-eye ring, `(795,330)` 5-tooth REV4 occluder, dense clusters at `(190,360)`, `(560,280)`, `(660,410)`), driven by 4 rear gearmotors + 1 heart-pulse escapement servo.
+- Modeled all small mechanisms (15T escape wheel + anchor fork, 2-lobe snail cam-tapper + rocker hammer, 20:1 worm screw + helical wheel + pillow bracket, 8 mm-pitch printable link chain + 12T sprockets, disengaged HTD-3M throat voice pulley) and motor pinions (N20 3 mm D-shaft & JGA25 4 mm D-shaft, set-screw and split-clamp variants).
+- Deduplicated and exported **46 unique STLs** (172 total print instances, ~408 g PLA/PETG) packed onto **8 Bambu Lab A1 Mini (180×180 mm) plates**, plus full documentation in <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/GEARMAP.md"/>.
+
+**2. File paths produced** (all under `/home/ubuntu/work/human-on-display/cad/gears/` and on branch `w5-gears`)
+- Generators & scripts: <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/gears_gen.py"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/mechanisms_gen.py"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/layout_engine.py"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/export_and_validate.py"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/scad/parametric_gear.scad"/>
+- Documentation: <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/GEARMAP.md"/>
+- Layout & reports: <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/layout/gear_layout.json"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/layout/gear_layout_topview.svg"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/layout/gear_layout_topview.png"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/layout/stl_validation_report.json"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/layout/print_plates_a1_mini.json"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/layout/print_plates_a1_mini.png"/>
+- 3D renders: <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/renders/preview_gears_and_pinions.png"/>, <ref_file file="/home/ubuntu/work/human-on-display/cad/gears/renders/preview_mechanisms.png"/>
+- Validated STLs (46 files in `/home/ubuntu/work/human-on-display/cad/gears/stl/`): 3 anchor gears, 24 deduplicated herringbone/spur/broken-tooth field gears, 5 motor pinions (N20 & JGA25 setscrew + split-clamp), 11 mechanism parts, and 3 plane standoff bushings (`spacer_p0/p1/p2`).
+
+**3. Validation results**
+- **Kinematic & geometric layout (`layout_engine.py`)**: **PASS** — 43/43 same-plane meshes verified (max center-distance error `0.00005 mm` against `(z1+z2)*m/2 + 0.15 mm`), 7 coaxial transfers, minimum non-meshing clearance `2.15 mm`, all gears within 15 mm board margins, 100% bipartite (lockup-free) with alternating `+20°/-20°` herringbone hands.
+- **STL manifold validation (`export_and_validate.py` via disk-reloaded `trimesh`)**: **46 / 46 PASS** — every STL verified `is_watertight=True`, `is_winding_consistent=True`, `is_volume=True`, positive volume, and within `180×180×180 mm` A1 Mini bounds.
+
+**4. Unfinished / needs physical print testing (untested hardware)**
+- Zero parts have been physically printed or motor-tested yet. Before printing all 8 plates, run the 5-step calibration mini-test in `GEARMAP.md` §11: (a) test-mesh one `m=2.0 Z18` herringbone pair at `36.15 mm` CD to tune A1 Mini XY contour compensation, (b) verify N20/JGA25 D-shaft flat tolerances on actual delivered motors, (c) print `mech_chain_link_8mm.stl` in PETG (PLA may crack at the snap ear), (d) run-in `mech_worm_screw_m2.stl` at 0.12 mm layers with silicone/PTFE grease, and (e) drill backing board shaft holes using `gear_layout_topview.svg` tiled at 1:1 scale.
+- OpenSCAD (`parametric_gear.scad`) was authored to match the Python generator's exact involute math, but `openscad` is not installed on this VM so `.scad` syntax was not compiled via the OpenSCAD CLI (all 46 production STLs were generated and validated via Python `manifold3d`).Image  gear_layout_topview.png
+Image  preview_gears_and_pinions.png
+Image  preview_mechanisms.png
+Image  print_plates_a1_mini.png
+
+W5 EXITED code 0
