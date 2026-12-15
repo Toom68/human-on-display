@@ -454,21 +454,21 @@ class SceneBuilder:
             standoff_h=21.5,
         )
 
-        # CP-1 lower pipe-bridge apron (W29 Dive-Behind #1: X=76..146, swallows both mains at z=35.8)
+        # CP-1 lower pipe-bridge apron (W29 Dive-Behind #1: X=76..146, bridges above clamp cap/bolts at z=43.8)
         self._make_box(
-            "CoverPlate_CP1_PipeBridge", (70.0, 62.0, 1.8), (111.0, 234.0, 35.8),
+            "CoverPlate_CP1_PipeBridge", (70.0, 62.0, 1.8), (111.0, 234.0, 43.8),
             self.mats["sheet_metal_plate"], rot=(0.0, 0.0, -0.02), bevel=0.3,
         )
         for bx, by in [(83, 209), (139, 211), (83, 258), (139, 256)]:
-            self._make_socket_bolt(f"CP1BridgeBolt_{bx}_{by}", bx, by, 36.8, radius=2.3, height=2.6)
+            self._make_socket_bolt(f"CP1BridgeBolt_{bx}_{by}", bx, by, 44.8, radius=2.3, height=2.6)
 
-        # CP-3 lower pipe-cuff strap (W29 Dive-Behind #4: X=780..842, swallows both mains before right-edge U-bend)
+        # CP-3 lower pipe-cuff strap (W29 Dive-Behind #4: X=780..842, bridges above clamp cap/bolts at z=43.8)
         self._make_box(
-            "CoverPlate_CP3_PipeCuff", (62.0, 64.0, 1.8), (811.0, 231.0, 35.8),
+            "CoverPlate_CP3_PipeCuff", (62.0, 64.0, 1.8), (811.0, 231.0, 43.8),
             self.mats["sheet_metal_plate"], rot=(0.0, 0.0, 0.025), bevel=0.3,
         )
         for bx, by in [(787, 206), (835, 208), (788, 256), (834, 254)]:
-            self._make_socket_bolt(f"CP3CuffBolt_{bx}_{by}", bx, by, 36.8, radius=2.3, height=2.6)
+            self._make_socket_bolt(f"CP3CuffBolt_{bx}_{by}", bx, by, 44.8, radius=2.3, height=2.6)
 
         # 3 Dark Inlet shadow cavities + internal dim-red accent lights (toggled for Lighting Study)
         for inlet in FEATURES["dark_inlets"]:
