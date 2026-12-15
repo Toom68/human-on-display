@@ -638,8 +638,9 @@ class SceneBuilder:
         if drum_stl:
             tcx, tcy = svg_to_board(556.0, 534.0)
             for di, dx_off in enumerate((-15.0, 0.0, 15.0)):
+                # Drum STL spans local z=0..13.0 -> +X after +90deg Y rotation; shift -6.5mm to center in window
                 self._place_stl(
-                    f"MECH_tumbling_drum_{di}", drum_stl, (tcx + dx_off, tcy, 33.5),
+                    f"MECH_tumbling_drum_{di}", drum_stl, (tcx + dx_off - 6.5, tcy, 33.5),
                     rot=(0.45 * di, math.pi * 0.5, 0.0), mat=self.mats["silver_hardware"],
                 )
             self._record_cad("W29 Tumbling Counter Drums (3x)", drum_stl, 3)
