@@ -1,0 +1,258 @@
+{
+ "bottom_tie.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 4.39,
+  "bodies": 1,
+  "extents_mm": [
+   106.0,
+   10.0,
+   8.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 788,
+  "PASS": true
+ },
+ "cam_stack.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 4.51,
+  "bodies": 1,
+  "extents_mm": [
+   23.0,
+   23.0,
+   22.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 6420,
+  "PASS": true
+ },
+ "clamp_shoe_TPU.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 0.33,
+  "bodies": 1,
+  "extents_mm": [
+   12.0,
+   12.0,
+   3.3
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 1310,
+  "PASS": true
+ },
+ "comb_R5_R7.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 8.18,
+  "bodies": 1,
+  "extents_mm": [
+   76.5,
+   38.0,
+   11.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 2506,
+  "PASS": true
+ },
+ "drive_cover.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 26.34,
+  "bodies": 1,
+  "extents_mm": [
+   62.0,
+   82.0,
+   43.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 2968,
+  "PASS": true
+ },
+ "heart_proxy_fitcheck.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 282.76,
+  "bodies": 1,
+  "extents_mm": [
+   104.0,
+   130.0,
+   40.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 4222,
+  "PASS": true
+ },
+ "rib_R4_largest_clamp.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 4.11,
+  "bodies": 1,
+  "extents_mm": [
+   122.9,
+   38.0,
+   11.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 1764,
+  "PASS": true
+ },
+ "rib_R5.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 3.72,
+  "bodies": 1,
+  "extents_mm": [
+   122.6,
+   36.7,
+   7.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 948,
+  "PASS": true
+ },
+ "rib_R6.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 3.64,
+  "bodies": 1,
+  "extents_mm": [
+   121.0,
+   35.0,
+   7.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 900,
+  "PASS": true
+ },
+ "rib_R7_bent_misfit.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 3.46,
+  "bodies": 1,
+  "extents_mm": [
+   117.5,
+   34.0,
+   7.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 816,
+  "PASS": true
+ },
+ "rocker_B.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 4.06,
+  "bodies": 1,
+  "extents_mm": [
+   76.5,
+   12.0,
+   11.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 1608,
+  "PASS": true
+ },
+ "servo_mount.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 6.06,
+  "bodies": 1,
+  "extents_mm": [
+   45.0,
+   35.5,
+   15.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 492,
+  "PASS": true
+ },
+ "spine_plate.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 78.09,
+  "bodies": 1,
+  "extents_mm": [
+   104.0,
+   146.0,
+   19.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 10034,
+  "PASS": true
+ },
+ "spring_preload_shims.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 0.69,
+  "bodies": 8,
+  "extents_mm": [
+   92.4,
+   22.4,
+   2.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 2256,
+  "PASS": true
+ },
+ "sternum_rail.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 7.51,
+  "bodies": 1,
+  "extents_mm": [
+   12.0,
+   92.0,
+   12.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 2580,
+  "PASS": true
+ },
+ "test_coupon_tolerances.stl": {
+  "watertight": true,
+  "winding": true,
+  "volume_ok": true,
+  "volume_cm3": 20.38,
+  "bodies": 1,
+  "extents_mm": [
+   64.0,
+   34.0,
+   12.0
+  ],
+  "fits_180": true,
+  "on_bed": true,
+  "tris": 1284,
+  "PASS": true
+ }
+}
