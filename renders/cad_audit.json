@@ -1,0 +1,112 @@
+{
+  "real_cad_loaded": [
+    {
+      "label": "Structure plate (plate1_tile_A_heart.stl)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/structure/02_layer_plates/plate1_tile_A_heart.stl",
+      "count": 1
+    },
+    {
+      "label": "Structure plate (plate1_tile_B_eyes_center.stl)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/structure/02_layer_plates/plate1_tile_B_eyes_center.stl",
+      "count": 1
+    },
+    {
+      "label": "Structure plate (plate1_tile_C_lungs_right.stl)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/structure/02_layer_plates/plate1_tile_C_lungs_right.stl",
+      "count": 1
+    },
+    {
+      "label": "W5 Verified 3-Plane Gear Field (65 gears)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl",
+      "count": 65
+    },
+    {
+      "label": "W5 Mechanism (mech_escapement_anchor.stl)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_escapement_anchor.stl",
+      "count": 1
+    },
+    {
+      "label": "W5 Mechanism (mech_cam_lobe_2l.stl)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_cam_lobe_2l.stl",
+      "count": 1
+    },
+    {
+      "label": "W5 Mechanism (mech_cam_follower_arm.stl)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_cam_follower_arm.stl",
+      "count": 1
+    },
+    {
+      "label": "W5 Mechanism (mech_worm_screw_m2.stl)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_worm_screw_m2.stl",
+      "count": 1
+    },
+    {
+      "label": "W5 Mechanism (mech_worm_bracket.stl)",
+      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_worm_bracket.stl",
+      "count": 1
+    },
+    {
+      "label": "W5 Printable Chain Run",
+      "path": "/home/ubuntu/repos/human-on-display/cad/gears/stl/mech_chain_link_8mm.stl",
+      "count": 32
+    },
+    {
+      "label": "W7 Dominant Eye Housing",
+      "path": "/tmp/extra_cad/cad/eyes/stl/dominant_housing.stl",
+      "count": 1
+    },
+    {
+      "label": "W7 Trapped Eye Housing",
+      "path": "/tmp/extra_cad/cad/eyes/stl/trapped_housing.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Artery Valve Complete",
+      "path": "/tmp/extra_cad/cad/pneumatics/stl/assemblies/ASM_artery_valve_complete.stl",
+      "count": 1
+    },
+    {
+      "label": "W9 Throat Voice Machine Complete (with slipped belt)",
+      "path": "/tmp/extra_cad/cad/pneumatics/stl/assemblies/ASM_throat_voice_complete.stl",
+      "count": 1
+    }
+  ],
+  "procedural_standins": [
+    {
+      "label": "Backing board & Kmart wood frame + matte-black extension",
+      "notes": "Procedural planked dark timber board + mitered frame profile matching 914x610x90mm spec"
+    },
+    {
+      "label": "Anatomical silicone heart + half-built metal ribcage",
+      "notes": "Sculpted multi-lobe procedural stand-in (no heart/ribcage STL in repo yet); ribs clear flesh by 5-7mm"
+    },
+    {
+      "label": "Lung accordion bellows",
+      "notes": "Procedural vertical pleated TPU bellows (W9 A01/A02 STL uses a larger side-mounted envelope)"
+    },
+    {
+      "label": "Silicone lungs + ribbed cartilage bronchi & torn trachea",
+      "notes": "Sculpted multi-lobe procedural stand-ins (no lung/trachea STL in repo yet)"
+    },
+    {
+      "label": "5 Eyeballs (sclera, procedural iris, clear cornea, fleshy lids, X-cut staples)",
+      "notes": "Procedural optical eyeballs fitted inside W7 housings and W5 occluding/trapped gear rings"
+    },
+    {
+      "label": "Pipe highway (clear acrylic mains + red/venous fluid + flange clamps + organic splices)",
+      "notes": "Procedural clear rigid mains with internal fluid cylinders and barbed organic transitions"
+    },
+    {
+      "label": "Plated-shut mechanical throat column",
+      "notes": "Procedural greyed under-perfused throat tissue with 3 bolted steel suppression plates"
+    },
+    {
+      "label": "Flesh patches (P-a..P-d), jammed-gear flesh, gravity blood runs & centrifugal spatter",
+      "notes": "Procedural sculpted silicone flesh blobs + dried/fresh blood geometry (finishing stage)"
+    },
+    {
+      "label": "Engraved STOP TALKING plaque & maker's marker notes",
+      "notes": "Procedural brushed silver plate + 3D engraved/paint-marker typography"
+    }
+  ]
+}
