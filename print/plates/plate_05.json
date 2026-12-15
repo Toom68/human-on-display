@@ -1,0 +1,37 @@
+{
+  "plate_id": "plate_05",
+  "plate_num": 5,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_loops": 4,
+    "infill_pct": 25,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 172.1,
+    "time_formatted": "2h 52m",
+    "filament_grams": 54.9,
+    "filament_meters": 17.96,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "plate1_tile_A_heart",
+      "rel_path": "cad/structure/02_layer_plates/plate1_tile_A_heart.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 158.0,
+      "footprint_y_mm": 158.0,
+      "height_z_mm": 5.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    }
+  ]
+}

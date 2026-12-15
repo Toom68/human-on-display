@@ -1,0 +1,63 @@
+{
+  "plate_id": "plate_02",
+  "plate_num": 2,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 0,
+  "phase_name": "Phase 0 \u2014 Fit-Test Calibration Kit",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "wall_loops": 4,
+    "infill_pct": 35,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 548.7,
+    "time_formatted": "9h 09m",
+    "filament_grams": 108.2,
+    "filament_meters": 35.42,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "fit_test_gear_carrier",
+      "rel_path": "print/fit_test_kit/fit_test_gear_carrier.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 145.5,
+      "footprint_y_mm": 84.0,
+      "height_z_mm": 15.4,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "fit_test_inserts_holes",
+      "rel_path": "print/fit_test_kit/fit_test_inserts_holes.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 93.0,
+      "footprint_x_mm": 136.0,
+      "footprint_y_mm": 48.0,
+      "height_z_mm": 10.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "fit_test_pipe_clamps",
+      "rel_path": "print/fit_test_kit/fit_test_pipe_clamps.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 146.0,
+      "footprint_x_mm": 166.0,
+      "footprint_y_mm": 23.2,
+      "height_z_mm": 12.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    }
+  ]
+}

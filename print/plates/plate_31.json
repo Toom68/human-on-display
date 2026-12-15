@@ -1,0 +1,89 @@
+{
+  "plate_id": "plate_31",
+  "plate_num": 31,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 6,
+  "phase_name": "Phase 6 \u2014 Liquid Circulation & Pipe Highway",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "wall_loops": 4,
+    "infill_pct": 25,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 576.5,
+    "time_formatted": "9h 36m",
+    "filament_grams": 135.6,
+    "filament_meters": 44.4,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "05_reservoir_body",
+      "rel_path": "cad/hydraulics/stl/05_reservoir_body.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 117.8,
+      "footprint_y_mm": 64.0,
+      "height_z_mm": 22.6,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+    },
+    {
+      "name": "06_drip_gutter_segment",
+      "rel_path": "cad/hydraulics/stl/06_drip_gutter_segment.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 73.0,
+      "footprint_x_mm": 162.0,
+      "footprint_y_mm": 42.5,
+      "height_z_mm": 32.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+    },
+    {
+      "name": "05_reservoir_lid",
+      "rel_path": "cad/hydraulics/stl/05_reservoir_lid.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 120.5,
+      "footprint_x_mm": 76.0,
+      "footprint_y_mm": 54.0,
+      "height_z_mm": 4.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+    },
+    {
+      "name": "02_junction_cross",
+      "rel_path": "cad/hydraulics/stl/02_junction_cross.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 85.0,
+      "bed_y_mm": 120.5,
+      "footprint_x_mm": 75.8,
+      "footprint_y_mm": 52.0,
+      "height_z_mm": 26.0,
+      "rot_z_deg": 90,
+      "supports": "Tree (auto, build plate only)",
+      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+    },
+    {
+      "name": "02_junction_end_barb",
+      "rel_path": "cad/hydraulics/stl/02_junction_end_barb.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 126.8,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 44.0,
+      "footprint_y_mm": 51.9,
+      "height_z_mm": 26.0,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "plate_id": "plate_34",
+  "plate_num": 34,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 6,
+  "phase_name": "Phase 6 \u2014 Liquid Circulation & Pipe Highway",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "wall_loops": 4,
+    "infill_pct": 25,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 88.5,
+    "time_formatted": "1h 29m",
+    "filament_grams": 10.1,
+    "filament_meters": 3.3,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "04_bulkhead_body",
+      "rel_path": "cad/hydraulics/stl/04_bulkhead_body.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 25.4,
+      "footprint_y_mm": 22.0,
+      "height_z_mm": 66.8,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+    },
+    {
+      "name": "04_bulkhead_nut",
+      "rel_path": "cad/hydraulics/stl/04_bulkhead_nut.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 34.4,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 25.4,
+      "footprint_y_mm": 22.0,
+      "height_z_mm": 7.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+    },
+    {
+      "name": "01_clamp_thumbscrew_m3",
+      "rel_path": "cad/hydraulics/stl/01_clamp_thumbscrew_m3.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 64.8,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 14.74,
+      "footprint_y_mm": 14.8,
+      "height_z_mm": 10.8,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (clamps oriented for XY-plane snap flex)"
+    }
+  ]
+}

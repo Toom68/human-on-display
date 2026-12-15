@@ -1,0 +1,89 @@
+{
+  "plate_id": "plate_03",
+  "plate_num": 3,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
+  "material": "PLA+",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_loops": 3,
+    "infill_pct": 15,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 873.5,
+    "time_formatted": "14h 34m",
+    "filament_grams": 297.5,
+    "filament_meters": 99.75,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "frame_corner",
+      "rel_path": "cad/structure/01_frame_extension/frame_corner.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 92.0,
+      "footprint_y_mm": 82.0,
+      "height_z_mm": 75.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "frame_horiz",
+      "rel_path": "cad/structure/01_frame_extension/frame_horiz.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 91.0,
+      "footprint_x_mm": 160.0,
+      "footprint_y_mm": 18.0,
+      "height_z_mm": 75.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "frame_horiz_cable",
+      "rel_path": "cad/structure/01_frame_extension/frame_horiz_cable.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 114.0,
+      "footprint_x_mm": 160.0,
+      "footprint_y_mm": 18.0,
+      "height_z_mm": 75.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "frame_horiz_vent",
+      "rel_path": "cad/structure/01_frame_extension/frame_horiz_vent.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 137.0,
+      "footprint_x_mm": 160.0,
+      "footprint_y_mm": 18.0,
+      "height_z_mm": 75.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "frame_retainer",
+      "rel_path": "cad/structure/01_frame_extension/frame_retainer.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 101.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 24.0,
+      "footprint_y_mm": 32.0,
+      "height_z_mm": 12.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    }
+  ]
+}

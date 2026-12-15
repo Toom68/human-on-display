@@ -1,0 +1,37 @@
+{
+  "plate_id": "plate_04",
+  "plate_num": 4,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 1,
+  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
+  "material": "PLA+",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "wall_loops": 3,
+    "infill_pct": 15,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 207.5,
+    "time_formatted": "3h 28m",
+    "filament_grams": 72.1,
+    "filament_meters": 24.18,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "frame_vert",
+      "rel_path": "cad/structure/01_frame_extension/frame_vert.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 158.67,
+      "footprint_y_mm": 18.0,
+      "height_z_mm": 75.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    }
+  ]
+}

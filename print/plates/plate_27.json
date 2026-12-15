@@ -1,0 +1,102 @@
+{
+  "plate_id": "plate_27",
+  "plate_num": 27,
+  "printer": "Bambu Lab A1 Mini (180x180x180mm)",
+  "phase_num": 5,
+  "phase_name": "Phase 5 \u2014 Lung Pneumatics & Throat Voice",
+  "material": "PETG",
+  "settings": {
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.16,
+    "wall_loops": 4,
+    "infill_pct": 35,
+    "infill_pattern": "gyroid"
+  },
+  "estimate": {
+    "time_minutes": 622.6,
+    "time_formatted": "10h 23m",
+    "filament_grams": 114.6,
+    "filament_meters": 37.53,
+    "method": "prusa-slicer"
+  },
+  "parts": [
+    {
+      "name": "A03_bellows_moving_platen_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A03_bellows_moving_platen_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 3.0,
+      "bed_y_mm": 76.5,
+      "footprint_x_mm": 174.0,
+      "footprint_y_mm": 27.0,
+      "height_z_mm": 28.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "A04_crank_drive_gear_24t_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_24t_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 64.75,
+      "footprint_y_mm": 64.75,
+      "height_z_mm": 20.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+    },
+    {
+      "name": "B07_throat_servo_cam_mount_petg",
+      "rel_path": "cad/pneumatics/stl/throat_voice/B07_throat_servo_cam_mount_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 73.75,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 76.5,
+      "footprint_y_mm": 47.0,
+      "height_z_mm": 14.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "A06_walking_beam_rocker_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A06_walking_beam_rocker_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 73.75,
+      "footprint_x_mm": 138.0,
+      "footprint_y_mm": 22.0,
+      "height_z_mm": 14.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "A07_conrod_and_pushrod_petg",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A07_conrod_and_pushrod_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 100.75,
+      "footprint_x_mm": 82.0,
+      "footprint_y_mm": 31.5,
+      "height_z_mm": 6.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    },
+    {
+      "name": "B08_artery_valve_wheel_petg",
+      "rel_path": "cad/pneumatics/stl/throat_voice/B08_artery_valve_wheel_petg.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 137.25,
+      "footprint_x_mm": 59.5,
+      "footprint_y_mm": 32.91,
+      "height_z_mm": 32.7,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed"
+    }
+  ]
+}
