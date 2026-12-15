@@ -4,26 +4,26 @@
   "printable_stls": 221,
   "excluded_stls": 70,
   "total_plates": 82,
-  "total_time_min": 6236.6,
-  "total_time_str": "103h 57m",
-  "total_filament_g": 2606.1,
-  "total_filament_m": 865.74,
+  "total_time_min": 6229.9,
+  "total_time_str": "103h 50m",
+  "total_filament_g": 2603.4,
+  "total_filament_m": 864.86,
   "by_material": {
     "PLA+": {
       "plates": 29,
       "parts": 94,
-      "time_min": 3141.0,
+      "time_min": 3141.2,
       "time_str": "52h 21m",
-      "filament_g": 1463.9,
-      "filament_m": 490.82
+      "filament_g": 1464.0,
+      "filament_m": 490.86
     },
     "PETG": {
       "plates": 47,
       "parts": 113,
-      "time_min": 2722.9,
-      "time_str": "45h 23m",
-      "filament_g": 1081.1,
-      "filament_m": 353.92
+      "time_min": 2716.0,
+      "time_str": "45h 16m",
+      "filament_g": 1078.3,
+      "filament_m": 353.0
     },
     "TPU 95A": {
       "plates": 6,
@@ -127,10 +127,10 @@
       "layer_height": 0.2,
       "walls": 4,
       "infill_pct": 25,
-      "time_min": 47.0,
-      "time_str": "47m",
-      "filament_g": 18.8,
-      "filament_m": 6.15,
+      "time_min": 44.0,
+      "time_str": "44m",
+      "filament_g": 17.6,
+      "filament_m": 5.76,
       "method": "volumetric_w29"
     },
     {
@@ -253,10 +253,10 @@
       "layer_height": 0.2,
       "walls": 2,
       "infill_pct": 12,
-      "time_min": 35.5,
-      "time_str": "36m",
-      "filament_g": 14.2,
-      "filament_m": 4.65,
+      "time_min": 35.0,
+      "time_str": "35m",
+      "filament_g": 14.0,
+      "filament_m": 4.58,
       "method": "volumetric_w29"
     },
     {
@@ -267,10 +267,10 @@
       "layer_height": 0.2,
       "walls": 2,
       "infill_pct": 12,
-      "time_min": 27.0,
+      "time_min": 26.8,
       "time_str": "27m",
-      "filament_g": 10.8,
-      "filament_m": 3.54,
+      "filament_g": 10.7,
+      "filament_m": 3.5,
       "method": "volumetric_w29"
     },
     {
@@ -281,10 +281,10 @@
       "layer_height": 0.2,
       "walls": 2,
       "infill_pct": 12,
-      "time_min": 35.5,
-      "time_str": "36m",
-      "filament_g": 14.2,
-      "filament_m": 4.65,
+      "time_min": 32.0,
+      "time_str": "32m",
+      "filament_g": 12.8,
+      "filament_m": 4.19,
       "method": "volumetric_w29"
     },
     {
@@ -323,10 +323,10 @@
       "layer_height": 0.2,
       "walls": 2,
       "infill_pct": 12,
-      "time_min": 22.0,
-      "time_str": "22m",
-      "filament_g": 8.8,
-      "filament_m": 2.88,
+      "time_min": 20.0,
+      "time_str": "20m",
+      "filament_g": 8.0,
+      "filament_m": 2.62,
       "method": "volumetric_w29"
     },
     {
@@ -407,10 +407,10 @@
       "layer_height": 0.2,
       "walls": 2,
       "infill_pct": 12,
-      "time_min": 22.0,
-      "time_str": "22m",
-      "filament_g": 8.8,
-      "filament_m": 2.88,
+      "time_min": 21.0,
+      "time_str": "21m",
+      "filament_g": 8.4,
+      "filament_m": 2.75,
       "method": "volumetric_w29"
     },
     {
@@ -421,10 +421,10 @@
       "layer_height": 0.2,
       "walls": 2,
       "infill_pct": 12,
-      "time_min": 26.2,
-      "time_str": "26m",
-      "filament_g": 10.5,
-      "filament_m": 3.44,
+      "time_min": 24.2,
+      "time_str": "24m",
+      "filament_g": 9.7,
+      "filament_m": 3.18,
       "method": "volumetric_w29"
     },
     {
@@ -435,10 +435,10 @@
       "layer_height": 0.2,
       "walls": 2,
       "infill_pct": 12,
-      "time_min": 22.0,
-      "time_str": "22m",
-      "filament_g": 8.8,
-      "filament_m": 2.88,
+      "time_min": 27.5,
+      "time_str": "28m",
+      "filament_g": 11.0,
+      "filament_m": 3.6,
       "method": "volumetric_w29"
     },
     {
@@ -449,10 +449,10 @@
       "layer_height": 0.2,
       "walls": 2,
       "infill_pct": 12,
-      "time_min": 27.2,
+      "time_min": 27.0,
       "time_str": "27m",
-      "filament_g": 10.9,
-      "filament_m": 3.57,
+      "filament_g": 10.8,
+      "filament_m": 3.54,
       "method": "volumetric_w29"
     },
     {
@@ -575,10 +575,10 @@
       "layer_height": 0.12,
       "walls": 4,
       "infill_pct": 35,
-      "time_min": 46.3,
+      "time_min": 46.5,
       "time_str": "46m",
-      "filament_g": 21.6,
-      "filament_m": 7.24,
+      "filament_g": 21.7,
+      "filament_m": 7.28,
       "method": "volumetric_w29"
     },
     {

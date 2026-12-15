@@ -159,7 +159,7 @@
 | `cad/gears/stl/mech_escapement_anchor.stl` | `local/main` | plate_39 | 38.81×47.16×8.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
 | `cad/gears/stl/mech_flywheel_spoked_d72.stl` | `local/main` | plate_36 | 72.0×72.0×9.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
 | `cad/gears/stl/mech_needle_valve_body.stl` | `local/main` | plate_39 | 58.0×30.0×26.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
-| `cad/gears/stl/mech_needle_valve_knob.stl` | `local/main` | plate_43 | 32.6×12.4×20.7 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
+| `cad/gears/stl/mech_needle_valve_knob.stl` | `local/main` | plate_43 | 32.6×12.4×18.7 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
 | `cad/gears/stl/mech_sprocket_12t_p8.stl` | `local/main` | *(skip)* | 33.63×33.63×6.5 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
 | `cad/gears/stl/mech_tumbling_counter_frame.stl` | `local/main` | plate_40 | 54.5×28.0×25.0 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |
 | `cad/gears/stl/mech_tumbling_counter_wheel.stl` | `local/main` | plate_43 | 21.9×22.0×10.8 | OK | PASS | PLA+ | 0.16mm / 3w / 20% | None |

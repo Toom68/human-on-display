@@ -41,7 +41,7 @@
       "bed_y_mm": 4.0,
       "footprint_x_mm": 32.6,
       "footprint_y_mm": 12.4,
-      "height_z_mm": 20.7,
+      "height_z_mm": 18.7,
       "rot_z_deg": 0,
       "supports": "None",
       "orientation": "Flat on bed (W29 spoke-lightened gear, hub up, Scarf Joint seam, 0.15mm elephant-foot comp)"

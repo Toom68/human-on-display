@@ -1,15 +1,15 @@
 # Build Plate Schedule & Print Estimates — Bambu Lab A1 Mini
 
 - **Total build plates:** 82 (1-of-each unique STL; multi-copy structural parts like frame segments & standoffs noted in `PRINTING.md`)
-- **Total estimated print time:** **103h 57m** (103.9 hours)
-- **Total estimated filament:** **2606.1 g** (2.61 kg, 865.7 m)
+- **Total estimated print time:** **103h 50m** (103.8 hours)
+- **Total estimated filament:** **2603.4 g** (2.60 kg, 864.9 m)
 
 ## Filament & Time Totals by Material
 
 | Material | Plates | Parts | Est. Time | Filament (g) | Spools (1 kg) |
 |---|---:|---:|---:|---:|---:|
-| **PLA+** | 29 | 94 | 52h 21m | 1463.9 g | 2 |
-| **PETG** | 47 | 113 | 45h 23m | 1081.1 g | 2 |
+| **PLA+** | 29 | 94 | 52h 21m | 1464.0 g | 2 |
+| **PETG** | 47 | 113 | 45h 16m | 1078.3 g | 2 |
 | **TPU 95A** | 6 | 14 | 6h 13m | 61.1 g | 1 |
 
 ## Numbered Build Plates (Print in Order)
@@ -22,7 +22,7 @@
 | **plate_04** | Phase 1 — Structural Frame, Plates & Rear Cavity | PLA+ | 1 | 0.2mm / 3w / 15% | 1h 26m | 40.1 g | `plates/plate_04.3mf`, `.svg`, `.json` |
 | **plate_05** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 3w / 10% | 2h 02m | 48.6 g | `plates/plate_05.3mf`, `.svg`, `.json` |
 | **plate_06** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 4 | 0.2mm / 3w / 15% | 52m | 21.0 g | `plates/plate_06.3mf`, `.svg`, `.json` |
-| **plate_07** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 3 | 0.2mm / 4w / 25% | 47m | 18.8 g | `plates/plate_07.3mf`, `.svg`, `.json` |
+| **plate_07** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 3 | 0.2mm / 4w / 25% | 44m | 17.6 g | `plates/plate_07.3mf`, `.svg`, `.json` |
 | **plate_08** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 32m | 12.9 g | `plates/plate_08.3mf`, `.svg`, `.json` |
 | **plate_09** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 36m | 14.2 g | `plates/plate_09.3mf`, `.svg`, `.json` |
 | **plate_10** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 36m | 14.2 g | `plates/plate_10.3mf`, `.svg`, `.json` |
@@ -31,21 +31,21 @@
 | **plate_13** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 31m | 12.4 g | `plates/plate_13.3mf`, `.svg`, `.json` |
 | **plate_14** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 28m | 11.1 g | `plates/plate_14.3mf`, `.svg`, `.json` |
 | **plate_15** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 32m | 13.0 g | `plates/plate_15.3mf`, `.svg`, `.json` |
-| **plate_16** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 36m | 14.2 g | `plates/plate_16.3mf`, `.svg`, `.json` |
-| **plate_17** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 27m | 10.8 g | `plates/plate_17.3mf`, `.svg`, `.json` |
-| **plate_18** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 36m | 14.2 g | `plates/plate_18.3mf`, `.svg`, `.json` |
+| **plate_16** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 35m | 14.0 g | `plates/plate_16.3mf`, `.svg`, `.json` |
+| **plate_17** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 27m | 10.7 g | `plates/plate_17.3mf`, `.svg`, `.json` |
+| **plate_18** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 32m | 12.8 g | `plates/plate_18.3mf`, `.svg`, `.json` |
 | **plate_19** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 35m | 14.1 g | `plates/plate_19.3mf`, `.svg`, `.json` |
 | **plate_20** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 22m | 8.8 g | `plates/plate_20.3mf`, `.svg`, `.json` |
-| **plate_21** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 22m | 8.8 g | `plates/plate_21.3mf`, `.svg`, `.json` |
+| **plate_21** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 20m | 8.0 g | `plates/plate_21.3mf`, `.svg`, `.json` |
 | **plate_22** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 22m | 8.8 g | `plates/plate_22.3mf`, `.svg`, `.json` |
 | **plate_23** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 22m | 8.8 g | `plates/plate_23.3mf`, `.svg`, `.json` |
 | **plate_24** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 31m | 12.3 g | `plates/plate_24.3mf`, `.svg`, `.json` |
 | **plate_25** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 30m | 12.1 g | `plates/plate_25.3mf`, `.svg`, `.json` |
 | **plate_26** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 20m | 7.9 g | `plates/plate_26.3mf`, `.svg`, `.json` |
-| **plate_27** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 22m | 8.8 g | `plates/plate_27.3mf`, `.svg`, `.json` |
-| **plate_28** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 26m | 10.5 g | `plates/plate_28.3mf`, `.svg`, `.json` |
-| **plate_29** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 22m | 8.8 g | `plates/plate_29.3mf`, `.svg`, `.json` |
-| **plate_30** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 27m | 10.9 g | `plates/plate_30.3mf`, `.svg`, `.json` |
+| **plate_27** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 21m | 8.4 g | `plates/plate_27.3mf`, `.svg`, `.json` |
+| **plate_28** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 24m | 9.7 g | `plates/plate_28.3mf`, `.svg`, `.json` |
+| **plate_29** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 28m | 11.0 g | `plates/plate_29.3mf`, `.svg`, `.json` |
+| **plate_30** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 27m | 10.8 g | `plates/plate_30.3mf`, `.svg`, `.json` |
 | **plate_31** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 2w / 12% | 22m | 8.7 g | `plates/plate_31.3mf`, `.svg`, `.json` |
 | **plate_32** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 3 | 0.2mm / 4w / 25% | 1h 20m | 32.0 g | `plates/plate_32.3mf`, `.svg`, `.json` |
 | **plate_33** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 4 | 0.2mm / 4w / 25% | 1h 28m | 35.4 g | `plates/plate_33.3mf`, `.svg`, `.json` |
@@ -54,7 +54,7 @@
 | **plate_36** | Phase 2 — Gear Field & Mechanisms | PLA+ | 5 | 0.16mm / 3w / 20% | 1h 08m | 31.6 g | `plates/plate_36.3mf`, `.svg`, `.json` |
 | **plate_37** | Phase 2 — Gear Field & Mechanisms | PLA+ | 6 | 0.16mm / 3w / 20% | 58m | 26.9 g | `plates/plate_37.3mf`, `.svg`, `.json` |
 | **plate_38** | Phase 2 — Gear Field & Mechanisms | PLA+ | 6 | 0.16mm / 3w / 20% | 52m | 24.5 g | `plates/plate_38.3mf`, `.svg`, `.json` |
-| **plate_39** | Phase 2 — Gear Field & Mechanisms | PLA+ | 6 | 0.12mm / 4w / 35% | 46m | 21.6 g | `plates/plate_39.3mf`, `.svg`, `.json` |
+| **plate_39** | Phase 2 — Gear Field & Mechanisms | PLA+ | 6 | 0.12mm / 4w / 35% | 46m | 21.7 g | `plates/plate_39.3mf`, `.svg`, `.json` |
 | **plate_40** | Phase 2 — Gear Field & Mechanisms | PLA+ | 6 | 0.16mm / 3w / 20% | 42m | 19.5 g | `plates/plate_40.3mf`, `.svg`, `.json` |
 | **plate_41** | Phase 2 — Gear Field & Mechanisms | PLA+ | 6 | 0.16mm / 3w / 20% | 26m | 12.2 g | `plates/plate_41.3mf`, `.svg`, `.json` |
 | **plate_42** | Phase 2 — Gear Field & Mechanisms | PLA+ | 6 | 0.16mm / 3w / 20% | 18m | 8.4 g | `plates/plate_42.3mf`, `.svg`, `.json` |
