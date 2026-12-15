@@ -3,8 +3,8 @@
 Verified compile target: **ESP32S3 Dev Module** (`esp32:esp32:esp32s3`) using `arduino-cli 1.6.0` on Ubuntu Linux.
 Zero compile errors and zero warnings (`--warnings all`). No firmware source edits were required to compile on Arduino-ESP32 `4.0.0`.
 
-> **IMPORTANT — ESP32-S3 Pinout Caveat Before Wiring Hardware:**
-> The sketch compiles cleanly for `ESP32S3 Dev Module`, **but** the default pin constants in `firmware/human_on_display/hal_esp32.h` (`Esp32Pins`) were originally written for a classic ESP32 Dev Module. On an **ESP32-S3-DevKitC-1**, GPIOs `22–25` do not exist, GPIOs `26–32` are reserved for internal SPI flash/PSRAM, and GPIOs `19–20` are native USB D-/D+. Per `docs/DECISIONS.md`, reconcile `Esp32Pins` to valid ESP32-S3 GPIOs before connecting motors, radar, or endstops. Bench-testing the Serial CLI over USB works as-is with nothing wired.
+> **ESP32-S3 Pinout Reconciled (W20):**
+> `firmware/human_on_display/hal_esp32.h` (`Esp32Pins`) now selects verified safe **ESP32-S3-DevKitC-1** GPIOs automatically via `#if defined(CONFIG_IDF_TARGET_ESP32S3)` (matching `docs/WIRING.md`, avoiding flash/PSRAM `26–37`, USB `19–20`, and strapping pins), while keeping classic ESP32 Dev Module pins as fallback.
 
 ---
 

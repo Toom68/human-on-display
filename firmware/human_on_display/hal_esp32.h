@@ -12,12 +12,44 @@
 namespace hod {
 
 // ============================================================================
-// ESP32 Arduino Hardware Pinout (edit here if your wiring differs)
+// ESP32 Arduino Hardware Pinout (reconciled with docs/WIRING.md)
 // ============================================================================
 struct Esp32Pins {
-    // I2C to PCA9685 servo driver (0x40)
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+    // Verified safe ESP32-S3-DevKitC-1 GPIOs (avoids strapping 0/3/45/46,
+    // native USB 19/20, SPI flash/PSRAM 26-37, UART0 43/44, RGB LED 48)
+    static constexpr int I2C_SDA = 8;
+    static constexpr int I2C_SCL = 9;
+    static constexpr int PCA_OE_PIN = 21;       // active-LOW, 10k pull-up
+    static constexpr int SERVO_PWR_EN_PIN = 47; // W22 high-side P-MOSFET kill
+
+    // UART2 to Hi-Link HLK-LD2450 mmWave radar (256000 baud)
+    static constexpr int RADAR_TX = 17; // connect to LD2450 RX
+    static constexpr int RADAR_RX = 18; // connect to LD2450 TX
+
+    // 20 kHz ultrasonic PWM + unidirectional DIR (AIN1; AIN2 tied to GND)
+    static constexpr int MOTOR_PWM[NUM_MOTORS] = {10, 11, 12, 13, 14};
+    static constexpr int MOTOR_DIR[NUM_MOTORS] = {38, 39, 40, 41, 42};
+    static constexpr int MOTOR_STBY_PIN = 15;   // shared TB6612 STBY, 10k pull-down
+
+    // Heartbeat / ratchet tick pulse output
+    static constexpr int HEART_PULSE_PIN = 16;
+
+    // Hidden-eye reveal retracted endstop (active-low microswitch, INPUT_PULLUP)
+    static constexpr int REVEAL_ENDSTOP_PIN = 7;
+
+    // ADC1 safety monitors & user I/O (docs/WIRING.md)
+    static constexpr int ADC_12V_PIN     = 4;   // 47k/10k divider
+    static constexpr int ADC_SERVO_V_PIN = 5;   // 10k/10k divider
+    static constexpr int ADC_LEAK_PIN    = 6;   // drip-tray strips, 100k pull-up
+    static constexpr int TEST_BTN_PIN    = 2;   // active-LOW test button
+    static constexpr int STATUS_LED_PIN  = 1;   // 330R status LED
+#else
+    // Classic ESP32 Dev Module fallback
     static constexpr int I2C_SDA = 21;
     static constexpr int I2C_SCL = 22;
+    static constexpr int PCA_OE_PIN = -1;
+    static constexpr int SERVO_PWR_EN_PIN = -1;
 
     // UART2 to Hi-Link HLK-LD2450 mmWave radar (256000 baud)
     static constexpr int RADAR_RX = 16; // connect to LD2450 TX
@@ -26,12 +58,14 @@ struct Esp32Pins {
     // 20 kHz ultrasonic PWM outputs for TB6612FNG / DRV8871 motor drivers
     static constexpr int MOTOR_PWM[NUM_MOTORS] = {25, 26, 27, 14, 12};
     static constexpr int MOTOR_DIR[NUM_MOTORS] = {32, 33, 13, 15,  4};
+    static constexpr int MOTOR_STBY_PIN = -1;
 
     // Heartbeat / ratchet tick pulse output (drives escapement solenoid/servo/stepper)
     static constexpr int HEART_PULSE_PIN = 18;
 
     // Hidden-eye reveal retracted endstop (active-low microswitch with internal pullup)
     static constexpr int REVEAL_ENDSTOP_PIN = 19;
+#endif
 
     // Optional external NTC thermistor ADC pin (-1 = use ESP32 internal temp sensor)
     static constexpr int TEMP_ADC_PIN = -1;
@@ -54,6 +88,20 @@ public:
         // NVS non-volatile storage
         prefs_.begin("hod", false);
 
+        // Keep PCA9685 disabled and servo power rail off until initialized
+        if (Esp32Pins::PCA_OE_PIN >= 0) {
+            pinMode(Esp32Pins::PCA_OE_PIN, OUTPUT);
+            digitalWrite(Esp32Pins::PCA_OE_PIN, HIGH); // disabled
+        }
+        if (Esp32Pins::SERVO_PWR_EN_PIN >= 0) {
+            pinMode(Esp32Pins::SERVO_PWR_EN_PIN, OUTPUT);
+            digitalWrite(Esp32Pins::SERVO_PWR_EN_PIN, LOW); // off until servos ready
+        }
+        if (Esp32Pins::MOTOR_STBY_PIN >= 0) {
+            pinMode(Esp32Pins::MOTOR_STBY_PIN, OUTPUT);
+            digitalWrite(Esp32Pins::MOTOR_STBY_PIN, LOW); // motors off during boot
+        }
+
         // I2C + PCA9685 @ 50 Hz
         Wire.begin(Esp32Pins::I2C_SDA, Esp32Pins::I2C_SCL);
         Wire.setClock(400000);
@@ -66,6 +114,12 @@ public:
             // Quiet start: detach all servo outputs
             for (uint8_t ch = 0; ch < 16; ++ch) {
                 pca_.setPWM(ch, 0, 0);
+            }
+            if (Esp32Pins::PCA_OE_PIN >= 0) {
+                digitalWrite(Esp32Pins::PCA_OE_PIN, LOW); // enable PCA outputs
+            }
+            if (Esp32Pins::SERVO_PWR_EN_PIN >= 0) {
+                digitalWrite(Esp32Pins::SERVO_PWR_EN_PIN, HIGH); // enable servo rails
             }
         }
 
@@ -81,6 +135,9 @@ public:
             ledcAttachPin(Esp32Pins::MOTOR_PWM[m], m);
             ledcWrite(m, 0);
 #endif
+        }
+        if (Esp32Pins::MOTOR_STBY_PIN >= 0) {
+            digitalWrite(Esp32Pins::MOTOR_STBY_PIN, HIGH); // enable TB6612 bridges
         }
 
         pinMode(Esp32Pins::HEART_PULSE_PIN, OUTPUT);

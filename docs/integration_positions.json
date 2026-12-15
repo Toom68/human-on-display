@@ -1,0 +1,1135 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "W20 System Integration Reconciliation",
+  "canonical_coordinate_system": {
+    "origin": "top-left of 914x610 mm main board front face",
+    "x_axis": "0..914 mm, left to right (viewed from front)",
+    "y_axis": "0..610 mm, top to bottom (Y-down, matching docs/LAYOUT.md and concepts/sketches/d5.py)",
+    "z_axis": "z_local=0 at Main Board front face (+Z forward toward viewer, -Z rearward into service cavity). W6 wall-referenced Z_wall = z_local + 57.5 mm.",
+    "conversion_from_y_up": "y_canonical = 610.0 - y_up"
+  },
+  "components": [
+    {
+      "id": "heart_center",
+      "category": "organ",
+      "canonical_xy_mm": [
+        190.0,
+        240.0
+      ],
+      "envelope_xyz_mm": [
+        104.0,
+        130.0,
+        40.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        40.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 190.0,
+          "y_raw": 240.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 240.0
+        },
+        "W15_ribcage": {
+          "x": 190.0,
+          "y_raw": 240.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 240.0,
+          "status": "unmerged branch origin/w15-ribcage"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH"
+    },
+    {
+      "id": "ribcage_assembly",
+      "category": "organ_mech",
+      "canonical_xy_mm": [
+        144.0,
+        247.0
+      ],
+      "canonical_bbox_xy_mm": [
+        26.0,
+        172.0,
+        262.0,
+        322.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        51.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 195.0,
+          "y_raw": 245.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 245.0,
+          "bbox_xy": [
+            130,
+            170,
+            260,
+            320
+          ]
+        },
+        "W15_ribcage": {
+          "x": 144.0,
+          "y_raw": 247.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 247.0,
+          "bbox_xy": [
+            26,
+            172,
+            262,
+            322
+          ]
+        }
+      },
+      "max_discrepancy_mm": 51.0,
+      "status": "DISCREPANCY_BLOCKER",
+      "note": "W15 spine plate + drive cover extend 104mm left of LAYOUT zone (to X=26), colliding with W5 M4 worm drive."
+    },
+    {
+      "id": "heart_ratchet_escapement",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        280.0,
+        310.0
+      ],
+      "envelope_xyz_mm": [
+        43.8,
+        43.8,
+        8.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        32.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 280.0,
+          "y_raw": 310.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 310.0
+        },
+        "W5_gears": {
+          "x": 280.0,
+          "y_raw": 310.0,
+          "coord_sys": "Y-up (claimed)",
+          "y_canonical": 300.0
+        },
+        "W15_ribcage": {
+          "x": 280.0,
+          "y_raw": 310.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 310.0
+        }
+      },
+      "max_discrepancy_mm": 10.0,
+      "status": "DISCREPANCY"
+    },
+    {
+      "id": "escapement_anchor",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        280.0,
+        269.0
+      ],
+      "envelope_xyz_mm": [
+        38.8,
+        47.2,
+        8.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        32.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 330.0,
+          "y_raw": 230.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 230.0
+        },
+        "W5_gears": {
+          "x": 280.0,
+          "y_raw": 341.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 269.0
+        }
+      },
+      "max_discrepancy_mm": 63.4,
+      "status": "DISCREPANCY"
+    },
+    {
+      "id": "bellows_unit",
+      "category": "pneumatics",
+      "canonical_xy_mm": [
+        554.0,
+        280.0
+      ],
+      "envelope_xyz_mm": [
+        152.0,
+        150.0,
+        28.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        28.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 540.0,
+          "y_raw": 280.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 280.0
+        },
+        "DECISIONS.md": {
+          "x": 554.0,
+          "y_raw": 280.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 280.0
+        },
+        "W9_pneumatics": {
+          "x": 554.0,
+          "y_raw": 280.0,
+          "coord_sys": "Y-up (claimed)",
+          "y_canonical": 330.0
+        }
+      },
+      "max_discrepancy_mm": 51.9,
+      "status": "DISCREPANCY_BLOCKER",
+      "note": "W9 PNEUMATICS.md wrote y=280 in a Y-up table (=330 Y-down), AND actual bellows envelope is 152x150mm (not 90x70mm), colliding with W5 c560 gears, Trapped Eye, and Pipe Highway."
+    },
+    {
+      "id": "bellows_crank_gear",
+      "category": "pneumatics_gear",
+      "canonical_xy_mm": [
+        430.0,
+        280.0
+      ],
+      "envelope_xyz_mm": [
+        64.75,
+        64.75,
+        20.0
+      ],
+      "z_local_range_mm": [
+        4.0,
+        24.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 430.0,
+          "y_raw": 280.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 280.0
+        },
+        "W5_gears": {
+          "x": 430.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 280.0,
+          "spec": "m=2.0 Z=30 OD=64.0mm"
+        },
+        "W9_pneumatics": {
+          "x": 430.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 280.0,
+          "spec": "m=2.5 Z=24 OD=64.75mm"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "SPEC_CONFLICT_BLOCKER",
+      "note": "XY matches, but W5 and W9 designed incompatible gears at the same shaft (m=2.0 Z=30 vs m=2.5 Z=24)."
+    },
+    {
+      "id": "bellows_motor_pinion",
+      "category": "motor",
+      "canonical_xy_mm": [
+        384.85,
+        280.0
+      ],
+      "envelope_xyz_mm": [
+        35.0,
+        35.0,
+        18.0
+      ],
+      "z_local_range_mm": [
+        4.0,
+        22.0
+      ],
+      "sources": {
+        "W5_gears": {
+          "x": 401.6,
+          "y_raw": 296.2,
+          "coord_sys": "Y-up",
+          "y_canonical": 313.8,
+          "spec": "M2_00 JGA25 m=2.0 Z=14"
+        },
+        "W9_pneumatics": {
+          "x": 384.85,
+          "y_raw": 330.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 280.0,
+          "spec": "A05 JGA25 m=2.5 Z=12"
+        }
+      },
+      "max_discrepancy_mm": 37.7,
+      "status": "DISCREPANCY_BLOCKER"
+    },
+    {
+      "id": "lung_big",
+      "category": "organ",
+      "canonical_xy_mm": [
+        710.0,
+        440.0
+      ],
+      "envelope_xyz_mm": [
+        110.0,
+        150.0,
+        40.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        40.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 710.0,
+          "y_raw": 440.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 440.0
+        },
+        "W9_pneumatics": {
+          "x": 710.0,
+          "y_raw": 440.0,
+          "coord_sys": "Y-down (unconverted in Y-up doc)",
+          "y_canonical": 440.0
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH_WITH_DOC_CAVEAT"
+    },
+    {
+      "id": "lung_small",
+      "category": "organ",
+      "canonical_xy_mm": [
+        400.0,
+        470.0
+      ],
+      "envelope_xyz_mm": [
+        110.0,
+        90.0,
+        35.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        35.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 400.0,
+          "y_raw": 470.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 470.0
+        },
+        "W9_pneumatics": {
+          "x": 400.0,
+          "y_raw": 470.0,
+          "coord_sys": "Y-down (unconverted in Y-up doc)",
+          "y_canonical": 470.0
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH_WITH_DOC_CAVEAT"
+    },
+    {
+      "id": "throat",
+      "category": "organ",
+      "canonical_xy_mm": [
+        855.0,
+        140.0
+      ],
+      "envelope_xyz_mm": [
+        54.0,
+        70.4,
+        56.0
+      ],
+      "z_local_range_mm": [
+        -14.0,
+        42.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 855.0,
+          "y_raw": 140.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 140.0
+        },
+        "W9_pneumatics": {
+          "x": 855.0,
+          "y_raw": 470.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 140.0
+        },
+        "W11_hydraulics": {
+          "x": 855.0,
+          "y_raw": 140.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 140.0
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH"
+    },
+    {
+      "id": "voice_machine",
+      "category": "pneumatics",
+      "canonical_xy_mm": [
+        872.0,
+        260.0
+      ],
+      "envelope_xyz_mm": [
+        84.0,
+        72.1,
+        32.1
+      ],
+      "z_local_range_mm": [
+        0.0,
+        32.1
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 872.0,
+          "y_raw": 260.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 260.0
+        },
+        "W9_pneumatics": {
+          "x": 872.0,
+          "y_raw": 350.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 260.0
+        },
+        "W5_gears": {
+          "x": 855.0,
+          "y_raw": 435.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 175.0,
+          "note": "Duplicate MECH_voice_pulley"
+        }
+      },
+      "max_discrepancy_mm": 86.7,
+      "status": "DISCREPANCY_AND_MARGIN",
+      "note": "W5 MECH_voice_pulley is redundant with W9 B04/B05; W9 voice machine (x=830..914) intrudes 15mm into right frame margin."
+    },
+    {
+      "id": "eye_dominant",
+      "category": "eye",
+      "canonical_xy_mm": [
+        370.0,
+        140.0
+      ],
+      "envelope_xyz_mm": [
+        60.0,
+        60.0,
+        45.5
+      ],
+      "z_local_range_mm": [
+        -14.0,
+        31.5
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 370.0,
+          "y_raw": 140.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 140.0
+        },
+        "W7_eyes": {
+          "x": 370.0,
+          "y_raw": 140.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 140.0
+        },
+        "W10_firmware": {
+          "x": 370.0,
+          "y_raw": 140.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 140.0
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH"
+    },
+    {
+      "id": "eye_rev4",
+      "category": "eye",
+      "canonical_xy_mm": [
+        795.0,
+        330.0
+      ],
+      "envelope_xyz_mm": [
+        58.0,
+        58.0,
+        45.5
+      ],
+      "z_local_range_mm": [
+        -14.0,
+        31.5
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 795.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 330.0
+        },
+        "W7_eyes": {
+          "x": 795.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 330.0,
+          "occluder_hub": [
+            821.0,
+            330.0
+          ]
+        },
+        "W10_firmware": {
+          "x": 795.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 330.0
+        },
+        "W5_gears": {
+          "x": 795.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-up (claimed)",
+          "y_canonical": 280.0,
+          "note": "M3_01_rev4_occluder m=2.0 Z=24 vs W7 m=1.0 Z=24"
+        }
+      },
+      "max_discrepancy_mm": 50.0,
+      "status": "DISCREPANCY_BLOCKER"
+    },
+    {
+      "id": "eye_crossed",
+      "category": "eye",
+      "canonical_xy_mm": [
+        110.0,
+        470.0
+      ],
+      "envelope_xyz_mm": [
+        58.0,
+        58.0,
+        45.5
+      ],
+      "z_local_range_mm": [
+        -14.0,
+        31.5
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 110.0,
+          "y_raw": 470.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 470.0
+        },
+        "W7_eyes": {
+          "x": 110.0,
+          "y_raw": 470.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 470.0
+        },
+        "W10_firmware": {
+          "x": 110.0,
+          "y_raw": 470.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 470.0
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH"
+    },
+    {
+      "id": "eye_trapped",
+      "category": "eye",
+      "canonical_xy_mm": [
+        505.0,
+        250.0
+      ],
+      "envelope_xyz_mm": [
+        44.0,
+        54.0,
+        44.5
+      ],
+      "z_local_range_mm": [
+        -13.0,
+        31.5
+      ],
+      "sources": {
+        "d5.py": {
+          "x": 505.0,
+          "y_raw": 250.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 250.0
+        },
+        "LAYOUT.md": {
+          "x": 505.0,
+          "y_raw": 360.0,
+          "coord_sys": "Y-down (TYPO \u2014 fixed to 250)",
+          "y_canonical": 360.0
+        },
+        "W7_eyes": {
+          "x": 505.0,
+          "y_raw": 360.0,
+          "coord_sys": "Y-down (copied LAYOUT typo)",
+          "y_canonical": 360.0
+        },
+        "W5_gears": {
+          "x": 505.0,
+          "y_raw": 360.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 250.0
+        },
+        "W10_firmware": {
+          "x": 511.0,
+          "y_raw": 246.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 246.0
+        }
+      },
+      "max_discrepancy_mm": 114.2,
+      "status": "FIXED_IN_DOCS",
+      "note": "LAYOUT.md/EYES.md had y=360 (610-250 transcription error) which put eye on top of Pipe Highway y=365. Reconciled to (505,250) matching d5.py + W5."
+    },
+    {
+      "id": "eye_hidden",
+      "category": "eye",
+      "canonical_xy_mm": [
+        440.0,
+        330.0
+      ],
+      "envelope_xyz_mm": [
+        60.0,
+        56.0,
+        39.0
+      ],
+      "z_local_range_mm": [
+        -13.5,
+        25.5
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 440.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 330.0
+        },
+        "W7_eyes": {
+          "x": 440.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 330.0
+        },
+        "W10_firmware": {
+          "x": 440.0,
+          "y_raw": 330.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 330.0
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH"
+    },
+    {
+      "id": "pipe_supply_main",
+      "category": "hydraulics",
+      "canonical_xy_mm": [
+        467.5,
+        365.0
+      ],
+      "canonical_bbox_xy_mm": [
+        70.0,
+        359.0,
+        865.0,
+        371.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        44.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 467.5,
+          "y_raw": 365.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 365.0
+        },
+        "W11_hydraulics": {
+          "x": 467.5,
+          "y_raw": 365.0,
+          "coord_sys": "Y-down (header typo 'Y up')",
+          "y_canonical": 365.0
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH"
+    },
+    {
+      "id": "pipe_return_main",
+      "category": "hydraulics",
+      "canonical_xy_mm": [
+        467.5,
+        391.0
+      ],
+      "canonical_bbox_xy_mm": [
+        70.0,
+        385.0,
+        865.0,
+        397.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        44.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 467.5,
+          "y_raw": 392.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 392.0
+        },
+        "W11_hydraulics": {
+          "x": 467.5,
+          "y_raw": 391.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 391.0
+        }
+      },
+      "max_discrepancy_mm": 1.0,
+      "status": "MATCH"
+    },
+    {
+      "id": "throat_artery_valve",
+      "category": "hydraulics_valve",
+      "canonical_xy_mm": [
+        770.0,
+        300.0
+      ],
+      "envelope_xyz_mm": [
+        79.0,
+        44.0,
+        36.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        60.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 770.0,
+          "y_raw": 300.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 300.0
+        },
+        "W11_hydraulics": {
+          "x": 770.0,
+          "y_raw": 300.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 300.0,
+          "part": "03_valve_* diaphragm valve"
+        },
+        "W9_pneumatics": {
+          "x": 770.0,
+          "y_raw": 310.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 300.0,
+          "part": "B08 prop saddle (DUPLICATE)"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "DUPLICATE_PART_AND_CLASH",
+      "note": "XY matches, but W9 B08 and W11 03_valve are duplicate designs, and (770,300) collides with REV4 eye (795,330)."
+    },
+    {
+      "id": "pump_rear",
+      "category": "hydraulics_rear",
+      "canonical_xy_mm": [
+        150.0,
+        460.0
+      ],
+      "envelope_xyz_mm": [
+        124.0,
+        84.0,
+        42.5
+      ],
+      "z_local_range_mm": [
+        -36.0,
+        6.5
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 150.0,
+          "y_raw": 150.0,
+          "coord_sys": "Y-down (ERROR: puts wet pump at TOP!)",
+          "y_canonical": 150.0
+        },
+        "W6_structure": {
+          "x": 135.0,
+          "y_raw": 135.0,
+          "coord_sys": "Y-up (lower-left wet zone)",
+          "y_canonical": 475.0
+        },
+        "W11_hydraulics": {
+          "x": 150.0,
+          "y_raw": 150.0,
+          "coord_sys": "Y-up (lower-left wet zone)",
+          "y_canonical": 460.0
+        }
+      },
+      "max_discrepancy_mm": 325.3,
+      "status": "FIXED_IN_DOCS",
+      "note": "Wet zone MUST be lower-left (y=460 Y-down), below electronics; LAYOUT.md y=150 was an unconverted Y-up value."
+    },
+    {
+      "id": "electronics_tray_rear",
+      "category": "electronics_rear",
+      "canonical_xy_mm": [
+        767.5,
+        120.0
+      ],
+      "envelope_xyz_mm": [
+        175.0,
+        120.0,
+        26.0
+      ],
+      "z_local_range_mm": [
+        -34.0,
+        -6.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 700.0,
+          "y_raw": 120.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 120.0
+        },
+        "W6_structure": {
+          "x": 767.5,
+          "y_raw": 490.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 120.0
+        }
+      },
+      "max_discrepancy_mm": 67.5,
+      "status": "DISCREPANCY"
+    },
+    {
+      "id": "radar_module",
+      "category": "sensing",
+      "canonical_xy_mm": [
+        457.0,
+        580.0
+      ],
+      "envelope_xyz_mm": [
+        35.0,
+        15.0,
+        10.0
+      ],
+      "z_local_range_mm": [
+        -10.0,
+        5.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 457.0,
+          "y_raw": 80.0,
+          "coord_sys": "Y-up typo in Y-down doc ('center-bottom')",
+          "y_canonical": 80.0
+        },
+        "W10_firmware": {
+          "x": 457.0,
+          "y_raw": 580.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 580.0
+        }
+      },
+      "max_discrepancy_mm": 500.0,
+      "status": "FIXED_IN_DOCS",
+      "note": "LAYOUT.md said (457,80) 'center-bottom' (unconverted Y-up). Reconciled to (457,580) Y-down matching firmware config.h."
+    },
+    {
+      "id": "cam_tapper",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        596.7,
+        427.9
+      ],
+      "envelope_xyz_mm": [
+        55.2,
+        30.8,
+        9.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        33.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 655.0,
+          "y_raw": 500.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 500.0
+        },
+        "W5_gears": {
+          "x": 596.7,
+          "y_raw": 182.1,
+          "coord_sys": "Y-up",
+          "y_canonical": 427.9
+        }
+      },
+      "max_discrepancy_mm": 92.7,
+      "status": "DISCREPANCY"
+    },
+    {
+      "id": "worm_drive",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        75.0,
+        300.0
+      ],
+      "envelope_xyz_mm": [
+        45.2,
+        44.0,
+        18.5
+      ],
+      "z_local_range_mm": [
+        14.0,
+        32.5
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 60.0,
+          "y_raw": 300.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 300.0
+        },
+        "W5_gears": {
+          "x": 75.0,
+          "y_raw": 310.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 300.0
+        }
+      },
+      "max_discrepancy_mm": 15.0,
+      "status": "DISCREPANCY_BLOCKER",
+      "note": "Collides with W15 ribcage spine plate (x=26..130, y=176..322)."
+    },
+    {
+      "id": "chain_run",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        733.0,
+        547.0
+      ],
+      "canonical_bbox_xy_mm": [
+        648.0,
+        525.0,
+        818.0,
+        569.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        30.5
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 735.0,
+          "y_raw": 563.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 563.0
+        },
+        "W5_gears": {
+          "x": 733.0,
+          "y_raw": 63.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 547.0
+        }
+      },
+      "max_discrepancy_mm": 16.1,
+      "status": "DISCREPANCY"
+    },
+    {
+      "id": "static_jammed_left",
+      "category": "gear_static",
+      "canonical_xy_mm": [
+        255.0,
+        395.0
+      ],
+      "envelope_xyz_mm": [
+        56.0,
+        55.7,
+        7.0
+      ],
+      "z_local_range_mm": [
+        14.0,
+        21.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 260.0,
+          "y_raw": 390.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 390.0
+        },
+        "W5_gears": {
+          "x": 255.0,
+          "y_raw": 215.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 395.0
+        }
+      },
+      "max_discrepancy_mm": 7.1,
+      "status": "DISCREPANCY"
+    },
+    {
+      "id": "static_jammed_right",
+      "category": "gear_static",
+      "canonical_xy_mm": [
+        720.0,
+        395.0
+      ],
+      "envelope_xyz_mm": [
+        48.0,
+        47.7,
+        7.0
+      ],
+      "z_local_range_mm": [
+        14.0,
+        21.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 700.0,
+          "y_raw": 210.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 210.0
+        },
+        "W5_gears": {
+          "x": 720.0,
+          "y_raw": 215.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 395.0
+        }
+      },
+      "max_discrepancy_mm": 186.1,
+      "status": "DISCREPANCY_BLOCKER",
+      "note": "W5 placed STATIC_02 at y=215 Y-up (=395 Y-down) instead of y=400 Y-up (=210 Y-down), colliding with Big Lung (710,440)."
+    },
+    {
+      "id": "motor_M1_big_drive",
+      "category": "motor",
+      "canonical_xy_mm": [
+        317.0,
+        127.5
+      ],
+      "sources": {
+        "LAYOUT.md_TrainB": {
+          "x": 300.0,
+          "y_raw": 180.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 180.0
+        },
+        "W5_gears": {
+          "x": 317.0,
+          "y_raw": 482.5,
+          "coord_sys": "Y-up",
+          "y_canonical": 127.5
+        }
+      },
+      "max_discrepancy_mm": 55.2,
+      "status": "DISCREPANCY_BLOCKER",
+      "note": "JGA25-370 perpendicular length (~55mm) does not fit 30mm rear cavity."
+    },
+    {
+      "id": "motor_M3_field",
+      "category": "motor",
+      "canonical_xy_mm": [
+        669.8,
+        194.6
+      ],
+      "sources": {
+        "LAYOUT.md_TrainC": {
+          "x": 560.0,
+          "y_raw": 300.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 300.0
+        },
+        "W5_gears": {
+          "x": 669.8,
+          "y_raw": 415.4,
+          "coord_sys": "Y-up",
+          "y_canonical": 194.6
+        }
+      },
+      "max_discrepancy_mm": 152.2,
+      "status": "DISCREPANCY"
+    },
+    {
+      "id": "motor_M4_worm",
+      "category": "motor",
+      "canonical_xy_mm": [
+        47.85,
+        300.0
+      ],
+      "sources": {
+        "LAYOUT.md_TrainD": {
+          "x": 480.0,
+          "y_raw": 100.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 100.0
+        },
+        "W5_gears": {
+          "x": 47.85,
+          "y_raw": 310.0,
+          "coord_sys": "Y-up",
+          "y_canonical": 300.0
+        }
+      },
+      "max_discrepancy_mm": 476.2,
+      "status": "DISCREPANCY_BLOCKER",
+      "note": "LAYOUT Train D (sparse upper) was replaced in W5 by M4 worm drive on left edge, which collides with W15 ribcage."
+    },
+    {
+      "id": "plaque_stop_talking",
+      "category": "cosmetic",
+      "canonical_xy_mm": [
+        677.5,
+        581.0
+      ],
+      "canonical_bbox_xy_mm": [
+        600.0,
+        568.0,
+        755.0,
+        594.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        27.0
+      ],
+      "sources": {
+        "LAYOUT.md": {
+          "x": 677.5,
+          "y_raw": 581.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 581.0
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "MATCH"
+    }
+  ]
+}
