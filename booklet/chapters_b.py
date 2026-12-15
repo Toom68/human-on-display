@@ -57,7 +57,7 @@ def build_chapters_7_to_appendix(
     </div>
     <div class="fig">
       <img src="{img('cad/eyes/renders/rev4_occluding_open.png')}" alt="REV4 occluding eye"/>
-      <div class="fig-cap"><strong>REV4 Older Eye <code>(795, 330)</code>:</strong> 1× FS90MG pan-only aligned directly behind <code>M3_01_rev4_occluder</code> wide gear driven passively by Train M3.</div>
+      <div class="fig-cap"><strong>REV4 Older Eye <code>(795, 330)</code>:</strong> 1× FS90MG pan-only behind 5-tooth Ø72 mm occluding gear on offset hub (<code>ΔX = +26 mm</code>) driven passively by Train M3.</div>
     </div>
     <div class="fig">
       <img src="{img('cad/eyes/renders/hidden_peeking.png')}" alt="Hidden eye peeking"/>
@@ -101,8 +101,8 @@ def build_chapters_7_to_appendix(
     "Eye gimbals &amp; rear mounts (<code>plate_23</code>–<code>plate_25</code>), M2/M3 bolts, 1.0 mm paperclip/music wire pushrods, cast Dominant eyelid skins (Step 5.3)",
     '''<ol>
       <li><strong>Dominant Eye:</strong> Mount rear yaw/pitch servo yoke behind the Main Board at <code>(600, 180)</code>. Link upper &amp; lower eyelids via the scissor gear so CH2 opens/closes smoothly with <strong>0.8–1.0 mm clearance</strong> to the eyeball.</li>
-      <li><strong>REV4 Eye:</strong> Bolt rear mount at <code>(795, 330)</code> — directly concentric with <code>M3_01_rev4_occluder</code> from Train M3. Verify the wide occluder gear clears the eyeball front by ≥3 mm as teeth sweep past.</li>
-      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_23</code>) at <code>(105, 535)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth swing-out and retracted endstop contact by hand before attaching servo horn.</li>
+      <li><strong>REV4 Eye:</strong> Bolt rear mount at <code>(795, 330)</code>. Mount <code>rev4_occluding_gear</code> on its <strong>offset hub (<code>ΔX = +26 mm</code>)</strong> via <code>rev4_gear_mount</code> on the right-hand M3 holes of <code>simple_housing</code> so open tooth gaps — never the central hub — sweep across the iris with ≥3 mm front clearance.</li>
+      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_23</code>) at <code>(105, 535)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth 86° swing-out and clean retraction into the shroud by hand before attaching servo horn (stock <code>eye_hidden.scad</code> has no built-in endstop; leave <code>reveal_endstop_enabled = false</code> unless you add an optional microswitch on <code>GPIO 7</code>).</li>
       <li><strong>Socket Dressing (No Naked Plastic!):</strong> Wrap every eye cutout rim with torn adipose silicone membrane so eyeballs sit inside wet recessed sockets rather than exposed 3D-printed circles.</li>
     </ol>''',
     tools="M2/M3 hex keys, side cutters, silicone adhesive"
@@ -152,7 +152,7 @@ def build_chapters_7_to_appendix(
       <li>Wire <code>12 V+ → 5 A Fuse → 16 A Rocker Switch → 12 V+ Wago Bus</code>, and <code>12 V GND → Star Ground Wago Bus</code>.</li>
       <li>Connect all three XL4015 buck inputs to the 12 V buses and flip the rocker switch ON.</li>
       <li>Probe each buck output with a digital multimeter and adjust its brass screw: <strong>Buck A = 5.50 V</strong> (Eye Servos Ch 0–8), <strong>Buck B = 6.00 V</strong> (Utility Servos Ch 9–12), <strong>Buck C = 5.10 V</strong> (ESP32-S3 + Radar). Label all three, then flip rocker OFF.</li>
-      <li><strong>NEVER TIE BUCK A (5.50 V) AND BUCK B (6.00 V) TOGETHER ON PCA9685 V+!</strong> A stock PCA9685 has ONE shared V+ trace. Wire <strong>Buck A → PCA9685 V+</strong> (powers Ch 0–8), and route Ch 9–12 servo <strong>red wires directly to Buck B's Wago bus</strong> (keeping only yellow Signal + brown GND on PCA9685) — or cut the PCA9685 V+ trace between Ch 8 and Ch 9.</li>
+      <li><strong>NEVER TIE BUCK A (5.50 V) AND BUCK B (6.00 V) TOGETHER ON PCA9685 V+!</strong> A stock PCA9685 has ONE shared V+ trace. Wire <strong>Buck A (after its <code>GPIO 47</code> P-MOSFET kill switch) → PCA9685 V+</strong> (powers Ch 0–8), and route Ch 9–12 servo <strong>red wires to Buck B's <code>GPIO 47</code> P-MOSFET-switched Wago bus</strong> (keeping yellow Signal + brown GND on PCA9685) — or cut the PCA9685 V+ trace between Ch 8 and Ch 9 — so both banks stay isolated AND shut down cleanly in <code>DEEP_IDLE</code>.</li>
       <li>Fit <strong>2200 µF ≥10 V capacitors</strong> on Buck A &amp; Buck B outputs and <strong>470 µF 16 V</strong> on the 12 V motor VM rail (watch polarity: white stripe = GND!) to eliminate servo brownouts.</li>
     </ol>''',
     tools="Digital multimeter, small flat screwdriver, wire strippers"
