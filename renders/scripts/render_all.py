@@ -1,4 +1,4 @@
-"""CLI render runner for HUMAN ON DISPLAY (Worker W18).
+"""CLI render runner for HUMAN ON DISPLAY v2 (Worker W18b / R2 Art Direction).
 
 Usage:
     /home/ubuntu/blender/blender --background --python renders/scripts/render_all.py -- --shots all --samples 64
@@ -17,7 +17,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from build_scene import SceneBuilder
-from config import BOARD_H, BOARD_W, RENDERS_ROOT, SCALE, WALL_Z_CENTER, board_to_world
+from config import RENDERS_ROOT, WALL_Z_CENTER, board_to_world
 
 
 def setup_camera(
@@ -62,7 +62,7 @@ SHOTS = {
         "mode": "gallery",
         "cam": lambda: setup_camera(
             "Cam_Hero3Q",
-            (-0.42, -1.28, WALL_Z_CENTER - 0.06),
+            (-0.42, -1.28, WALL_Z_CENTER - 0.05),
             (0.02, 0.0, WALL_Z_CENTER),
             lens=42.0,
             dof_fstop=5.6,
@@ -85,10 +85,10 @@ SHOTS = {
         "mode": "gallery",
         "cam": lambda: setup_camera(
             "Cam_Heart",
-            board_to_world(285, 310, 310),
-            board_to_world(212, 355, 28),
+            board_to_world(285, 315, 300),
+            board_to_world(195, 365, 28),
             lens=55.0,
-            dof_fstop=4.0,
+            dof_fstop=4.5,
         ),
     },
     "closeup_eye": {
@@ -97,10 +97,10 @@ SHOTS = {
         "mode": "gallery",
         "cam": lambda: setup_camera(
             "Cam_DomEye",
-            board_to_world(415, 435, 225),
-            board_to_world(370, 470, 26),
-            lens=62.0,
-            dof_fstop=3.5,
+            board_to_world(412, 438, 215),
+            board_to_world(370, 470, 28),
+            lens=64.0,
+            dof_fstop=3.8,
         ),
     },
     "closeup_pipe": {
@@ -109,10 +109,10 @@ SHOTS = {
         "mode": "gallery",
         "cam": lambda: setup_camera(
             "Cam_PipeHighway",
-            board_to_world(220, 165, 265),
-            board_to_world(295, 232, 24),
-            lens=55.0,
-            dof_fstop=4.0,
+            board_to_world(200, 175, 275),
+            board_to_world(265, 232, 26),
+            lens=54.0,
+            dof_fstop=4.5,
         ),
     },
     "closeup_throat": {
@@ -121,10 +121,22 @@ SHOTS = {
         "mode": "gallery",
         "cam": lambda: setup_camera(
             "Cam_ThroatCorner",
-            board_to_world(725, 325, 345),
-            board_to_world(815, 392, 24),
-            lens=55.0,
-            dof_fstop=4.5,
+            board_to_world(685, 370, 445),
+            board_to_world(795, 405, 24),
+            lens=46.0,
+            dof_fstop=5.0,
+        ),
+    },
+    "closeup_crossed_eye": {
+        "out": RENDERS_ROOT / "closeups/06b_closeup_crossed_eye_cp1.png",
+        "res": (1600, 1200),
+        "mode": "gallery",
+        "cam": lambda: setup_camera(
+            "Cam_CrossedEye",
+            board_to_world(185, 115, 220),
+            board_to_world(118, 155, 22),
+            lens=58.0,
+            dof_fstop=4.0,
         ),
     },
     "lighting_red": {
@@ -174,13 +186,17 @@ def main():
 
     audit_path = RENDERS_ROOT / "cad_audit.json"
     audit_path.write_text(json.dumps(audit, indent=2))
-    print(f"[W18] Scene built. Real CAD groups: {len(audit['real_cad_loaded'])}, Stand-ins: {len(audit['procedural_standins'])}")
+    total_stl_instances = sum(e["count"] for e in audit["real_cad_loaded"])
+    print(
+        f"[W18b] Scene built. Real CAD groups: {len(audit['real_cad_loaded'])} "
+        f"({total_stl_instances} STL instances), Stand-ins: {len(audit['procedural_standins'])}"
+    )
 
     if args.save_blend is not None:
         blend_path = args.save_blend.resolve()
         blend_path.parent.mkdir(parents=True, exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
-        print(f"[W18] Saved Blender scene -> {blend_path}")
+        print(f"[W18b] Saved Blender scene -> {blend_path}")
 
     shot_keys = list(SHOTS.keys()) if "all" in args.shots else args.shots
     scene = bpy.context.scene
@@ -189,7 +205,7 @@ def main():
 
     for key in shot_keys:
         if key not in SHOTS:
-            print(f"[W18] Unknown shot: {key}")
+            print(f"[W18b] Unknown shot: {key}")
             continue
         spec = SHOTS[key]
         builder.build_lighting(spec["mode"])
@@ -198,9 +214,9 @@ def main():
         out_path = spec["out"]
         out_path.parent.mkdir(parents=True, exist_ok=True)
         scene.render.filepath = str(out_path)
-        print(f"[W18] Rendering {key} -> {out_path} ({spec['res'][0]}x{spec['res'][1]} @ {args.scale}%, {args.samples} spp)")
+        print(f"[W18b] Rendering {key} -> {out_path} ({spec['res'][0]}x{spec['res'][1]} @ {args.scale}%, {args.samples} spp)")
         bpy.ops.render.render(write_still=True)
-        print(f"[W18] Done {key}")
+        print(f"[W18b] Done {key}")
 
 
 if __name__ == "__main__":
