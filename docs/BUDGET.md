@@ -37,3 +37,10 @@ Phase 0 validation. False economies: buying cheap silicone that inhibits cure; u
 ## Phase 0 detailed budget (study piece) — fits the original A$50
 Kmart A4 frame ~$5 | nano/esp32 micro ~$10 | 2-3 SG90 servos ~$9 | small silicone kit share ~$15 |
 blood/rust/paint consumables share ~$8 | motor or salvage ~$3 → ~$50. Details in W17 study-piece design.
+
+## PRINT REALITY UPDATE (W27 regen, post-integration)
+Full-build print package: **104 plates, ~427h print time, 5.72kg filament (3 PLA + 4 PETG + 1 TPU spools ~A$230)**.
+This is 3-4 weeks of continuous printing — but phased building means you never print it all at once:
+print per phase, assemble per phase. Biggest drivers: organ mould blocks (chunky), 48 layer-plate tiles.
+FUTURE OPTIMIZATION (not done): hollow/slim mould shells, reduced tile coverage where machinery crowds out
+plates anyway, could plausibly cut 30-40%. Filament cost already included in the ~A$970-1100 estimate.
