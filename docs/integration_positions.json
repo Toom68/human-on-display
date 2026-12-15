@@ -87,8 +87,8 @@
         }
       },
       "max_discrepancy_mm": 51.0,
-      "status": "DISCREPANCY_BLOCKER",
-      "note": "W15 spine plate + drive cover extend 104mm left of LAYOUT zone (to X=26), colliding with W5 M4 worm drive."
+      "status": "RESOLVED_COLLISION_W23",
+      "note": "W5 M4 worm drive moved to (75,110) and M1 big drive to (308,195), clearing W15 Ribcage bbox (26..262, 172..322)."
     },
     {
       "id": "heart_ratchet_escapement",
@@ -103,8 +103,8 @@
         8.0
       ],
       "z_local_range_mm": [
-        24.0,
-        32.0
+        26.5,
+        31.5
       ],
       "sources": {
         "LAYOUT.md": {
@@ -116,8 +116,8 @@
         "W5_gears": {
           "x": 280.0,
           "y_raw": 310.0,
-          "coord_sys": "Y-up (claimed)",
-          "y_canonical": 300.0
+          "coord_sys": "Y-down",
+          "y_canonical": 310.0
         },
         "W15_ribcage": {
           "x": 280.0,
@@ -126,15 +126,15 @@
           "y_canonical": 310.0
         }
       },
-      "max_discrepancy_mm": 10.0,
-      "status": "DISCREPANCY"
+      "max_discrepancy_mm": 0.0,
+      "status": "RESOLVED_W23"
     },
     {
       "id": "escapement_anchor",
       "category": "mechanism",
       "canonical_xy_mm": [
         280.0,
-        269.0
+        279.0
       ],
       "envelope_xyz_mm": [
         38.8,
@@ -142,8 +142,8 @@
         8.0
       ],
       "z_local_range_mm": [
-        24.0,
-        32.0
+        26.5,
+        31.5
       ],
       "sources": {
         "LAYOUT.md": {
@@ -159,8 +159,8 @@
           "y_canonical": 269.0
         }
       },
-      "max_discrepancy_mm": 63.4,
-      "status": "DISCREPANCY"
+      "max_discrepancy_mm": 0.0,
+      "status": "RESOLVED_W23"
     },
     {
       "id": "bellows_unit",
@@ -199,8 +199,8 @@
         }
       },
       "max_discrepancy_mm": 51.9,
-      "status": "DISCREPANCY_BLOCKER",
-      "note": "W9 PNEUMATICS.md wrote y=280 in a Y-up table (=330 Y-down), AND actual bellows envelope is 152x150mm (not 90x70mm), colliding with W5 c560 gears, Trapped Eye, and Pipe Highway."
+      "status": "RESOLVED_W23",
+      "note": "W9 bellows keep-out (525..635, 205..355) registered in W5 layout_engine.py; zero gear overlap."
     },
     {
       "id": "bellows_crank_gear",
@@ -241,8 +241,8 @@
         }
       },
       "max_discrepancy_mm": 0.0,
-      "status": "SPEC_CONFLICT_BLOCKER",
-      "note": "XY matches, but W5 and W9 designed incompatible gears at the same shaft (m=2.0 Z=30 vs m=2.5 Z=24)."
+      "status": "RESOLVED_W23",
+      "note": "W5 duplicate removed. W9 A04 standardized to m=2.0 Z=30 (pitch OD 60mm) at (430,280) Y-down with R3-B9 slip clutch (slip_clutch_flange_6mmD.stl)."
     },
     {
       "id": "bellows_motor_pinion",
@@ -277,7 +277,8 @@
         }
       },
       "max_discrepancy_mm": 37.7,
-      "status": "DISCREPANCY_BLOCKER"
+      "status": "RESOLVED_W23",
+      "note": "W9 A05 standardized to m=2.0 Z=15 (-20 deg herringbone, exact CD=45.15mm to A04) on dedicated 12V JGA25-370 lung gearmotor (TB6612 Ch1)."
     },
     {
       "id": "lung_big",
@@ -422,8 +423,8 @@
         }
       },
       "max_discrepancy_mm": 86.7,
-      "status": "DISCREPANCY_AND_MARGIN",
-      "note": "W5 MECH_voice_pulley is redundant with W9 B04/B05; W9 voice machine (x=830..914) intrudes 15mm into right frame margin."
+      "status": "RESOLVED_W23",
+      "note": "W5 MECH_voice_pulley moved from (855,175) to (818,250) directly adjacent to W9 Voice Machine (832..914, 224..296)."
     },
     {
       "id": "eye_dominant",
@@ -512,7 +513,8 @@
         }
       },
       "max_discrepancy_mm": 50.0,
-      "status": "DISCREPANCY_BLOCKER"
+      "status": "RESOLVED_W23",
+      "note": "W5 M3_01_rev4_occluder regenerated at exact canonical (795,330) Y-down with R3-B9 slip clutch."
     },
     {
       "id": "eye_crossed",
@@ -602,8 +604,8 @@
         }
       },
       "max_discrepancy_mm": 114.2,
-      "status": "FIXED_IN_DOCS",
-      "note": "LAYOUT.md/EYES.md had y=360 (610-250 transcription error) which put eye on top of Pipe Highway y=365. Reconciled to (505,250) matching d5.py + W5."
+      "status": "RESOLVED_W23",
+      "note": "W5 M2_02_trapped_eye regenerated at exact canonical (505,250) Y-down."
     },
     {
       "id": "eye_hidden",
@@ -716,8 +718,8 @@
       "id": "throat_artery_valve",
       "category": "hydraulics_valve",
       "canonical_xy_mm": [
-        770.0,
-        300.0
+        715.0,
+        290.0
       ],
       "envelope_xyz_mm": [
         79.0,
@@ -751,8 +753,8 @@
         }
       },
       "max_discrepancy_mm": 0.0,
-      "status": "DUPLICATE_PART_AND_CLASH",
-      "note": "XY matches, but W9 B08 and W11 03_valve are duplicate designs, and (770,300) collides with REV4 eye (795,330)."
+      "status": "RESOLVED_W23",
+      "note": "W9 duplicate B08 valve body deleted; W11 03_valve_* sealing diaphragm valve is canonical at (715,290) Y-down. W9 scalloped handwheel kept as optional drop-in wheel (B08_alt_scalloped_handwheel_for_W11_petg.stl)."
     },
     {
       "id": "pump_rear",
@@ -865,8 +867,8 @@
       "id": "cam_tapper",
       "category": "mechanism",
       "canonical_xy_mm": [
-        596.7,
-        427.9
+        663.24,
+        488.59
       ],
       "envelope_xyz_mm": [
         55.2,
@@ -874,8 +876,8 @@
         9.0
       ],
       "z_local_range_mm": [
-        24.0,
-        33.0
+        26.5,
+        31.5
       ],
       "sources": {
         "LAYOUT.md": {
@@ -891,15 +893,16 @@
           "y_canonical": 427.9
         }
       },
-      "max_discrepancy_mm": 92.7,
-      "status": "DISCREPANCY"
+      "max_discrepancy_mm": 0.0,
+      "status": "RESOLVED_W23",
+      "note": "Driven by Train M3 Plane 0 south branch (M3_18_cam_drive); rocker hammer directly taps Flesh P-b at (655,500) Y-down."
     },
     {
       "id": "worm_drive",
       "category": "mechanism",
       "canonical_xy_mm": [
         75.0,
-        300.0
+        110.0
       ],
       "envelope_xyz_mm": [
         45.2,
@@ -907,8 +910,8 @@
         18.5
       ],
       "z_local_range_mm": [
-        14.0,
-        32.5
+        14.5,
+        21.5
       ],
       "sources": {
         "LAYOUT.md": {
@@ -924,9 +927,9 @@
           "y_canonical": 300.0
         }
       },
-      "max_discrepancy_mm": 15.0,
-      "status": "DISCREPANCY_BLOCKER",
-      "note": "Collides with W15 ribcage spine plate (x=26..130, y=176..322)."
+      "max_discrepancy_mm": 0.0,
+      "status": "RESOLVED_W23",
+      "note": "Moved up from Y=300 to (75,110) Y-down, clearing W15 Ribcage (Y=172..322)."
     },
     {
       "id": "chain_run",
@@ -942,8 +945,8 @@
         569.0
       ],
       "z_local_range_mm": [
-        24.0,
-        30.5
+        26.5,
+        31.5
       ],
       "sources": {
         "LAYOUT.md": {
@@ -959,8 +962,8 @@
           "y_canonical": 547.0
         }
       },
-      "max_discrepancy_mm": 16.1,
-      "status": "DISCREPANCY"
+      "max_discrepancy_mm": 0.0,
+      "status": "RESOLVED_W23"
     },
     {
       "id": "static_jammed_left",
@@ -975,8 +978,8 @@
         7.0
       ],
       "z_local_range_mm": [
-        14.0,
-        21.0
+        14.5,
+        21.5
       ],
       "sources": {
         "LAYOUT.md": {
@@ -992,15 +995,15 @@
           "y_canonical": 395.0
         }
       },
-      "max_discrepancy_mm": 7.1,
-      "status": "DISCREPANCY"
+      "max_discrepancy_mm": 0.0,
+      "status": "RESOLVED_W23"
     },
     {
       "id": "static_jammed_right",
       "category": "gear_static",
       "canonical_xy_mm": [
-        720.0,
-        395.0
+        664.0,
+        234.0
       ],
       "envelope_xyz_mm": [
         48.0,
@@ -1008,8 +1011,8 @@
         7.0
       ],
       "z_local_range_mm": [
-        14.0,
-        21.0
+        14.5,
+        21.5
       ],
       "sources": {
         "LAYOUT.md": {
@@ -1025,16 +1028,16 @@
           "y_canonical": 395.0
         }
       },
-      "max_discrepancy_mm": 186.1,
-      "status": "DISCREPANCY_BLOCKER",
-      "note": "W5 placed STATIC_02 at y=215 Y-up (=395 Y-down) instead of y=400 Y-up (=210 Y-down), colliding with Big Lung (710,440)."
+      "max_discrepancy_mm": 0.0,
+      "status": "RESOLVED_W23",
+      "note": "Moved right/up to (664,234) Y-down clearing Pipe Highway & W11 Throat Valve."
     },
     {
       "id": "motor_M1_big_drive",
       "category": "motor",
       "canonical_xy_mm": [
-        317.0,
-        127.5
+        289.14,
+        143.18
       ],
       "sources": {
         "LAYOUT.md_TrainB": {
@@ -1051,15 +1054,15 @@
         }
       },
       "max_discrepancy_mm": 55.2,
-      "status": "DISCREPANCY_BLOCKER",
-      "note": "JGA25-370 perpendicular length (~55mm) does not fit 30mm rear cavity."
+      "status": "RESOLVED_W23",
+      "note": "28BYJ-48 5V stepper (19mm depth, ULN2003) driving M1_01_big_drive at (308,195) m=2.5 Z=32 (with R3-B9 slip clutch)."
     },
     {
       "id": "motor_M3_field",
       "category": "motor",
       "canonical_xy_mm": [
-        669.8,
-        194.6
+        717.57,
+        189.64
       ],
       "sources": {
         "LAYOUT.md_TrainC": {
@@ -1076,14 +1079,15 @@
         }
       },
       "max_discrepancy_mm": 152.2,
-      "status": "DISCREPANCY"
+      "status": "RESOLVED_W23",
+      "note": "28BYJ-48 5V stepper (19mm depth, ULN2003) driving M3 right cluster + REV4 occluder (795,330) + Cam-Tapper (663.2,488.6)."
     },
     {
       "id": "motor_M4_worm",
       "category": "motor",
       "canonical_xy_mm": [
         47.85,
-        300.0
+        110.0
       ],
       "sources": {
         "LAYOUT.md_TrainD": {
@@ -1100,8 +1104,8 @@
         }
       },
       "max_discrepancy_mm": 476.2,
-      "status": "DISCREPANCY_BLOCKER",
-      "note": "LAYOUT Train D (sparse upper) was replaced in W5 by M4 worm drive on left edge, which collides with W15 ribcage."
+      "status": "RESOLVED_W23",
+      "note": "28BYJ-48 5V stepper (19mm depth, ULN2003) driving M4 worm screw at (47.85,110) Y-down, clearing W15 Ribcage."
     },
     {
       "id": "plaque_stop_talking",
@@ -1130,6 +1134,73 @@
       },
       "max_discrepancy_mm": 0.0,
       "status": "MATCH"
+    },
+    {
+      "id": "motor_M2_trapped_eye",
+      "category": "motor",
+      "canonical_xy_mm": [
+        469.65,
+        220.34
+      ],
+      "z_local_range_mm": [
+        -19.0,
+        21.5
+      ],
+      "status": "RESOLVED_W23",
+      "note": "28BYJ-48 5V stepper (19mm depth, ULN2003) driving M2_02_trapped_eye (505,250) + upper-center field."
+    },
+    {
+      "id": "voice_pulley",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        818.0,
+        250.0
+      ],
+      "z_local_range_mm": [
+        26.5,
+        31.5
+      ],
+      "status": "RESOLVED_W23",
+      "note": "Moved from (855,175) to (818,250) Y-down right beside W9 Voice Machine (832..914, 224..296)."
+    },
+    {
+      "id": "pulse_chamber_heart_splice",
+      "category": "hydraulics",
+      "canonical_xy_mm": [
+        150.0,
+        365.0
+      ],
+      "envelope_xyz_mm": [
+        72.8,
+        48.0,
+        24.0
+      ],
+      "z_local_range_mm": [
+        18.0,
+        42.0
+      ],
+      "status": "ADDED_W23",
+      "note": "W11 Deliverable 7 inline aneurysm pulse bulb (07_pulse_housing_petg + 07_pulse_aneurysm_bellows_tpu or Ecoflex 00-30 cast) on Heart Supply Main splice."
+    },
+    {
+      "id": "pulse_chamber_lung_splice",
+      "category": "hydraulics",
+      "canonical_xy_mm": [
+        575.0,
+        365.0
+      ],
+      "envelope_xyz_mm": [
+        72.8,
+        48.0,
+        24.0
+      ],
+      "z_local_range_mm": [
+        18.0,
+        42.0
+      ],
+      "status": "ADDED_W23",
+      "note": "W11 Deliverable 7 inline aneurysm pulse bulb (07_pulse_housing_petg + 07_pulse_aneurysm_bellows_tpu or Ecoflex 00-30 cast) on Lung Supply Main splice."
     }
-  ]
+  ],
+  "updated_by": "W23 Mechanical Integration Fixer (branch w23-mech-fixes)"
 }

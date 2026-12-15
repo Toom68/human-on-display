@@ -123,8 +123,20 @@ Bounding boxes were extracted from `cad/gears/layout/stl_validation_report.json`
 
 Full details, block diagram, power rails, and pin table are in **`docs/WIRING.md`**. Summary:
 - **Servos:** **13× 9g micro servos** (`9` W7 eyes + `1` heart pusher + `1` W15 ribcage/takeover + `1` W9 throat + `1` W5 escapement) → fits **1× PCA9685 (16 ch)** with **3 spare channels** (`Ch 13–15`). W15's 2-stage cam eliminates W1's MG996R (`0.03 kg·cm` peak torque), cutting peak current by ~1.5 A.
-- **Motors vs Drivers:** W5 (`4` gearmotors) + W9 (`1` lung motor) + W11 (`1` pump) = **6 DC motors** vs W1's **2× TB6612FNG (4 ch)** and W10's **5 motor channels** (`NUM_MOTORS=5`).
-  - **Resolution (documented in `docs/WIRING.md`):** Unify W5 `M2` + W9 lung crank into **1 motor** (`MOTOR_LUNGS`, bringing total to **5 motors**, matching `hal.h`), and add **1× TB6612FNG** (+A$8.25, **3 boards = 6 channels**, 1 spare) with unidirectional 2-pin wiring (`AIN2/BIN2 → GND`, shared `STBY = GPIO 15`). *(Alternative W22 path: 2× TB6612 + 2× 28BYJ-48 steppers via MCP23017 for long-term continuous display.)*
+- **Motors vs Drivers (W23 Final Reconciled Architecture — fits 2× TB6612FNG + Stepper Drivers):**
+  Per W22 community validation (`docs/DECISIONS.md`) and W23 mechanical reconciliation:
+  - **All 4 continuous light gear trains (`M1–M4`)** are standardized on **28BYJ-48 5 V unipolar steppers** (19 mm rear-cavity depth, brushless life, near-silent at 5–15 RPM) driven via **ULN2003 driver boards** (or MCP23017 I2C expander → ULN2003 to save ESP32-S3 GPIOs; W25 owns firmware driver updates).
+  - **High-torque / wet-loop DC motors (2 total)** run on **TB6612FNG** channels — leaving **2 of 4 channels spare** on the original **2× TB6612FNG** BOM (zero extra TB6612 boards required!):
+
+  | Motor ID | Subsystem & Function | Actuator Spec | Rear Cavity Depth | Canonical Shaft `(X, Y)` Y-down | Driver Channel | Slip Clutch / Notes |
+  |---|---|---|---|---|---|---|
+  | **M1** | W5 Big Drive + Left-Mid Field (16 gears) | 28BYJ-48 5 V stepper | 19 mm | `(289.1, 143.2)` | Stepper #1 (ULN2003) | `pinion_28BYJ_m2.5_z12_n_t7.stl`; R3-B9 slip clutch on `M1_01_big_drive` |
+  | **M2** | W5 Trapped Eye `(505,250)` + Upper-Center (14 gears) | 28BYJ-48 5 V stepper | 19 mm | `(469.6, 220.3)` | Stepper #2 (ULN2003) | `pinion_28BYJ_m2.0_z14_n_t7.stl`; clears W9 Crank & Bellows |
+  | **M3** | W5 REV4 Occluder `(795,330)` + Right Cluster + Cam-Tapper `(663.2,488.6)` (19 gears) | 28BYJ-48 5 V stepper | 19 mm | `(717.6, 189.6)` | Stepper #3 (ULN2003) | `pinion_28BYJ_m2.0_z12_n_t7.stl`; R3-B9 slip clutch on `M3_01_rev4_occluder` |
+  | **M4** | W5 Slow Worm Drive `(75,110)` (5 gears) | 28BYJ-48 5 V stepper | 19 mm | `(47.9, 110.0)` | Stepper #4 (ULN2003) | Drives `mech_worm_screw_m2.stl`; moved above W15 Ribcage (`Y>=172`) |
+  | **MOTOR_LUNGS** | W9 Lung Bellows Crank `A04` `(430,280)` (`m=2.0 Z=30 / Z=15`) | 12 V JGA25-370 (20–30 RPM) | ~34 mm *(verify rear bay)* | `(384.85, 280.0)` | **TB6612 #1 Ch A** | Sole lung power train (`A05_motor_pinion_m2_15t_petg.stl`); R3-B9 slip clutch on `A04` |
+  | **MOTOR_PUMP** | W11 Closed-Loop Circulation | 12 V Kamoer Peristaltic | ~40 mm *(rear wet bay)* | `(150.0, 460.0)` | **TB6612 #1 Ch B** | Feeds inline pulse chambers at `(150,365)` & `(575,365)` |
+  | *(Spare)* | Reserved / Future | — | — | — | **TB6612 #2 Ch A & B** | 2 DC channels spare on 2× TB6612FNG |
 - **ESP32-S3 Pin Budget:** **24 verified safe GPIOs** assigned in `docs/WIRING.md` and **applied in `firmware/human_on_display/hal_esp32.h`** (`#if defined(CONFIG_IDF_TARGET_ESP32S3)`). Zero conflicts with flash/PSRAM (`26–37`), native USB (`19–20`), or strapping pins (`0, 3, 45, 46`).
 - **Power Budget vs PSU:** Calm `7.5 W` / Tense `20.2 W` / Managed Peak `36.1 W` vs Mean Well GST60A12-P1M `60 W` (**40% headroom**). Three XL4015 bucks (`5.5 V` eyes, `6.0 V` utility servos, `5.1 V` ESP32-S3 + LD2450) + W22 high-side P-MOSFET servo kill (`GPIO 47`).
 
@@ -243,3 +255,28 @@ Traced through actual canonical coordinates (`Y-down`) from `cad/hydraulics/HYDR
 | **Power Supply Headroom** | Managed peak `36.1 W` (calm `7.5 W`) vs `60 W` Mean Well GST60A12-P1M = `40%` headroom | **VERIFIED** |
 | **Firmware Host Tests & Sim** | C++17 host test suite (`firmware/tests/test_firmware.cpp`) + Python simulator verified after `config.h` / `hal_esp32.h` updates | **VERIFIED** |
 | **Wet / Dry Rear Separation** | Pump + reservoir + drain strictly lower-left `(150,460)`; electronics tray upper-right `(767,120)` with vertical baffle | **VERIFIED** |
+
+---
+
+### 7.4 W23 Mechanical Integration Fixes Applied (Branch `w23-mech-fixes`)
+
+| Blocker Fixed | Files Updated | Verification Result |
+|---|---|---|
+| **B1 (W5 Z-planes vs W6 plates)** | `cad/gears/layout_engine.py`, `export_and_validate.py`, `GEARMAP.md` | W5 planes shifted to `Z=1.5..8.5`, `14.5..21.5`, `26.5..31.5 mm` clearing W6 Plate 1 (`10..13.5`) & Plate 2 (`22.5..25.5`); spacers regenerated (`1.5 / 14.5 / 26.5 mm`). |
+| **B2 (Duplicate Bellows Crank)** | `cad/gears/layout_engine.py`, `cad/pneumatics/scripts/build_lung_drive.py`, `PNEUMATICS.md` | Deleted W5 `anchor_bellows_crank_m2.0_z30_p.stl`; standardized W9 `A04` (`m=2.0 Z=30`) + `A05` (`m=2.0 Z=15`, exact `CD=45.15 mm`) on dedicated 12 V lung gearmotor. |
+| **B3, B4, B7, B8 (Y-down flips & collisions)** | `cad/gears/layout_engine.py`, `GEARMAP.md`, `docs/integration_positions.json` | Re-exported all 65 gears in canonical Y-down with active keep-outs (`W15 Ribcage`, `W9 Bellows/Crank/Voice`, `W11 Pipe/Gutter/Valve`, `Eyes 0/2/4`). Moved Voice Pulley → `(818,250)`, REV4 Occluder → `(795,330)`, Cam-Tapper → `(663.2,488.6)` hitting Flesh P-b `(655,500)`, Worm Drive → `(75,110)`, Jammed Right → `(664,234)`, Big Drive → `(308,195)`. **65 gears, 42 meshes, max CD error `0.00006 mm`, min clearance `2.13 mm` — PASS.** |
+| **B9 (Duplicate Throat Valve)** | `cad/pneumatics/scripts/build_throat_voice.py`, `PNEUMATICS.md`, `HYDRAULICS.md` | Deleted W9 `B08_artery_valve_wheel_petg.stl` & `ASM_artery_valve_complete.stl`; W11 `03_valve_*` is canonical at `(715,290)`; kept W9 6-spoke scalloped handwheel standalone (`B08_alt_scalloped_handwheel_for_W11_petg.stl`). |
+| **B12, B15 (Motor Architecture)** | `cad/gears/gears_gen.py`, `layout_engine.py`, `docs/INTEGRATION.md` | Standardized M1–M4 on 28BYJ-48 5 V steppers (5 mm double-flat pinions, 19 mm depth); Lung + Pump on 2 of 4 TB6612FNG channels (2 spare). |
+| **R3-B9 (Pinch Safety Slip Clutches)** | `cad/gears/gears_gen.py`, `export_and_validate.py` | Added 3-piece printable friction-slip clutch hubs (`slip_clutch_flange_m4`, `slip_clutch_flange_6mmD`, `slip_clutch_tpu_pad_24mm`, `slip_clutch_spring_cap_m4`) for `M1_01_big_drive`, `M3_01_rev4_occluder`, and `W9_A04_crank_gear`. **50/50 W5 STLs PASS.** |
+| **R2 (Inline Pulse Chambers)** | `cad/hydraulics/src/07_pulse_chambers.py`, `06_drip_containment.py`, `HYDRAULICS.md` | Added inline aneurysm pulse chambers at Heart Splice `(150,365)` & Lung Splice `(575,365)` (housing, clamp ring, thin-wall TPU bulb, 2-part silicone cast mold) + trimmed `06_pump_drip_tray` splash wall to `28.0 mm`. **42/42 W11 STLs PASS.** |
+
+### 7.5 Remaining Cross-Subsystem Conflicts & Owners (Out of W23 Scope)
+
+| Item | Conflict / Pending Action | Owner |
+|---|---|---|
+| **W6 Drilling Template & Layer Plates (`B1`, `B13`)** | Regenerate `cad/structure/layer_plate_generator.scad`, `rear_cavity_modules.scad`, and `drilling_template.scad` using the finalized W23 shaft/motor XY positions in `cad/gears/layout/gear_layout.json` and `docs/integration_positions.json`. | **W24 (`cad/structure`)** |
+| **Rear Cavity Depth for Pump/Lung Motor (`B6`)** | 28BYJ-48 steppers (`19 mm`) and trimmed `06_pump_drip_tray` (`28 mm`) fit the 30 mm rear cavity, but Kamoer pump (`~40 mm`) and JGA25-370 (`~34 mm`) still need rear wet/lung bay recess or slim-profile substitution in `cad/structure/`. | **W24 (`cad/structure`)** |
+| **Stepper Driver Firmware Support (`B12`)** | Update `firmware/human_on_display/` (`hal_esp32.h`, motor controller) to drive M1–M4 via 28BYJ-48/ULN2003 (or MCP23017) alongside TB6612 Ch A/B (`MOTOR_LUNGS`, `MOTOR_PUMP`). | **W25 (`firmware`)** |
+| **REV4 Rear Pinion Module in W7 (`B5`)** | W5 `M3_01_rev4_occluder` is canonical at `(795,330)` with `m=2.0 Z=24` rear spur ring; W7 `rev4_occluding_gear.scad` (`m=1.0 Z=24`) should be retired or synced to W5's `anchor_rev4_occluder_5t_z24.stl`. | **W7 / W26** |
+| **W8 Organ CAD & Layout Art Sync (`B11`, `B10`)** | Merge W8 heart/lung vessel splice ports & update `docs/LAYOUT.md` / `docs/FABRICATION.md` artwork callouts for shortened drip gutter (`X=160..760`), valve at `(715,290)`, and inline pulse chambers at `(150,365)` & `(575,365)`. | **W26 (`docs/FABRICATION+LAYOUT`) & W8** |
+| **Physical Bench Tests (`B14`, `B15`)** | Verify RCM mark on physical PSU; print & bench-test TPU bellows fatigue, slip-clutch breakaway torque, and 24-hour W11 hydraulic + pulse-chamber pressure test. | **Builder (Physical Bench)** |
