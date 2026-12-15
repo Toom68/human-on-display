@@ -770,9 +770,30 @@ class SceneBuilder:
                 self._place_stl(wname, p, loc, rot=rot, mat=self.mats[mkey])
                 self._record_cad(f"W9 Lung Drive ({p.name})", p, 1)
 
-        # Exposed steel crank pushrod glimpsed through CP-2 cutaway slot
-        self._make_tube_curve("BellowsSteelPushrodL", [(cx + 16, cy + 12, 24.0), (rx - 56, ry + 5, 24.0)], radius=2.6, mat=self.mats["silver_hardware"])
-        self._make_tube_curve("BellowsSteelPushrodR", [(rx + 56, ry - 5, 24.0), (bx, by + 54, 24.0)], radius=2.6, mat=self.mats["silver_hardware"])
+        # Exposed steel crank conrod + bellows pushrod aligned to exact W9 CAD joint bores:
+        # A04 crank pin at local (22, 0) rotated +0.25 rad; A06 rocker ends at local (+/-62, 0) rotated -0.10 rad;
+        # A03 moving platen clevis pin bore at local (0, +18, 14) -> board (bx, by + 68, 14).
+        crank_ang = 0.25
+        rocker_ang = -0.10
+        crank_pin_xy = (cx + 22.0 * math.cos(crank_ang), cy + 22.0 * math.sin(crank_ang))
+        rocker_l_xy = (rx - 62.0 * math.cos(rocker_ang), ry - 62.0 * math.sin(rocker_ang))
+        rocker_r_xy = (rx + 62.0 * math.cos(rocker_ang), ry + 62.0 * math.sin(rocker_ang))
+        clevis_xy = (bx, by + 68.0)
+
+        self._make_tube_curve(
+            "BellowsSteelPushrodL",
+            [(crank_pin_xy[0], crank_pin_xy[1], 22.0), (rocker_l_xy[0], rocker_l_xy[1], 22.0)],
+            radius=2.6, mat=self.mats["silver_hardware"],
+        )
+        self._make_tube_curve(
+            "BellowsSteelPushrodR",
+            [(rocker_r_xy[0], rocker_r_xy[1], 22.0), (clevis_xy[0], clevis_xy[1], 14.0)],
+            radius=2.6, mat=self.mats["silver_hardware"],
+        )
+        self._make_socket_bolt("BellowsCrankPinBolt", crank_pin_xy[0], crank_pin_xy[1], 23.0, radius=2.4, height=3.2)
+        self._make_socket_bolt("BellowsRockerLeftBolt", rocker_l_xy[0], rocker_l_xy[1], 23.0, radius=2.4, height=3.2)
+        self._make_socket_bolt("BellowsRockerRightBolt", rocker_r_xy[0], rocker_r_xy[1], 23.0, radius=2.4, height=3.2)
+        self._make_socket_bolt("BellowsPlatenClevisBolt", clevis_xy[0], clevis_xy[1], 24.0, radius=2.4, height=3.2)
         self._make_socket_bolt("BellowsRockerPivot", rx, ry, 26.0, radius=3.2, height=3.5)
 
         # Ribbed cartilage bronchi + VIOLENTLY TORN TRACHEA
