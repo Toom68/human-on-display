@@ -65,10 +65,10 @@ def build_annotated_diagram():
     f_badge = _load_font(17, bold=True)
     f_foot = _load_font(15, bold=False)
 
-    draw.text((40, 28), "HUMAN ON DISPLAY — SYSTEM COMPOSITION & SUBSYSTEM MAP (v2 / R2)", fill=(238, 234, 226, 255), font=f_title)
+    draw.text((40, 28), "HUMAN ON DISPLAY — SYSTEM COMPOSITION & SUBSYSTEM MAP (W29 Compression Pass)", fill=(238, 234, 226, 255), font=f_title)
     draw.text(
         (40, 72),
-        "914 x 610 mm matte-black shadow box  |  ~90 mm depth  |  Real W8/W15/W9/W11/W7/W5/W6 CAD + R2 real-metal & restraint directives",
+        "914 x 610 mm shadow box  |  140-gear compressed field + 7 mechanisms  |  4 pipe dive-behinds + capillary web  |  2.87 kg printed mass",
         fill=(165, 160, 154, 255),
         font=f_sub,
     )
@@ -101,13 +101,13 @@ def build_annotated_diagram():
         (7, (795, 280), (65, -26), C_EYE, "REV 4 Eye + Steel Shutter", "Cloudy macro iris behind CP-3 aperture & asymmetric shutter"),
         (8, (110, 140), (-36, -68), C_EYE, "Crossed-Out Eye (X-Stapled)", "24mm acrylic eye behind X-stapled flesh shroud; aims off-target"),
         (9, (440, 280), (-75, 48), C_EYE, "Hidden Eye (CP-2 Shadow)", "Recessed dark inlet under CP-2 lip; peeks only when alone"),
-        (10, (254, 236), (-45, 72), C_FLU, "Pipe Highway + Swallows", "Frosted supply + smoked return; W11 fittings; P-d & CP-2 swallows"),
+        (10, (254, 236), (-45, 72), C_FLU, "Pipe Highway + 4 Dive-Behinds", "Mains dive under CP-1, P-d, CP-2 & CP-3; CAP-1..4 4mm capillaries"),
         (11, (715, 320), (-68, -52), C_FLU, "W11 Closed Artery Valve", "Canonical (715,290) Y-down diaphragm valve turned CLOSED"),
         (12, (855, 470), (-82, -52), C_THR, "Exiled Throat + Voice Rig", "Plated throat; W9 voice rig on CP-3; rubber O-ring belt slipped"),
         (13, (850, 402), (-105, -20), C_THR, "STOP TALKING Tag (72mm)", "Tarnished oil-dulled stamped metal tag near severed throat"),
-        (14, (255, 215), (-58, 72), C_MEC, "Focal Jammed Dead Gears", "W5 broken-tooth gears + W8 F2 flesh cap + surgical blood"),
-        (15, (118, 238), (-55, -58), C_MEC, "Sheet-Metal Plates CP-1..3", "Real oxidised steel housings; zero floating orphan gears"),
-        (16, (733, 63), (-115, -35), C_MEC, "Real Steel Chain + Cam", "Oiled steel chain run + W5 cam-tapper on W8 F3 flesh pad"),
+        (14, (545, 533), (72, -32), C_MEC, "W29 Flywheel (Upper Train)", "76mm spoked flywheel (545,77 Y-dn) straining toward top frame"),
+        (15, (312, 98), (-85, -35), C_MEC, "W29 Needle Valve + Counter", "Needle valve (312,512) & 3-drum tumbling counter (556,534)"),
+        (16, (733, 63), (-115, -35), C_MEC, "Real Steel Chain + Cam", "Oiled steel chain run + W5 cam-tapper + 2nd pulse chamber"),
     ]
 
     for num, bxy, off, col, _, _ in callouts:

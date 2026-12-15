@@ -454,6 +454,22 @@ class SceneBuilder:
             standoff_h=21.5,
         )
 
+        # CP-1 lower pipe-bridge apron (W29 Dive-Behind #1: X=76..146, swallows both mains at z=35.8)
+        self._make_box(
+            "CoverPlate_CP1_PipeBridge", (70.0, 62.0, 1.8), (111.0, 234.0, 35.8),
+            self.mats["sheet_metal_plate"], rot=(0.0, 0.0, -0.02), bevel=0.3,
+        )
+        for bx, by in [(83, 209), (139, 211), (83, 258), (139, 256)]:
+            self._make_socket_bolt(f"CP1BridgeBolt_{bx}_{by}", bx, by, 36.8, radius=2.3, height=2.6)
+
+        # CP-3 lower pipe-cuff strap (W29 Dive-Behind #4: X=780..842, swallows both mains before right-edge U-bend)
+        self._make_box(
+            "CoverPlate_CP3_PipeCuff", (62.0, 64.0, 1.8), (811.0, 231.0, 35.8),
+            self.mats["sheet_metal_plate"], rot=(0.0, 0.0, 0.025), bevel=0.3,
+        )
+        for bx, by in [(787, 206), (835, 208), (788, 256), (834, 254)]:
+            self._make_socket_bolt(f"CP3CuffBolt_{bx}_{by}", bx, by, 36.8, radius=2.3, height=2.6)
+
         # 3 Dark Inlet shadow cavities + internal dim-red accent lights (toggled for Lighting Study)
         for inlet in FEATURES["dark_inlets"]:
             ix, iy, ir = inlet["x"], inlet["y"], inlet["r"]
@@ -596,19 +612,37 @@ class SceneBuilder:
             loaded,
         )
 
-        # Real CAD Mechanisms from W5 (converted from canonical Y-down -> Board Y-up)
+        # Real CAD Mechanisms from W5 + W29 (converted from canonical Y-down -> Board Y-up)
         mech_files = [
             ("MECH_escapement_anchor", "cad/gears/stl/mech_escapement_anchor.stl", (*svg_to_board(280.0, 279.0), 26.5), (0, 0, 0.12), "gear_brass"),
             ("MECH_cam_lobe", "cad/gears/stl/mech_cam_lobe_2l.stl", (*svg_to_board(663.24, 488.59), 26.5), (0, 0, 0.4), "gear_front"),
             ("MECH_cam_arm", "cad/gears/stl/mech_cam_follower_arm.stl", (*svg_to_board(655.0, 500.0), 26.5), (0, 0, -0.35), "gear_mid"),
             ("MECH_worm_screw", "cad/gears/stl/mech_worm_screw_m2.stl", (*svg_to_board(47.85, 110.0), 14.5), (math.pi * 0.5, 0, 0), "gear_brass"),
             ("MECH_worm_bracket", "cad/gears/stl/mech_worm_bracket.stl", (*svg_to_board(47.85, 110.0), 4.0), (0, 0, 0), "dark_plate"),
+            # W29 Compression Pass mechanisms: upper flywheel, inline 4mm needle valve, 3-drum tumbling counter
+            ("MECH_flywheel_upper", "cad/gears/stl/mech_flywheel_spoked_d76.stl", (*svg_to_board(544.87, 76.98), 26.5), (0, 0, 0.25), "gear_front"),
+            ("MECH_needle_valve_body", "cad/gears/stl/mech_needle_valve_body.stl", (*svg_to_board(312.0, 512.0), 22.0), (0, 0, 0.0), "dark_plate"),
+            ("MECH_needle_valve_knob", "cad/gears/stl/mech_needle_valve_knob.stl", (*svg_to_board(312.0, 512.0), 38.0), (0, 0, 0.3), "gear_brass"),
+            ("MECH_tumbling_counter_frame", "cad/gears/stl/mech_tumbling_counter_frame.stl", (*svg_to_board(556.0, 534.0), 22.0), (0, 0, 0.0), "dark_plate"),
         ]
         for mname, rel, pos, rot, mkey in mech_files:
             p = resolve_cad(rel)
             if p:
                 self._place_stl(mname, p, pos, rot=rot, mat=self.mats[mkey])
-                self._record_cad(f"W5 Mechanism ({p.name})", p, 1)
+                self._record_cad(f"W5/W29 Mechanism ({p.name})", p, 1)
+
+        # W29 Flywheel blackened center axle bolt + 3 Tumbling Counter numeral drums
+        fx, fy = svg_to_board(544.87, 76.98)
+        self._make_socket_bolt("Axle_MECH_flywheel_upper", fx, fy, 37.8, radius=3.0, height=3.0, with_rust=True)
+        drum_stl = resolve_cad("cad/gears/stl/mech_tumbling_counter_drum.stl")
+        if drum_stl:
+            tcx, tcy = svg_to_board(556.0, 534.0)
+            for di, dx_off in enumerate((-15.0, 0.0, 15.0)):
+                self._place_stl(
+                    f"MECH_tumbling_drum_{di}", drum_stl, (tcx + dx_off, tcy, 33.5),
+                    rot=(0.45 * di, math.pi * 0.5, 0.0), mat=self.mats["silver_hardware"],
+                )
+            self._record_cad("W29 Tumbling Counter Drums (3x)", drum_stl, 3)
 
         # Real Steel Roller/Jack Chain Run (RM-3) between bottom-right sprockets (665, 58) -> (801, 68)
         x1, y1 = FEATURES["chain_run"]["p1"]
@@ -1122,14 +1156,17 @@ class SceneBuilder:
                     self._make_socket_bolt(f"W11_ClampBolt_{idx}_{by:.0f}", cx, by, zs + 11.8, radius=2.1, height=2.6)
             self._record_cad("W11 Dual Pipe Clamps (base + cap)", clamp_base, len(hw["clamps_x"]) * 2)
 
-        # REAL W11 Compliant Silicone Pulse Chamber beside heart feed (165, 245)
+        # REAL W11 Compliant Silicone Pulse Chambers (#1 heart feed + #2 W23/W29 lung detour at (585, 130))
         pcx, pcy = hw["pulse_chamber_xy"]
         p_housing = resolve_cad("cad/hydraulics/stl/07_pulse_housing_petg.stl")
         p_bulb = resolve_cad("cad/hydraulics/stl/07_pulse_bulb_tpu.stl")
         if p_housing and p_bulb:
             self._place_stl("W11_PulseHousing", p_housing, (pcx, pcy, zs - 6.0), mat=self.mats["dark_plate"])
             self._place_stl("W11_PulseBulb", p_bulb, (pcx, pcy, zs + 1.0), mat=self.mats["vessel_artery"], smooth=True)
-            self._record_cad("W11 Compliant Pulse Chamber (housing + bulb)", p_housing, 2)
+            pc2x, pc2y = svg_to_board(585.0, 480.0)
+            self._place_stl("W11_PulseHousing_2", p_housing, (pc2x, pc2y, 18.0), rot=(0, 0, -0.35), mat=self.mats["dark_plate"])
+            self._place_stl("W11_PulseBulb_2", p_bulb, (pc2x, pc2y, 25.0), rot=(0, 0, -0.35), mat=self.mats["vessel_artery"], smooth=True)
+            self._record_cad("W11 Compliant Pulse Chambers x2 (housing + bulb)", p_housing, 4)
 
         # REAL W11 Junction Tees at organic splice stations
         tee_det = resolve_cad("cad/hydraulics/stl/02_junction_tee_detour.stl")
@@ -1171,6 +1208,47 @@ class SceneBuilder:
             [(hx + 24, hy - 22, 24), (242, 314, 22), (282, 288, 21), (345, 266, 20)],
             radius=2.5, mat=self.mats["vessel_artery"],
         )
+
+        # W29 WHOLE-BOARD 4mm SILICONE CAPILLARY NETWORK (CAP-1..4 + upper branch diversions)
+        # Connects organs, gears, needle valve, and frame edges so the Pipe Highway reads as a circulatory SYSTEM
+        capillary_runs = [
+            # CAP-1: Upper-left arterial from heart upper root across M4 gears to Dominant Eye P-a collar
+            ("CAP1_UpperLeftArtery", [
+                (hx - 5, hy + 52, 24), (125, 458, 19), (86, 512, 16), (175, 542, 16), (275, 530, 17), (348, 488, 20),
+            ], 2.5, "vessel_artery"),
+            # CAP-1b: Branch from supply main (300,245) climbing UP into P-a / upper-center gears
+            ("CAP1b_MainToPa", [
+                (300, ys + 10, zs - 1), (328, 325, 22), (355, 405, 19), (368, 452, 20),
+            ], 2.3, "vessel_artery"),
+            # CAP-2: Upper-right venous from Dominant Eye behind flywheel -> P-e / STATIC_02 -> throat valve
+            ("CAP2_UpperRightVein", [
+                (398, 466, 20), (470, 510, 18), (545, 522, 17), (648, 485, 18), (674, 392, 21), (712, 330, 24),
+            ], 2.4, "vessel_vein"),
+            # CAP-2b: Upper-right branch from supply main (520,245) routed clear of CP-2 bellows slot into P-e / M3 gears
+            ("CAP2b_MainToPe", [
+                (520, ys + 10, zs - 1), (636, 268, 22), (654, 326, 21), (664, 376, 21),
+            ], 2.2, "vessel_artery"),
+            # CAP-3: Left-edge frame-pinned return from heart apex -> behind CP-1 -> left frame edge -> Crossed-Out Eye -> P-c
+            ("CAP3_LeftEdgeReturn", [
+                (hx - 28, hy - 50, 22), (105, 320, 15), (42, 290, 15), (30, 215, 16), (34, 145, 18), (85, 128, 20), (92, 42, 15),
+            ], 2.6, "vessel_vein"),
+            # CAP-4: Bottom-edge return highway from P-c -> Needle Valve (312,98) -> under Lung Small -> past Tumbling Counter -> Lung Big -> right edge -> return end
+            ("CAP4_BottomReturnLeft", [
+                (128, 34, 15), (215, 28, 15), (275, 54, 18), (312, 98, 25),
+            ], 2.6, "vessel_vein"),
+            ("CAP4_BottomReturnMid", [
+                (312, 98, 25), (355, 78, 18), (402, 72, 16), (485, 68, 16), (556, 76, 21), (632, 84, 17), (688, 112, 19),
+            ], 2.5, "vessel_vein"),
+            ("CAP4_BottomReturnRight", [
+                (725, 118, 18), (795, 52, 16), (862, 58, 17), (886, 138, 19), (878, 208, 24), (865, yr, zr),
+            ], 2.5, "vessel_vein"),
+            # CAP-4b: Supply bleed from (300,245) down to Needle Valve (312,98)
+            ("CAP4b_SupplyToNeedleValve", [
+                (300, ys - 10, zs - 1), (294, 178, 21), (308, 120, 23), (312, 98, 25),
+            ], 2.3, "vessel_artery"),
+        ]
+        for cname, cpts, crad, cmkey in capillary_runs:
+            self._make_tube_curve(cname, cpts, radius=crad, mat=self.mats[cmkey])
 
         # THROAT ARTERY BRANCH + REAL W11 CLOSED DIAPHRAGM VALVE at canonical (715, 320)!
         vx, vy = hw["valve"]  # (715, 320)
@@ -1275,44 +1353,73 @@ class SceneBuilder:
         f3 = resolve_cad("cad/organs/stl/flesh/F3_fatpad_master.stl")
         f4 = resolve_cad("cad/organs/stl/flesh/F4_drape_master.stl")
 
-        # P-a: upper-center around Dominant Eye using real W8 F1_web_master
+        # P-a: upper-center around Dominant Eye pressed UP against top frame rebate (FP-1!)
         if f1:
             self._place_stl("W8_Flesh_Pa_Web", f1, (382.0, 502.0, 8.0), rot=(0, 0, -0.18), mat=self.mats["gunky_flesh"], smooth=True)
-            # P-d: flesh web PARTIALLY SWALLOWING Pipe Highway at x=225..285 (crossing 1 of 2!)
-            self._place_stl("W8_Flesh_Pd_PipeSwallow", f1, (254.0, 236.0, 31.5), rot=(0, 0, 0.35), scale=(0.95, 1.05, 1.0), mat=self.mats["gunky_flesh"], smooth=True)
-            self._record_cad("W8 Flesh Web Master (F1_web_master.stl — P-a & P-d pipe swallow)", f1, 2)
+            # P-d: flesh web GROWING OVER & SWALLOWING Pipe Highway at x=225..288 (Dive-Behind #2!)
+            self._place_stl("W8_Flesh_Pd_PipeSwallow", f1, (254.0, 236.0, 32.5), rot=(0, 0, 0.35), scale=(1.12, 1.18, 1.15), mat=self.mats["gunky_flesh"], smooth=True)
+            # P-e: right-mid compression membrane swallowing STATIC_02 & webbing into M3 gears + torn trachea
+            self._place_stl("W8_Flesh_Pe_RightBridge", f1, (682.0, 368.0, 12.0), rot=(0, 0, -0.62), scale=(0.95, 0.90, 0.95), mat=self.mats["gunky_flesh"], smooth=True)
+            self._record_cad("W8 Flesh Web Master (F1_web_master.stl — P-a, P-d pipe swallow, P-e bridge)", f1, 3)
 
-        # P-b: lower-right over gears near big lung (tapped by cam-tapper) using real W8 F3_fatpad_master
+        # P-b: lower-right over gears near big lung + P-f: left-edge squeeze nestled against ribcage & CP-1 (FP-2!)
         if f3:
-            self._place_stl("W8_Flesh_Pb_Fatpad", f3, (644.0, 126.0, 14.0), rot=(0, 0, 0.24), mat=self.mats["gunky_flesh"], smooth=True)
-            self._record_cad("W8 Flesh Fatpad Master (F3_fatpad_master.stl — P-b)", f3, 1)
+            self._place_stl("W8_Flesh_Pb_Fatpad", f3, (644.0, 126.0, 14.0), rot=(0, 0, 0.24), scale=(1.15, 1.10, 1.05), mat=self.mats["gunky_flesh"], smooth=True)
+            self._place_stl("W8_Flesh_Pf_LeftEdge", f3, (74.0, 340.0, 12.0), rot=(0, 0, 1.15), scale=(1.08, 0.92, 1.0), mat=self.mats["gunky_flesh"], smooth=True)
+            self._record_cad("W8 Flesh Fatpad Master (F3_fatpad_master.stl — P-b & P-f left-edge squeeze)", f3, 2)
 
-        # P-c: bottom-left merging with Crossed-Out shroud & crushing STATIC_03 (175, 85) using real W8 F4_drape_master
+        # P-c: bottom-left corner spill wedged continuously into left+bottom frame corner (FP-2!) + P-a top-edge frame press (FP-1!)
         if f4:
-            self._place_stl("W8_Flesh_Pc_Drape", f4, (152.0, 84.0, 10.0), rot=(0, 0, -0.25), scale=(1.15, 1.05, 1.15), mat=self.mats["gunky_flesh"], smooth=True)
-            self._record_cad("W8 Flesh Drape Master (F4_drape_master.stl — P-c)", f4, 1)
+            self._place_stl("W8_Flesh_Pc_Drape", f4, (142.0, 76.0, 10.0), rot=(0, 0, -0.25), scale=(1.32, 1.22, 1.18), mat=self.mats["gunky_flesh"], smooth=True)
+            self._place_stl("W8_Flesh_Pc_CornerPress", f4, (84.0, 56.0, 9.5), rot=(0, 0, 0.62), scale=(0.98, 0.92, 1.08), mat=self.mats["gunky_flesh"], smooth=True)
+            # Tuck P-a top-edge organic press seamlessly into top frame rebate above Dominant Eye
+            self._make_organic_blob(
+                "W8_Flesh_Pa_TopPress", (378.0, 568.0, 13.0), (46.0, 26.0, 8.5),
+                self.mats["gunky_flesh"], subdiv=3, disp_amp=3.8, disp_freq=0.06,
+            )
+            self._record_cad("W8 Flesh Drape Master (F4_drape_master.stl — P-c corner spill)", f4, 2)
 
-        # STATIC_01 (255, 215) & STATIC_02 (664, 376): real W8 F2_gearcap_master choking dead gears
-        # + SURGICAL FOCAL BLOOD ZONES (ONLY 2-3 focal points per ART_DIRECTION.md!)
+        # STATIC_01 (255, 215), STATIC_02 (664, 376) & STATIC_03 (163, 73): real W8 F2_gearcap_master choking dead gears
         if f2:
             for idx, (jx, jy, jr) in enumerate(FEATURES["jammed_gears"]):
                 self._place_stl(
                     f"W8_Flesh_JammedCap_{idx}", f2, (jx + 4, jy + 2, 17.0),
-                    rot=(0, 0, idx * 1.1), scale=(0.72, 0.72, 0.90),
+                    rot=(0, 0, idx * 1.1), scale=(0.78, 0.78, 0.95),
                     mat=self.mats["gunky_flesh"], smooth=True,
                 )
-            self._record_cad("W8 Flesh Gearcap Master (F2_gearcap_master.stl — jammed gears)", f2, 2)
+            # STATIC_03 crushed inside P-c bottom-left corner
+            s3x, s3y = svg_to_board(163.0, 537.0)
+            self._place_stl(
+                "W8_Flesh_JammedCap_S3", f2, (s3x - 4, s3y + 2, 12.0),
+                rot=(0, 0, 2.2), scale=(0.82, 0.82, 0.95),
+                mat=self.mats["gunky_flesh"], smooth=True,
+            )
+            self._record_cad("W8 Flesh Gearcap Master (F2_gearcap_master.stl — STATIC_01..03)", f2, 3)
 
-        # Pulled fascia strands bridging heart -> ratchet -> P-d pipe crossing
+        # Pulled fascia strands bridging EVERY flesh patch into adjacent gears, pipes & frame (zero isolated islands!)
         fascia_strands = [
-            [(218, 344, 24), (244, 310, 26), (266, 272, 32), (258, 240, 35)],
-            [(204, 328, 22), (232, 286, 26), (242, 244, 34)],
+            # Heart -> ratchet -> P-d pipe swallow (over both mains!)
+            [(218, 344, 24), (244, 310, 28), (266, 272, 35), (258, 240, 38), (252, 206, 35)],
+            [(204, 328, 22), (232, 286, 28), (240, 244, 37), (236, 212, 34)],
+            # P-a Dominant Eye -> left into M4/M1 gears & right into M2/Flywheel gears & top frame
+            [(342, 492, 18), (305, 510, 17), (275, 520, 16)],
+            [(415, 488, 18), (455, 500, 17), (495, 512, 17)],
+            [(375, 540, 15), (382, 574, 14), (390, 594, 12)],
+            # P-b Lung Big -> across M3 gears toward Tumbling Counter (556, 76)
             [(648, 146, 22), (682, 166, 24), (702, 178, 22)],
+            [(628, 118, 18), (595, 102, 18), (568, 86, 21)],
+            # P-e STATIC_02 -> into M3 gears & torn trachea
+            [(672, 384, 21), (708, 388, 22), (748, 382, 23)],
+            # P-c bottom-left -> into left frame & M1_35 gears
+            [(98, 106, 16), (68, 92, 15), (38, 82, 14)],
+            # P-f left-edge squeeze -> ribcage left spine, CP-1 top & left frame wall (organic curved fascia)
+            [(102, 356, 17), (78, 344, 16), (48, 336, 14), (24, 326, 12)],
+            [(88, 322, 16), (76, 304, 15), (68, 286, 14)],
         ]
         for idx, pts in enumerate(fascia_strands):
             self._make_tube_curve(
-                f"FasciaStrand_{idx}", pts, radius=1.9, mat=self.mats["gunky_flesh"],
-                radii=[1.3, 0.55, 0.7, 1.2][:len(pts)],
+                f"FasciaStrand_{idx}", pts, radius=2.1, mat=self.mats["gunky_flesh"],
+                radii=[1.3, 0.65, 0.75, 1.15, 1.0][:len(pts)],
             )
 
         # AMBER-YELLOW SEROUS SEEPAGE (B4-serous) at flesh-to-metal junctions!
