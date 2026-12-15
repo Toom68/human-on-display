@@ -36,13 +36,13 @@ organ relief P3=+30-45mm, rear cavity z=-9..-39mm behind board.
 | ID | Zone (x, y) mm | Shape & cutout for fabrication | Architectural role |
 |---|---|---|---|
 | **CP-1** | `(60–175, 280–430)` | Irregular notched L-plate, rough Ø55 mm inspection cutout | Exposes Train A idler mesh; half-buries former orphan static gear `STATIC_03`; frames Crossed-Out shroud |
-| **CP-2** | `(465–635, 195–415)` | Stepped cutaway shroud on P2 standoffs (`z≈+26–30 mm`), ragged vertical slot `~80 × 110 mm` | **Recesses the 273 mm bellows housing** (showing only black pleated diaphragm + steel crank rod); forms shadow lip over Hidden eye `(440, 330)`; **physically bridges/swallows the Pipe Highway** at `x ≈ 490–560` |
+| **CP-2** | `(465–635, 195–415)` | Stepped cutaway shroud on P2 standoffs (`z≈+32–34 mm` over bare pipe run), ragged vertical slot `~80 × 110 mm` + notched relief around `(520, 365)` junction | **Recesses the 273 mm bellows housing** (showing only black pleated diaphragm + steel crank rod); forms shadow lip over Hidden eye `(440, 330)`; **physically bridges/swallows the bare Pipe Highway** at `x ≈ 550–620` (clearing the `(520, 365)` lung-big junction block, which extends to `z≈+36 mm`, and the `(650, 392)` return junction) |
 | **CP-3** | `(745–895, 245–385)` | Oxidised steel aperture plate, bevelled Ø30 mm circular cutout at `(795, 330)` | **Buries REV4 square PLA bezel** behind shutter wheel; direct metal backing for throat voice pulleys/reed box (replaces `B01` tray); half-buries right-edge static gear |
 
 ## Pipe highway (series loop — partially swallowed)
 - Supply main: rigid clear 12mm OD horizontal at y≈365, x from 70 to 865, P2 plane front (lightly frosted near clamps with 0000 steel wool + grime to break gaming-PC gloss).
 - Return main: parallel at y≈391 (26mm dual-rail spacing per W11; **smoked/dark-tinted** sleeve or darker return tube to differentiate from supply).
-- **Partial swallowing (2 crossings):** (1) flesh web/patch (`P-d` / `P-c` bridge at `x ≈ 240–310`) grows over and clamps across both mains; (2) dark steel cover plate `CP-2` overlaps/clamps across both mains at `x ≈ 490–560` so the highway does not cleanly bisect the canvas into upper/lower shelves.
+- **Partial swallowing (2 crossings, clearing all junction blocks):** (1) flesh web/patch (`P-d` / `P-c` bridge at `x ≈ 220–285`, clearing the `(300, 365)` junction) grows over and clamps across both bare mains; (2) dark steel cover plate `CP-2` overlaps/clamps across both bare mains at `x ≈ 550–620` (notched clear of the `(520, 365)` lung-big junction block, whose body extends ±12 mm to `z≈+36 mm`) so the highway does not cleanly bisect the canvas into upper/lower shelves.
 - Pump (rear cavity behind ~(150,460) lower-left wet zone with board slot): pump → heart visual feed (+ optional soft silicone pulse chamber) → supply main →
   series detours: tee-flange (300,365) down to lung-small zone; tee-flange (520,365) to lung-big zone;
   throat branch valve at (770,365)→(770,300) CLOSED; end of supply main loops into return main at x≈865; return main drains back to pump inlet.
