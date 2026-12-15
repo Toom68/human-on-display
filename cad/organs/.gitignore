@@ -1,0 +1,4 @@
+source/*.obj
+source/*.npz
+build/
+__pycache__/
