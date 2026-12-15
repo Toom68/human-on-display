@@ -943,7 +943,13 @@ class SceneBuilder:
         # Real W9 valve wheel if available, else detailed spoked red handwheel
         valve_stl = resolve_cad("cad/pneumatics/stl/assemblies/ASM_artery_valve_complete.stl")
         if valve_stl:
-            self._place_stl("ThroatValve_CAD", valve_stl, (vx, vy, zs - 6.0), mat=self.mats["valve_red"])
+            self._place_stl(
+                "ThroatValve_CAD",
+                valve_stl,
+                (vx, vy, zs - 6.0),
+                rot=(0.0, 0.0, math.pi * 0.5),
+                mat=self.mats["valve_red"],
+            )
             self._record_cad("W9 Artery Valve Complete", valve_stl, 1)
         else:
             self._make_cyl("ValveBody", 9.0, 14.0, (vx, vy, zs), self.mats["gear_brass"], segs=16)
