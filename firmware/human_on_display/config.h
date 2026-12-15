@@ -10,7 +10,7 @@ namespace hod {
 // ============================================================================
 
 constexpr uint32_t CONFIG_MAGIC   = 0x484F4431u; // "HOD1"
-constexpr uint16_t CONFIG_VERSION = 1;
+constexpr uint16_t CONFIG_VERSION = 2;           // bumped for reconciled Trapped Eye (505,250)
 
 struct ServoCal {
     uint16_t min_us;
@@ -116,7 +116,7 @@ inline Config makeDefaultConfig() {
     c.eye_pos[0] = {370.0f, 140.0f}; // Dominant eye
     c.eye_pos[1] = {795.0f, 330.0f}; // REV4 cloudy eye (behind 5T gear)
     c.eye_pos[2] = {110.0f, 470.0f}; // Crossed-out eye (X-staples)
-    c.eye_pos[3] = {511.0f, 246.0f}; // Trapped eye in gear cluster
+    c.eye_pos[3] = {505.0f, 250.0f}; // Trapped eye in gear cluster (matches d5.py + W5 M2_02)
     c.eye_pos[4] = {440.0f, 330.0f}; // Hidden eye in dark inlet
 
     // Radar
