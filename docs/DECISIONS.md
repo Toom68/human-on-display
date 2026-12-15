@@ -47,3 +47,14 @@ Lean totals: materials+fx ~$174 + mechanical lean ~$195-245 + fluids lean ~$159-
 frame/board ~$40 → realistic full-build total ~$600-800, NOT $350. Options to present to user:
 (a) expand budget, (b) defer liquid loop to a later phase (pipe-highway-ready design), (c) trim organ realism,
 (d) phased spending. Phase 0 study piece unaffected (~A$50).
+
+## INTEGRATION DECISIONS — overnight wave 2 completions (2026-12-16 ~02:15)
+- RADAR: firmware written for HLK-LD2450 (full parser implemented, proven in HA community). W1 research
+  preferred Rd-03D; both 24GHz UART mmWave. DECISION: LD2450 is primary now (working parser wins), Rd-03D
+  remains documented alternative. Cost delta trivial (~A$2.74).
+- MCU: firmware is Arduino-ESP32 C++17 with HAL abstraction. DECISION: ESP32-S3-DevKitC-1 (~A$20) replaces
+  Pico 2 WH as primary MCU. Pin mapping must be reconciled with research/electronics.md wiring architecture
+  (PCA9685/I2C, TB6612, ADC rails identical electrically). Fixer-pass task.
+- BELLOWS position final: (554,280) per W9 interference resolution vs crank gear at (430,330).
+- All worker "UNTESTED physically" caveats stand: nothing is print-validated yet. Phase 0 study piece exists
+  precisely to buy down these risks cheaply.
