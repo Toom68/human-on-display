@@ -1,0 +1,72 @@
+{
+  "_comment": "Human on Display — Editable Behaviour Config (D5 914x610 mm Landscape). Apply over serial via CONFIG SET <key> <val> then CONFIG SAVE, or use simulator/sim.py --config firmware/config/default_config.json",
+  "version": 1,
+  "board": {
+    "width_mm": 914.0,
+    "height_mm": 610.0,
+    "radar_x_mm": 457.0,
+    "radar_y_mm": 580.0,
+    "eyes_mm": {
+      "dominant": [370.0, 140.0],
+      "rev4":     [795.0, 330.0],
+      "crossed":  [110.0, 470.0],
+      "trapped":  [511.0, 246.0],
+      "hidden":   [440.0, 330.0]
+    }
+  },
+  "radar": {
+    "detect_max_dist_mm": 3500.0,
+    "close_dist_mm": 650.0,
+    "target_lost_timeout_s": 1.8,
+    "sudden_move_cms": 45.0
+  },
+  "state_machine": {
+    "startle_duration_s": 1.45,
+    "recover_duration_s": 9.0,
+    "habituation_tau_s": 45.0,
+    "habituation_max": 0.55
+  },
+  "fear_cascade": {
+    "cascade_ratchet_delay_s": 0.45,
+    "cascade_gears_delay_s": 0.90,
+    "cascade_lungs_delay_s": 1.35
+  },
+  "heart": {
+    "heart_bpm_idle": 58.0,
+    "heart_bpm_tense": 136.0,
+    "heart_bpm_metronome": 84.0,
+    "heart_hrv_amount": 0.16,
+    "heart_chaos_r": 3.78
+  },
+  "lungs": {
+    "lung_bpm_idle": 11.5,
+    "lung_bpm_tense": 34.0,
+    "lung_phase_offset": 0.18,
+    "lung_sigh_prob": 0.08
+  },
+  "eye_personalities": {
+    "rev4_delay_s": 0.45,
+    "rev4_quantize_deg": 4.5,
+    "crossed_bias_pan_deg": 7.5,
+    "crossed_bias_tilt_deg": -4.0,
+    "trapped_limit_deg": 18.0,
+    "trapped_tremor_deg": 1.6,
+    "hidden_alone_delay_s": 12.0
+  },
+  "takeover": {
+    "takeover_base_interval_min": 45.0,
+    "takeover_min_interval_min": 14.0,
+    "takeover_escalation_hours": 24.0,
+    "takeover_metronome_s": 12.0,
+    "takeover_fightback_s": 5.0,
+    "separate_takeover_clamp": false
+  },
+  "quiet_and_safety": {
+    "servo_detach_ms": 650,
+    "servo_deadband_deg": 0.35,
+    "motor_max_duty": 0.72,
+    "reveal_timeout_ms": 1500,
+    "thermal_warn_c": 55.0,
+    "thermal_crit_c": 70.0
+  }
+}

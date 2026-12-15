@@ -1,0 +1,189 @@
+#pragma once
+#ifdef ARDUINO_ARCH_ESP32
+
+#include <Arduino.h>
+#include <Wire.h>
+#include <Preferences.h>
+#include <Adafruit_PWMServoDriver.h>
+#include <esp_task_wdt.h>
+#include <esp_system.h>
+#include "hal.h"
+
+namespace hod {
+
+// ============================================================================
+// ESP32 Arduino Hardware Pinout (edit here if your wiring differs)
+// ============================================================================
+struct Esp32Pins {
+    // I2C to PCA9685 servo driver (0x40)
+    static constexpr int I2C_SDA = 21;
+    static constexpr int I2C_SCL = 22;
+
+    // UART2 to Hi-Link HLK-LD2450 mmWave radar (256000 baud)
+    static constexpr int RADAR_RX = 16; // connect to LD2450 TX
+    static constexpr int RADAR_TX = 17; // connect to LD2450 RX
+
+    // 20 kHz ultrasonic PWM outputs for TB6612FNG / DRV8871 motor drivers
+    static constexpr int MOTOR_PWM[NUM_MOTORS] = {25, 26, 27, 14, 12};
+    static constexpr int MOTOR_DIR[NUM_MOTORS] = {32, 33, 13, 15,  4};
+
+    // Heartbeat / ratchet tick pulse output (drives escapement solenoid/servo/stepper)
+    static constexpr int HEART_PULSE_PIN = 18;
+
+    // Hidden-eye reveal retracted endstop (active-low microswitch with internal pullup)
+    static constexpr int REVEAL_ENDSTOP_PIN = 19;
+
+    // Optional external NTC thermistor ADC pin (-1 = use ESP32 internal temp sensor)
+    static constexpr int TEMP_ADC_PIN = -1;
+};
+
+class Esp32Hal : public IHal {
+public:
+    Esp32Hal() : pca_(0x40), pca_ok_(false), heart_pulse_end_ms_(0) {}
+
+    bool begin() {
+        // Watchdog: 4-second timeout, panic/reboot if main loop wedges
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && (ESP_ARDUINO_VERSION_MAJOR >= 3)
+        esp_task_wdt_config_t wdt_cfg = {4000, 0, true};
+        esp_task_wdt_init(&wdt_cfg);
+#else
+        esp_task_wdt_init(4, true);
+#endif
+        esp_task_wdt_add(nullptr);
+
+        // NVS non-volatile storage
+        prefs_.begin("hod", false);
+
+        // I2C + PCA9685 @ 50 Hz
+        Wire.begin(Esp32Pins::I2C_SDA, Esp32Pins::I2C_SCL);
+        Wire.setClock(400000);
+        Wire.beginTransmission(0x40);
+        pca_ok_ = (Wire.endTransmission() == 0);
+        if (pca_ok_) {
+            pca_.begin();
+            pca_.setOscillatorFrequency(27000000);
+            pca_.setPWMFreq(50);
+            // Quiet start: detach all servo outputs
+            for (uint8_t ch = 0; ch < 16; ++ch) {
+                pca_.setPWM(ch, 0, 0);
+            }
+        }
+
+        // Motors: 20 kHz ultrasonic PWM (silent — above human hearing!)
+        for (uint8_t m = 0; m < NUM_MOTORS; ++m) {
+            pinMode(Esp32Pins::MOTOR_DIR[m], OUTPUT);
+            digitalWrite(Esp32Pins::MOTOR_DIR[m], HIGH);
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && (ESP_ARDUINO_VERSION_MAJOR >= 3)
+            ledcAttach(Esp32Pins::MOTOR_PWM[m], 20000, 10);
+            ledcWrite(Esp32Pins::MOTOR_PWM[m], 0);
+#else
+            ledcSetup(m, 20000, 10);
+            ledcAttachPin(Esp32Pins::MOTOR_PWM[m], m);
+            ledcWrite(m, 0);
+#endif
+        }
+
+        pinMode(Esp32Pins::HEART_PULSE_PIN, OUTPUT);
+        digitalWrite(Esp32Pins::HEART_PULSE_PIN, LOW);
+
+        pinMode(Esp32Pins::REVEAL_ENDSTOP_PIN, INPUT_PULLUP);
+
+        // Radar UART2 (HLK-LD2450 default 256000 baud 8N1)
+        Serial2.begin(256000, SERIAL_8N1, Esp32Pins::RADAR_RX, Esp32Pins::RADAR_TX);
+
+        return pca_ok_;
+    }
+
+    // Call each tick to clear finite-width heartbeat actuator pulse
+    void serviceHeartPulse() {
+        if (heart_pulse_end_ms_ != 0 && ::millis() >= heart_pulse_end_ms_) {
+            digitalWrite(Esp32Pins::HEART_PULSE_PIN, LOW);
+            heart_pulse_end_ms_ = 0;
+        }
+    }
+
+    uint32_t millis() const override { return ::millis(); }
+
+    void setServoPulseUs(uint8_t ch, uint16_t pulse_us) override {
+        if (!pca_ok_ || ch >= 16) return;
+        if (pulse_us == 0) {
+            pca_.setPWM(ch, 0, 0); // zero duty -> completely silent idle
+            return;
+        }
+        // Convert microseconds to 12-bit PCA9685 ticks at 50 Hz (20000 us period)
+        uint16_t ticks = static_cast<uint16_t>((static_cast<uint32_t>(pulse_us) * 4096u) / 20000u);
+        pca_.setPWM(ch, 0, ticks);
+    }
+
+    void setMotorDuty(uint8_t ch, float duty) override {
+        if (ch >= NUM_MOTORS) return;
+        bool rev = (duty < 0.0f);
+        float mag = rev ? -duty : duty;
+        if (mag > 1.0f) mag = 1.0f;
+        digitalWrite(Esp32Pins::MOTOR_DIR[ch], rev ? LOW : HIGH);
+        uint32_t raw = static_cast<uint32_t>(mag * 1023.0f);
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && (ESP_ARDUINO_VERSION_MAJOR >= 3)
+        ledcWrite(Esp32Pins::MOTOR_PWM[ch], raw);
+#else
+        ledcWrite(ch, raw);
+#endif
+    }
+
+    void triggerHeartBeat(float intensity, bool /*metronome*/) override {
+        digitalWrite(Esp32Pins::HEART_PULSE_PIN, HIGH);
+        uint32_t width_ms = 45u + static_cast<uint32_t>(intensity * 45.0f);
+        heart_pulse_end_ms_ = ::millis() + width_ms;
+    }
+
+    bool readRevealEndstopRetracted() const override {
+        return digitalRead(Esp32Pins::REVEAL_ENDSTOP_PIN) == LOW;
+    }
+
+    float readTemperatureC() const override {
+        // ESP32 built-in temperatureRead() returns approximate die temp in C
+        return temperatureRead();
+    }
+
+    bool wasBrownoutReset() const override {
+        return esp_reset_reason() == ESP_RST_BROWNOUT;
+    }
+
+    bool isPca9685Healthy() const override { return pca_ok_; }
+
+    void feedWatchdog() override { esp_task_wdt_reset(); }
+
+    int radarAvailable() override { return Serial2.available(); }
+    int radarRead()      override { return Serial2.read(); }
+
+    void serialPrint(const char* s)   override { Serial.print(s); }
+    void serialPrintln(const char* s) override { Serial.println(s); }
+
+    bool nvsReadU32(const char* key, uint32_t& out) override {
+        if (!prefs_.isKey(key)) return false;
+        out = prefs_.getUInt(key, 0);
+        return true;
+    }
+
+    bool nvsWriteU32(const char* key, uint32_t val) override {
+        return prefs_.putUInt(key, val) > 0;
+    }
+
+    bool nvsReadBlob(const char* key, void* buf, size_t len) override {
+        if (!prefs_.isKey(key)) return false;
+        return prefs_.getBytes(key, buf, len) == len;
+    }
+
+    bool nvsWriteBlob(const char* key, const void* buf, size_t len) override {
+        return prefs_.putBytes(key, buf, len) == len;
+    }
+
+private:
+    Adafruit_PWMServoDriver pca_;
+    Preferences             prefs_;
+    bool                    pca_ok_;
+    uint32_t                heart_pulse_end_ms_;
+};
+
+} // namespace hod
+
+#endif // ARDUINO_ARCH_ESP32
