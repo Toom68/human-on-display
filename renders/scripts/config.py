@@ -7,8 +7,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 RENDERS_ROOT = REPO_ROOT / "renders"
 
-# Extra CAD fallback directory (for sibling worker branches not yet merged to main)
-EXTRA_CAD_ROOT = Path(os.environ.get("HOD_EXTRA_CAD", "/tmp/extra_cad"))
+# Extra CAD fallback directory (opt-in only via HOD_EXTRA_CAD_DIR for unmerged sibling branches)
+_extra_cad_env = os.environ.get("HOD_EXTRA_CAD_DIR") or os.environ.get("HOD_EXTRA_CAD")
+EXTRA_CAD_ROOT: Path | None = Path(_extra_cad_env) if _extra_cad_env else None
 
 # Board dimensions (mm) — landscape 914 x 610 mm, total depth ~90 mm
 BOARD_W = 914.0
@@ -41,13 +42,14 @@ def board_to_world(bx: float, by: float, bz: float = 0.0) -> tuple[float, float,
 
 
 def resolve_cad(rel_path: str) -> Path | None:
-    """Resolve a CAD STL path in repo first, then optional extra CAD fallback."""
+    """Resolve a CAD STL path in repo first, then optional opt-in extra CAD fallback."""
     p = REPO_ROOT / rel_path
     if p.exists():
         return p
-    p2 = EXTRA_CAD_ROOT / rel_path
-    if p2.exists():
-        return p2
+    if EXTRA_CAD_ROOT is not None:
+        p2 = EXTRA_CAD_ROOT / rel_path
+        if p2.exists():
+            return p2
     return None
 
 
