@@ -1,0 +1,16 @@
+Starting W18b: checking the repo state, `docs/ART_DIRECTION.md`, `REVIEW_R2.md`, real CAD assets, and the existing `renders/` pipeline before re-rendering the v2 hero set on `w18b-final-renders`.
+
+
+
+Created PR: [W18b: Final beauty renders v2 (real W5-W15 CAD + W26 Quiet Dread art direction)](https://github.com/Toom68/human-on-display/pull/8)
+
+Final v2 beauty renders (10 PNGs, all 1600–2560 px) are ready in [PR #8](https://github.com/Toom68/human-on-display/pull/8).
+
+Pushed to `w18b-final-renders-v2` instead of overwriting `w18b-final-renders`, which already has open [PR #7](https://github.com/Toom68/human-on-display/pull/7) from another worker run.
+
+- **Real CAD loaded (36 groups in <ref_file file="/home/ubuntu/repos/human-on-display/renders/cad_audit.json"/>)**: W8 anatomical heart, big/small lungs + clamp collars, and adipose flesh `F1..F4`; W15 ribcage backplate, sternum rail, rocker, and TPU clamp shoe; W9 bellows & crank drive recessed behind `CP-2` and throat voice rig (`B02..B04`) bolted directly to `CP-3`; W11 dual clamps, junction tees, pulse chamber, and `CLOSED` throat valve; W5 59 gears (Y-down converted, 5 corner orphans & ninja-star occluder removed) + 5 mechanisms; W6 layer plates; W7 eye housings buried behind sockets/plates.
+- **Stand-ins & real materials (9 groups)**: bent hammered/blued 6.3 mm mild-steel ribs, oxidised sheet-metal cover plates (`CP-1..3`) with boolean cutouts & blackened socket bolts, real slack rubber O-ring belt, oiled steel chain, stainless jubilee clips & brass barbs, matte-black shadow-box frame, 72 × 20 mm tarnished `STOP TALKING` tag + 4 clinical marks only, 24 mm acrylic doll-eye optics, frosted/smoked mains, restrained 3-zone focal blood, and translucent amber serous seepage.
+- **Outputs**: 2 hero angles, 5 closeups (including Crossed-Out X-stapled flesh socket), warm-cool vs dim-red dark-inlet lighting study + split comparison, and annotated composition diagram v2 (<ref_file file="/home/ubuntu/repos/human-on-display/renders/RENDERS.md"/>). No web UI surface to test.Image  01_hero_gallery_3quarter.png
+Image  09_annotated_composition_diagram.png
+
+W18b EXITED code 0
