@@ -338,21 +338,22 @@ def make_plumbing_series_loop() -> None:
 
   <!-- W29 DIVE-BEHIND POINTS -->
   <rect x="92" y="168" width="59" height="44" fill="#64748b" fill-opacity="0.35" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/>
-  <circle cx="121" cy="160" r="7" fill="#334155"/><text x="121" y="163" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">D1</text>
+  <circle cx="121" cy="193" r="6" fill="#334155"/><text x="121" y="196" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">D1</text>
   <rect x="213" y="168" width="51" height="44" fill="#64748b" fill-opacity="0.35" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/>
-  <circle cx="238" cy="160" r="7" fill="#334155"/><text x="238" y="163" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">D2</text>
+  <circle cx="238" cy="193" r="6" fill="#334155"/><text x="238" y="196" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">D2</text>
   <rect x="473" y="168" width="64" height="44" fill="#64748b" fill-opacity="0.35" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/>
-  <circle cx="505" cy="160" r="7" fill="#334155"/><text x="505" y="163" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">D3</text>
+  <circle cx="505" cy="193" r="6" fill="#334155"/><text x="505" y="196" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">D3</text>
   <rect x="660" y="168" width="50" height="44" fill="#64748b" fill-opacity="0.35" stroke="#334155" stroke-width="1" stroke-dasharray="3,2"/>
-  <circle cx="685" cy="160" r="7" fill="#334155"/><text x="685" y="163" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">D4</text>
+  <circle cx="685" cy="193" r="6" fill="#334155"/><text x="685" y="196" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#ffffff">D4</text>
   <text x="420" y="287" font-size="8" font-weight="bold" text-anchor="middle" fill="#334155">Grey bands D1–D4 = both mains dive BEHIND CP-1 · Flesh P-d · CP-2 · CP-3 (W29) — joints stay reachable</text>
   <!-- W29 CAPILLARY WEB -->
-  <rect x="396" y="62" width="208" height="52" rx="4" fill="#fff1f2" stroke="#9f1239" stroke-width="1.4"/>
+  <rect x="396" y="60" width="208" height="62" rx="4" fill="#fff1f2" stroke="#9f1239" stroke-width="1.4"/>
   <text x="500" y="75" font-size="8.6" font-weight="bold" text-anchor="middle" fill="#9f1239">4 mm CAPILLARY WEB CAP-1..4 (W29)</text>
   <path d="M 404 88 C 440 80, 470 98, 500 88 S 560 80, 596 90" fill="none" stroke="#be123c" stroke-width="1.6" stroke-dasharray="5,2"/>
   <rect x="440" y="84" width="6" height="8" fill="#111827"/><rect x="520" y="83" width="6" height="8" fill="#111827"/>
   <polygon points="476,84 486,92 476,100" fill="#f59e0b" stroke="#92400e"/>
-  <text x="500" y="108" font-size="7.2" text-anchor="middle" fill="#881337">SEALED static fill · P-clips every 80–120 mm · ▶ needle valve on CAP-4 only</text>
+  <text x="500" y="106" font-size="7.4" text-anchor="middle" fill="#881337">SEALED static fill · P-clips every 80–120 mm</text>
+  <text x="500" y="117" font-size="7.4" font-weight="bold" text-anchor="middle" fill="#92400e">▶ needle valve on CAP-4 only</text>
 
   <!-- REAR WET BAY -->
   <rect x="18" y="324" width="804" height="122" rx="6" fill="#fef2f2" stroke="#991b1b" stroke-width="1.8"/>

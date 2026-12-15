@@ -593,7 +593,7 @@ def build_chapters_0_to_6(img: Callable[[str], str], svg: Callable[[str], str]) 
   <div class="ch-header">
     <div class="ch-num">Chapter 6 · Phase 3 Build · Closed-Loop Circulation</div>
     <h1>Plumbing: Pipe Highway, Pump &amp; Leak Test</h1>
-    <p class="ch-lead">Plumb the pure-series blood loop: paired 12 mm rigid acrylic mains, 4 mm silicone vessels, two R2 compliant aneurysm pulse chambers, 42 mL rear header reservoir, drip gutter, and mandatory 24-hour leak test.</p>
+    <p class="ch-lead">Plumb the pure-series blood loop: paired 12 mm rigid acrylic mains that dive behind 4 cover points, a sealed 4 mm silicone capillary web with an inline needle valve, two R2 compliant aneurysm pulse chambers, 42 mL rear header reservoir, drip gutter, and mandatory 24-hour leak test.</p>
   </div>
 
   <div class="fig">

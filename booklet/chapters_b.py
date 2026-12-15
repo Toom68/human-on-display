@@ -15,10 +15,10 @@ def _build_plate_index_rows(repo_root: Path) -> tuple[str, str, int]:
         rows.append(
             f"<tr>"
             f"<td><code>{pid}</code></td>"
-            f"<td>{p['phase']}</td>"
+            f"<td>{p['phase'].split(' — ')[0]}</td>"
             f"<td><strong>{' + '.join(sorted(p['materials']))}</strong></td>"
             f"<td class='num'>{p['parts']}</td>"
-            f"<td class='num'>{' · '.join(sorted(p['profiles']))}</td>"
+            f"<td>{'<br/>'.join(sorted(p['profiles']))}</td>"
             f"<td class='num'>{p['mass']:.1f} g</td>"
             f"<td style='text-align:center;'>☐</td>"
             f"</tr>"
@@ -403,7 +403,7 @@ def build_chapters_7_to_appendix(
       <th>Build Phase</th>
       <th>Material</th>
       <th class="num">Parts</th>
-      <th class="num">Profile(s)</th>
+      <th>Profile(s)</th>
       <th class="num">Est. Mass</th>
       <th style="text-align:center;">Done</th>
     </tr>
