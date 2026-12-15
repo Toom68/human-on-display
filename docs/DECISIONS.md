@@ -73,3 +73,15 @@ frame/board ~$40 → realistic full-build total ~$600-800, NOT $350. Options to 
   months-long display); bellows becomes quick-swap cartridge + spares design; radar gets foil shield +
   vibration isolation + ghost filtering; PharMed BPT pump tube; PV19 permanent alizarin for blood.
   N20s may still power intermittent/stall-tolerant duties. BOM costs adjust slightly up (+A$20-40) - worth it.
+
+## COMPRESSION THESIS — user directive 2026-12-16 08:20 (supersedes negative-space minimalism)
+User: "its supposed to be as if a horrible person shoved a human being into a photo frame. not just framing
+the machine. the entire frame should be covered in machinery and gears as humans are too big to shove into a frame"
+DENSITY = COMPRESSION. The frame CONTAINS the organism. Coverage must reach all edges; things press against
+the frame. ART_DIRECTION restraint rules still apply to blood/literalism/materials — density comes from
+system reach (meshed trains, vessel networks, flesh spread), never floating decoration.
+Also user directives same session: pipes must feel CONNECTED (branch/dive/web, not bars across); total printed
+mass target < 3kg (from 5.7kg) via shell moulds, sparse thin plates, elimination of hidden tiles.
+- FLESH INTEGRATION checkpoint (user note 2026-12-16): flesh must bridge/wrap/connect into machinery
+  (membrane webs, strands into mechanism gaps, growth over pipes), never read as disconnected islands.
+  Verify in W29 compression re-render; physical build reinforces via fascia-strand fabrication techniques.
