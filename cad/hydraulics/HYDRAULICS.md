@@ -1,0 +1,240 @@
+# HYDRAULICS HARDWARE CAD & PLUMBING MANUAL — *HUMAN ON DISPLAY*
+
+**Worker:** W11 (Hydraulics Hardware CAD)  
+**Aligned with:** `research/fluids.md` (W2), `docs/LAYOUT.md`, `docs/DECISIONS.md`, `research/mechanical.md` (W4)  
+**Target Printer:** Bambu Lab A1 Mini (180 × 180 × 180 mm, 0.4 mm nozzle, PETG + TPU 95A)  
+**Status:** **DIGITALLY VALIDATED (37/37 STL & 3MF parts manifold/watertight)** — **NEEDS PRINT TEST & PHYSICAL PRESSURE TEST**
+
+---
+
+## 1. Design Basis & Parametric Assumptions
+
+All 37 printable parts are generated from a single parametric source (`src/params.py` + `src/build_all.py`). Dimensions are aligned with `research/fluids.md` (W2) and `docs/LAYOUT.md`:
+
+| Parameter | Locked Value | Source / Notes |
+|---|---|---|
+| Rigid clear mains (Pipe Highway) | **12.0 mm OD × 10.0 mm ID** clear acrylic | W2 lean recommendation + W11 spec (`MAIN_PIPE_OD = 12.0`) |
+| Dual-rail centre-to-centre spacing | **26.0 mm** (matches `LAYOUT.md` y≈365 & y≈392) | Parametric (`HIGHWAY_RAIL_SPACING = 26.0`) |
+| Pipe highway datum height | **14.0 mm** above layer plate | Identical across all clamps & junction blocks for dead-level runs |
+| Organic vessels (arteries/veins) | **4.0 mm ID × 6.0 mm OD** clear silicone | W2 verified eBay AU listing (`ORGANIC_TUBE_ID = 4.0`) |
+| Pump leads | **3.0 mm ID × 5.0 mm OD** BPT/silicone | Fits 4 mm barbs with warm-water stretch |
+| Peristaltic pump envelope | **Up to 82 × 44 × 44 mm** bay | Fits **both** Kamoer KPHM100 (~79×42.5×42.5 mm, UNVERIFIED dims) and generic 60×40×40 mm 12V pumps |
+| Backing board thickness | **9–12 mm** MDF/ply (bulkhead clamps 6–15 mm) | Store-cut; zero builder woodwork |
+| Rear service cavity depth | **30.0 mm** behind backing board | Reservoir is 28.3 mm total; pump recesses through board slot (see §3.3) |
+| Fasteners | **M3 & M4 stainless** (matches W4 BOM kit) | Captive hex nut pockets + self-tapping 2.8 mm PETG bosses |
+| Fluid | **Thermaltake T1000 Red** (PG-based coolant) | W2 §4; **treat as staining** — leak containment is mandatory |
+
+> **Regenerating for different pipe/tube sizes (e.g., 16 mm OD acrylic mains):** Edit `src/params.py` and run `python3 src/build_all.py`. All 37 STLs, 3MFs, validation reports, and preview sheets regenerate in ~11 seconds.
+
+---
+
+## 2. Complete Part Inventory & Print Settings (Bambu Lab A1 Mini)
+
+All 37 parts are validated **watertight, single-body, manifold**, and fit comfortably inside 180 × 180 × 180 mm (largest part: `06_drip_gutter_segment` at 162.0 × 42.5 × 32.0 mm).
+
+### 2.1 Print Quantity & Material Schedule
+
+| Subsystem | Part File (`stl/` & `3mf/`) | Material | Build Qty | Bounding Box (mm) | Notes |
+|---|---|---|---:|---|---|
+| **1. Pipe Clamps** | `01_clamp_dual_base` | PETG | 6–8 | 22 × 80 × 14 | Bolt every 100–150 mm along highway |
+| | `01_clamp_dual_cap` | PETG | 6–8 | 22 × 58 × 14 | Side-slotted keyhole ears (tool-free lift-off) |
+| | `01_clamp_single_base` | PETG | 2–4 | 22 × 52 × 14 | Single-rail ends / transitions |
+| | `01_clamp_single_cap` | PETG | 2–4 | 22 × 32 × 14 | Side-slotted cap |
+| | `01_clamp_gasket_tpu` | TPU 95A | 14–20 | 16 × 17 × 21 | Split C-sleeve liner (or use 12×2 mm O-rings) |
+| | `01_clamp_thumbscrew_m3` | PETG | 22–30 | 15 × 15 × 11 | Press-fit onto M3×20 mm hex bolts |
+| **2. Junctions** | `02_junction_tee_detour` | PETG | 2–4 | 62 × 60 × 26 | **Primary:** internal septum forces 100% series detour |
+| | `02_junction_tee_straight` | PETG | 1–2 | 52 × 60 × 26 | Straight-through + 1 branch (throat stub / bleed) |
+| | `02_junction_cross` | PETG | 0–1 | 52 × 76 × 26 | Optional dual-branch cross |
+| | `02_junction_end_barb` | PETG | 4 | 52 × 44 × 26 | Highway ends (`x≈70` & `x≈865`) |
+| | `02_junction_gland_collar` | PETG | 8–12 | 22 × 30 × 9 | 2-bolt compression flange per 12 mm socket |
+| | `02_junction_tpu_seal` | TPU 95A | 8–12 | 16 × 16 × 5 | Conical packing ring per 12 mm socket |
+| **3. Throat Valve** | `03_valve_body` | PETG | 1 | 79 × 44 × 18 | Raised internal weir/seat + 4 mm barbs |
+| | `03_valve_bonnet` | PETG | 1 | 30 × 30 × 18 | Octagonal turret with M10×1.75 thread |
+| | `03_valve_diaphragm_tpu` | TPU 95A | 1 | 30 × 30 × 3 | Isolates liquid from stem (zero stem leak!) |
+| | `03_valve_stem` | PETG | 1 | 11 × 11 × 26 | M10×1.75 plunger + 5 mm square tang |
+| | `03_valve_handwheel` | PETG | 1 | 43 × 43 × 7 | 8-spoke industrial wheel (paint aged red) |
+| **4. Pump & Bulkhead** | `04_pump_cradle` | PETG | 1 | 124 × 84 × 22 | Universal 60–80 × 40–43 mm pump bay |
+| | `04_pump_clamp_bar` | PETG | 1 | 16 × 58 × 7 | Optional rigid top saddle (or use Velcro strap) |
+| | `04_pump_grommet_tpu` | TPU 95A | 4 | 19 × 19 × 12 | Hourglass vibration-isolation mounts |
+| | `04_bulkhead_body` | PETG | 2 | 25 × 22 × 67 | M14×2.0 through-board fitting (inlet & outlet) |
+| | `04_bulkhead_nut` | PETG | 2 | 25 × 22 × 8 | Matching M14×2.0 hex locknut |
+| | `04_bulkhead_gasket_tpu` | TPU 95A | 4 | 22 × 22 × 2 | 2× per bulkhead (front + rear of MDF) |
+| **5. Fill / Drain** | `05_fill_bleed_body` | PETG | 1 | 72 × 38 × 28 | High-point inline tee + M16×2.0 syringe riser |
+| | `05_fill_bleed_cap` | PETG | 2 | 24 × 24 × 14 | Knurled M16×2.0 cap (fits fill port + reservoir) |
+| | `05_fill_bleed_gasket_tpu` | TPU 95A | 2 | 14 × 14 × 2 | Cap face-seal disc |
+| | `05_drain_body` | PETG | 1 | 72 × 36 × 28 | Low-point tee + protected internal drain barb |
+| | `05_drain_cap` | PETG | 1 | 27 × 22 × 15 | Knurled M14×2.0 cap with tether-cord lug |
+| | `05_drain_gasket_tpu` | TPU 95A | 1 | 12 × 12 × 2 | Cap face-seal disc |
+| **6. Drip System** | `06_drip_gutter_segment` | PETG | 5 | 162 × 43 × 32 | Modular 150 mm sloped (1.8°) lap+dovetail gutter |
+| | `06_drip_gutter_endcap` | PETG | 1 | 17 × 36 × 22 | Upstream high-end plug |
+| | `06_drip_sump_window` | PETG | 1 | 92 × 73 × 54 | Visible tell-tale sponge window sump |
+| | `06_drip_sponge_carrier` | PETG | 1 | 75 × 39 × 24 | Slide-out tray for white cellulose/melamine sponge |
+| | `06_pump_drip_tray` | PETG | 1 | 146 × 74 × 36 | Rear catchment tray + electronics splash shield |
+| **7. Reservoir** | `05_reservoir_body` | PETG (clear) | 1 | 118 × 64 × 23 | ~42 mL baffled rear-cavity header/de-aerator |
+| | `05_reservoir_lid` | PETG (clear) | 1 | 76 × 54 × 5 | 6-bolt cover plate |
+| | `05_reservoir_gasket_tpu` | TPU 95A | 1 | 76 × 54 × 2 | Full-perimeter sealing gasket |
+
+### 2.2 Slicer Settings for Watertight FDM Parts (Bambu Studio, A1 Mini)
+
+> **HONESTY WARNING (aligned with W2 `research/fluids.md` §2.4 & §5.8):** Standard FDM prints can weep slowly through microscopic inter-layer pores. Every fluid-contact part below **MUST** be sliced for watertightness, sealed internally if needed, and pass the 24-hour water+dye bench test (§6) before final fluid. If any printed wetted part still weeps, use the **Zero-Printed-Wetted-Parts Fallback** (§3.4).
+
+- **Structural dry parts** (clamps, pump cradle, handwheel, drip gutters): PETG, 0.20 mm layers, 3–4 walls, 25% gyroid infill. Seal drip gutter floor seams with a thin smear of clear neutral-cure silicone.
+- **Fluid-contact PETG parts** (junctions, valve body, bulkheads, fill/drain, reservoir):
+  - **Layer height:** `0.16 mm` (tighter interlayer fusion).
+  - **Walls:** `5 perimeters` (2.0 mm solid shell) + **100% rectilinear infill** on all fluid chambers and barbs.
+  - **Flow ratio:** `1.02` (2% deliberate over-extrusion to close micro-voids).
+  - **Nozzle temp:** Upper end of PETG range (`245–255 °C`) with **part cooling fan ≤ 30%** for maximum layer-to-layer weld strength.
+  - **Seam position:** `Random` (prevents a continuous vertical Z-seam leak channel).
+  - **Supports:** Organic tree supports *only* on horizontal barbs and under `04_bulkhead_body` hex flange (zero supports inside internal fluid bores).
+  - **Optional waterproofing insurance:** Swish a thin coat of 2-part clear epoxy or brush thin neutral-cure silicone over internal wetted walls and cure 24 h (keep clear of O-ring grooves and threads).
+- **TPU 95A gaskets & grommets:** `0.16 mm` layers, `100% infill` (gaskets) or `25% gyroid` (pump isolation grommets for softer acoustic compliance), `20–25 mm/s` max speed, `3.6 mm³/s` max volumetric flow.
+
+---
+
+## 3. Key Engineering Decisions
+
+### 3.1 Deliverable 3 — Throat Artery Valve Evaluation
+- **Candidate A (FDM Ball/Gate Valve):** Rejected. Moving balls/gates at 4 mm scale suffer from FDM layer-line abrasion and dynamic stem-seal weeping under months of static head.
+- **Candidate B (Dummy Non-Functional Prop Only):** Safe, zero leak path, but cannot hold live fluid pressure if the builder wants real red fluid up to the valve inlet.
+- **Chosen Design — Two-Part Diaphragm Shutoff Valve (`03_valve_*`):**
+  - A clamped **TPU 95A diaphragm** separates the wetted chamber from the M10×1.75 threaded bonnet and stem completely — **zero dynamic stem seal**.
+  - Screwing the 8-spoke handwheel down presses the TPU diaphragm onto a rounded internal weir, holding **>0.3 bar** dead-tight.
+  - **CRITICAL SAFETY RULE (per W2 §1.1 & §5.6):** A peristaltic pump is positive-displacement — **NEVER install a closed valve in series downstream of the pump.** Mount this valve **ONLY** on the dead-end throat branch (`(770,365) → (770,300)`), OR run the throat artery as a **pre-filled, sealed dark-fluid decorative stub** (W2 §5.6 recommendation) so the live loop has zero dead legs and zero extra leak paths.
+
+### 3.2 Deliverable 7 — Reservoir Decision: Header Reservoir vs Sealed Loop
+- **Pure Sealed Loop (No Reservoir):** Rejected. Silicone tubing is vapour-permeable; in Brisbane's warm climate, losing even 2–3 mL over weeks pulls static air gaps into the clear 12 mm pipe highway and makes initial bleeding miserable for a beginner.
+- **Chosen Design — Compact ~42 mL Baffled Header / Expansion Reservoir (`05_reservoir_*`):**
+  - Outer envelope `76 × 54 × 28.3 mm` (body + TPU gasket + bolted lid) — **fits cleanly inside the 30 mm rear service cavity**.
+  - **Four functions in one part:** (1) Automatic **de-aerator / bubble trap** via internal vertical baffle, (2) **3–6 month evaporation buffer**, (3) **thermal expansion air cushion** (~10 mL headspace keeps static pressure <0.1 bar across 15–35 °C Brisbane swings), (4) **top M16×2.0 fill/bleed port**.
+  - **Placement rule (W2 §5.3):** Always plumb the header reservoir on the **return side (immediately upstream of the pump inlet)**, never between pump outlet and arteries, so its air cushion does not damp visible arterial pulsation!
+
+### 3.3 Rear Service Cavity Depth Budget (Pump Fit)
+- **Constraint:** Rear service cavity is **30 mm**, while verified 12V peristaltic pumps (Kamoer KPHM100 ~42.5 mm, generic ~40 mm) exceed 30 mm.
+- **Solution:** Mount `04_pump_cradle` over a store-cut slot/pocket in the 9–12 mm MDF backing board (per W2 §5.7 & `docs/DECISIONS.md`) so the pump body recesses ~12 mm into the board thickness and protrudes **≤ 29 mm** into the rear cavity (hidden on the front behind a layer-plate gear/cover at `(150,150)`). All 4 mounting bolts pass through `04_pump_grommet_tpu` hourglass isolators — **zero metal-to-MDF contact**.
+
+### 3.4 Hybrid Zero-Printed-Wetted-Parts Fallback (W2 §5.8 Alignment)
+If print testing reveals weeping in any printed wetted junction block, the builder can keep 100% of the printed clamps (`01_clamp_*`), pump mount (`04_pump_*`), drip containment (`06_drip_*`), and throat valve prop (`03_valve_*`), and substitute off-the-shelf **Pope 10 mm clear vinyl sleeves + brass 10→4 mm barbed reducers + stainless mini clamps** (from `research/fluids.md`) concealed inside our printed flange clamps.
+
+---
+
+## 4. Series Loop Routing Schematic
+
+Per `docs/DECISIONS.md` and `research/fluids.md §5.2`, **the loop is strictly pure series** (parallel 4 mm branches off a 10 mm ID main suffer ~390× higher flow resistance and starve).
+
+```
+FRONT FACE (914 x 610 mm, Y up) — Pipe Highway at P2 plane (+24 mm)
+================================================================================
+  [High Point: 05_fill_bleed_body above heart / top of return]
+                                                                 (855,140)
+  (70,365)                                                       THROAT
+  [End Barb]═══[Clamp]═══[Detour 300,365]═══[Detour 520,365]═══╗ (dry/dark stub)
+  SUPPLY MAIN (12mm OD)       │    ▲             │    ▲        ║   ▲
+  (bright red)                ▼    │             ▼    │        ║  [03_valve] CLOSED
+                         Lung Small          Lung Big          ║  (770,300)
+                         (400,470)           (710,440)         ║
+                                                               ║ (865,365->392)
+  (70,392)                                                     ║ End-Barb U-loop
+  [End Barb]═══[Clamp]═══[Clamp]════════════[Clamp]════════════╝
+  RETURN MAIN (12mm OD, darker/tinted return)
+      │
+      ▼ (through 04_bulkhead_body at ~(150,150) into rear cavity)
+  ──────────────────────────────────────────────────────────────────────────────
+  [06_drip_gutter_segment x5 (sloped 1.8° → left)] ──► [06_drip_sump_window]
+                                                         (WHITE TELL-TALE SPONGE)
+                                                               ▲
+REAR SERVICE CAVITY (30 mm) — WET ZONE LOWER-LEFT, ELECTRONICS UPPER-RIGHT!
+================================================================================
+  Bulkhead Return ──► [05_reservoir_body] (42 mL header/de-aerator, HIGH point)
+                            │ (lower outlet, bubble-free)
+                            ▼
+                      [05_drain_body] (LOW point, capped + tethered)
+                            │
+                            ▼
+                  ┌─── [04_pump_cradle on 4x TPU grommets] ───┐
+                  │         Kamoer KPHM100 / 12V Pump         │
+                  └───► Bulkhead Supply ──► (70,365) Supply   │
+                  ┌─── [06_pump_drip_tray + splash shield] ───┘
+                  │     (optional Adafruit leak sensor)
+                  └──── 4 mm weep tube ──► [06_drip_sump_window] (visible front!)
+```
+
+---
+
+## 5. Step-by-Step Assembly Order
+
+1. **Dry-fit & deburr all printed threads:** Test-screw `03_valve_stem` into `03_valve_bonnet`, `04_bulkhead_nut` onto `04_bulkhead_body`, and `05_fill_bleed_cap` / `05_drain_cap` onto their bodies. Cycle each thread 3–4 times with a tiny smear of silicone grease until smooth.
+2. **Cut & chamfer acrylic mains (W2 §2.2):** Mask cut lines, cut with 32 TPI hacksaw in a mitre jig, deburr ID/OD, sand ends flat (240→400 grit), chamfer OD slightly, flush all swarf with water (**never use alcohol/acetone on acrylic**).
+3. **Assemble Throat Valve (`03_valve_*`):** Seat `03_valve_diaphragm_tpu` on `03_valve_body` raised bead, bolt `03_valve_bonnet` down with 4× M3×16 mm bolts in a cross pattern, thread `03_valve_stem` in until finger-firm on diaphragm (CLOSED), press `03_valve_handwheel` onto 5 mm square tang, lock with M3×10 mm screw.
+4. **Assemble Header Reservoir (`05_reservoir_*`):** Seat `05_reservoir_gasket_tpu`, bolt `05_reservoir_lid` with 6× M3×12 mm bolts (cross pattern), install `05_fill_bleed_gasket_tpu` inside `05_fill_bleed_cap`.
+5. **Pre-assemble Pipe Highway on Bench:** Slide `02_junction_gland_collar` + `02_junction_tpu_seal` onto each 12 mm acrylic pipe end, lubricate two `12×2 mm` silicone O-rings with food-grade silicone grease inside each junction socket, push acrylic pipe 15 mm home to internal stop, and tighten the 2× M3×16 mm gland bolts evenly.
+6. **Attach 4 mm Silicone Organic Tubing:** Warm tube tips in hot tap water (~60 °C) for 10 seconds if tight, push fully over all 3 barb tiers until seated against the octagonal collar, and tighten a **mini stainless jubilee clip (8–12 mm)** squarely in the recessed jubilee land.
+7. **Bench Pressure / Tightness Test (§6) — DO NOT MOUNT IN FRAME YET!**
+8. **Mount Rear Wet Zone & Bulkheads:** Drill 14 mm holes in MDF at bulkhead positions, install `04_bulkhead_body` with `04_bulkhead_gasket_tpu` on **both** faces of MDF + `04_bulkhead_nut`. Mount `04_pump_cradle` via 4× `04_pump_grommet_tpu` + M4 bolts with wide washers. Mount `06_pump_drip_tray` directly underneath with its 36 mm splash shield facing the electronics bay, and run its 4 mm weep tube forward to `06_drip_sump_window`.
+9. **Mount Front Pipe Highway & Drip Gutters:** Bolt `01_clamp_dual_base` every 100–150 mm using a straightedge/level, snap `01_clamp_gasket_tpu` onto mains, slide `01_clamp_dual_cap` on, secure with M3×20 mm bolts fitted with `01_clamp_thumbscrew_m3`. Chain 5× `06_drip_gutter_segment` + `06_drip_gutter_endcap` (dab neutral-cure silicone in each lap+dovetail joint + M3 bolt tabs) sloping down into `06_drip_sump_window`, and slide in `06_drip_sponge_carrier` loaded with a dry **white** cellulose/melamine sponge.
+
+---
+
+## 6. Mandatory Pressure / Tightness Test (BEFORE Final Fluid!)
+
+**Never fill an untested loop with red coolant inside the finished frame.**
+
+1. **Lay the assembled loop flat on a workbench** over dry white paper towels (one towel under every junction, valve, bulkhead, reservoir, and pump head).
+2. **Mix test fluid:** 300 mL **distilled/tap water + 5 drops blue or green food dye** (cheap, washes off bench easily, high contrast on white paper).
+3. **Static 24-hour head test:** Fill loop via `05_fill_bleed_body` / reservoir until full, cap tightly, and leave undisturbed for **24 hours**. Inspect every paper towel under bright light for any coloured spot.
+4. **Low-pressure 0.3 bar syringe proof test:** Attach a 20–50 mL syringe to `05_fill_bleed_body` (with throat valve CLOSED and loop capped). Gently compress the plunger to **~20–25% air compression** (~0.25–0.30 bar gauge — **do not exceed 0.5 bar!**) and hold 15 minutes. Verify zero drips at all O-ring glands, barbed joints, reservoir lid, and throat valve downstream port.
+5. **4-hour dynamic pump run:** Power the peristaltic pump at max fear-state PWM for **4 continuous hours** on the bench. Verify:
+   - Zero weeping on any paper towel.
+   - Zero tube walk-off on pump outlet barbs.
+   - Acceptable acoustic noise at 1 m in a quiet room (check TPU isolation).
+6. **Drain & flush:** Open `05_drain_cap`, attach spare 4 mm drain hose to the internal drain barb into a cup, drain dye water, flush once with plain distilled water, and drain completely.
+
+---
+
+## 7. Final Fill & Air-Bleed Procedure
+
+1. Mount tested loop into frame; confirm all electronics are powered **OFF** and covered during filling.
+2. Unscrew `05_fill_bleed_cap` on `05_reservoir_body` (and loosen `05_fill_bleed_body` cap 1 turn to expose the bleed-relief vent slot).
+3. Draw **Thermaltake T1000 Red** coolant into a 50 mL syringe and slowly fill the header reservoir.
+4. Jog the peristaltic pump at **30–40% PWM** in 5-second bursts while topping up the reservoir (never let the pump run dry for >10 s).
+5. Watch the front `05_fill_bleed_body` vent slot: as soon as solid bubble-free red fluid reaches the slot, snug the front fill/bleed cap tight.
+6. **Burp trapped air:** Gently tilt the frame ±15° left/right and lightly tap the 12 mm acrylic mains with a knuckle to dislodge bubbles toward the rear header reservoir.
+7. Run pump at fear-state speed for **15 minutes** with reservoir cap loose 1 turn so micro-bubbles vent into the headspace.
+8. Top up reservoir to **~75% full** (leaving **~10 mL air cushion** at top for thermal expansion!), screw cap firm hand-tight, and verify the white tell-tale sponge in `06_drip_sump_window` is bone dry.
+
+---
+
+## 8. Torque & Clamp Specifications
+
+| Fastener / Clamp | Target Tightness | Practical Beginner Rule |
+|---|---|---|
+| Mini stainless jubilee clips (8–12 mm on 4 mm PETG barbs) | **0.4–0.6 N·m** | Tighten until hose just indents slightly, then **+1/4 turn max**. Over-torquing will crush/crack a PETG barb! |
+| `01_clamp_thumbscrew_m3` (pipe highway clamps) | **Hand-snug** | Tighten until TPU gasket lightly grips acrylic pipe (no sliding by hand). Never bow the cap. |
+| `02_junction_gland_collar` (2× M3×16 mm) | **0.3–0.5 N·m** | Alternate left/right bolts 1/2 turn at a time until collar sits ~1 mm proud of flange face. |
+| `03_valve_bonnet` (4× M3×16 mm) & `05_reservoir_lid` (6× M3×12 mm) | **0.4–0.5 N·m** | Cross-pattern tightening until TPU gasket compresses ~0.3 mm evenly all around. |
+| `04_bulkhead_nut` (M14×2.0 printed hex nut) | **Firm hand-tight + 1/8 turn** | Use fingers or gentle spanner; compress TPU washers ~0.3 mm against MDF. |
+| `04_pump_cradle` M4 mounting bolts (into TPU grommets) | **Snug only** | Stop as soon as washer seats on TPU flange — crushing the grommet defeats vibration isolation! |
+| `05_fill_bleed_cap` / `05_drain_cap` (knurled) | **Firm finger-tight** | Zero tools required; TPU disc seals cleanly at finger torque. |
+
+---
+
+## 9. Service Schedule
+
+| Interval | Action |
+|---|---|
+| **Weekly (5 sec)** | Glance at the **white tell-tale sponge** in `06_drip_sump_window`. Any pink/red tint = immediate leak investigation before it can spread. |
+| **Monthly** | Check fluid level in `05_reservoir_body` (or via fill port). Top up 2–5 mL distilled water / T1000 if silicone-wall evaporation lowered the level. |
+| **Every 3 months** | Inspect peristaltic pump roller tube for flat-spotting or thinning; verify rear `06_pump_drip_tray` is dry; wipe any dust from acrylic mains with **water + mild soap only** (never alcohol!). |
+| **Every 6–12 months** | Drain loop via `05_drain_body` into a cup, flush once with distilled water, refill with fresh Thermaltake T1000 Red (replenishes biostatic PG/inhibitors), and **replace peristaltic pump head tube** (preventive maintenance before fatigue split). |
+
+---
+
+## 10. Honesty Register (What Is Verified vs Untested)
+
+- **DIGITALLY VALIDATED:** All 37 STL and 3MF files generated via `manifold3d` and independently verified with `trimesh` (`validation_report.json`): 37/37 watertight, consistent winding, positive enclosed volume, single connected body (`body_count == 1`), and within Bambu Lab A1 Mini `180 × 180 × 180 mm` build volume.
+- **NEEDS PRINT TEST (First-Article Coupon Before Full Print):**
+  1. Print **1× `05_fill_bleed_body` + `05_fill_bleed_cap`** to verify `THREAD_CLEARANCE = 0.40 mm` on your specific PETG spool.
+  2. Print **1× `02_junction_end_barb` + `02_junction_gland_collar` + `02_junction_tpu_seal`** to verify `12.35 mm` acrylic pipe slip-fit and 4 mm silicone barb interference.
+  3. Print **2× `06_drip_gutter_segment`** short test ends to verify `0.30 mm` dovetail/lap clearance.
+- **NEEDS PHYSICAL PRESSURE TEST:**
+  - Actual watertightness of FDM PETG fluid chambers and `03_valve_*` TPU diaphragm shutoff at 0.3 bar is **plausible engineering but physically untested** until the §6 24-hour water+dye bench test passes.
+  - Exact Kamoer KPHM100 dimensions (~79×42.5×42.5 mm) are **UNVERIFIED** (per W2); measure the physical pump before cutting the MDF board slot.
