@@ -1,1 +1,81 @@
 Starting the electronics + sensing research pack: I'll verify radar modules, MCU, servos, motors, PSUs and drivers against live AU listings, then deliver the full markdown report with costed BOM.
+
+# HUMAN ON DISPLAY: Electronics + Sensing Research Pack
+
+**Evidence date:** all listings were checked in a browser on **2026-12-16 (AEST)**. Prices are AUD inc GST unless noted. Anything I could not confirm on a live page is marked **UNVERIFIED**.
+
+**Budget warning first:** the recommended electronics BOM comes to **A$319.24** before shipping and before the pump. With the pump it is **A$339.89**. That uses almost the whole A$200–350 build budget. The lean path in §8 brings it to about **A$215–270**. The orchestrator has to make a call on this; see §8.
+
+---
+
+## 0. Decisions at a glance
+
+| Area | Recommendation | Fallback / alternative |
+|---|---|---|
+| Radar (X/Y + distance) | **Ai-Thinker Rd-03D** (Core Electronics, A$17.25, in stock) | **Hi-Link HLK-LD2450** (eBay AU, A$19.99, VIC stock) |
+| Microcontroller | **Raspberry Pi Pico 2 WH** (RP2350, Core, A$14.30, in stock) | ESP32-S3-DevKitC-1 N16R8 (eBay AU, A$19.99) |
+| Servo control | **PCA9685 16-channel I2C board** | Direct GPIO (not recommended at 14 servos) |
+| Servos | **Feetech FS90MG** metal-gear micro ×13 + **MG996R** ×1 for the ribcage | MG90S (eBay AU A$5.95), Adafruit MG90D (A$19.50) for the dominant eye |
+| Gear motors | **GA12-N20 12 V 30 rpm metal gear** ×3 | JGA25-370 12 V (25 mm class) for the heaviest train |
+| Motor driver | **Pololu TB6612FNG** ×2 (4 channels: 3 motors + pump) | DRV8871 (one channel, for a larger pump only) |
+| Power | **12 V main**, local buck converters to 6 V (servos) and 5 V (logic) | 5 V-only architecture (rejected; see §5) |
+| PSU | **Mean Well GST60A12-P1M 12 V 5 A 60 W** (Core, A$46.05) plus IEC lead | Altronics M8941 12 V 7.5 A plugpack (A$69.95, RCM UNVERIFIED) |
+| Kill switch | Rocker switch (16 A at 12 V) in the 12 V+ line after a 5 A fuse. Firmware defaults to motors off. | Mushroom e-stop (A$9.56), optional |
+
+---
+
+## 1. mmWave radar for person position
+
+### 1.1 What the job needs
+The piece needs each person's **X/Y position and distance** in front of the wall, so the eyes can converge on them and fear can scale with approach distance. Presence-only sensors are not enough. That rules out most cheap "human presence" modules (LD2410-class, C4001, S3KM1110), even though they are cheap and in stock.
+
+### 1.2 Comparison table
+
+| Module | Band | Output | Interface / supply | Range / field of view | Multi-person | Price + AU availability | URL |
+|---|---|---|---|---|---|---|---|
+| **Ai-Thinker Rd-03D** | 24 GHz | **X/Y coordinates**, distance, speed | UART **256000 baud**, **5 V supply (up to 200 mA)**, **3.3 V logic** | **8 m max**; range resolution 0.75 m; range accuracy 0.15 m. Angle not on the listing: **UNVERIFIED** | Core lists it as a "Multi-Human Position Sensor". Target count (commonly 3): **UNVERIFIED** | **A$17.25, in stock** (Core; 5+ at A$15.36 ex GST) | https://core-electronics.com.au/mmwave-sensor-rd03d-presence-detection-sensor.html |
+| **Hi-Link HLK-LD2450** | 24 GHz | Moving-target tracking: distance, angle, speed (X/Y) | UART, 256000 baud (ESPHome docs). Supply voltage: **UNVERIFIED this pass** | **6 m**, azimuth **±60°**, pitch **±35°** (Hi-Link official) | Up to 3 targets (Reddit reports; ESPHome exposes per-target data) | **A$19.99, 5 available**, Altona North VIC (eBay AU seller pico_sort, 5 feedback). Postage **UNVERIFIED**. Hi-Link direct US$4.46-ish + shipping: **UNVERIFIED** for AU | https://www.ebay.com.au/itm/366816577267 · official: https://www.hlktech.net/index.php?id=1157 |
+| Hi-Link LD2450S | 24 GHz | Moving-target tracking | UART | **8 m**, azimuth **±70°**, elevation **±30°**, 15×40 mm | UNVERIFIED | Hi-Link $6.11 (currency/shipping UNVERIFIED). **No AU listing found** | https://www.hlktech.net/index.php?id=1640 |
+| Hi-Link LD2454 | 24 GHz | Multi-target trajectory tracking | UART | **8 m**, ±60° / ±30°, 34×15 mm | "Multi-target" (count UNVERIFIED) | Hi-Link $4.15. **No AU listing found** | https://www.hlktech.net/index.php?id=1540 |
+| Hi-Link LD6003D | 60 GHz | **X/Y for up to 4 people**, moving + still | UART | **6 m**, 60° horizontal / 30° elevation (as worded on Hi-Link) | **4** | Hi-Link $11.60. **No AU listing found** | https://www.hlktech.net/index.php?id=1554 |
+| Hi-Link LD2451 / LD2452 | 24 GHz | Specs not retrieved. LD2451 appears to be vehicle-oriented: **UNVERIFIED** | UNVERIFIED | UNVERIFIED | UNVERIFIED | Not found in AU retail | n/a |
+| DFRobot **C1001** (SEN0623) | 60 GHz | Fall detection, sleep and breathing, posture via point cloud. **X/Y coordinate output not documented on the listing (UNVERIFIED)** | UART (Arduino/ESP32/micro:bit) | 11 m (per title) | UNVERIFIED | **A$51.00, in stock** (Core) | https://core-electronics.com.au/c1001-60ghz-mmwave-fall-detection-sensor-arduino-esp32-microbit.html |
+| Seeed 24 GHz mmWave for XIAO | 24 GHz | **Static presence only** | XIAO expansion board | UNVERIFIED | No | A$9.70. Page showed both "In stock" and "Out of stock" text, so treat as **UNVERIFIED** | https://core-electronics.com.au/24ghz-mmwave-sensor-for-xiao.html |
+| DFRobot C4001 (12 m / 25 m) | 24 GHz | Presence, distance, speed. **No X/Y** | I2C/UART | 12 m / 25 m | No | A$21.08 / A$23.08, in stock (Core search) | Core search results |
+| DFRobot 24 GHz 6 m presence | 24 GHz | Presence only | UART | 6 m | No | A$15.67, in stock (Core search) | Core search results |
+| Waveshare S3KM1110 | 24 GHz | Micro-motion presence | UART | UNVERIFIED | No | A$4.70, in stock (Core search) | Core search results |
+
+### 1.3 How reliable is position tracking in practice?
+- **Reddit (LD2450):** users report tracking **up to three targets at once, as long as targets don't overlap or block each other**. Others report trouble from bad mounting, missing calibration and noisy power. Search: https://www.reddit.com/search/?q=ld2450+position+tracking
+- **Home Assistant community:** one user's sensor misbehaved because it was pointed at the ceiling. After correct mounting and calibration they reported about **seven months of good tracking**. That is one anecdote, not a guarantee.
+- **ESPHome** has maintained components for **both** the LD2450 (https://esphome.io/components/sensor/ld2450/) and the RD-03D (https://esphome.io/components/sensor/rd03d/).
+  - The LD2450 docs describe it as tracking "(moving) targets". They require firmware **V2.02.23090617 or later**, updated through the HLKRadarTool app.
+  - They recommend a **hardware UART** for the 256000 baud stream.
+  - They expose `has_still_target` and a configurable `link_timeout` (default 5 s) for detecting a radar that has gone silent.
+- **Core Electronics** has Rd-03D tutorials for the **Pico**, Raspberry Pi and Arduino: https://core-electronics.com.au/guides/how-to-add-mmwave-radar-to-a-pico-to-detect-and-track-humans/. The guide notes the sensor must be **stationary**, which suits a wall piece.
+- **Honest gap:** I found no measured accuracy data for a person **standing still** at 0.5–2 m in front of a wall. Both modules are built around motion tracking. **Plan for dropouts:** the firmware should hold the last known position and let it decay over 5–10 s. Artistically this works: the eyes keep staring at where you were.
+
+### 1.4 Recommendation
+- **Primary: Rd-03D.** It is in stock domestically at the same supplier as most of the BOM (one shipping charge), the listing gives verified X/Y, 8 m and accuracy specs, there is a Core Pico tutorial, and ESPHome supports it.
+- **Fallback: HLK-LD2450.** It has the larger community track record specifically for **position** tracking, a config and visualisation app (HLKRadarTool), and an AU eBay seller.
+- Both use **5 V power, 3.3 V UART at 256000 baud** and the same 4-wire hookup. Whether their frame formats are compatible is **UNVERIFIED**, so write the parser behind a small `radar_read() → [(x_mm, y_mm, v)]` interface.
+- **Advice:** buy both (about A$37) and bench-test with the real cover material in place before committing. Mount the radar at the **front face, not behind metal gears or the ribcage**. Thin PLA or fabric in front is generally tolerated by 24 GHz radar but is **UNVERIFIED for your exact cover; test it**. Mount it level, roughly at chest height of a viewer.
+
+---
+
+## 2. Microcontroller
+
+### 2.1 Load to coordinate
+- 13–14 servos (via PCA9685)
+- 3 DC gear motors + 1 peristaltic pump: 4 H-bridge channels, about 12 pins, quiet PWM at 20 kHz or above
+- One radar UART at 256000 baud
+- LED accents
+- 3 ADC inputs: 12 V rail monitor, servo rail monitor, leak sensor
+- Test button, I2C, and a software kill output
+
+### 2.2 Comparison
+
+| Option | Hardware UARTs | PWM / timers | RAM | Wireless for tuning | AU listing | Verdict |
+|---|---|---|---|---|---|---|
+| Arduino Uno-class (ATmega328P) | 1, shared with USB | 6 PWM pins | 2 KB | No | Not priced (not recommended) | **Reject.** A 256000 baud radar stream needs a hardware UART (ESPHome says so explicitly), and the Uno's only UART is the USB one. 2 KB RAM is tight for a 6-state machine plus filtering. |
+| **Raspberry Pi Pico 2 WH (RP2350)** | **2** | **16 controllable PWM channels**, PIO | **520 KB SRAM**, 4 MB flash | Wi

@@ -1,1 +1,202 @@
 On it — researching pumps, tubing, fittings and fluid with live AU listings, then I'll deliver the full markdown report.
+
+# FLUID CIRCULATION + PLUMBING RESEARCH PACK
+**Project:** HUMAN ON DISPLAY, closed-loop "blood" circulation
+**Worker:** Fluid/plumbing research agent
+**Evidence date for all listings:** 2026-12-16 (AEST). All prices are AUD and all dimensions are metric.
+
+---
+
+## 0. Executive summary
+
+| Decision | Recommendation | Confidence |
+|---|---|---|
+| Primary pump | **Kamoer KPHM100, 12 V brushed DC, 100 ml/min, 3 mm ID × 5 mm OD tube**. Amazon AU, $35.73 | Listing verified. Noise not independently measured. |
+| Fallback pump | **Core Electronics CE10149 12 V peristaltic pump**, 19–100 ml/min, 3×5 mm tube, $20.65. Bought from an AU stockist with known shipping. | Listing verified. Brand and noise unknown. |
+| Upgrade pump (quietest and most precise "heartbeat") | Kamoer KPHM400 24 V stepper ($70.50) + Adafruit TMC2209 driver ($17.05) | Listings verified. The "near-silent" claim is anecdotal (Reef2Reef, seen via search results). |
+| Pump fit | **No verified pump fits flat in a 30 mm cavity.** The KPHM100 body is reported as about 42.5 × 42.5 × 79 mm (UNVERIFIED, from manual data quoted in search results). Fix: have the store cut the backing board in **two pieces, leaving a slot** that the pump pokes through. | Design inference |
+| Mains | Clear acrylic **10 mm ID × 12 mm OD**, 500 mm lengths (eBay AU, 2 pcs for $24.61). For the exact 12 mm ID spec, use the acrylic 12 × 16 mm 1000 mm 4-pack ($53.57). | Listings verified |
+| Organic vessels | Clear silicone **4 mm ID × 6 mm OD**, 5 m (eBay AU, $26.24) | Listing verified |
+| Rigid-to-soft transition | Pope 10 mm clear vinyl sleeve, hot-fitted over 12 mm OD tube with a stainless clamp. Brass barbed reducers take it from 10 mm down to 4 mm. | Parts verified. The hot-fit joint is plausible but untested: try it on offcuts first. |
+| Topology | **Pure series loop.** Mains are broken at hidden splices and the flow detours through the organs. **Do not use tees to feed branches in parallel**: the 4 mm branches would starve (see §5.2). | Physics calculation |
+| Fluid | **Thermaltake T1000 Transparent Coolant 1 L Red** (PC Case Gear, $23; <6 % propylene glycol, corrosion inhibitors). Optional: add food-grade propylene glycol to reach about 20–25 % PG for extra biostatic margin. | Product verified. The PG-fortification idea is plausible but untested. |
+| Biocide | Mayhems biocides are effectively unavailable in AU retail: PC Case Gear lists Mayhems Biocide as discontinued, and its "biocide" search returns 0 results. Rely on the PG-based premix, darkness, and a 6–12-month fluid change. | Verified (PCCG) |
+| Staining | **No genuinely non-staining red dye was found.** Every dyed fluid should be treated as able to stain porous surfaces, and dyed fluids stain soft tubing over time (r/watercooling consensus, seen via search results). Contain leaks rather than hope the fluid won't stain. | Partly verified |
+| Loop volume | About **205 ml** with 10 mm ID mains; about **260 ml** with 12 mm ID mains (§4.4) | Calculation |
+| Cost | Lean circulation set ≈ **$159**. With rigid acrylic mains, mini clamps and the extra sleeve clamps ≈ **$251**. Details in the BOM. | Verified prices |
+
+**Budget warning for the Orchestrator:** a working liquid loop is not cheap. Even the lean set is about 45–80 % of a $200–350 total build. The biggest levers are: vinyl mains instead of rigid acrylic (saves about $49), the generic eBay pump instead of Kamoer (saves about $16), and cable ties instead of mini clamps on low-stress joints (saves about $37).
+
+---
+
+## 1. Peristaltic pumps
+
+### 1.1 How a peristaltic pump suits this artwork
+A peristaltic pump squeezes a tube with rollers, so the fluid only touches the tube. Its output is **naturally pulsatile**: each roller pass pushes a discrete slug of fluid. It is also **positive displacement**: it pushes regardless of resistance. That has two consequences:
+
+- It self-primes and pushes air through the loop, which makes filling easy.
+- **If anything blocks the line downstream, pressure keeps rising** until a tube blows off a barb or the motor stalls. Never place a real, closeable valve downstream of the pump. The throat's valve wheel must be a prop (§5.6).
+
+### 1.2 Candidate pumps (verified AU listings)
+
+| Pump | Voltage / motor | Flow (seller) | Tube | Price | Source | Notes |
+|---|---|---|---|---|---|---|
+| **Kamoer KPHM100 (DC)** | 12 V brushed, 0.5 A, 3 rollers | 100 ml/min | 3 × 5 mm | $35.73 | [Amazon AU B0CPPKQZCX](https://www.amazon.com.au/dp/B0CPPKQZCX) | Kamoer is a recognised dosing-pump brand and the head is replaceable. Dimensions of about 42.5 × 42.5 × 79 mm and ~105 g come from manual data quoted in Google results: **UNVERIFIED**. |
+| Kamoer NKP (DC) | 12 V | ≥70 ml/min | 3 × 5 mm | $28.69 | [Amazon AU B0CHYKS1FZ](https://www.amazon.com.au/dp/B0CHYKS1FZ) | Cheaper Kamoer. The listing says the pump head is easy to remove. |
+| **Core Electronics CE10149** | 12 V DC | ~19–100 ml/min | 3 × 5 mm | $20.65 | [Core Electronics](https://core-electronics.com.au/peristaltic-pump.html) | AU stock. Shipping $7+ standard, $11+ express. Core notes the pump was changed "due to supply issues". Brand unknown. |
+| Adafruit ADA1150 | 12 V DC | not captured | silicone | $52.35 | [Core Electronics](https://core-electronics.com.au/peristaltic-liquid-pump-with-silicone-tubing.html) | Expensive for what it is. |
+| DFRobot Gravity Digital | 5 V (servo-type) | not captured | – | $43.34 | [Core Electronics](https://core-electronics.com.au/gravity-digital-peristaltic-pump.html) | Wrong voltage for a 12/24 V system. Skip. |
+| Kamoer KPHM400 (DC) | 12 V/24 V brushed | 400 ml/min | not captured | $63.39 | [Amazon AU B0CJ2LKGBL](https://www.amazon.com.au/dp/B0CJ2LKGBL) | Larger than needed. |
+| **Kamoer KPHM400 stepper** | 24 V stepper | 400 ml/min | not captured | $70.50 | [Amazon AU B0CJ2P5343](https://www.amazon.com.au/dp/B0CJ2P5343) | Best for a precise "lub-dub" (§1.5). Dimensions **UNVERIFIED** and probably larger. |
+| Kamoer M1-KPK200 | 12 V, knob speed | 25–150 ml/min | 3.2 × 6.4 mm | $76.62 | [Amazon AU B0DXPDZDVY](https://www.amazon.com.au/dp/B0DXPDZDVY) | The seller states **"Noise < 70 dB"**, which is a ceiling, not a "quiet" claim. |
+| FTVOGUE DIY head | 12/24 V | >80 ml/min (3×5) | 1×3 / 2×4 / 3×5 | $39.81 | [Amazon AU B07PLBKWFW](https://www.amazon.com.au/dp/B07PLBKWFW) | Generic. |
+| Generic "12V DC Dosing Pump" | 12 V | not captured | – | $19.59 (Buy 1, was $20.84) | [eBay AU 127293817541](https://www.ebay.com.au/itm/127293817541) | Cheapest. Unknown motor quality. |
+| GROTHEN G928 | 12/24 V | 0–500 ml/min | 6.4 × 9.6 mm | $106.93 | eBay AU (seen in a listing carousel on [377484390275](https://www.ebay.com.au/itm/377484390275)) | Too large and expensive. Note that grothen.com is a parked domain, so the brand cannot be verified. |
+| "Flat Type 2×4mm" pump | 12 V | – | 2 × 4 mm | price **UNVERIFIED** | [eBay AU 267869775292](https://www.ebay.com.au/itm/267869775292) | The **only listing described as "flat"**. Dimensions are **UNVERIFIED**, but worth checking for the 30 mm cavity. |
+
+### 1.3 Cheap vs brand
+- **Same principle, different tolerances.** Generic 12 V dosing pumps and Kamoer DC pumps share the basic architecture: a small brushed gearmotor driving a 3-roller head. The differences that matter are gearbox noise, roller concentricity, and tube quality. Kamoer ships BPT/PharMed-type pump tube on several models (seen in Kamoer spare-tube listings, e.g. [eBay 237182559782](https://www.ebay.com.au/itm/237182559782)), and BPT generally outlasts plain silicone in pump heads. Tube life in hours was **not verified**.
+- **Seller dB figures are not comparable.** One says "<70 dB" (Kamoer M1-KPK200); another, a US lab pump at VXB, says "≤47 dB". Neither gives distance or test method. **No independent dB measurements were found for any candidate.**
+- **Anecdotal evidence (Reef2Reef, seen only via Google result snippets):**
+  - A stepper pump described as "dead silent. Like put your ear up to it and you still can't hear it" (thread *Peristaltic Pump for Calcium Reactor, page 2*, Nov 2020).
+  - A Neptune DOS described as "the most annoying pump. Way to loud for in a living space" (*How loud is a versa?*, Jan 2023).
+  - Search-result summaries of these threads attribute noise to driver/PWM whine, worn motor bearings, uneven rollers, and tube squeak against rollers.
+  - Source: [Google search](https://www.google.com/search?q=quiet+peristaltic+pump+stepper+motor+noise+dB+reef2reef). **UNVERIFIED** at thread level.
+
+**Takeaway:** buy one good pump (Kamoer), budget for isolating it acoustically, and measure it yourself before committing. A phone dB app at 1 m in a quiet room is crude but comparative.
+
+### 1.4 Recommendation
+- **Primary: Kamoer KPHM100 12 V DC ($35.73).** A brand pump with a replaceable head, a known tube size (3×5 mm, matching the 4 mm barb joiners), and modest flow. It runs well under-volted or PWM'd, which helps noise.
+- **Fallback: Core Electronics CE10149 ($20.65).** Domestic stock, fast delivery, easy returns. It uses the same tube size, so the plumbing doesn't change.
+- **Upgrade path:** KPHM400 stepper + TMC2209, only if the electronics agent is already running 24 V and Trinamic drivers. Trinamic "stealthChop" drivers are widely reported in 3D-printer use as much quieter than A4988/DRV8825. That is general maker-community knowledge, not verified for this pump.
+
+### 1.5 Can the pulse be tuned to a heartbeat?
+Yes. Be honest in the artist notes that this is **controlled rhythm, not real cardiac physics.**
+
+- **Natural pump rhythm:** pulse frequency = rollers × rpm = 3 × rpm. Running continuously, a small pump produces several pulses per second. That reads as a flutter or tremor, not a heartbeat. (rpm was not published in the listings captured, so **calibrate it**, see below.)
+- **DC pump heartbeat (primary):** the microcontroller fires timed PWM bursts.
+  - "Lub" ≈ 150–250 ms on, gap ≈ 100–150 ms, "dub" ≈ 100–150 ms on, then rest. At 60 bpm the rest is about 400–600 ms.
+  - Fear state: shorten the rest and raise PWM. Takeover state: lock the timing metronome-perfect. Fight-back: add jitter.
+  - DC gearmotors stop at random roller positions, so each burst moves a slightly different volume. That irregularity suits the "organism".
+  - Add a 50–100 ms PWM soft-start ramp so the gearbox doesn't clack at every beat.
+  - Use a PWM frequency of about 20 kHz or more, which is inaudible. Low-kHz PWM is a classic source of motor whine. This is a plausible, widely used technique; confirm with your driver.
+- **Stepper heartbeat (upgrade):** move exactly **⅓ revolution = one roller pass** for "lub" and another ⅓ for "dub", then hold. This gives two identical, crisp pulses per beat and is fully repeatable. That is ideal for the takeover's "metronome-regular" contrast.
+- **Calibration (do this, don't trust listings):**
+  1. Run the pump at 100 % for 60 s into a measuring jug and record ml/min.
+  2. Mark the rotor with paint, then count revolutions in 10 s to get rpm.
+  3. ml per roller pass = (ml/min ÷ rpm) ÷ 3.
+  4. This lets the controller deliver "x ml per beat".
+
+### 1.6 Noise control for the pump (design rules)
+1. **Never screw the pump straight to MDF.** The board will act as a soundboard. Mount it on printed **TPU 95A** grommets or a TPU cradle.
+2. Enclose it in a printed "wet pod" with a 3–5 mm foam liner. The pod also provides leak containment (§5.7).
+3. Clip all tubes in TPU clips so vibrating tubes don't tap the board.
+4. Run at the lowest duty that still gives a visible pulse. Gearbox noise rises with speed.
+5. Leave a small amount of slack on the tube between pump and first clamp so tube shake isn't transmitted.
+6. Test at night-quiet levels before closing up the cavity.
+
+---
+
+## 2. Pipe highway (straight rigid mains)
+
+### 2.1 Rigid tube options (verified)
+
+| Tube | Size | Pack | Price | Per metre | Source |
+|---|---|---|---|---|---|
+| **Acrylic, clear** | 10 ID × 12 OD × 500 mm, 1 mm wall | 2 pcs | $24.61 (Buy 1) | ≈ $24.61/m | [eBay AU 860157492209](https://www.ebay.com.au/itm/860157492209) |
+| Acrylic, clear | 10 ID × 12 OD × 500 mm | 4 pcs | $21.04 | ≈ $10.52/m | eBay AU, seen in a carousel. **Listing URL not captured: UNVERIFIED as a buyable link.** |
+| **Acrylic, clear** | **12 ID × 16 OD × 1000 mm** | 4 pcs | $53.57 (2+ $50.89) | ≈ $13.39/m | [eBay AU 396581901524](https://www.ebay.com.au/itm/396581901524) |
+| Acrylic, clear | 12 ID × 16 OD × 500 mm | 4 pcs | $30.31 | ≈ $15.16/m | seen on the same eBay page; URL not captured |
+| **Polycarbonate, clear** | 10 ID × 12 OD × 350 mm | 1 pc | $14.80 (4+ $12.58) | ≈ $42/m | [eBay AU 860128692076](https://www.ebay.com.au/itm/860128692076) |
+| PCTG (watercooling) | 12 ID × 16 OD × 1000 mm | 4 pcs | price not captured | – | [PC Case Gear search](https://www.pccasegear.com/search?query=petg%20tube) (Thermaltake Pacific PCTG) |
+| Acrylic (EK-Loop) | 14 mm OD × 0.5 m | 2 pcs | $26 | – | [PC Case Gear](https://www.pccasegear.com/products/60732/ek-loop-14mm-0-5m-acrylic-hard-tube-2-pack) |
+
+Bunnings and other hardware chains did not show clear rigid acrylic or polycarbonate tube in this size range. Their clear tube is flexible vinyl. Engineering-plastics suppliers were not reached.
+
+**Recommendation:**
+- **Lean / beginner:** acrylic **10 × 12 mm** (2 × 2-pack = 4 × 500 mm = $49.22). It matches the cheap Bunnings 10 mm vinyl sleeves and fittings.
+- **Faithful to the "12 mm ID" spec and the "thick heroic pipe" look:** acrylic **12 × 16 mm, 4 × 1000 mm ($53.57)**. It gives 4 m, enough for both mains plus practice cuts, but sleeves then need Pope 13 mm or 16 mm vinyl (§2.3).
+- **Polycarbonate** is tougher and less likely to crack when cut or clamped, but it's about 3× the price per metre here. Use it only if acrylic cracks on you.
+
+### 2.2 Cutting method for a beginner (proven general practice for acrylic tube)
+1. Print a **simple mitre/cut jig**: a U-channel with a 12 mm (or 16 mm) bore and a 1 mm saw slot at 90°. That's 15 minutes of printing, saves cracked tubes, and costs $0.
+2. Wrap masking tape around the cut line to reduce chipping.
+3. Use a **fine-tooth hacksaw blade (32 TPI)**. Use slow, light strokes and let the blade do the work. Rotate the tube a quarter-turn every few strokes.
+4. **Deburr:** run a craft knife around the inside edge, then sand the end flat on 240 → 400 grit paper laid on a flat surface. Put a slight chamfer on the outside edge so the vinyl sleeve slides on without cutting.
+   - Optional tool: [EK HD Tube Reamer, PC Case Gear](https://www.pccasegear.com/products/41819/ek-hd-tube-reamer), $21.
+5. Flush every cut piece with water to remove swarf. Swarf is a clog source.
+6. **Do not** clean acrylic with alcohol, acetone or solvent cleaners. Acrylic is known to craze under stress with solvents. Use water and mild soap. (General materials knowledge, not verified for this specific tube.)
+
+### 2.3 Flexible alternative: clear vinyl (Bunnings, verified)
+
+| Item | Price | Source |
+|---|---|---|
+| Pope 10 mm × 5 m clear vinyl tubing | $24.81 | [Bunnings search](https://www.bunnings.com.au/search/products?q=pope%20clear%20vinyl%20tubing) |
+| Pope 13 mm × 5 m | $29.41 | same |
+| Pope 16 mm × 5 m | $41.08 | same |
+| Pope 8 mm × 5 m | $20.68 | same |
+| Pope 6 mm × 5 m | $11.65 | same |
+| Pope 3 mm / 5 mm × 5 m | $9.98 / $14.00 | same |
+| GD Watermark 10 mm clear vinyl T-piece, 5-pack | $6.40 | [Bunnings search](https://www.bunnings.com.au/search/products?q=clear%20vinyl%20tube) |
+| GD Watermark 10 mm straight connector, 5-pack | $5.30 | same |
+
+**Looks and cost comparison**
+
+| Option | Look | Cost |
+|---|---|---|
+| Rigid acrylic | Laser-straight, glassy, "industrial instrument". This is exactly the "pipe highway" brief. | ~$49–54 |
+| Vinyl | Slightly wavy between clamps, softer reflections, yellows over time | $24.81 for 5 m, which also covers sleeves and leads |
+
+**Durability: vinyl's known weakness is plasticiser.** r/watercooling reports, seen via Google snippets and **UNVERIFIED** at thread level ([search](https://www.google.com/search?q=watercooling+PVC+tubing+plasticizer+gunk+reddit)):
+- "Soft tubes, made of PVC, began to turn opaque some weeks…" (*Plasticizer in the loop*)
+- "if there is a powdery/cloudy film on the tubes then you'll know it was plasticizer" (*White build up in tubing and blocks*, Aug 2022)
+- "After just a week, I've noticed a slight blurring to the tubes" (*Does coolant temperature affect plasticizer leaching?*)
+- "The tubes softened so much they shot clean out of the fittings and sprayed…" (*Buy your tubing from a reputable source*)
+
+PC loops run warm (30–45 °C). This loop runs at room temperature, which should slow leaching (inference). Even so, **plan to replace vinyl at 12–24 months**.
+
+**Verdict:**
+- Rigid acrylic for the visible mains if the budget allows.
+- Vinyl as the lean fallback, clamped every ≤120 mm so it stays straight.
+- Vinyl short pieces are used anyway as rigid-to-barb **sleeves**.
+
+### 2.4 3D-printed flange/clamp strategy
+- **Material: PETG, not PLA.** Behind glass in a Brisbane summer, PLA can soften (around 55–60 °C glass transition) and creeps under constant clamp load. PETG has more headroom. TPU 95A is for liners.
+- **Dual-bore saddle clamp:** one printed part grips both mains at a fixed centre spacing (e.g. 26 mm for 12 mm OD tube, 30 mm for 16 mm OD).
+  - Bore = tube OD + 0.3–0.4 mm, with a 1 mm **TPU liner** or printed TPU insert. The liner grips, damps vibration and doesn't crack acrylic.
+  - Two-piece design (base + cap), held by 2 × M3 screws. The base screws to the board through **TPU washers** for acoustic isolation.
+- **Spacing:** every 150–200 mm for acrylic; every 100–120 mm for vinyl.
+- **Level:** print all bases at identical standoff height. Mount using a phone level or a straightedge, and string-line both ends first.
+- **"Flange" collars hide the splices.** Every rigid-to-vinyl sleeve joint sits *inside* a decorative 30–40 mm flange collar: fake bolt heads, a printed "gasket" ring, marker note "REV2". From the front the main reads as one continuous pipe, even though it is physically broken where the flow detours through an organ (§5).
+  - Print collars with a drain slot at the bottom so a weeping joint shows a drip (detectable) rather than pooling invisibly.
+- **Do not let printed parts contact the fluid.** FDM parts are not reliably watertight. Printed parts clamp and hide only.
+
+---
+
+## 3. Organic tubing (arteries/veins)
+
+### 3.1 Silicone tubing (verified listings)
+
+| Tubing | Price | Source |
+|---|---|---|
+| **Silicone 4 mm ID × 6 mm OD × 5 m, clear** | $26.24 (Buy 1; was $30.51; 2+ $24.93). Main-listing delivery not captured. | [eBay AU 375464741328](https://www.ebay.com.au/itm/375464741328) |
+| Silicone 3 mm ID, 1 m (pump leads) | $5.80 | [Core Electronics](https://core-electronics.com.au/peristaltic-pump.html), listed under "Recommended Essentials" |
+| iMeistek silicone 3 × 5 mm × 4 m | $30.98 | Amazon AU, seen as a bundle suggestion on [B0CHYKS1FZ](https://www.amazon.com.au/dp/B0CHYKS1FZ) |
+| iMeistek silicone 4 × 7 mm × 4 m | price not captured: **UNVERIFIED** | [Amazon AU B0CYPHB84S](https://www.amazon.com.au/dp/B0CYPHB84S) |
+| QWORK silicone 4 × 6 mm × 3 m | listing said "cannot be shipped to your selected delivery location" | [Amazon AU B0FG2Y7GNQ](https://www.amazon.com.au/dp/B0FG2Y7GNQ) |
+| Multi-size silicone, 0.5–11 mm ID | $10.40–$32 + **$54–57 international delivery** | [eBay 121841722645](https://www.ebay.com.au/itm/121841722645). Avoid: postage kills it. |
+
+**Sizes:**
+- Arteries: **4 × 6 mm**. It has thin walls, so it shows pulse twitch and saturated red.
+- Pump leads: 3 mm.
+- Veins: optionally larger-ID vinyl (6 mm, $11.65), which reads darker (§3.2).
+
+### 3.2 Making arteries bright and veins dark with ONE fluid
+A single loop can only carry one fluid colour. Options:
+
+1. **Path-length darkening (free, physics):** a translucent dye looks darker and more saturated through a thicker liquid column (Beer–Lambert behaviour). The same red looks bright in 4 mm tube and deep maroon in 10–16 mm mains or 6–8 mm veins. Put thin vessels on the arterial side and fatter vessels on the venous side.
+2. **External coating of vein tubing:** brush a thin layer of RTV silicone (or silicone paint) tinted with a little black/blue-violet silicone pigment onto the outside of vein lengths.
+   - Only silicone bonds well to silicone. Acrylic paint flakes off flexed silicone.
+   - This is standard SFX/prop practice, but untested on this specific tubing.
+   - A blotchy, uneven coat also gives the "aged vessel" look.
+3. **Let the dye
