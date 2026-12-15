@@ -67,3 +67,9 @@ frame/board ~$40 → realistic full-build total ~$600-800, NOT $350. Options to 
 - Phase 0 verified spend: A$53.54 core (IKEA FISKBO frame path) — matches envelope.
 - 28BYJ-48 vs GA12-N20 motors: both used - 28BYJ for light trains/escapement, N20 or 37mm for power trains.
   Not a conflict, a division of labour. Documented in W5's motor assignments.
+- COMMUNITY VALIDATION (W22) adopted changes: commercial aluminium french cleat replaces printed primary
+  cleat (layer-tension failure risk); MOSFET servo-rail kill switch added to electronics BOM; continuous
+  light gear trains move from brushed N20 to 28BYJ-48 steppers (brush-life 200-500h unacceptable for
+  months-long display); bellows becomes quick-swap cartridge + spares design; radar gets foil shield +
+  vibration isolation + ghost filtering; PharMed BPT pump tube; PV19 permanent alizarin for blood.
+  N20s may still power intermittent/stall-tolerant duties. BOM costs adjust slightly up (+A$20-40) - worth it.

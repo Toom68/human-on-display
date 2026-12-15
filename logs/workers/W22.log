@@ -1,0 +1,17 @@
+I'll read the existing `research/*.md` and `cad/*.md` docs first, then research community experience across all nine risk items and write `docs/COMMUNITY_VALIDATION.md`.
+
+Created PR: [W22: Community wisdom validation of 9 design risk items](https://github.com/Toom68/human-on-display/pull/1)
+
+Community validation complete in [PR #1](https://github.com/Toom68/human-on-display/pull/1) (`w22-community-validation`): <ref_snippet file="/home/ubuntu/repos/human-on-display/docs/COMMUNITY_VALIDATION.md" lines="1-311" live="true"/>
+
+Top design changes flagged across the 9 risk items:
+- **Wall mount (CRITICAL):** Switch primary mount from the 3D-printed PETG cleat (currently oriented flat on its mounting face, loading Z-layers in tension) to a commercial 600 mm aluminium interlocking cleat (+A$15–25).
+- **Servo auto-detach (CRITICAL):** Bench-test 1× Feetech FS90MG on `pulse_us = 0` before buying all 13 (some digital/clone batches ignore signal loss and keep buzzing), and add a P-ch MOSFET switch on the 6V servo rail (+A$2–4).
+- **Continuous motor life (HIGH):** Replace generic brushed N20s (200–500 h brush life) on continuous light trains with brushless 28BYJ-48 steppers and add a firmware `DEEP_IDLE`/sleep pause.
+- **TPU 95A bellows (HIGH):** Make `A01` a quick-swap cartridge with 2 spares, add ≥1.5 mm fold-root fillets, and run a 500–2,000 cycle Phase 0 test.
+- **mmWave radar (HIGH):** Add a rear aluminium-foil RF shield, TPU vibration gasket, `Y_min ≥ 0.40 m` / `Y_max` room cap, and ghost-target filtering against self-triggering and through-wall detection.
+- **Peristaltic tubing & blood (HIGH/MEDIUM):** Lock PharMed BPT pump tube + Super Lube PTFE roller grease (never plain silicone inside rollers), and swap fugitive Alizarin Crimson (PR83) for Permanent Alizarin Crimson (PV19).
+
+No CI workflows in this repo; Devin Review is running on the PR.File   COMMUNITY_VALIDATION.md
+
+W22 EXITED code 0
