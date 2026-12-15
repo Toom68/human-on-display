@@ -191,8 +191,8 @@ def build_pump_drip_tray():
     tw, td, th = 112.0, 74.0, 22.0
     wall = 3.0
     tray = C.chamfered_box(tw, td, th, ch=2.5)
-    # Tall electronics splash-shield wall along +Y edge
-    shield = C.chamfered_box(tw, 3.5, 36.0, ch=1.5).translate([0, td / 2.0 - 1.75, 0.0])
+    # Tall electronics splash-shield wall along +Y edge (28 mm max to clear 30 mm rear cavity!)
+    shield = C.chamfered_box(tw, 3.5, 28.0, ch=1.5).translate([0, td / 2.0 - 1.75, 0.0])
     tray = tray + shield
 
     # 2x M4 rear mounting ears along -X/+X

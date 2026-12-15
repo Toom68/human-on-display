@@ -32,6 +32,7 @@ MODULES = [
     "04_pump_and_bulkhead",
     "05_fill_drain_reservoir",
     "06_drip_containment",
+    "07_pulse_chambers",
 ]
 
 

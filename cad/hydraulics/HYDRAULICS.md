@@ -228,13 +228,34 @@ REAR SERVICE CAVITY (30 mm) — WET ZONE LOWER-LEFT, ELECTRONICS UPPER-RIGHT!
 
 ---
 
-## 10. Honesty Register (What Is Verified vs Untested)
+## 10. W23 Integration Additions — Inline 'Aneurysm' Pulse Chambers (R2 Fix) & Cavity Fit
 
-- **DIGITALLY VALIDATED:** All 37 STL and 3MF files generated via `manifold3d` and independently verified with `trimesh` (`validation_report.json`): 37/37 watertight, consistent winding, positive enclosed volume, single connected body (`body_count == 1`), and within Bambu Lab A1 Mini `180 × 180 × 180 mm` build volume.
+To make peristaltic fluid pulses visually unmistakable despite rigid 12 mm acrylic pipe mains (REVIEW_R2 fix), **Deliverable 7** (`src/07_pulse_chambers.py`) adds two compliant inline pulse bulbs mounted on the Supply Main vessel splices:
+
+- **Pulse Chamber 1 (Heart Supply Splice):** Canonical `(150, 365)` Y-down, `Z = 18..42 mm`
+- **Pulse Chamber 2 (Lung Supply Splice):** Canonical `(575, 365)` Y-down, `Z = 18..42 mm`
+
+| Part | Material | Qty | Purpose |
+|---|---|---:|---|
+| `07_pulse_housing_petg` | PETG | 2 | Inline coaxial 4 mm barbed pressure chamber + 4× M3 sealing flange + M4 board ears |
+| `07_pulse_clamp_ring_petg` | PETG | 2 | 4-bolt perimeter clamping bezel with Ø19.4 mm chamfered viewing window |
+| `07_pulse_aneurysm_bellows_tpu` | Translucent TPU 85A/95A | 2 | Direct-printed thin-wall (`0.95 mm`) 2-rib concertina dome (swells visibly per roller pulse) |
+| `07_pulse_silicone_mold_cavity_petg` + `_core_petg` | PETG | 1 set | Optional 2-part casting mold for ultra-soft **Ecoflex 00-30 / Dragon Skin 10** translucent silicone domes (`1.2 mm` wall) |
+
+**Other W23 Mechanical Fixes Applied in W11:**
+- **Canonical Throat Valve Owner:** W11's `03_valve_*` silicone-diaphragm valve is the sole canonical throat artery valve at `(715, 290)` Y-down (W9's duplicate `B08` valve body was deleted; W9's scalloped handwheel `B08_alt_scalloped_handwheel_for_W11_petg.stl` is retained as an optional drop-in wheel on W11's M4 stem).
+- **Rear Cavity Clearance (`06_pump_drip_tray`):** Electronics splash-shield wall trimmed from `36.0 mm` to `28.0 mm` so the rear pump drip tray fits cleanly inside the 30 mm rear service cavity.
+
+---
+
+## 11. Honesty Register (What Is Verified vs Untested)
+
+- **DIGITALLY VALIDATED:** All **42** STL and 3MF files generated via `manifold3d` and independently verified with `trimesh` (`validation_report.json`): **42/42** watertight, consistent winding, positive enclosed volume, single connected body (`body_count == 1`), and within Bambu Lab A1 Mini `180 × 180 × 180 mm` build volume.
 - **NEEDS PRINT TEST (First-Article Coupon Before Full Print):**
   1. Print **1× `05_fill_bleed_body` + `05_fill_bleed_cap`** to verify `THREAD_CLEARANCE = 0.40 mm` on your specific PETG spool.
   2. Print **1× `02_junction_end_barb` + `02_junction_gland_collar` + `02_junction_tpu_seal`** to verify `12.35 mm` acrylic pipe slip-fit and 4 mm silicone barb interference.
   3. Print **2× `06_drip_gutter_segment`** short test ends to verify `0.30 mm` dovetail/lap clearance.
+  4. Print **1× `07_pulse_housing_petg` + `07_pulse_clamp_ring_petg` + `07_pulse_aneurysm_bellows_tpu`** (or cast Ecoflex 00-30 bulb using `07_pulse_silicone_mold_*`) to verify visible swelling amplitude at Kamoer peristaltic pump pulse pressure.
 - **NEEDS PHYSICAL PRESSURE TEST:**
-  - Actual watertightness of FDM PETG fluid chambers and `03_valve_*` TPU diaphragm shutoff at 0.3 bar is **plausible engineering but physically untested** until the §6 24-hour water+dye bench test passes.
+  - Actual watertightness of FDM PETG fluid chambers, `03_valve_*` TPU diaphragm shutoff, and `07_pulse_*` flange seal at 0.3 bar is **plausible engineering but physically untested** until the §6 24-hour water+dye bench test passes.
   - Exact Kamoer KPHM100 dimensions (~79×42.5×42.5 mm) are **UNVERIFIED** (per W2); measure the physical pump before cutting the MDF board slot.
