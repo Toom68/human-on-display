@@ -1,0 +1,627 @@
+{
+ "board": {
+  "w": 297.0,
+  "h": 210.0,
+  "rebate": 5.0,
+  "origin": "top-left, +Y down"
+ },
+ "G1_board": [
+  176.0,
+  98.0
+ ],
+ "eye": {
+  "c": [
+   258.5,
+   58.0
+  ],
+  "half": 33.5
+ },
+ "lung": {
+  "c": [
+   40.0,
+   50.0
+  ],
+  "r": 35.0
+ },
+ "islands": {
+  "ISL_A": [
+   "F1",
+   "F2"
+  ],
+  "ISL_B": [
+   "F3",
+   "F4",
+   "G7"
+  ],
+  "ISL_C": [
+   "F5"
+  ]
+ },
+ "carriers": {
+  "CARRIER_A": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G8",
+   "G9",
+   "G10"
+  ],
+  "CARRIER_B": [
+   "G4",
+   "G5",
+   "G6"
+  ]
+ },
+ "gears": {
+  "G1": {
+   "z": 16,
+   "parent": null,
+   "kind": "live",
+   "board": [
+    176.0,
+    98.0
+   ],
+   "role": "W17 16T driver on 28BYJ-48",
+   "local": [
+    0.0,
+    0.0
+   ],
+   "local_angle": null,
+   "rp": 15.4473,
+   "ra": 17.1973,
+   "rf": 13.2598,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 32.232,
+   "gap_lung": 92.0248,
+   "gap_window": 75.8027
+  },
+  "G2": {
+   "z": 24,
+   "parent": "G1",
+   "kind": "live",
+   "board": [
+    139.7107369064492,
+    111.20821158950754
+   ],
+   "role": "W17 upper-branch idler",
+   "local": [
+    -36.2892630935508,
+    -13.208211589507542
+   ],
+   "local_angle": 200.0,
+   "rp": 23.1709,
+   "ra": 24.9209,
+   "rf": 20.9834,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 62.6158,
+   "gap_lung": 57.0777,
+   "gap_window": 68.8709
+  },
+  "G3": {
+   "z": 28,
+   "parent": "G2",
+   "kind": "live",
+   "board": [
+    92.53469488483316,
+    94.03753652314775
+   ],
+   "role": "W17 28T crank, drives lung",
+   "local": [
+    -83.46530511516684,
+    3.9624634768522498
+   ],
+   "local_angle": 160.0,
+   "rp": 27.0328,
+   "ra": 28.7828,
+   "rf": 24.8453,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 103.7068,
+   "gap_lung": 4.7679,
+   "gap_window": 58.7519
+  },
+  "G4": {
+   "z": 20,
+   "parent": "G1",
+   "kind": "live",
+   "board": [
+    193.37820222365926,
+    128.09992919558425
+   ],
+   "role": "W17 lower-branch idler",
+   "local": [
+    17.378202223659258,
+    -30.099929195584252
+   ],
+   "local_angle": 300.0,
+   "rp": 19.3091,
+   "ra": 21.0591,
+   "rf": 17.1216,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 27.3092,
+   "gap_lung": 116.0585,
+   "gap_window": 55.841
+  },
+  "G5": {
+   "z": 18,
+   "parent": "G4",
+   "kind": "live",
+   "board": [
+    229.50815526612578,
+    134.47061472870098
+   ],
+   "role": "W17 intermittent (2 clipped teeth)",
+   "local": [
+    53.50815526612578,
+    -36.47061472870098
+   ],
+   "local_angle": 350.0,
+   "rp": 17.3782,
+   "ra": 19.1282,
+   "rf": 15.1907,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 23.8424,
+   "gap_lung": 153.3534,
+   "gap_window": 43.3636
+  },
+  "G6": {
+   "z": 22,
+   "parent": "G5",
+   "kind": "live",
+   "board": [
+    265.7974183596766,
+    121.26240313919345
+   ],
+   "role": "W17 slow idler pressed under eye / right edge",
+   "local": [
+    89.79741835967661,
+    -23.262403139193452
+   ],
+   "local_angle": 20.0,
+   "rp": 21.24,
+   "ra": 22.99,
+   "rf": 19.0525,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 6.7724,
+   "gap_lung": 178.7858,
+   "gap_window": 3.2126
+  },
+  "G8": {
+   "z": 24,
+   "parent": "G1",
+   "kind": "live",
+   "board": [
+    182.70598477170182,
+    59.968470481614176
+   ],
+   "role": "top-band idler",
+   "local": [
+    6.7059847717018215,
+    38.031529518385824
+   ],
+   "local_angle": 80.0,
+   "rp": 23.1709,
+   "ra": 24.9209,
+   "rf": 20.9834,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 17.3731,
+   "gap_lung": 83.1328,
+   "gap_window": 30.0475
+  },
+  "G9": {
+   "z": 24,
+   "parent": "G4",
+   "kind": "live",
+   "board": [
+    186.00161897478725,
+    169.93461166580866
+   ],
+   "role": "bottom-edge idler",
+   "local": [
+    10.001618974787249,
+    -71.93461166580866
+   ],
+   "local_angle": 260.0,
+   "rp": 23.1709,
+   "ra": 24.9209,
+   "rf": 20.9834,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 62.6739,
+   "gap_lung": 129.0256,
+   "gap_window": 10.1445
+  },
+  "G10": {
+   "z": 20,
+   "parent": "G2",
+   "kind": "live",
+   "board": [
+    125.18170415799091,
+    151.12640099241344
+   ],
+   "role": "bottom-centre idler",
+   "local": [
+    -50.81829584200909,
+    -53.12640099241344
+   ],
+   "local_angle": 250.0,
+   "rp": 19.3091,
+   "ra": 21.0591,
+   "rf": 17.1216,
+   "flesh_packed": false,
+   "strip": [],
+   "gap_eye": 95.2121,
+   "gap_lung": 76.1622,
+   "gap_window": 32.8145
+  },
+  "F1": {
+   "z": 22,
+   "parent": "G8",
+   "kind": "fossil",
+   "board": [
+    148.68521470157552,
+    31.42165486340414
+   ],
+   "role": "top-edge fossil, chewed by G8",
+   "local": [
+    -27.314785298424482,
+    66.57834513659586
+   ],
+   "local_angle": 140.0,
+   "rp": 21.24,
+   "ra": 22.99,
+   "rf": 19.0525,
+   "flesh_packed": false,
+   "strip": [
+    {
+     "against": "G8",
+     "board_angle": 40.000000000000014,
+     "half_angle": 31.745740216366315,
+     "r_strip": 18.440024940027968
+    }
+   ],
+   "gap_eye": 53.3248,
+   "gap_lung": 52.2716,
+   "gap_window": 3.4316
+  },
+  "F2": {
+   "z": 20,
+   "parent": "F1",
+   "kind": "fossil",
+   "board": [
+    108.29037789389929,
+    34.95574514905554
+   ],
+   "role": "top fossil, flesh-packed, presses top rebate",
+   "local": [
+    -67.70962210610071,
+    63.04425485094446
+   ],
+   "local_angle": 185.0,
+   "rp": 19.3091,
+   "ra": 21.0591,
+   "rf": 17.1216,
+   "flesh_packed": true,
+   "strip": [],
+   "gap_eye": 95.6505,
+   "gap_lung": 13.8687,
+   "gap_window": 8.8966
+  },
+  "F3": {
+   "z": 26,
+   "parent": "G10",
+   "kind": "fossil",
+   "board": [
+    86.7206835191888,
+    173.3318816115336
+   ],
+   "role": "bottom-edge fossil, chewed by G10",
+   "local": [
+    -89.2793164808112,
+    -75.33188161153359
+   ],
+   "local_angle": 210.0,
+   "rp": 25.1018,
+   "ra": 26.8518,
+   "rf": 22.9143,
+   "flesh_packed": false,
+   "strip": [
+    {
+     "against": "G10",
+     "board_angle": -30.000000000000004,
+     "half_angle": 27.73098604153953,
+     "r_strip": 22.30184765639669
+    }
+   ],
+   "gap_eye": 133.8268,
+   "gap_lung": 70.0329,
+   "gap_window": 4.8163
+  },
+  "F4": {
+   "z": 28,
+   "parent": "F3",
+   "kind": "fossil",
+   "board": [
+    37.73017834289522,
+    155.50079596569842
+   ],
+   "role": "bottom-left fossil crushed in frame-pressure flesh spill",
+   "local": [
+    -138.26982165710479,
+    -57.500795965698416
+   ],
+   "local_angle": 160.0,
+   "rp": 27.0328,
+   "ra": 28.7828,
+   "rf": 24.8453,
+   "flesh_packed": true,
+   "strip": [],
+   "gap_eye": 169.1215,
+   "gap_lung": 41.7425,
+   "gap_window": 3.9474
+  },
+  "G7": {
+   "z": 20,
+   "parent": "F4",
+   "kind": "fossil",
+   "board": [
+    33.69121801643648,
+    109.33526818549701
+   ],
+   "role": "W17 jammed 20T, flesh-packed against left rebate",
+   "local": [
+    -142.3087819835635,
+    -11.335268185497014
+   ],
+   "local_angle": 95.0,
+   "rp": 19.3091,
+   "ra": 21.0591,
+   "rf": 17.1216,
+   "flesh_packed": true,
+   "strip": [],
+   "gap_eye": 171.0792,
+   "gap_lung": 3.6106,
+   "gap_window": 7.6321
+  },
+  "F5": {
+   "z": 26,
+   "parent": "G5",
+   "kind": "fossil",
+   "board": [
+    240.50280121198932,
+    175.50319200989486
+   ],
+   "role": "bottom-right fossil, chewed by G5",
+   "local": [
+    64.50280121198932,
+    -77.50319200989486
+   ],
+   "local_angle": 285.0,
+   "rp": 25.1018,
+   "ra": 26.8518,
+   "rf": 22.9143,
+   "flesh_packed": false,
+   "strip": [
+    {
+     "against": "G5",
+     "board_angle": -105.00000000000001,
+     "half_angle": 27.095607713460552,
+     "r_strip": 22.30184765639669
+    }
+   ],
+   "gap_eye": 57.1513,
+   "gap_lung": 174.6908,
+   "gap_window": 2.645
+  }
+ },
+ "vessels": {
+  "V1 lung -> over F2/F1 fossils -> eye (arterial)": [
+   [
+    74,
+    45
+   ],
+   [
+    96,
+    55
+   ],
+   [
+    126,
+    52
+   ],
+   [
+    150,
+    30
+   ],
+   [
+    172,
+    16
+   ],
+   [
+    200,
+    24
+   ],
+   [
+    222,
+    40
+   ]
+  ],
+  "V2 eye -> right EDGE (venous)": [
+   [
+    286,
+    92
+   ],
+   [
+    290.4,
+    100
+   ]
+  ],
+  "V3 eye -> top EDGE": [
+   [
+    240,
+    24
+   ],
+   [
+    232,
+    8
+   ]
+  ],
+  "V4 lung -> left EDGE run -> BL spill": [
+   [
+    14,
+    76
+   ],
+   [
+    8,
+    100
+   ],
+   [
+    8,
+    135
+   ],
+   [
+    8,
+    165
+   ],
+   [
+    10,
+    180
+   ],
+   [
+    16,
+    198
+   ]
+  ],
+  "V5 BL spill -> over F3 fossil -> bottom EDGE": [
+   [
+    40,
+    195
+   ],
+   [
+    70,
+    190
+   ],
+   [
+    87,
+    173
+   ],
+   [
+    110,
+    186
+   ],
+   [
+    150,
+    200
+   ],
+   [
+    150,
+    203.5
+   ]
+  ],
+  "V6 lung -> G3/G10 gap -> FIELD": [
+   [
+    52,
+    84
+   ],
+   [
+    62,
+    115
+   ],
+   [
+    85,
+    135
+   ],
+   [
+    108,
+    128
+   ]
+  ],
+  "V7 eye -> G1/G4 gap -> FIELD": [
+   [
+    226,
+    92
+   ],
+   [
+    210,
+    100
+   ]
+  ]
+ },
+ "clip_at": {
+  "V1 lung -> over F2/F1 fossils -> eye (arterial)": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "V2 eye -> right EDGE (venous)": [
+   1
+  ],
+  "V3 eye -> top EDGE": [
+   1
+  ],
+  "V4 lung -> left EDGE run -> BL spill": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "V5 BL spill -> over F3 fossil -> bottom EDGE": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "V6 lung -> G3/G10 gap -> FIELD": [
+   1,
+   2
+  ],
+  "V7 eye -> G1/G4 gap -> FIELD": [
+   1
+  ]
+ },
+ "clips_per_vessel": {
+  "V1 lung -> over F2/F1 fossils -> eye (arterial)": 5,
+  "V2 eye -> right EDGE (venous)": 1,
+  "V3 eye -> top EDGE": 1,
+  "V4 lung -> left EDGE run -> BL spill": 4,
+  "V5 BL spill -> over F3 fossil -> bottom EDGE": 4,
+  "V6 lung -> G3/G10 gap -> FIELD": 2,
+  "V7 eye -> G1/G4 gap -> FIELD": 1
+ },
+ "valid": true,
+ "report": [
+  "PASS LIVE MESH                     G1(16T)-G2(24T): actual 38.6182 mm  gear_dist 38.6182 mm  err 7.1e-15",
+  "PASS LIVE MESH                     G2(24T)-G3(28T): actual 50.2037 mm  gear_dist 50.2037 mm  err 7.1e-15",
+  "PASS LIVE MESH                     G1(16T)-G4(20T): actual 34.7564 mm  gear_dist 34.7564 mm  err 7.1e-15",
+  "PASS LIVE MESH                     G4(20T)-G5(18T): actual 36.6873 mm  gear_dist 36.6873 mm  err 7.1e-15",
+  "PASS LIVE MESH                     G5(18T)-G6(22T): actual 38.6182 mm  gear_dist 38.6182 mm  err 2.8e-14",
+  "PASS LIVE MESH                     G1(16T)-G8(24T): actual 38.6182 mm  gear_dist 38.6182 mm  err 0.0e+00",
+  "PASS LIVE MESH                     G4(20T)-G9(24T): actual 42.4800 mm  gear_dist 42.4800 mm  err 0.0e+00",
+  "PASS LIVE MESH                     G2(24T)-G10(20T): actual 42.4800 mm  gear_dist 42.4800 mm  err 2.1e-14",
+  "PASS CHEWED MESH (static vs live)  G8(24T)-F1(22T): actual 44.4110 mm  gear_dist 44.4110 mm  err 0.0e+00",
+  "PASS FOSSIL MESH                   F1(22T)-F2(20T): actual 40.5491 mm  gear_dist 40.5491 mm  err 7.1e-15",
+  "PASS CHEWED MESH (static vs live) G10(20T)-F3(26T): actual 44.4110 mm  gear_dist 44.4110 mm  err 7.1e-15",
+  "PASS FOSSIL MESH                   F3(26T)-F4(28T): actual 52.1346 mm  gear_dist 52.1346 mm  err 0.0e+00",
+  "PASS FOSSIL MESH                   F4(28T)-G7(20T): actual 46.3419 mm  gear_dist 46.3419 mm  err 7.1e-15",
+  "PASS CHEWED MESH (static vs live)  G5(18T)-F5(26T): actual 42.4800 mm  gear_dist 42.4800 mm  err 1.4e-14",
+  "PASS CHEWED SECTOR F1 vs live G8: sector +/-31.7 deg, live-tip->chewed-root gap 1.05 mm (>= 0.8)",
+  "PASS CHEWED SECTOR F3 vs live G10: sector +/-27.7 deg, live-tip->chewed-root gap 1.05 mm (>= 0.8)",
+  "PASS CHEWED SECTOR F5 vs live G5: sector +/-27.1 deg, live-tip->chewed-root gap 1.05 mm (>= 0.8)",
+  "PASS non-meshing gear clearance: min tip gap 3.01 mm (G9-F5)",
+  "PASS gear field reaches top    window edge: 3.43 mm gap (<= 6)",
+  "PASS gear field reaches bottom window edge: 2.64 mm gap (<= 6)",
+  "PASS gear field reaches left   window edge: 3.95 mm gap (<= 6)",
+  "PASS gear field reaches right  window edge: 3.21 mm gap (<= 6)",
+  "PASS eye housing pressed to right window edge: 0.00 mm",
+  "PASS all gears inside visible window and clear of eye/lung (min gaps: window 2.64, eye 6.77, lung 3.61 mm)",
+  "PASS vessels clear all live gear tips: min gap 5.21 mm (V6 vs G3) (>= 1.0)"
+ ]
+}
