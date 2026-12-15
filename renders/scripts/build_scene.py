@@ -1028,8 +1028,10 @@ class SceneBuilder:
                     fluid_mat, rot=(0, math.pi * 0.5, 0), segs=24,
                 )
 
+        # Supply main has the 2 active series-detour blocks at x=300 & x=520 (docs/INTEGRATION.md:173-193);
+        # Return main runs unbroken directly back to the pump (flanges at 430 & 650 are straight-through, no septum break).
         _build_segmented_main("PipeSupply", ys, zs, self.mats["clear_pipe"], self.mats["fluid_artery"], [300.0, 520.0])
-        _build_segmented_main("PipeReturn", yr, zr, self.mats["smoked_pipe"], self.mats["fluid_vein"], [430.0, 650.0])
+        _build_segmented_main("PipeReturn", yr, zr, self.mats["smoked_pipe"], self.mats["fluid_vein"], [])
 
         # End U-loop at x1
         loop_pts = [(x1, ys, zs), (x1 + 16, (ys + yr) * 0.5, zs), (x1, yr, zr)]
@@ -1116,9 +1118,9 @@ class SceneBuilder:
         add_splice("Splice_HeartFeed", 132.0, ys, zs, [(132, ys + 18, zs), (146, 295, 25), (hx - 14, hy - 32, 24)], True, False)
         add_splice("Splice_HeartReturn", 186.0, yr, zr, [(186, yr + 18, zr), (198, 285, 22), (hx + 18, hy - 26, 22)], False, False)
         add_splice("Splice_LungSmallA", 300.0, ys, zs, [(300, ys - 18, zs), (332, 192, 26), (lsx - 12, lsy + 18, 24)], True, True)
-        add_splice("Splice_LungSmallV", 430.0, yr, zr, [(430, yr - 18, zr), (434, 178, 22), (lsx + 28, lsy + 8, 22)], False, True)
+        add_splice("Splice_LungSmallV", 430.0, yr, zr, [(430, yr - 18, zr), (434, 178, 22), (lsx + 28, lsy + 8, 22)], False, False)
         add_splice("Splice_LungBigA", 520.0, ys, zs, [(520, ys - 18, zs), (590, 215, 26), (lbx - 30, lby + 28, 24)], True, True)
-        add_splice("Splice_LungBigV", 650.0, yr, zr, [(650, yr - 18, zr), (662, 175, 22), (lbx - 24, lby - 18, 22)], False, True)
+        add_splice("Splice_LungBigV", 650.0, yr, zr, [(650, yr - 18, zr), (662, 175, 22), (lbx - 24, lby - 18, 22)], False, False)
         if n_tees and tee_detour:
             self._record_cad("W11 Series Detour & Straight Junction Tees (02_junction_*)", tee_detour, n_tees)
 
