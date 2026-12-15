@@ -25,6 +25,7 @@ def test_full_behaviour_cycle():
     assert snap.state == "STARTLE"
     assert snap.gear_a_duty == 0.0 and snap.gear_b_duty == 0.0
     assert snap.eyes[0].waiting_lock and snap.eyes[0].tracking_idx == -1
+    assert snap.eyes[1].waiting_lock and snap.eyes[1].tracking_idx == -1
     assert 1.0 <= snap.active_startle_duration_s <= 6.0
 
     # Wait past hidden eye snap retract & verify fear cascade during rise (heart > lungs)

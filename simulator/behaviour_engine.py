@@ -639,10 +639,12 @@ class HostBehaviourEngine:
             ref_p = clamp(ecfg.get("eye_refusal_prob", 0.18), 0.0, 0.95)
             for i in range(4):
                 self.eye_refusing[i] = self.rng.random() < ref_p
+            self.rev4_drift_timer = 0.0
         elif has_target:
             self.encounter_time_s += dt
         else:
             self.encounter_time_s = 0.0
+            self.rev4_drift_timer = 0.0
             for i in range(4):
                 self.eye_refusing[i] = False
         self.prev_has_target = has_target
@@ -702,6 +704,9 @@ class HostBehaviourEngine:
 
         # REV4 (1.5-2.5s randomized lag + quantized + occasional mid-track drift off-target)
         dp, dtilt, slot, ref, wait = desired(1)
+        rev4_lagging_pre_lock = (slot >= 0 and self.encounter_time_s < self.rev4_eff_delay_s)
+        if rev4_lagging_pre_lock:
+            wait = True
         if self.rev4_drift_cd > 0.0:
             self.rev4_drift_cd -= dt
         if self.rev4_drift_timer > 0.0:
@@ -709,7 +714,7 @@ class HostBehaviourEngine:
             dp = self.rev4_drift_pan
             dtilt = self.rev4_drift_tilt
             slot = -1
-        elif slot >= 0 and self.rev4_drift_cd <= 0.0 and self.encounter_time_s > 2.2:
+        elif slot >= 0 and not rev4_lagging_pre_lock and self.rev4_drift_cd <= 0.0:
             drift_p = clamp(ecfg.get("rev4_drift_prob", 0.35), 0.0, 1.0)
             if self.rng.random() < drift_p * dt * 0.45:
                 self.rev4_drift_timer = self.rng.uniform(1.2, 2.8)
@@ -726,9 +731,10 @@ class HostBehaviourEngine:
         qt = round(self.rev4_tilt_buf[-1 - d_idx] / q) * q
         self.rev4_cur[0] += clamp(qp - self.rev4_cur[0], -80.0 * dt, 80.0 * dt)
         self.rev4_cur[1] += clamp(qt - self.rev4_cur[1], -65.0 * dt, 65.0 * dt)
+        rev4_slot = -1 if rev4_lagging_pre_lock else slot
         eyes_out.append(EyeState("rev4", *self.eye_pos[1],
                                  clamp(self.rev4_cur[0], -40.0, 40.0),
-                                 clamp(self.rev4_cur[1], -25.0, 25.0), 1.0, 1.0, False, slot, ref, wait))
+                                 clamp(self.rev4_cur[1], -25.0, 25.0), 1.0, 1.0, False, rev4_slot, ref, wait))
 
         # Crossed-out (stares past viewer's shoulder with offset bias + twitch bursts)
         dp, dtilt, slot, ref, wait = desired(2)

@@ -19,8 +19,10 @@ namespace hod {
 // Core state machine:
 //   IDLE     — alone, slow uneven heartbeat, independent wandering eyes,
 //              idle micro-behaviours (gear twitches, cam-taps, hidden eye peek)
-//   STARTLE  — person arrives: 1-2s freeze (breath held, gears stop dead,
-//              dominant eyelids flare wide, eyes snap toward person)
+//   DEEP_IDLE— W22 long empty-room sleep: motors & servo MOSFET rail powered down
+//   STARTLE  — person arrives: variable 1-6s freeze (weighted short, occasional
+//              exhausted non-response skip), breath held, gears stop dead,
+//              dominant eyelids flare wide, eyes reluctantly stagger lock-on
 //   TENSE    — proximity-scaled fear cascade:
 //              HEART (0s) -> RATCHET/TRAIN A (+0.45s) -> GEARS B/C (+0.90s)
 //              -> LUNGS (+1.35s). Ribcage tightens, throat strains silently,
@@ -524,6 +526,12 @@ private:
         last_snap_.tension_lungs           = 0.0f;
         last_snap_.ribcage_tighten         = 0.0f;
         last_snap_.throat_strain           = 0.0f;
+        last_snap_.heart.current_bpm       = 0.0f;
+        last_snap_.heart.beat_triggered    = false;
+        last_snap_.heart.beat_envelope     = 0.0f;
+        last_snap_.lungs.breaths_per_min   = 0.0f;
+        last_snap_.lungs.crank_duty        = 0.0f;
+        last_snap_.eyes.eye[4].reveal      = 0.0f;
         last_snap_.radar                   = rf;
         last_snap_.temp_c                  = last_temp_c_;
         last_snap_.temp_source             = last_temp_source_;
@@ -600,7 +608,9 @@ private:
                 servos_.setTargetDeg(SERVO_CROSSED_TILT, cosf(sim_time_s_ * 1.2f) * 12.0f);
                 servos_.setTargetDeg(SERVO_TRAPPED_PAN,  sweep * cfg_.trapped_limit_deg);
                 servos_.setTargetDeg(SERVO_HIDDEN_REVEAL, 75.0f);
-                servos_.setTargetDeg(SERVO_HIDDEN_PAN,   sweep * 20.0f);
+                if (cfg_.hidden_eye_has_pan) {
+                    servos_.setTargetDeg(SERVO_HIDDEN_PAN, sweep * 20.0f);
+                }
                 break;
             case TestMode::GEARS:
                 hal.setMotorDuty(MOTOR_GEAR_A, 0.45f * thermal_scale_);
