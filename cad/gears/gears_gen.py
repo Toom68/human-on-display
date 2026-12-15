@@ -367,9 +367,9 @@ def make_gear(
         effective_spoke = spoke_style
         if effective_spoke == "auto":
             span = web_outer_r - web_inner_r
-            if span >= 11.0 and rf >= 24.0:
+            if span >= 8.5 and rf >= 19.0:
                 effective_spoke = "spokes"
-            elif span >= 6.5 and rf >= 16.0:
+            elif span >= 5.0 and rf >= 13.0:
                 effective_spoke = "holes"
             else:
                 effective_spoke = "solid"

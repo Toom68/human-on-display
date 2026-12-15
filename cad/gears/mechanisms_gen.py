@@ -444,6 +444,184 @@ def make_timing_pulley(
     return body - bore
 
 
+# ---------------------------------------------------------------------------
+# 5. Upper-Zone Industrial Spoked Flywheel (W29 Compression Pass)
+# ---------------------------------------------------------------------------
+def make_flywheel(
+    outer_radius: float = 31.0,
+    rim_width: float = 6.2,
+    thickness: float = 8.0,
+    web_thickness: float = 4.5,
+    n_spokes: int = 6,
+    bore_diameter: float = 4.2,
+) -> m3d.Manifold:
+    """
+    Heavy-rim spoked industrial flywheel for the upper zone (Plane 2, coaxial on M2).
+    Raised outer inertia rim + recessed spoke web + 6 tapered spokes + counterweight boss.
+    """
+    rim_in = outer_radius - rim_width
+    hub_r = 0.5 * bore_diameter + 4.8
+
+    # Outer inertia rim (full thickness)
+    outer_ring = (
+        m3d.Manifold.cylinder(thickness, outer_radius, outer_radius, 72)
+        - m3d.Manifold.cylinder(thickness + 2.0, rim_in, rim_in, 72).translate([0, 0, -1.0])
+    )
+    # Recessed inner disc web (centered in Z)
+    z_web = 0.5 * (thickness - web_thickness)
+    web = m3d.Manifold.cylinder(web_thickness, rim_in + 0.8, rim_in + 0.8, 64).translate([0, 0, z_web])
+
+    # Cut 6 clean sector windows through the web to leave 6 tapered spokes
+    spoke_w = 4.0
+    r_in = hub_r + 1.2
+    r_out = rim_in - 1.0
+    n_arc = 10
+    for i in range(n_spokes):
+        a_mid = 2.0 * math.pi * i / n_spokes
+        a_half = math.pi / n_spokes
+        da_in = math.asin(min(0.82, (0.5 * spoke_w) / max(r_in, 1.0)))
+        da_out = math.asin(min(0.82, (0.5 * spoke_w) / max(r_out, 1.0)))
+        a0_in, a1_in = a_mid - a_half + da_in, a_mid + a_half - da_in
+        a0_out, a1_out = a_mid - a_half + da_out, a_mid + a_half - da_out
+        if a1_in > a0_in + 0.08 and a1_out > a0_out + 0.08:
+            outer_arc = [(r_out * math.cos(a), r_out * math.sin(a)) for a in np.linspace(a0_out, a1_out, n_arc)]
+            inner_arc = [(r_in * math.cos(a), r_in * math.sin(a)) for a in np.linspace(a1_in, a0_in, n_arc)]
+            win = m3d.Manifold.extrude(m3d.CrossSection([outer_arc + inner_arc]), thickness + 2.0).translate([0, 0, -1.0])
+            web = web - win
+
+    # Raised center hub + small asymmetric counterweight boss on rim (visual spin cue)
+    hub = m3d.Manifold.cylinder(thickness + 1.5, hub_r, hub_r, 40)
+    cw_r = outer_radius - 0.5 * rim_width
+    cw_boss = m3d.Manifold.cylinder(thickness + 1.2, 2.8, 2.5, 20).translate([cw_r, 0.0, 0.0])
+
+    body = outer_ring + web + hub + cw_boss
+    bore = m3d.Manifold.cylinder(thickness + 4.0, 0.5 * bore_diameter, 0.5 * bore_diameter, 36).translate([0, 0, -1.0])
+    return body - bore
+
+
+# ---------------------------------------------------------------------------
+# 6. Inline Capillary Needle Valve (Body + Knurled Stem, W29 Compression Pass)
+# ---------------------------------------------------------------------------
+def make_needle_valve_body() -> m3d.Manifold:
+    """
+    Compact industrial inline needle valve body for 4mm silicone capillary branch.
+    Print flat on bottom mounting flange (Z=0), support-free.
+    """
+    # Base mounting plate (34 x 16 x 3.2 mm) with two M3 ear holes
+    base = m3d.Manifold.cube([34.0, 16.0, 3.2], center=False).translate([-17.0, -8.0, 0.0])
+    # Central square valve block (16 x 14 x 14 mm)
+    block = m3d.Manifold.cube([16.0, 14.0, 14.0], center=False).translate([-8.0, -7.0, 2.5])
+    # Hexagonal bonnet tower on +Z (across flats ~13mm)
+    bonnet = m3d.Manifold.cylinder(7.0, 7.5, 7.5, 6).translate([0.0, 0.0, 15.5])
+
+    # Left & Right 4mm capillary hose barbs along X axis at Z=9.5mm
+    barbs = m3d.Manifold.cylinder(1.0, 1.0, 1.0, 8).translate([0, 0, 5.0])  # absorbed inside block
+    for sx in (-1.0, 1.0):
+        # Smooth shank + 2 barb ribs
+        shank = m3d.Manifold.cylinder(11.0, 2.2, 2.2, 24).rotate([0, sx * 90.0, 0]).translate([sx * 7.0, 0.0, 9.5])
+        rib1 = m3d.Manifold.cylinder(2.4, 2.9, 2.2, 24).rotate([0, sx * 90.0, 0]).translate([sx * 11.0, 0.0, 9.5])
+        rib2 = m3d.Manifold.cylinder(2.4, 2.9, 2.2, 24).rotate([0, sx * 90.0, 0]).translate([sx * 14.5, 0.0, 9.5])
+        barbs = barbs + shank + rib1 + rib2
+
+    body = base + block + bonnet + barbs
+
+    # Subtract central stem bore (5.4 mm), flow bore (2.4 mm), and two M3 mounting holes
+    stem_bore = m3d.Manifold.cylinder(18.0, 2.7, 2.7, 28).translate([0.0, 0.0, 6.0])
+    flow_bore = m3d.Manifold.cylinder(40.0, 1.2, 1.2, 20).rotate([0, 90.0, 0]).translate([-20.0, 0.0, 9.5])
+    m3_l = m3d.Manifold.cylinder(6.0, 1.65, 1.65, 20).translate([-13.0, 0.0, -1.0])
+    m3_r = m3d.Manifold.cylinder(6.0, 1.65, 1.65, 20).translate([13.0, 0.0, -1.0])
+    return body - stem_bore - flow_bore - m3_l - m3_r
+
+
+def make_needle_valve_stem() -> m3d.Manifold:
+    """
+    Needle valve tapered stem + knurled micro-wheel / T-bar knob (prints upside-down
+    or upright support-free; flat knob bottom at Z=0).
+    """
+    # Knurled wheel knob at Z=0..5.5 mm (outer radius 9.5 mm)
+    knob = m3d.Manifold.cylinder(5.5, 9.5, 9.2, 36)
+    # Subtract 12 radial knurl flutes around perimeter
+    for i in range(12):
+        ang = 2.0 * math.pi * i / 12
+        flute = m3d.Manifold.cylinder(6.5, 1.2, 1.2, 12).translate([9.6 * math.cos(ang), 9.6 * math.sin(ang), -0.5])
+        knob = knob - flute
+    # Cross-bar handle ridge on top of wheel
+    tbar = m3d.Manifold.cube([22.0, 4.2, 3.8], center=False).translate([-11.0, -2.1, 0.0])
+    # Stem shaft rising from Z=5.0 to Z=19.5 mm + tapered needle tip to Z=23.0 mm
+    shaft = m3d.Manifold.cylinder(14.5, 2.45, 2.45, 28).translate([0.0, 0.0, 5.0])
+    tip = m3d.Manifold.cylinder(3.6, 2.45, 0.6, 28).translate([0.0, 0.0, 19.3])
+    return knob + tbar + shaft + tip
+
+
+# ---------------------------------------------------------------------------
+# 7. Mechanical 3-Digit Tumbling Counter (Frame + Digit Drum + Pawl, W29)
+# ---------------------------------------------------------------------------
+def make_tumbling_counter_frame() -> m3d.Manifold:
+    """
+    Open-front industrial 3-wheel mechanical tumbling counter chassis (42 x 26 x 16 mm).
+    Holds 3x 10-tooth digit drums on a horizontal M4 axle with M3 board-mounting tabs.
+    """
+    # Base plate with left/right mounting ears
+    base = m3d.Manifold.cube([48.0, 26.0, 3.0], center=False).translate([-24.0, -13.0, 0.0])
+    # Left and right end-walls supporting the horizontal drum axle (Z=11.0 mm)
+    wall_l = m3d.Manifold.cube([4.0, 24.0, 18.0], center=False).translate([-17.0, -12.0, 2.5])
+    wall_r = m3d.Manifold.cube([4.0, 24.0, 18.0], center=False).translate([13.0, -12.0, 2.5])
+    # Rear shroud wall + top viewing bezel lip
+    back_w = m3d.Manifold.cube([34.0, 3.0, 18.0], center=False).translate([-17.0, 9.0, 2.5])
+    top_lip = m3d.Manifold.cube([34.0, 7.0, 2.8], center=False).translate([-17.0, 5.0, 17.7])
+    body = base + wall_l + wall_r + back_w + top_lip
+
+    # Horizontal M4 axle bore through both end-walls at Y=-1.0, Z=12.0
+    axle_hole = m3d.Manifold.cylinder(42.0, 2.15, 2.15, 28).rotate([0, 90.0, 0]).translate([-21.0, -1.0, 12.0])
+    # Two M3 board-mounting holes on ears
+    m3_l = m3d.Manifold.cylinder(6.0, 1.65, 1.65, 20).translate([-20.5, 0.0, -1.0])
+    m3_r = m3d.Manifold.cylinder(6.0, 1.65, 1.65, 20).translate([20.5, 0.0, -1.0])
+    return body - axle_hole - m3_l - m3_r
+
+
+def make_tumbling_counter_wheel(outer_radius: float = 10.2, width: float = 7.4, bore_diameter: float = 4.3) -> m3d.Manifold:
+    """
+    10-position mechanical tumbling counter digit drum (3x per counter).
+    Includes 10 crisp ratchet teeth on one flange and 10 digit facet notches on the rim.
+    """
+    # Main digit drum cylinder (Z=0..5.2 mm)
+    drum = m3d.Manifold.cylinder(5.2, outer_radius, outer_radius, 10)  # decagonal digit facets!
+    # 10-tooth sawtooth ratchet flange on top (Z=5.0..width)
+    pts = []
+    step = 2.0 * math.pi / 10
+    r_in = outer_radius - 2.4
+    r_out = outer_radius - 0.3
+    for k in range(10):
+        a0 = k * step
+        pts.append((r_in * math.cos(a0), r_in * math.sin(a0)))
+        pts.append((r_out * math.cos(a0 + 0.18 * step), r_out * math.sin(a0 + 0.18 * step)))
+        pts.append((r_in * math.cos(a0 + 0.78 * step), r_in * math.sin(a0 + 0.78 * step)))
+    ratchet = m3d.Manifold.extrude(m3d.CrossSection([pts]), width - 5.0).translate([0.0, 0.0, 5.0])
+    body = drum + ratchet
+    bore = m3d.Manifold.cylinder(width + 3.0, 0.5 * bore_diameter, 0.5 * bore_diameter, 32).translate([0.0, 0.0, -1.0])
+    return body - bore
+
+
+def make_tumbling_counter_pawl(length: float = 28.0, thickness: float = 4.5, pivot_bore: float = 3.2) -> m3d.Manifold:
+    """
+    Indexing pawl arm driven by an adjacent gear eccentric pin to advance the
+    tumbling counter by 1 digit per revolution.
+    """
+    arm_pts = [
+        (-4.0, -3.0),
+        (length - 2.0, -2.0),
+        (length + 2.5, -5.2),  # hooked ratchet tooth tip
+        (length + 3.5, -1.0),
+        (length - 2.0, 2.5),
+        (-4.0, 3.0),
+    ]
+    arm = m3d.Manifold.extrude(m3d.CrossSection([arm_pts]), thickness)
+    boss = m3d.Manifold.cylinder(thickness + 1.5, 4.5, 4.5, 24)
+    body = arm + boss
+    hole = m3d.Manifold.cylinder(thickness + 4.0, 0.5 * pivot_bore, 0.5 * pivot_bore, 24).translate([0.0, 0.0, -1.0])
+    return body - hole
+
+
 if __name__ == "__main__":
     tests = [
         ("escape_wheel", make_escape_wheel()),
@@ -456,6 +634,12 @@ if __name__ == "__main__":
         ("sprocket_12t", make_sprocket(12)),
         ("chain_link", make_chain_link()),
         ("voice_pulley", make_timing_pulley()),
+        ("flywheel", make_flywheel()),
+        ("needle_valve_body", make_needle_valve_body()),
+        ("needle_valve_stem", make_needle_valve_stem()),
+        ("counter_frame", make_tumbling_counter_frame()),
+        ("counter_wheel", make_tumbling_counter_wheel()),
+        ("counter_pawl", make_tumbling_counter_pawl()),
     ]
     for name, man in tests:
         res = validate_mesh(manifold_to_trimesh(man), name)
