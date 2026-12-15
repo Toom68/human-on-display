@@ -147,7 +147,8 @@ class GearLayoutBuilder:
 
     def _can_place(self, x: float, y: float, plane: int, r_outer: float,
                    ignore_ids: set[str] | None = None, margin: float = MARGIN,
-                   check_keepouts: bool = True) -> bool:
+                   check_keepouts: bool = True,
+                   avoid_cross_plane_shafts: bool = False) -> bool:
         ignore = ignore_ids or set()
         if x - r_outer < margin or x + r_outer > BOARD_W - margin:
             return False
@@ -158,11 +159,15 @@ class GearLayoutBuilder:
         for gid, g in self.gears.items():
             if gid in ignore:
                 continue
-            if g.plane != plane:
-                continue
             d = math.hypot(x - g.x, y - g.y)
-            if d < (r_outer + g.r_outer + MIN_CLEARANCE):
-                return False
+            if g.plane == plane:
+                if d < (r_outer + g.r_outer + MIN_CLEARANCE):
+                    return False
+            elif avoid_cross_plane_shafts and d >= 0.5:
+                if plane > g.plane and d < (g.r_outer + 3.5):
+                    return False
+                if plane < g.plane and d < (r_outer + 3.5):
+                    return False
         return True
 
     def add_gear(self, node: GearNode, force: bool = False) -> GearNode:
@@ -189,6 +194,7 @@ class GearLayoutBuilder:
         motor_type: str | None = None,
         notes: str = "",
         check_keepouts: bool = True,
+        avoid_cross_plane_shafts: bool = False,
     ) -> GearNode | None:
         p = self.gears[parent_id]
         m = p.module
@@ -200,7 +206,11 @@ class GearLayoutBuilder:
         if gtype == "occluder":
             gtype = "spur"
         r_out = 0.5 * m * teeth + m
-        if not self._can_place(nx, ny, p.plane, r_out, ignore_ids={parent_id}, check_keepouts=check_keepouts):
+        if not self._can_place(
+            nx, ny, p.plane, r_out, ignore_ids={parent_id},
+            check_keepouts=check_keepouts,
+            avoid_cross_plane_shafts=avoid_cross_plane_shafts,
+        ):
             return None
         h_sign = -p.helix_sign if gtype in ("herringbone", "helical") else 0
         node = GearNode(
@@ -354,7 +364,8 @@ def build_layout() -> GearLayoutBuilder:
                       helix_sign=-1, role="compound_upper",
                       notes="W29 Plane 1 depth layer in lower-left/center void")
         b.try_add_near_angle("M1_37_p1_ll2", "M1_36_p1_ll1", 22, [170, 160, 180, 150])
-        b.try_add_near_angle("M1_38_p1_ll3", "M1_37_p1_ll2", 18, [120, 110, 130, 100])
+        b.try_add_near_angle("M1_38_p1_ll3", "M1_37_p1_ll2", 18, [120, 110, 130, 100],
+                             avoid_cross_plane_shafts=True)
         b.try_add_near_angle("M1_39_p1_ll4", "M1_36_p1_ll1", 20, [30, 20, 40, 10, 50])
 
     # =========================================================================
@@ -415,25 +426,35 @@ def build_layout() -> GearLayoutBuilder:
 
     # --- W29 Compression Extensions for Train M2 (Top-Center Edge + Upper Flywheel) ---
     b.try_add_near_angle("M2_15_top_c1", "M2_08_up_far_l", 18, [-90, -80, -100, -70, -110],
-                         notes="W29 top-center-left edge reach")
+                         notes="W29 top-center-left edge reach",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_16_top_c2", "M2_05_up_left", 16, [-85, -75, -95, -65],
-                         notes="W29 top-center edge reach")
+                         notes="W29 top-center edge reach",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_17_top_c3", "M2_07_up_far_r", 20, [-80, -70, -90, -60, -100],
-                         notes="W29 top-center-right edge reach (flywheel drive)")
+                         notes="W29 top-center-right edge reach (flywheel drive)",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_18_p0_top5", "M2_10_p0_top2", 20, [-100, -90, -110, -80],
-                         notes="W29 Plane 0 top-center edge reach")
+                         notes="W29 Plane 0 top-center edge reach",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_19_p0_top6", "M2_12_p0_top4", 20, [-75, -65, -85, -55, -100],
-                         notes="W29 Plane 0 top-center-right reach")
+                         notes="W29 Plane 0 top-center-right reach",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_20_p0_top7", "M2_18_p0_top5", 16, [180, 170, 190, 160],
-                         notes="W29 Plane 0 bridge above dominant eye")
+                         notes="W29 Plane 0 bridge above dominant eye",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_21_top_edge_l", "M2_15_top_c1", 18, [-85, -95, -75, -105, -65],
-                         notes="W29 top-center-left frame edge push (Y~55)")
+                         notes="W29 top-center-left frame edge push (Y~55)",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_22_top_edge_c", "M2_21_top_edge_l", 20, [0, 10, -10, 20],
-                         notes="W29 top-center frame edge push (Y~55)")
+                         notes="W29 top-center frame edge push (Y~55)",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_23_top_edge_r", "M2_19_p0_top6", 18, [-85, -95, -75, -105, -65],
-                         notes="W29 top-center-right frame edge push (Y~55)")
+                         notes="W29 top-center-right frame edge push (Y~55)",
+                         avoid_cross_plane_shafts=True)
     b.try_add_near_angle("M2_24_top_edge_e", "M2_23_top_edge_r", 18, [5, -5, 15, -15],
-                         notes="W29 top-center-right bridge (Y~55)")
+                         notes="W29 top-center-right bridge (Y~55)",
+                         avoid_cross_plane_shafts=True)
 
     # Upper-Zone Weighted Spoked Flywheel (W29 Mechanism #1 — coaxial on Plane 2 over top-center M2 gear)
     fw_host = b.gears.get("M2_23_top_edge_r") or b.gears.get("M2_17_top_c3") or b.gears.get("M2_07_up_far_r")
@@ -548,8 +569,10 @@ def build_layout() -> GearLayoutBuilder:
         b.add_coaxial("M3_32_p1_bc1", "M3_25_bc2", new_plane=1, module=2.0, teeth=18,
                       helix_sign=-1, role="compound_upper",
                       notes="W29 Plane 1 depth layer in bottom-center void")
-        b.try_add_near_angle("M3_33_p1_bc2", "M3_32_p1_bc1", 22, [120, 110, 130, 100])
-        b.try_add_near_angle("M3_34_p1_bc3", "M3_33_p1_bc2", 18, [10, 0, 20, -10, 30])
+        b.try_add_near_angle("M3_33_p1_bc2", "M3_32_p1_bc1", 22, [120, 110, 130, 100],
+                             avoid_cross_plane_shafts=True)
+        b.try_add_near_angle("M3_34_p1_bc3", "M3_33_p1_bc2", 18, [10, 0, 20, -10, 30],
+                             avoid_cross_plane_shafts=True)
 
     # Bottom-right & Right edge push (X = 720..875, Y = 410..575)
     b.try_add_near_angle("M3_35_br1", "M3_15_south2", 20, [20, 10, 30, 0, 40])
