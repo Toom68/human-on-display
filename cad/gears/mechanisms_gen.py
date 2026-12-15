@@ -642,22 +642,37 @@ def make_tumbling_counter_drum(
 ) -> m3d.Manifold:
     """
     Single cylindrical digit drum for the 3-drum mechanical tumbling counter.
-    10 radial index grooves around the face + 10-tooth ratchet transfer shoulder
-    on one cheek. Print standing flat on Z.
+    Main numbered barrel (z=0..width-2.4) with 10 radial digit divider grooves,
+    plus an exposed 10-tooth ratchet wheel on the +Z cheek (z=width-2.4..width)
+    for pawl/finger indexing. Print standing flat on Z.
     """
-    cyl = m3d.Manifold.cylinder(width, outer_radius, outer_radius, 60)
-    # 10 tactile digit divider grooves around perimeter
+    barrel_w = width - 2.4
+    cyl = m3d.Manifold.cylinder(barrel_w, outer_radius, outer_radius, 60)
+    # 10 tactile digit divider grooves around barrel perimeter
     for k in range(n_digits):
         ang = 2.0 * math.pi * k / n_digits
         gx = (outer_radius + 0.15) * math.cos(ang)
         gy = (outer_radius + 0.15) * math.sin(ang)
-        groove = m3d.Manifold.cylinder(width - 2.4, 0.85, 0.85, 12).translate([gx, gy, 1.2])
+        groove = m3d.Manifold.cylinder(barrel_w - 2.0, 0.85, 0.85, 12).translate([gx, gy, 1.0])
         cyl = cyl - groove
 
-    # Transfer ratchet cheek on +Z end
-    ratchet = m3d.Manifold.cylinder(2.0, outer_radius - 1.5, outer_radius - 1.5, 20).translate([0, 0, width - 2.0])
+    # Exposed 10-tooth ratchet wheel on +Z cheek (r_root=7.2 .. r_tip=9.8 mm)
+    r_root = outer_radius - 3.4
+    r_tip = outer_radius - 0.8
+    pts = []
+    for k in range(n_digits):
+        a0 = 2.0 * math.pi * k / n_digits
+        a_tip = a0 + 2.0 * math.pi * 0.72 / n_digits
+        a_drop = a0 + 2.0 * math.pi * 0.85 / n_digits
+        pts.append([r_root * math.cos(a0), r_root * math.sin(a0)])
+        pts.append([r_tip * math.cos(a_tip), r_tip * math.sin(a_tip)])
+        pts.append([r_root * math.cos(a_drop), r_root * math.sin(a_drop)])
+    ratchet = m3d.Manifold.extrude(m3d.CrossSection([pts]), 2.4).translate([0, 0, barrel_w])
+    # Overlap slightly into barrel for clean manifold union
+    ratchet_join = m3d.Manifold.cylinder(0.6, r_root, r_root, 32).translate([0, 0, barrel_w - 0.4])
+
     bore = m3d.Manifold.cylinder(width + 4.0, 0.5 * bore_diameter, 0.5 * bore_diameter, 32).translate([0, 0, -1.0])
-    return (cyl + ratchet) - bore
+    return (cyl + ratchet + ratchet_join) - bore
 
 
 if __name__ == "__main__":

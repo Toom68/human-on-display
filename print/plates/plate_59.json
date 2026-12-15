@@ -13,11 +13,11 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 443.9,
-    "time_formatted": "7h 24m",
-    "filament_grams": 62.0,
-    "filament_meters": 20.78,
-    "method": "prusa-slicer"
+    "time_minutes": 97.2,
+    "time_formatted": "1h 37m",
+    "filament_grams": 40.5,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {
@@ -34,11 +34,24 @@
       "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
     },
     {
-      "name": "gear_hb_m2.0_z26_p_t7_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z26_p_t7_b4.2.stl",
+      "name": "gear_jammed_broken_m2.0_z28",
+      "rel_path": "cad/gears/stl/gear_jammed_broken_m2.0_z28.stl",
       "source_branch": "local/main",
       "bed_x_mm": 69.0,
       "bed_y_mm": 4.0,
+      "footprint_x_mm": 60.0,
+      "footprint_y_mm": 59.39,
+      "height_z_mm": 7.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (cosmetic static gear)"
+    },
+    {
+      "name": "gear_hb_m2.0_z26_p_t7_b4.2",
+      "rel_path": "cad/gears/stl/gear_hb_m2.0_z26_p_t7_b4.2.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 68.86,
       "footprint_x_mm": 56.0,
       "footprint_y_mm": 55.94,
       "height_z_mm": 7.0,
@@ -50,19 +63,6 @@
       "name": "gear_jammed_broken_m2.0_z26",
       "rel_path": "cad/gears/stl/gear_jammed_broken_m2.0_z26.stl",
       "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 68.86,
-      "footprint_x_mm": 56.0,
-      "footprint_y_mm": 55.74,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (cosmetic static gear)"
-    },
-    {
-      "name": "gear_spur_m2.0_z26_0_t7_b4.2",
-      "rel_path": "cad/gears/stl/gear_spur_m2.0_z26_0_t7_b4.2.stl",
-      "source_branch": "local/main",
       "bed_x_mm": 65.0,
       "bed_y_mm": 68.86,
       "footprint_x_mm": 56.0,
@@ -70,7 +70,7 @@
       "height_z_mm": 7.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+      "orientation": "Flat on bed (cosmetic static gear)"
     },
     {
       "name": "gear_hb_m2.0_z22_n_t7_b4.2",
@@ -89,8 +89,8 @@
       "name": "gear_hb_m2.5_z16_n_t7_b4.2",
       "rel_path": "cad/gears/stl/gear_hb_m2.5_z16_n_t7_b4.2.stl",
       "source_branch": "local/main",
-      "bed_x_mm": 130.0,
-      "bed_y_mm": 4.0,
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 129.8,
       "footprint_x_mm": 45.0,
       "footprint_y_mm": 45.0,
       "height_z_mm": 7.0,

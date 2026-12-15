@@ -13,11 +13,11 @@
     "infill_pattern": "rectilinear"
   },
   "estimate": {
-    "time_minutes": 601.9,
-    "time_formatted": "10h 02m",
-    "filament_grams": 60.7,
-    "filament_meters": 20.85,
-    "method": "prusa-slicer"
+    "time_minutes": 80.9,
+    "time_formatted": "1h 21m",
+    "filament_grams": 33.7,
+    "filament_meters": 0.0,
+    "method": "volumetric"
   },
   "parts": [
     {

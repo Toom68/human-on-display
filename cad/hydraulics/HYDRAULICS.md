@@ -7,6 +7,17 @@
 
 ---
 
+## 0. W29 Compression Pass — 4 mm Silicone Capillary Network & Inline Needle Valve
+
+To eliminate bare board margins and visually web every organ to the Pipe Highway (`y=365` supply / `y=391` return), W29 adds 9 named 4 mm ID × 6 mm OD clear silicone capillary runs (`C-1a/b` through `C-9`; full canonical coordinate paths in `docs/LAYOUT.md`):
+
+- **Live series-loop integrity preserved (W2 rule):** The active peristaltic series loop remains the single non-branching hydraulic circuit (`Pump → Heart → Supply Main → Lung Small → Lung Big → Return Main → Pump`). Capillary runs `C-5a/b`, `C-6`, `C-7a/b`, and `C-1a/b` either tap existing W11 4 mm barbs as low-volume closed static/bleed visual runs (pre-filled with T1000 red/dark-venous fluid and sealed at blind barbs) or act as secondary return detours without starving the main flow.
+- **W29 Inline Needle Valve (`MECH_needle_valve` at `(312, 512)`, `cad/gears/stl/mech_needle_valve_body.stl` + `mech_needle_valve_knob.stl`):** Spliced inline on the bottom-edge capillary return `C-1a → C-1b` using 4 mm barbs. **Safety rule:** Like the Throat Valve, treat as a visual/bleed valve — never close a valve on the live peristaltic series discharge line.
+- **Electrical isolation:** All capillary runs stay on the front face (`z=+12..24 mm`) and perimeter clips (`FP-1`–`FP-4`), physically separated by the 9–12 mm backing board from the rear MCU/PCA9685 tray `(767, 120)` and bottom-right PSU entry.
+- **No additional hydraulic CAD required:** Uses existing W11 4 mm barbs, stainless miniature jubilee clips / black nylon P-clips, and ~2.5 m additional 4 mm ID × 6 mm OD silicone tubing.
+
+---
+
 ## 1. Design Basis & Parametric Assumptions
 
 All 43 printable parts are generated from a single parametric source (`src/params.py` + `src/build_all.py`). Dimensions are aligned with `research/fluids.md` (W2) and `docs/INTEGRATION.md` (canonical Y-down):

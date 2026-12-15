@@ -157,4 +157,8 @@ FEATURES = {
         "p1": svg_to_board(665.0, 552.0),              # (665, 58)
         "p2": svg_to_board(801.0, 542.0),              # (801, 68)
     },
+    # W29 Compression Pass Mechanisms (canonical Y-down -> Board Y-up)
+    "flywheel_upper": svg_to_board(544.87, 76.98),     # (544.87, 533.02) upper-center Ø76mm spoked flywheel
+    "needle_valve": svg_to_board(312.0, 512.0),        # (312, 98) bottom-left-center 4mm capillary needle valve
+    "tumbling_counter": svg_to_board(556.0, 534.0),    # (556, 76) bottom-center-right 3-drum cycle counter
 }
