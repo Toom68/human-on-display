@@ -17,33 +17,73 @@
       "count": 1
     },
     {
-      "label": "W5 Verified 3-Plane Gear Field (60 gears; 4 floating orphans removed, REV4 shutter upgraded)",
+      "label": "W5 Verified 3-Plane Gear Field (112 gears; 4 floating orphans removed, REV4 shutter upgraded)",
       "path": "cad/gears/stl",
-      "count": 60
+      "count": 112
     },
     {
-      "label": "W5 Mechanism (mech_escapement_anchor.stl)",
+      "label": "W5/W29 Mechanism (mech_escapement_anchor.stl)",
       "path": "cad/gears/stl/mech_escapement_anchor.stl",
       "count": 1
     },
     {
-      "label": "W5 Mechanism (mech_cam_lobe_2l.stl)",
+      "label": "W5/W29 Mechanism (mech_cam_lobe_2l.stl)",
       "path": "cad/gears/stl/mech_cam_lobe_2l.stl",
       "count": 1
     },
     {
-      "label": "W5 Mechanism (mech_cam_follower_arm.stl)",
+      "label": "W5/W29 Mechanism (mech_cam_follower_arm.stl)",
       "path": "cad/gears/stl/mech_cam_follower_arm.stl",
       "count": 1
     },
     {
-      "label": "W5 Mechanism (mech_worm_screw_m2.stl)",
+      "label": "W5/W29 Mechanism (mech_worm_screw_m2.stl)",
       "path": "cad/gears/stl/mech_worm_screw_m2.stl",
       "count": 1
     },
     {
-      "label": "W5 Mechanism (mech_worm_bracket.stl)",
+      "label": "W5/W29 Mechanism (mech_worm_bracket.stl)",
       "path": "cad/gears/stl/mech_worm_bracket.stl",
+      "count": 1
+    },
+    {
+      "label": "W5/W29 Mechanism (mech_flywheel_r31.stl)",
+      "path": "cad/gears/stl/mech_flywheel_r31.stl",
+      "count": 1
+    },
+    {
+      "label": "W5/W29 Mechanism (mech_needle_valve_body.stl)",
+      "path": "cad/gears/stl/mech_needle_valve_body.stl",
+      "count": 1
+    },
+    {
+      "label": "W5/W29 Mechanism (mech_needle_valve_stem.stl)",
+      "path": "cad/gears/stl/mech_needle_valve_stem.stl",
+      "count": 1
+    },
+    {
+      "label": "W5/W29 Mechanism (mech_counter_frame.stl)",
+      "path": "cad/gears/stl/mech_counter_frame.stl",
+      "count": 1
+    },
+    {
+      "label": "W5/W29 Mechanism (mech_counter_wheel_10t.stl)",
+      "path": "cad/gears/stl/mech_counter_wheel_10t.stl",
+      "count": 1
+    },
+    {
+      "label": "W5/W29 Mechanism (mech_counter_wheel_10t.stl)",
+      "path": "cad/gears/stl/mech_counter_wheel_10t.stl",
+      "count": 1
+    },
+    {
+      "label": "W5/W29 Mechanism (mech_counter_wheel_10t.stl)",
+      "path": "cad/gears/stl/mech_counter_wheel_10t.stl",
+      "count": 1
+    },
+    {
+      "label": "W5/W29 Mechanism (mech_counter_pawl.stl)",
+      "path": "cad/gears/stl/mech_counter_pawl.stl",
       "count": 1
     },
     {
@@ -202,14 +242,19 @@
       "count": 1
     },
     {
-      "label": "W8 Flesh Drape Master (F4_drape_master.stl \u2014 P-c)",
+      "label": "W8 Flesh Drape Master (F4_drape_master.stl \u2014 P-c, FP-1 & FP-2)",
       "path": "cad/organs/stl/flesh/F4_drape_master.stl",
-      "count": 1
+      "count": 3
     },
     {
-      "label": "W8 Flesh Gearcap Master (F2_gearcap_master.stl \u2014 jammed gears)",
+      "label": "W8 Flesh Web Master (F1 \u2014 W29 P-e, P-f & FP-3)",
+      "path": "cad/organs/stl/flesh/F1_web_master.stl",
+      "count": 3
+    },
+    {
+      "label": "W8 Flesh Gearcap Master (F2_gearcap_master.stl \u2014 jammed gears & FP-4)",
       "path": "cad/organs/stl/flesh/F2_gearcap_master.stl",
-      "count": 2
+      "count": 3
     }
   ],
   "procedural_standins": [
