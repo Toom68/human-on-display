@@ -1,0 +1,1095 @@
+{
+  "unique_stls": 46,
+  "total_print_instances": 172,
+  "all_passed": true,
+  "parts": [
+    {
+      "name": "anchor_bellows_crank_m2.0_z30_p.stl",
+      "vertices": 11524,
+      "faces": 23064,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 10679.32,
+      "extents_mm": [
+        64.0,
+        63.95,
+        16.5
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -8,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M2_01_bellows_crank"
+      ],
+      "file_size_kb": 1126.3,
+      "stl": "anchor_bellows_crank_m2.0_z30_p.stl"
+    },
+    {
+      "name": "anchor_rev4_occluder_5t_z24.stl",
+      "vertices": 1938,
+      "faces": 3996,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 14743.14,
+      "extents_mm": [
+        79.13,
+        83.2,
+        7.95
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -60,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M3_01_rev4_occluder"
+      ],
+      "file_size_kb": 195.2,
+      "stl": "anchor_rev4_occluder_5t_z24.stl"
+    },
+    {
+      "name": "anchor_trapped_eye_m2.0_z32_p.stl",
+      "vertices": 11968,
+      "faces": 23936,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 12570.86,
+      "extents_mm": [
+        68.0,
+        68.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M2_02_trapped_eye"
+      ],
+      "file_size_kb": 1168.8,
+      "stl": "anchor_trapped_eye_m2.0_z32_p.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z14_n_t5_b4.2.stl",
+      "vertices": 6172,
+      "faces": 12344,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 2913.62,
+      "extents_mm": [
+        32.0,
+        31.76,
+        5.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M1_14_p2_accent1"
+      ],
+      "file_size_kb": 602.8,
+      "stl": "gear_hb_m2.0_z14_n_t5_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z14_p_t5_b4.2.stl",
+      "vertices": 5892,
+      "faces": 11784,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 2914.84,
+      "extents_mm": [
+        32.0,
+        31.76,
+        5.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M2_18_p2_front"
+      ],
+      "file_size_kb": 575.5,
+      "stl": "gear_hb_m2.0_z14_p_t5_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z16_n_t7_b4.2.stl",
+      "vertices": 7680,
+      "faces": 15360,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 5389.99,
+      "extents_mm": [
+        36.0,
+        36.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 3,
+      "used_by": [
+        "M1_10_c190_se",
+        "M2_03_bridge_idler",
+        "M3_13_p1_top3"
+      ],
+      "file_size_kb": 750.1,
+      "stl": "gear_hb_m2.0_z16_n_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z16_p_t7_b4.2.stl",
+      "vertices": 7392,
+      "faces": 14784,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 5392.0,
+      "extents_mm": [
+        36.0,
+        36.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 3,
+      "used_by": [
+        "M1_12_ul_corner",
+        "M4_02_p0_slow1",
+        "M4_06_p0_slow5"
+      ],
+      "file_size_kb": 722.0,
+      "stl": "gear_hb_m2.0_z16_p_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z18_n_t7_b4.2.stl",
+      "vertices": 7872,
+      "faces": 15744,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 6878.61,
+      "extents_mm": [
+        40.0,
+        39.9,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 4,
+      "used_by": [
+        "M2_06_c560_w",
+        "M3_09_ur_high",
+        "M3_10_c660_sw",
+        "M3_11_p1_top1"
+      ],
+      "file_size_kb": 768.8,
+      "stl": "gear_hb_m2.0_z18_n_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z18_p_t5_b4.2.stl",
+      "vertices": 7548,
+      "faces": 15096,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 4914.69,
+      "extents_mm": [
+        40.0,
+        39.83,
+        5.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M1_15_p2_accent2"
+      ],
+      "file_size_kb": 737.2,
+      "stl": "gear_hb_m2.0_z18_p_t5_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z18_p_t7_b4.2.stl",
+      "vertices": 7548,
+      "faces": 15096,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 6880.82,
+      "extents_mm": [
+        40.0,
+        39.9,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 6,
+      "used_by": [
+        "M1_05_p0_hub",
+        "M1_07_c190_w",
+        "M2_09_c560_se",
+        "M2_11_p0_deep1",
+        "M2_17_low_center",
+        "M4_04_p0_slow3"
+      ],
+      "file_size_kb": 737.2,
+      "stl": "gear_hb_m2.0_z18_p_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z20_n_t7_b4.2.stl",
+      "vertices": 9016,
+      "faces": 18052,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 7727.75,
+      "extents_mm": [
+        44.0,
+        44.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 4,
+      "used_by": [
+        "M2_04_c560_top",
+        "M2_08_c560_s",
+        "M3_06_c660_nw",
+        "M4_05_p0_slow4"
+      ],
+      "file_size_kb": 881.5,
+      "stl": "gear_hb_m2.0_z20_n_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z20_p_t7_b4.2.stl",
+      "vertices": 8656,
+      "faces": 17332,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 7729.91,
+      "extents_mm": [
+        44.0,
+        44.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 3,
+      "used_by": [
+        "M1_09_c190_s",
+        "M1_13_top_left",
+        "M3_08_c660_ne"
+      ],
+      "file_size_kb": 846.4,
+      "stl": "gear_hb_m2.0_z20_p_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z22_n_t7_b4.2.stl",
+      "vertices": 9880,
+      "faces": 19780,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 9052.16,
+      "extents_mm": [
+        48.0,
+        47.92,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 5,
+      "used_by": [
+        "M1_08_c190_sw",
+        "M1_11_c190_nw",
+        "M2_07_c560_e",
+        "M2_16_mid_low",
+        "M4_03_p0_slow2"
+      ],
+      "file_size_kb": 965.9,
+      "stl": "gear_hb_m2.0_z22_n_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z22_p_t7_b4.2.stl",
+      "vertices": 9484,
+      "faces": 18988,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 9054.29,
+      "extents_mm": [
+        48.0,
+        47.92,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 4,
+      "used_by": [
+        "M2_13_p0_deep3",
+        "M3_03_p0_bridge",
+        "M3_07_c660_top",
+        "M3_12_p1_top2"
+      ],
+      "file_size_kb": 927.2,
+      "stl": "gear_hb_m2.0_z22_p_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z24_n_t7_b4.2.stl",
+      "vertices": 10696,
+      "faces": 21412,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 10425.04,
+      "extents_mm": [
+        52.0,
+        52.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 4,
+      "used_by": [
+        "M1_06_c190_core",
+        "M2_10_cam_drive",
+        "M2_14_p0_deep4",
+        "M3_04_c660_e"
+      ],
+      "file_size_kb": 1045.6,
+      "stl": "gear_hb_m2.0_z24_n_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z26_p_t7_b4.2.stl",
+      "vertices": 11167,
+      "faces": 22354,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 11847.47,
+      "extents_mm": [
+        56.0,
+        55.94,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 2,
+      "used_by": [
+        "M2_05_c560_core",
+        "M3_05_c660_core"
+      ],
+      "file_size_kb": 1091.6,
+      "stl": "gear_hb_m2.0_z26_p_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.0_z28_n_t7_b4.2.stl",
+      "vertices": 10936,
+      "faces": 21892,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 9060.84,
+      "extents_mm": [
+        60.0,
+        60.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M2_12_p0_deep2"
+      ],
+      "file_size_kb": 1069.0,
+      "stl": "gear_hb_m2.0_z28_n_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.5_z16_p_t8_b4.2.stl",
+      "vertices": 6720,
+      "faces": 13440,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 9708.5,
+      "extents_mm": [
+        45.0,
+        45.0,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M1_03_heavy_top"
+      ],
+      "file_size_kb": 656.3,
+      "stl": "gear_hb_m2.5_z16_p_t8_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.5_z20_n_t8_b4.2.stl",
+      "vertices": 9016,
+      "faces": 18052,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 13054.14,
+      "extents_mm": [
+        55.0,
+        55.0,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M1_02_heavy_upper"
+      ],
+      "file_size_kb": 881.5,
+      "stl": "gear_hb_m2.5_z20_n_t8_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.5_z24_p_t8_b4.2.stl",
+      "vertices": 10016,
+      "faces": 20052,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 12257.12,
+      "extents_mm": [
+        65.0,
+        65.0,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M1_04_heavy_left"
+      ],
+      "file_size_kb": 979.2,
+      "stl": "gear_hb_m2.5_z24_p_t8_b4.2.stl"
+    },
+    {
+      "name": "gear_hb_m2.5_z32_p_t8_b5.2.stl",
+      "vertices": 12136,
+      "faces": 24292,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 18585.97,
+      "extents_mm": [
+        85.0,
+        85.0,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M1_01_big_drive"
+      ],
+      "file_size_kb": 1186.2,
+      "stl": "gear_hb_m2.5_z32_p_t8_b5.2.stl"
+    },
+    {
+      "name": "gear_jammed_broken_m2.0_z22.stl",
+      "vertices": 1204,
+      "faces": 2428,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 8788.54,
+      "extents_mm": [
+        48.0,
+        47.68,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "STATIC_02_jammed_right"
+      ],
+      "file_size_kb": 118.6,
+      "stl": "gear_jammed_broken_m2.0_z22.stl"
+    },
+    {
+      "name": "gear_jammed_broken_m2.0_z26.stl",
+      "vertices": 1372,
+      "faces": 2764,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 11578.14,
+      "extents_mm": [
+        56.0,
+        55.74,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "STATIC_01_jammed_flesh"
+      ],
+      "file_size_kb": 135.0,
+      "stl": "gear_jammed_broken_m2.0_z26.stl"
+    },
+    {
+      "name": "gear_spur_m2.0_z14_0_t8_b4.2.stl",
+      "vertices": 684,
+      "faces": 1368,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 4662.83,
+      "extents_mm": [
+        32.0,
+        31.44,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M3_02_occ_driver"
+      ],
+      "file_size_kb": 66.9,
+      "stl": "gear_spur_m2.0_z14_0_t8_b4.2.stl"
+    },
+    {
+      "name": "gear_spur_m2.0_z22_0_t7_b4.2.stl",
+      "vertices": 1300,
+      "faces": 2620,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 9053.34,
+      "extents_mm": [
+        48.0,
+        47.68,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "STATIC_06_deep_ur"
+      ],
+      "file_size_kb": 128.0,
+      "stl": "gear_spur_m2.0_z22_0_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_spur_m2.0_z24_0_t7_b4.2.stl",
+      "vertices": 1384,
+      "faces": 2788,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 10426.21,
+      "extents_mm": [
+        52.0,
+        52.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 2,
+      "used_by": [
+        "STATIC_04_deep_lc",
+        "STATIC_07_deep_lr"
+      ],
+      "file_size_kb": 136.2,
+      "stl": "gear_spur_m2.0_z24_0_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_spur_m2.0_z26_0_t7_b4.2.stl",
+      "vertices": 1468,
+      "faces": 2956,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 11846.51,
+      "extents_mm": [
+        56.0,
+        55.74,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "STATIC_05_deep_top"
+      ],
+      "file_size_kb": 144.4,
+      "stl": "gear_spur_m2.0_z26_0_t7_b4.2.stl"
+    },
+    {
+      "name": "gear_spur_m2.0_z28_0_t7_b4.2.stl",
+      "vertices": 1360,
+      "faces": 2740,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 9062.03,
+      "extents_mm": [
+        60.0,
+        60.0,
+        7.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "STATIC_03_deep_ll"
+      ],
+      "file_size_kb": 133.9,
+      "stl": "gear_spur_m2.0_z28_0_t7_b4.2.stl"
+    },
+    {
+      "name": "mech_escape_wheel_15t.stl",
+      "vertices": 505,
+      "faces": 1030,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 5970.48,
+      "extents_mm": [
+        43.83,
+        43.76,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "HEART_01_escapement"
+      ],
+      "file_size_kb": 50.4,
+      "stl": "mech_escape_wheel_15t.stl"
+    },
+    {
+      "name": "mech_sprocket_12t_p8.stl",
+      "vertices": 656,
+      "faces": 1312,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 3688.88,
+      "extents_mm": [
+        33.63,
+        33.63,
+        6.5
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 2,
+      "used_by": [
+        "MECH_sprocket_L",
+        "MECH_sprocket_R"
+      ],
+      "file_size_kb": 64.1,
+      "stl": "mech_sprocket_12t_p8.stl"
+    },
+    {
+      "name": "mech_voice_pulley_18t_htd3m.stl",
+      "vertices": 756,
+      "faces": 1512,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 2480.83,
+      "extents_mm": [
+        22.19,
+        22.19,
+        9.7
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "MECH_voice_pulley"
+      ],
+      "file_size_kb": 73.9,
+      "stl": "mech_voice_pulley_18t_htd3m.stl"
+    },
+    {
+      "name": "mech_worm_wheel_m2.0_z20.stl",
+      "vertices": 4576,
+      "faces": 9172,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 8833.87,
+      "extents_mm": [
+        44.0,
+        44.0,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M4_01_worm_wheel"
+      ],
+      "file_size_kb": 447.9,
+      "stl": "mech_worm_wheel_m2.0_z20.stl"
+    },
+    {
+      "name": "pinion_JGA25_m2.0_z14_n_t7.stl",
+      "vertices": 6954,
+      "faces": 13916,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 5079.22,
+      "extents_mm": [
+        32.0,
+        31.85,
+        15.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -4,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M2_00_motor_pinion"
+      ],
+      "file_size_kb": 679.6,
+      "stl": "pinion_JGA25_m2.0_z14_n_t7.stl"
+    },
+    {
+      "name": "pinion_JGA25_m2.5_z12_n_t8.stl",
+      "vertices": 6002,
+      "faces": 12012,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 6339.01,
+      "extents_mm": [
+        35.0,
+        35.0,
+        16.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -4,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M1_00_motor_pinion"
+      ],
+      "file_size_kb": 586.6,
+      "stl": "pinion_JGA25_m2.5_z12_n_t8.stl"
+    },
+    {
+      "name": "pinion_N20_m2.0_z12_n_t7.stl",
+      "vertices": 6442,
+      "faces": 12888,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 3496.39,
+      "extents_mm": [
+        28.0,
+        28.0,
+        13.5
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -2,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "M3_00_motor_pinion"
+      ],
+      "file_size_kb": 629.4,
+      "stl": "pinion_N20_m2.0_z12_n_t7.stl"
+    },
+    {
+      "name": "mech_escapement_anchor.stl",
+      "vertices": 270,
+      "faces": 544,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 2862.8,
+      "extents_mm": [
+        38.81,
+        47.16,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -2,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "MECH_escapement_anchor"
+      ],
+      "file_size_kb": 26.6,
+      "stl": "mech_escapement_anchor.stl"
+    },
+    {
+      "name": "mech_cam_lobe_2l.stl",
+      "vertices": 320,
+      "faces": 640,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 3798.49,
+      "extents_mm": [
+        28.69,
+        30.77,
+        9.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "MECH_cam_tapper"
+      ],
+      "file_size_kb": 31.3,
+      "stl": "mech_cam_lobe_2l.stl"
+    },
+    {
+      "name": "mech_cam_follower_arm.stl",
+      "vertices": 251,
+      "faces": 502,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 2720.04,
+      "extents_mm": [
+        55.2,
+        14.5,
+        8.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "MECH_cam_tapper"
+      ],
+      "file_size_kb": 24.6,
+      "stl": "mech_cam_follower_arm.stl"
+    },
+    {
+      "name": "mech_worm_screw_m2.stl",
+      "vertices": 8644,
+      "faces": 17288,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 3841.43,
+      "extents_mm": [
+        17.6,
+        17.6,
+        34.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "MECH_worm_drive"
+      ],
+      "file_size_kb": 844.2,
+      "stl": "mech_worm_screw_m2.stl"
+    },
+    {
+      "name": "mech_worm_bracket.stl",
+      "vertices": 317,
+      "faces": 654,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 5437.92,
+      "extents_mm": [
+        45.2,
+        26.0,
+        18.5
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -10,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "MECH_worm_drive"
+      ],
+      "file_size_kb": 32.0,
+      "stl": "mech_worm_bracket.stl"
+    },
+    {
+      "name": "mech_chain_link_8mm.stl",
+      "vertices": 217,
+      "faces": 430,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 227.87,
+      "extents_mm": [
+        12.68,
+        8.6,
+        5.2
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 2,
+      "passed": true,
+      "qty": 46,
+      "used_by": [
+        "MECH_chain_run"
+      ],
+      "file_size_kb": 21.1,
+      "stl": "mech_chain_link_8mm.stl"
+    },
+    {
+      "name": "pinion_N20_clamp_m2.0_z12_n.stl",
+      "vertices": 6482,
+      "faces": 12972,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 3739.97,
+      "extents_mm": [
+        28.0,
+        28.0,
+        13.5
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -4,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "ALT_N20_clamp_pinion"
+      ],
+      "file_size_kb": 633.5,
+      "stl": "pinion_N20_clamp_m2.0_z12_n.stl"
+    },
+    {
+      "name": "pinion_JGA25_clamp_m2.0_z14_n.stl",
+      "vertices": 6938,
+      "faces": 13884,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 5485.74,
+      "extents_mm": [
+        32.0,
+        31.85,
+        15.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": -4,
+      "passed": true,
+      "qty": 1,
+      "used_by": [
+        "ALT_JGA25_clamp_pinion"
+      ],
+      "file_size_kb": 678.0,
+      "stl": "pinion_JGA25_clamp_m2.0_z14_n.stl"
+    },
+    {
+      "name": "spacer_p0_h4mm_m4.stl",
+      "vertices": 216,
+      "faces": 432,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 260.4,
+      "extents_mm": [
+        12.0,
+        12.0,
+        4.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 22,
+      "used_by": [
+        "Plane_0_standoffs"
+      ],
+      "file_size_kb": 21.2,
+      "stl": "spacer_p0_h4mm_m4.stl"
+    },
+    {
+      "name": "spacer_p1_h14mm_m4.stl",
+      "vertices": 216,
+      "faces": 432,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 687.13,
+      "extents_mm": [
+        12.0,
+        12.0,
+        14.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 24,
+      "used_by": [
+        "Plane_1_standoffs"
+      ],
+      "file_size_kb": 21.2,
+      "stl": "spacer_p1_h14mm_m4.stl"
+    },
+    {
+      "name": "spacer_p2_h24mm_m4.stl",
+      "vertices": 216,
+      "faces": 432,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "is_volume": true,
+      "volume_mm3": 1113.86,
+      "extents_mm": [
+        12.0,
+        12.0,
+        24.0
+      ],
+      "fits_a1_mini": true,
+      "euler_number": 0,
+      "passed": true,
+      "qty": 8,
+      "used_by": [
+        "Plane_2_standoffs"
+      ],
+      "file_size_kb": 21.2,
+      "stl": "spacer_p2_h24mm_m4.stl"
+    }
+  ]
+}
