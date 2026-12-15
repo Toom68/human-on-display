@@ -121,10 +121,10 @@ SHOTS = {
         "mode": "gallery",
         "cam": lambda: setup_camera(
             "Cam_ThroatCorner",
-            board_to_world(700, 295, 365),
-            board_to_world(805, 355, 24),
-            lens=52.0,
-            dof_fstop=4.8,
+            board_to_world(685, 370, 445),
+            board_to_world(795, 405, 24),
+            lens=46.0,
+            dof_fstop=5.0,
         ),
     },
     "closeup_crossed_eye": {
