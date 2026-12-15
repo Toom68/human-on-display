@@ -19,8 +19,9 @@ from cad_utils import (
     rounded_rect_cs,
 )
 
-OUT_DIR = "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive"
-ASM_DIR = "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/assemblies"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(BASE_DIR, "stl", "lung_drive")
+ASM_DIR = os.path.join(BASE_DIR, "stl", "assemblies")
 
 
 def make_lung_bellows(extended: bool = True):
@@ -179,11 +180,13 @@ def make_bellows_clamp_ring():
 
 def make_crank_drive_gear():
     """
-    A04: 24T Module 2.5 Herringbone Crank Drive Gear (PETG).
-    Pitch diameter = 60.0 mm (OD = 64.75 mm), face width = 10 mm, 20 deg helix.
-    Includes integral crank-pin boss at r = 22.0 mm (44 mm stroke) + central 5 mm shaft hub.
+    A04: 30T Module 2.0 Herringbone Crank Drive Gear (PETG) — W23 Reconciled Canonical Spec.
+    Replaces duplicate W5 M2_01_bellows_crank & old W9 m=2.5 Z=24 gear.
+    Pitch diameter = 60.0 mm (OD = 64.0 mm), face width = 10 mm, +20 deg helix.
+    Canonical position: (430, 280) Y-down. Accepts R3-B9 slip-clutch hub on main shaft.
+    Includes integral crank-pin boss at r = 22.0 mm (44 mm stroke) + central 5.2 mm bore.
     """
-    gear = herringbone_gear(module=2.5, teeth=24, thickness=10.0, helix_angle_deg=20.0, backlash=0.25, bore_d=5.2)
+    gear = herringbone_gear(module=2.0, teeth=30, thickness=10.0, helix_angle_deg=20.0, backlash=0.20, bore_d=5.2)
     # Raised central hub on rear face (Z=0..14) for stability
     hub = m3d.Manifold.cylinder(14.0, 9.0, 9.0, 32)
     # Crank pin boss on front face at X = 22.0 mm (M4 bolt or 4 mm steel dowel pin)
@@ -204,11 +207,12 @@ def make_crank_drive_gear():
 
 def make_motor_pinion():
     """
-    A05: 12T Module 2.5 Herringbone Motor Pinion (PETG).
-    Pitch diameter = 30.0 mm, 2:1 reduction into A04 crank gear (center distance = 45.15 mm).
-    4.0 mm D-shaft bore (flat depth 0.5 mm) for JGA25-370 12V DC gear motor + M3 setscrew boss.
+    A05: 15T Module 2.0 Herringbone Motor Pinion (PETG) — W23 Reconciled Canonical Spec.
+    Pitch diameter = 30.0 mm, 2:1 reduction into A04 crank gear (exact center distance = 45.15 mm).
+    Canonical position: (384.85, 280) Y-down.
+    4.15 mm D-shaft bore for JGA25-370 12V DC gearmotor (TB6612 Ch1) + M3 setscrew boss.
     """
-    gear = herringbone_gear(module=2.5, teeth=12, thickness=10.0, helix_angle_deg=20.0, backlash=0.25, bore_d=0.0)
+    gear = herringbone_gear(module=2.0, teeth=15, thickness=10.0, helix_angle_deg=-20.0, backlash=0.20, bore_d=0.0)
     # Extended hub collar on rear for M3 setscrew (Z=-8..0)
     collar = m3d.Manifold.cylinder(8.0, 8.5, 8.5, 32).translate([0, 0, -8.0])
     body = (gear + collar).translate([0, 0, 8.0])  # Shift so Z starts at 0
@@ -350,8 +354,8 @@ def build_all_part_a():
         "A01_lung_bellows_tpu.stl": bellows_ext,
         "A02_bellows_base_frame_petg.stl": make_bellows_base_frame(),
         "A03_bellows_moving_platen_petg.stl": make_bellows_moving_platen(),
-        "A04_crank_drive_gear_24t_petg.stl": make_crank_drive_gear(),
-        "A05_motor_pinion_12t_petg.stl": make_motor_pinion(),
+        "A04_crank_drive_gear_m2_30t_petg.stl": make_crank_drive_gear(),
+        "A05_motor_pinion_m2_15t_petg.stl": make_motor_pinion(),
         "A06_walking_beam_rocker_petg.stl": make_walking_beam_rocker(),
         "A07_conrod_and_pushrod_petg.stl": make_conrod_and_pushrod(),
         "A08_airway_y_manifold_petg.stl": make_airway_y_manifold(),
@@ -384,9 +388,10 @@ def build_all_part_a():
     platen_asm = parts["A03_bellows_moving_platen_petg.stl"].translate([bx_asm, 334.0, 0.0])
     clamp_bot = parts["A10_bellows_clamp_ring_petg.stl"].rotate([-90, 0, 0]).translate([bx_asm, 228.5, 14.0])
     clamp_top = parts["A10_bellows_clamp_ring_petg.stl"].rotate([-90, 0, 0]).translate([bx_asm, 331.5, 14.0])
-    # Rotate crank gear so crank pin sits at top-dead-center (430, 352) -> bellows fully extended
-    crank_asm = parts["A04_crank_drive_gear_24t_petg.stl"].rotate([0, 0, 90]).translate([430.0, 330.0, 4.0])
-    pinion_asm = parts["A05_motor_pinion_12t_petg.stl"].translate([430.0 - 45.15, 330.0, 4.0])
+    # Rotate crank gear so crank pin sits at top-dead-center -> bellows fully extended
+    # Canonical Y-down board positions: Crank A04=(430, 280), Pinion A05=(384.85, 280), Bellows=(554, 280)
+    crank_asm = parts["A04_crank_drive_gear_m2_30t_petg.stl"].rotate([0, 0, 90]).translate([430.0, 330.0, 4.0])
+    pinion_asm = parts["A05_motor_pinion_m2_15t_petg.stl"].translate([430.0 - 45.15, 330.0, 4.0])
     rocker_asm = parts["A06_walking_beam_rocker_petg.stl"].translate([492.0, 400.0, 9.0])
     conrod_asm = link_bar(70.0, 12.0, 6.0, 4.2, True).rotate([0, 0, 90]).translate([430.0, 330.0, 16.0])
     pushrod_asm = link_bar(66.0, 11.0, 6.0, 4.2, True).rotate([0, 0, -90]).translate([bx_asm, 400.0, 11.0])

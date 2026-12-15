@@ -1,24 +1,28 @@
-# HUMAN ON DISPLAY — Pneumatics & Voice Machinery CAD Package (Worker W9)
+# HUMAN ON DISPLAY — Pneumatics & Voice Machinery CAD Package (Worker W9 + W23 Reconciled)
 
-**Status:** `DIGITALLY VALIDATED` (all 18 printable STLs + 3 reference assemblies verified watertight/manifold via `manifold3d` + `trimesh`, all printable parts fit Bambu Lab A1 Mini `180 x 180 x 180 mm`).  
+**Status:** `DIGITALLY VALIDATED` (all 18 printable STLs + 2 reference assemblies verified watertight/manifold via `manifold3d` + `trimesh`, all printable parts fit Bambu Lab A1 Mini `180 x 180 x 180 mm`).  
 **Physical status:** `NEEDS PRINT TEST` / `NEEDS PHYSICAL TEST` — no parts have been printed or bench-tested yet.
 
 ---
 
-## 1. System Overview & Board Coordinates
+## 1. System Overview & Canonical Board Coordinates (Y-Down, W23 Reconciled)
 
-Origin is **bottom-left of the 914 x 610 mm landscape backing board** (`+X` right, `+Y` up, `+Z` forward off the board).
+Origin is **top-left of the 914 x 610 mm landscape backing board** (`+X` right, `+Y` down, `+Z` forward off the Main Board front face) per `docs/INTEGRATION.md`.
 
-| Subsystem | Board Center `(X, Y)` mm | Z Envelope (mm) | Notes |
+**W23 Duplicate & Conflict Resolutions Applied:**
+- **Bellows Crank Gear Standardized (`m=2.0 Z=30 / Z=15`):** W5's duplicate `M2_01_bellows_crank` was deleted; W9 owns the dedicated 12 V lung gearmotor crank drive (`A04_crank_drive_gear_m2_30t_petg.stl` + `A05_motor_pinion_m2_15t_petg.stl`), standardized to `m=2.0` (`Z=30 / Z=15`, exact pitch Ø60 / Ø30 mm, `CD = 45.15 mm`, opposite `+/-20 deg` herringbone helix) to match the W5 gear field while preserving the exact 2:1 ratio and 44 mm stroke. Fitted with the W23 R3-B9 slip-clutch hub (`slip_clutch_flange_6mmD.stl`).
+- **Duplicate Artery Valve Deleted (`B08`):** W9's duplicate pipe-saddle valve body (`B08_artery_valve_wheel_petg.stl` & `ASM_artery_valve_complete.stl`) was deleted in favor of **W11's superior sealing silicone-diaphragm valve** (`03_valve_*` at `(715, 290)`). W9's 6-spoke scalloped industrial handwheel is retained standalone (`B08_alt_scalloped_handwheel_for_W11_petg.stl`, 4.1 mm M4 stem bore) as an optional aesthetic drop-in wheel for W11's valve.
+
+| Subsystem | Canonical Board Center `(X, Y)` Y-down | Z Envelope (mm) | Notes |
 |---|---:|---:|---|
-| Crank Drive Gear (`A04`, 24T, m2.5) | `(430, 330)` | `4 .. 24` | Exact W5/W9 anchor; OD `64.75 mm` (`X` max `462.4 mm`) |
-| Motor Pinion (`A05`, 12T, m2.5) | `(384.85, 330)` | `4 .. 22` | Meshes with `A04` at center distance `45.15 mm` (2:1) |
-| Walking-Beam Rocker Pivot (`A06`) | `(492, 400)` | `9 .. 23` | `62 mm` left arm -> `X=430`; `62 mm` right arm -> `X=554` |
-| Flat Lung Bellows Unit (`A01–A03`) | `(554, 280)` | `0 .. 28` | Shifted `+14 mm` from nominal `540` to give `4.6 mm` clear radial gap from `A04` teeth |
-| Airway Y-Manifold (`A08`) | `(554, 188)` | `4 .. 30` | Splits to Big Lung `(710, 440)` & Small Lung `(400, 470)` + sealed torn-trachea stub |
-| Disconnected Voice Machine (`B01–B05`) | `(872, 350)` | `0 .. 32.1` | Beside/below exiled throat; compact `84 x 72 x 32.1 mm` |
-| Throat Strain Collar (`B06–B07`) | `(855, 470)` | `-14 .. 42` | Front armor plates + rear-cavity 9g servo & eccentric cam |
-| Closed Artery Valve Wheel (`B08`) | `(770, 310)` | `0 .. 36` | Clamps onto 12 mm OD vertical throat-artery pipe branch |
+| Crank Drive Gear (`A04`, 30T, m2.0) | `(430, 280)` | `4 .. 24` | Sole canonical bellows crank (W5 duplicate removed); OD `64.0 mm`; R3-B9 slip clutch |
+| Motor Pinion (`A05`, 15T, m2.0) | `(384.85, 280)` | `4 .. 22` | Meshes with `A04` at `CD = 45.15 mm` (2:1), driven by 12 V JGA25-370 (TB6612 Ch1) |
+| Walking-Beam Rocker Pivot (`A06`) | `(492, 210)` | `9 .. 23` | `62 mm` left arm -> `X=430`; `62 mm` right arm -> `X=554` |
+| Flat Lung Bellows Unit (`A01–A03`) | `(554, 280)` | `0 .. 28` | `X=525..635, Y=205..355` keep-out registered in W5 `layout_engine.py` |
+| Airway Y-Manifold (`A08`) | `(554, 385)` | `4 .. 30` | Splits to Big Lung & Small Lung + sealed torn-trachea stub |
+| Disconnected Voice Machine (`B01–B05`) | `(872, 260)` | `0 .. 32.1` | Beside exiled throat; W5 `MECH_voice_pulley` moved to `(818, 250)` right next to it |
+| Throat Strain Collar (`B06–B07`) | `(855, 140)` | `-14 .. 42` | Front armor plates + rear-cavity 9g servo & eccentric cam |
+| Optional Scalloped Handwheel (`B08`) | Mounts on W11 Valve `(715, 290)` | — | Standalone aesthetic wheel for W11 `03_valve_*` (duplicate W9 valve body deleted) |
 
 ---
 

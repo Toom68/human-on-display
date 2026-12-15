@@ -21,8 +21,9 @@ from cad_utils import (
     tube_along_points,
 )
 
-OUT_DIR = "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/throat_voice"
-ASM_DIR = "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/assemblies"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.path.join(BASE_DIR, "stl", "throat_voice")
+ASM_DIR = os.path.join(BASE_DIR, "stl", "assemblies")
 
 
 def make_voice_chassis_base():
@@ -283,50 +284,30 @@ def make_throat_servo_cam_mount():
     return bracket + cam + rod
 
 
-def make_artery_valve_wheel():
+def make_alt_scalloped_handwheel_for_w11():
     """
-    B08: Throat Artery CLOSED Valve Wheel assembly (PETG).
-    1) Pipe-branch valve bonnet saddle (clamps onto 12 mm OD clear rigid pipe / 10 mm tube)
-       with hexagonal packing nut and closed-position stem.
-    2) Ø30 mm 6-spoke scalloped industrial handwheel.
-    Printed side-by-side on one bed plate, joins with one M3x12 bolt.
+    B08 (RECONCILED): Optional Ø30 mm 6-spoke scalloped industrial handwheel ONLY (PETG).
+    W9's duplicate artery valve bonnet/saddle was DELETED per docs/INTEGRATION.md (W11's
+    03_valve_body_petg + 03_valve_diaphragm_tpu is the canonical sealing diaphragm valve at (715, 290)).
+    This wheel fits W11's M4 brass valve stem (4.1 mm center bore) for builders who prefer
+    the 6-spoke scalloped Victorian industrial aesthetic over W11's 5-spoke wheel.
     """
-    # 1) Valve bonnet & pipe saddle (centered at XY=(0,0), pipe runs along X at Z=8)
-    saddle = m3d.Manifold.cube([22.0, 20.0, 16.0], True).translate([0, 0, 8.0])
-    # Pipe clamp channel along X (12.2 mm dia for 12 mm OD rigid pipe)
-    pipe_bore = m3d.Manifold.cylinder(28.0, 6.1, 6.1, 28).rotate([0, 90, 0]).translate([-14.0, 0, 7.5])
-    # Hex packing nut + bonnet rising along +Z
-    bonnet = m3d.Manifold.cylinder(7.0, 7.5, 6.5, 24).translate([0, 0, 15.0])
-    hex_nut = m3d.Manifold.cylinder(5.0, 6.8, 6.8, 6).translate([0, 0, 21.0])
-    # Short valve stem (CLOSED = screwed all the way down, only 5 mm exposed!)
-    stem = m3d.Manifold.cylinder(6.0, 3.2, 3.2, 20).translate([0, 0, 25.0])
-    # Flange bolt collars on left/right of saddle
-    fl_l = m3d.Manifold.cylinder(2.5, 9.2, 9.2, 24).rotate([0, 90, 0]).translate([-11.0, 0, 7.5])
-    fl_r = m3d.Manifold.cylinder(2.5, 9.2, 9.2, 24).rotate([0, 90, 0]).translate([8.5, 0, 7.5])
-
-    valve_body = (saddle + bonnet + hex_nut + stem + fl_l + fl_r) - pipe_bore
-    # M3 screw hole down center of stem to attach handwheel
-    valve_body = valve_body - m3d.Manifold.cylinder(12.0, 1.45, 1.45, 16).translate([0, 0, 20.0])
-
-    # 2) Ø30 mm 6-spoke scalloped industrial handwheel (at X=+32, Z=0..7)
     r_rim = 15.0
     rim = m3d.Manifold.cylinder(5.0, r_rim, r_rim, 48) - m3d.Manifold.cylinder(8.0, r_rim - 3.0, r_rim - 3.0, 48).translate([0, 0, -1.5])
-    # Scalloped grip nubs around outer rim (12x)
     nubs = []
     for k in range(12):
         a = 2 * math.pi * k / 12
         nubs.append(m3d.Manifold.cylinder(5.0, 1.8, 1.8, 14).translate([(r_rim - 0.3) * math.cos(a), (r_rim - 0.3) * math.sin(a), 0]))
-    hub = m3d.Manifold.cylinder(7.0, 4.8, 4.8, 24)
+    hub = m3d.Manifold.cylinder(7.5, 5.2, 5.2, 24)
     spokes = []
     for k in range(6):
         a = 60.0 * k
         sp = m3d.Manifold.cube([r_rim - 1.5, 2.6, 3.6], True).translate([(r_rim - 1.5) / 2.0, 0, 2.5]).rotate([0, 0, a])
         spokes.append(sp)
-    wheel = (rim + hub + m3d.Manifold.batch_boolean(nubs + spokes, m3d.OpType.Add))
-    wheel = wheel - m3d.Manifold.cylinder(10.0, 1.7, 1.7, 16).translate([0, 0, -1.0])
-    wheel = wheel.translate([32.0, 0, 0])
-
-    return valve_body + wheel
+    wheel = rim + hub + m3d.Manifold.batch_boolean(nubs + spokes, m3d.OpType.Add)
+    # 4.1 mm center bore for W11's M4 threaded valve stem
+    wheel = wheel - m3d.Manifold.cylinder(11.0, 2.05, 2.05, 20).translate([0, 0, -1.0])
+    return wheel
 
 
 def build_all_part_b():
@@ -341,7 +322,7 @@ def build_all_part_b():
         "B05_voice_slipped_belt_tpu.stl": make_voice_slipped_belt(),
         "B06_throat_strain_collar_petg.stl": make_throat_strain_collar(),
         "B07_throat_servo_cam_mount_petg.stl": make_throat_servo_cam_mount(),
-        "B08_artery_valve_wheel_petg.stl": make_artery_valve_wheel(),
+        "B08_alt_scalloped_handwheel_for_W11_petg.stl": make_alt_scalloped_handwheel_for_w11(),
     }
 
     report = {"files": []}
@@ -349,13 +330,10 @@ def build_all_part_b():
         info = export_stl(solid, os.path.join(OUT_DIR, fname))
         report["files"].append(info)
         status = "PASS" if (info["watertight"] and info["fits_a1_mini"]) else "FAIL"
-        print(f"[{status}] {fname:40s} dims={info['dims_mm']} vol={info['volume_cm3']:.2f}cm3 tris={info['triangles']}")
+        print(f"[{status}] {fname:45s} dims={info['dims_mm']} vol={info['volume_cm3']:.2f}cm3 tris={info['triangles']}")
 
     # Build assembled Part B Voice Machine reference STL (compact ~80 x 60 x 38 mm)
     chassis = parts["B01_voice_chassis_base_petg.stl"]
-    mini_b = parts["B02_voice_mini_bellows_tpu.stl"].rotate([0, 0, 0]).translate([18.0, 10.0, 7.5])
-    # Wait: orient mini bellows standing along +Z or along +Y? Standing along +Z gives height 34+7.5=41.5mm;
-    # better: orient mini bellows along +Y (vertical in board plane, just like main bellows!) so Z depth is only 28 mm!
     mini_b_asm = parts["B02_voice_mini_bellows_tpu.stl"].rotate([-90, 0, 0]).translate([18.0, -4.0, 18.0])
     reed_asm = parts["B03_voice_reed_box_petg.stl"].translate([-17.0, 10.0, 6.5])
     p_drive_asm = pulley_vgroove(28.0, 8.0, 4.2, 2.8, 6).translate([-22.0, -15.0, 14.0])
@@ -370,22 +348,6 @@ def build_all_part_b():
     asm_v_info = export_stl(asm_voice, os.path.join(ASM_DIR, "ASM_throat_voice_complete.stl"))
     report["assembly_voice"] = asm_v_info
     print(f"[ASM ] ASM_throat_voice_complete.stl          dims={asm_v_info['dims_mm']} watertight={asm_v_info['watertight']}")
-
-    # Assembled Artery Valve Wheel reference STL
-    saddle = m3d.Manifold.cube([22.0, 20.0, 16.0], True).translate([0, 0, 8.0])
-    pipe_bore = m3d.Manifold.cylinder(28.0, 6.1, 6.1, 28).rotate([0, 90, 0]).translate([-14.0, 0, 7.5])
-    bonnet = m3d.Manifold.cylinder(7.0, 7.5, 6.5, 24).translate([0, 0, 15.0])
-    hex_nut = m3d.Manifold.cylinder(5.0, 6.8, 6.8, 6).translate([0, 0, 21.0])
-    stem = m3d.Manifold.cylinder(6.0, 3.2, 3.2, 20).translate([0, 0, 25.0])
-    r_rim = 15.0
-    rim = m3d.Manifold.cylinder(5.0, r_rim, r_rim, 48) - m3d.Manifold.cylinder(8.0, r_rim - 3.0, r_rim - 3.0, 48).translate([0, 0, -1.5])
-    hub = m3d.Manifold.cylinder(7.0, 4.8, 4.8, 24)
-    spokes = [m3d.Manifold.cube([r_rim - 1.5, 2.6, 3.6], True).translate([(r_rim - 1.5) / 2.0, 0, 2.5]).rotate([0, 0, 60.0 * k]) for k in range(6)]
-    wheel_mounted = (rim + hub + m3d.Manifold.batch_boolean(spokes, m3d.OpType.Add)).translate([0, 0, 29.0])
-    asm_valve = (saddle + bonnet + hex_nut + stem + wheel_mounted) - pipe_bore
-    asm_val_info = export_stl(asm_valve, os.path.join(ASM_DIR, "ASM_artery_valve_complete.stl"))
-    report["assembly_valve"] = asm_val_info
-    print(f"[ASM ] ASM_artery_valve_complete.stl          dims={asm_val_info['dims_mm']} watertight={asm_val_info['watertight']}")
 
     with open(os.path.join(OUT_DIR, "part_b_validation.json"), "w") as f:
         json.dump(report, f, indent=2)
