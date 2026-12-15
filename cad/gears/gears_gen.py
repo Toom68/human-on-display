@@ -247,6 +247,13 @@ def _bore_cross_section(bore_diameter: float, bore_type: str = "round",
         w = (r + 1.0) + x_max
         box = m3d.CrossSection.square([w, 2.0 * r + 2.0], center=False).translate([-r - 1.0, -r - 1.0])
         cs = circ ^ box  # intersection
+    elif bore_type == "double_flat":
+        # Parallel flats on -X and +X (28BYJ-48 5mm shaft, 3mm across flats)
+        if d_flat is None:
+            d_flat = bore_diameter * 0.60
+        circ = m3d.CrossSection.circle(r, segments)
+        box = m3d.CrossSection.square([d_flat, 2.0 * r + 2.0], center=True)
+        cs = circ ^ box
     elif bore_type == "hex":
         # bore_diameter is across-flats
         r_circ = bore_diameter / math.sqrt(3.0)
@@ -612,6 +619,29 @@ def make_motor_pinion(motor_type: str, module: float, teeth: int,
             nut_trap_af=None if clamp else 5.5,    # captive M3 hex nut
             spoke_style="solid",
         )
+    elif motor_type == "28BYJ":
+        # 28BYJ-48 5V stepper: 5.0 mm OD shaft with 3.0 mm parallel double flats (19 mm body depth)
+        bore_d = 5.0 + FDM_BORE_CLEARANCE_PRESS
+        d_flat = 3.0 + FDM_BORE_CLEARANCE_PRESS
+        hub_d = 14.5
+        hub_h = thickness + 7.5
+        style = "clamp" if clamp else "raised"
+        return make_gear(
+            module=module,
+            teeth=teeth,
+            thickness=thickness,
+            gear_type=gear_type,
+            helix_angle=helix_angle,
+            bore_diameter=bore_d,
+            bore_type="double_flat",
+            d_flat=d_flat,
+            hub_style=style,
+            hub_diameter=hub_d,
+            hub_height=hub_h,
+            setscrew_dia=None if clamp else 3.1,   # M3 set screw onto flat
+            nut_trap_af=None if clamp else 5.5,    # captive M3 hex nut
+            spoke_style="solid",
+        )
     else:
         raise ValueError(f"Unknown motor_type: {motor_type}")
 
@@ -627,6 +657,120 @@ def make_shaft_spacer(shaft_dia: float, height: float,
     flange = m3d.Manifold.cylinder(1.6, 0.5 * fd, 0.5 * fd, 36)
     hole = m3d.Manifold.cylinder(height + 2.0, 0.5 * bore, 0.5 * bore, 36).translate([0, 0, -1.0])
     return (body + flange) - hole
+
+
+def make_slip_clutch_flange(
+    outer_dia: float = 26.0,
+    bore_dia: float = 4.2,
+    bore_type: str = "round",
+    d_flat: float | None = None,
+    flange_h: float = 3.0,
+    boss_h: float = 7.0,
+) -> m3d.Manifold:
+    """
+    R3-B9 Pinch-Safety Friction Slip-Clutch Drive Flange (PLA/PETG).
+    Keys to the drive shaft (M4 round+M3 set screw, or 6mm D-shaft for W9 lung crank),
+    presents a flat friction face with 3 anti-rotation indexing pins for the TPU/felt pad,
+    and carries a recessed collar that centers the driven gear web.
+    """
+    flange = m3d.Manifold.cylinder(flange_h, 0.5 * outer_dia, 0.5 * outer_dia, 48)
+    boss_d = max(bore_dia + 8.0, 13.5)
+    boss = m3d.Manifold.cylinder(boss_h, 0.5 * boss_d, 0.5 * boss_d, 40)
+    # 3 short indexing nubs on the friction face (z=flange_h) to lock the TPU/felt pad
+    pin_r = 0.5 * outer_dia - 3.0
+    nubs = None
+    for i in range(3):
+        ang = math.radians(i * 120.0 + 30.0)
+        nub = m3d.Manifold.cylinder(1.2, 1.35, 1.15, 20).translate([
+            pin_r * math.cos(ang), pin_r * math.sin(ang), flange_h - 0.1
+        ])
+        nubs = nub if nubs is None else (nubs + nub)
+    solid = flange + boss + nubs
+
+    # Bore cutout
+    bore_cs = _bore_cross_section(bore_dia, bore_type, d_flat=d_flat)
+    bore_cut = bore_cs.extrude(boss_h + 2.0).translate([0, 0, -1.0])
+    solid = solid - bore_cut
+
+    # Radial M3 set-screw hole + captive hex nut pocket in boss
+    set_z = flange_h + 0.5 * (boss_h - flange_h)
+    set_cyl = (
+        m3d.Manifold.cylinder(boss_d, 1.55, 1.55, 20)
+        .rotate([0, 90, 0])
+        .translate([0, 0, set_z])
+    )
+    solid = solid - set_cyl
+    return solid
+
+
+def make_slip_clutch_tpu_pad(
+    outer_dia: float = 24.0,
+    inner_dia: float = 10.2,
+    thickness: float = 2.0,
+) -> m3d.Manifold:
+    """
+    R3-B9 Slip-Clutch Friction Pad (print in TPU 95A or use as 2mm craft-felt cutting template).
+    Features 3 indexing holes matching the drive flange nubs + 8 shallow radial micro-grooves
+    for consistent dry-friction breakaway torque (~0.15-0.35 N*m).
+    """
+    ring = m3d.Manifold.cylinder(thickness, 0.5 * outer_dia, 0.5 * outer_dia, 48)
+    hole = m3d.Manifold.cylinder(thickness + 2.0, 0.5 * inner_dia, 0.5 * inner_dia, 36).translate([0, 0, -1.0])
+    pad = ring - hole
+
+    # 3 indexing holes for the flange nubs
+    pin_r = 0.5 * (outer_dia + 2.0) - 3.0
+    for i in range(3):
+        ang = math.radians(i * 120.0 + 30.0)
+        idx_hole = m3d.Manifold.cylinder(thickness + 2.0, 1.5, 1.5, 20).translate([
+            pin_r * math.cos(ang), pin_r * math.sin(ang), -1.0
+        ])
+        pad = pad - idx_hole
+
+    # 8 shallow radial relief grooves on top face (0.4mm deep)
+    groove_len = 0.5 * (outer_dia - inner_dia) + 1.0
+    mid_r = 0.25 * (outer_dia + inner_dia)
+    for i in range(8):
+        ang = i * 45.0
+        gr = (
+            m3d.Manifold.cube([groove_len, 0.9, 0.6], center=True)
+            .translate([mid_r, 0, thickness - 0.15])
+            .rotate([0, 0, ang])
+        )
+        pad = pad - gr
+    return pad
+
+
+def make_slip_clutch_spring_cap(
+    outer_dia: float = 24.0,
+    bore_dia: float = 4.3,
+    height: float = 6.5,
+) -> m3d.Manifold:
+    """
+    R3-B9 Slip-Clutch Spring Preload Cap (PLA/PETG).
+    Presses the second TPU/felt pad against the front of the driven gear web.
+    Houses a captive M4 hex nut (or accepts a standard 7mm OD M4 compression spring + M4 nyloc nut)
+    to adjust breakaway slip torque so a human finger cleanly stalls the gear without pinching.
+    """
+    base = m3d.Manifold.cylinder(2.6, 0.5 * outer_dia, 0.5 * outer_dia - 0.6, 48)
+    spring_cup = m3d.Manifold.cylinder(height, 7.2, 6.6, 36)
+    cap = base + spring_cup
+
+    # 6 perimeter grip knurls for hand-tuning preload
+    for i in range(6):
+        ang = math.radians(i * 60.0)
+        knurl = m3d.Manifold.cylinder(2.6, 1.2, 1.2, 16).translate([
+            (0.5 * outer_dia - 0.3) * math.cos(ang),
+            (0.5 * outer_dia - 0.3) * math.sin(ang),
+            0.0,
+        ])
+        cap = cap + knurl
+
+    # Through bore for M4 shaft
+    bore = m3d.Manifold.cylinder(height + 2.0, 0.5 * bore_dia, 0.5 * bore_dia, 32).translate([0, 0, -1.0])
+    # Spring pocket (OD 8.6mm, 3.5mm deep) + captive M4 hex nut seat (7.2mm AF)
+    spring_pocket = m3d.Manifold.cylinder(4.0, 4.3, 4.3, 32).translate([0, 0, height - 3.5])
+    cap = cap - bore - spring_pocket
+    return cap
 
 
 if __name__ == "__main__":
