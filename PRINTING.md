@@ -68,7 +68,7 @@ To cut total printed filament below **3.0 kg** (from the W27 baseline of **5,717
 
 ## 3. Recommended Print Order (Smart Scheduling Around Large Organ Moulds)
 
-Never print 104 plates blind. Print in **assembly phases** and test-fit each phase before moving on. **Critical scheduling shift (W27):** the W8b hero organ moulds (`plate_71`–`plate_78`) are **14–28 hours per plate** AND require **2–3 days of sanding, filler-primer curing, matte sealing, and Gate G1/G2 silicone testing** (`docs/FABRICATION.md` §1.2). Interleave them early as overnight/weekend prints alongside Phase 1–2 instead of waiting until Phase 4!
+Never print all 69 plates blind. Print in **assembly phases** and test-fit each phase before moving on. **Critical scheduling shift (W27):** the W8b hero organ moulds (`plate_71`–`plate_78`) are **14–28 hours per plate** AND require **2–3 days of sanding, filler-primer curing, matte sealing, and Gate G1/G2 silicone testing** (`docs/FABRICATION.md` §1.2). Interleave them early as overnight/weekend prints alongside Phase 1–2 instead of waiting until Phase 4!
 
 1. **Phase 0 — Fit-Test Calibration Kit (`plate_01` PLA+, `plate_02` PETG):**
    - Print **FIRST**. Follow `print/fit_test_kit/FIT_TEST_INSTRUCTIONS.md`.

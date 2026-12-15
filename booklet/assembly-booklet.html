@@ -452,7 +452,7 @@ tr:nth-child(even) td {
     <div>
       <h2>How to Use This Booklet</h2>
       <ul>
-        <li><strong>Build in Phases:</strong> Start with <strong>Phase 0</strong> (Ch 1, ~A$50 A4 study piece) to prove every technique before printing 35 plates. <strong>Phase 1</strong> (Structure + Gears + Eyes + Firmware) already hangs and watches people on your wall without organs or liquid.</li>
+        <li><strong>Build in Phases:</strong> Start with <strong>Phase 0</strong> (Ch 1, ~A$50 A4 study piece) to prove every technique before printing all 69 plates. <strong>Phase 1</strong> (Structure + Gears + Eyes + Firmware) already hangs and watches people on your wall without organs or liquid.</li>
         <li><strong>Check-off boxes (<code>☐</code>):</strong> Tick every step card in pencil as you finish it.</li>
         <li><strong>Honesty badges (<code>⚠ UNTESTED ON HARDWARE</code>):</strong> Every CAD file is digitally watertight and firmware compiles cleanly, <em>but physical assembly has not been built yet</em>. Never skip a blue <strong>TEST FIRST GATE</strong>.</li>
         <li><strong>Zero Woodwork:</strong> Bunnings cuts both 6 mm MDF boards to exact size on their panel saw.</li>
@@ -476,7 +476,7 @@ tr:nth-child(even) td {
     <table class="compact-table" style="margin:1mm 0 0 0;">
       <tr><th>Phase</th><th>Chapters</th><th>What You Have Running</th><th class="num">Est. AUD</th></tr>
       <tr><td><strong>Phase 0</strong></td><td>Ch 1</td><td>Complete A4 wall-hanging study piece (gears, eye, mini lung, blood, rust)</td><td class="num">~A$50–108</td></tr>
-      <tr><td><strong>Phase 1</strong></td><td>Ch 2–4, 7–9, 11</td><td>Full 914×610 mm frame, 65-gear field, 4 watching eyes, radar, firmware</td><td class="num">~A$350–420</td></tr>
+      <tr><td><strong>Phase 1</strong></td><td>Ch 2–4, 7–9, 11</td><td>Full 914×610 mm frame, 140-gear field, 4 watching eyes, radar, firmware</td><td class="num">~A$350–420</td></tr>
       <tr><td><strong>Phase 2</strong></td><td>Ch 5</td><td>Cast platinum-silicone Heart, Lungs, Flesh patches, Eyelid skins</td><td class="num">+~A$200</td></tr>
       <tr><td><strong>Phase 3</strong></td><td>Ch 6</td><td>Closed-loop Pipe Highway, peristaltic pump, aneurysm pulse chambers</td><td class="num">+~A$160–250</td></tr>
       <tr><td><strong>Phase 4</strong></td><td>Ch 10, 12</td><td>Restrained focal blood, chemical rust, clinical marks, tuning &amp; service</td><td class="num">+~A$80</td></tr>
@@ -654,7 +654,7 @@ tr:nth-child(even) td {
   <div class="ch-header">
     <div class="ch-num">Chapter 2 · Bambu Lab A1 Mini Setup &amp; Calibration</div>
     <h1>Printing Bible &amp; Fit-Test Kit</h1>
-    <p class="ch-lead">Before committing 2.4 kg of filament and ~199 hours across 35 build plates, print the 2-plate Fit-Test Kit (~45 g) to lock in your exact A1 Mini tolerances.</p>
+    <p class="ch-lead">Before committing <strong>2,884.2 g</strong> of filament across <strong>69 build plates</strong> (202 printed part rows — the W29 lightweighted package: PLA+ 1,255.0 g · PETG 1,550.2 g · TPU 79.0 g), print the Fit-Test Kit (107.0 g) to lock in your exact A1 Mini tolerances.</p>
   </div>
 
   <h2>2.1 Filament &amp; Bambu Studio Slicer Bible (0.4 mm Nozzle, No AMS)</h2>
@@ -670,6 +670,25 @@ tr:nth-child(even) td {
     <tr><td><strong>TPU Lung &amp; Voice Bellows</strong></td><td>TPU 95A</td><td>0.16 mm</td><td>2–3</td><td>0% / 100%</td><td>15–25 mm/s</td><td><strong>None.</strong> Dry spool 65 °C 4–6 h first! Max flow <strong>3.6 mm³/s</strong>; fan 20–30%; NO vase mode.</td></tr>
   </table>
 
+  <h2>2.2 W29 Infill Classes — Shell Moulds vs Strong-Structural</h2>
+  <p>W29 cut the package by giving every part an infill class (<code>lightweight_tier</code> in <code>print/inventory.csv</code>). The slicer profile per part is in the inventory columns <code>walls</code> / <code>infill_pct</code> / <code>infill_pattern</code>. <strong>Never apply a light profile to a strong-structural part.</strong></p>
+  <table class="tbl">
+    <thead><tr><th>Class</th><th class="num">Parts</th><th class="num">Mass</th><th>Typical profile</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Strong-structural (never lighten)</strong><br/><code>KEEP_FULL_STRENGTH</code></td><td class="num">128</td><td class="num">1388.1 g</td><td>PETG 4w / 25% gyroid, PLA+ 4w / 35% gyroid, TPU 95A 3w / 20% gyroid</td><td>Bearing carriers, motor brackets, drive gears, ribcage, pressurised hydraulics, bellows, eye mechanics. Print exactly as profiled — usually PETG 4+ walls, 25%+ infill.</td></tr>
+      <tr><td><strong>Shell moulds (organ blocks/lids + flesh press moulds)</strong><br/><code>SHELL_MOULD_LIGHTNING</code></td><td class="num">17</td><td class="num">522.5 g</td><td>PLA+ 3w / 10% lightning, PLA+ 2w / 10% lightning</td><td>Hollow casting tools: 2–3 walls over 10% Lightning. The cavity skin is solid; the bulk is air. Back them up during pours (see Ch 5).</td></tr>
+      <tr><td><strong>Thin-shell layer-plate tiles</strong><br/><code>THIN_SHELL_TILE</code></td><td class="num">10</td><td class="num">183.8 g</td><td>PETG 2w / 10% gyroid</td><td>Visible Plate 1/2 tiles kept after the W29 cut: 2 walls / 10% Gyroid.</td></tr>
+      <tr><td><strong>Passive edge idlers</strong><br/><code>PASSIVE_GEAR_LIGHT</code></td><td class="num">19</td><td class="num">114.6 g</td><td>PLA+ 3w / 20% gyroid</td><td>Lightly loaded fill gears at the board edges: 3 walls / 20% Gyroid. Drive trains stay full strength.</td></tr>
+      <tr><td><strong>W29 mechanisms</strong><br/><code>W29_MECHANISM</code></td><td class="num">4</td><td class="num">41.8 g</td><td>PLA+ 3w / 20% gyroid, PETG 3w / 20% gyroid, PLA+ 3w / 15% gyroid</td><td>Flywheel, needle valve, tumbling counter: print with the per-part profile in the inventory.</td></tr>
+      <tr><td><strong>Static fossil gears</strong><br/><code>STATIC_FOSSIL</code></td><td class="num">1</td><td class="num">6.3 g</td><td>PLA+ 3w / 15% gyroid</td><td>Broken, flesh-jammed gears that never turn: light 2-wall shells.</td></tr>
+      <tr><td><strong>Light trays, skirts, coupons, templates</strong><br/><code>LIGHT_CATCHMENT</code>, <code>LIGHT_SKIRT</code>, <code>TOOLING_TEMPLATE</code>, <code>LIGHT_TRAY</code>, <code>TEST_COUPON</code></td><td class="num">23</td><td class="num">627.1 g</td><td>per-part (see inventory)</td><td>Non-structural covers, catchments and jigs.</td></tr>
+    </tbody>
+  </table>
+  <div class="box box-warn">
+    <div class="box-title">HONEST STATUS — LIGHTWEIGHT PROFILES UNTESTED</div>
+    <p style="margin-bottom:0;">The masses are slicer-model estimates, not weighed prints. No shell mould or thin tile has been printed and loaded on hardware yet. Weigh your first plate of each class and compare.</p>
+  </div>
+
   <div class="box box-warn">
     <div class="box-title">BRISBANE HUMIDITY &amp; A1 MINI SAFETY RULES</div>
     <ul>
@@ -679,7 +698,7 @@ tr:nth-child(even) td {
     </ul>
   </div>
 
-  <h2>2.2 Mandatory Fit-Test Calibration Kit (<code>plate_01</code> &amp; <code>plate_02</code>)</h2>
+  <h2>2.3 Mandatory Fit-Test Calibration Kit (<code>plate_01</code> &amp; <code>plate_02</code>)</h2>
 
   
 <div class="step-card">
@@ -747,7 +766,7 @@ tr:nth-child(even) td {
   <div class="ch-header">
     <div class="ch-num">Chapter 3 · Phase 1 Build · Zero Builder Woodwork</div>
     <h1>Structure: Frame, Boards &amp; Layer Plates</h1>
-    <p class="ch-lead">Assemble the rigid 914 × 610 × 90 mm double-open stepped frame extension, store-cut 6 mm MDF boards, rear bearing carriers, and 48 custom layer-plate tiles.</p>
+    <p class="ch-lead">Assemble the rigid 914 × 610 × 90 mm double-open stepped frame extension, store-cut 6 mm MDF boards, rear bearing carriers, and 10 kept thin-shell layer-plate tiles (W29 dropped 38 hidden tiles).</p>
   </div>
 
   <div class="fig-grid">
@@ -850,11 +869,12 @@ tr:nth-child(even) td {
     </div>
   </div>
   <div class="parts-strip">
-    <span class="parts-label">Parts:</span> Main Board, 24× <code>plate1_r*_c*.stl</code> + <code>11.5 mm</code> standoffs, 24× <code>plate2_r*_c*.stl</code> + <code>8.0 mm</code> spacers, <code>plate_splice_key.stl</code>, M3×12 mm bolts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M3 hex key
+    <span class="parts-label">Parts:</span> Main Board, 7× <code>plate1_r*_c*.stl</code> + <code>11.5 mm</code> standoffs, 3× <code>plate2_r*_c*.stl</code> + <code>8.0 mm</code> spacers, <code>plate_splice_key.stl</code>, M3×12 mm bolts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M3 hex key
   </div>
   <div class="step-body">
     <ol>
       <li>Lower the drilled Main Board straight into the <strong>front pocket</strong> of the perimeter frame until it seats on the <code>Z = 44.5 mm</code> ledge. Bolt from the front with M3×12 mm screws.</li>
+      <li><strong>W29 tile cut:</strong> Print only tiles marked <code>THIN_SHELL_TILE</code> in <code>print/inventory.csv</code>. Positions hidden under machinery, organs and <code>CP-1..3</code> stay open board (<code>ELIMINATED_HIDDEN_TILE</code>) — do not print them.</li>
       <li>Install Plate 1 tiles (<code>Z_board = 11.5–13.5 mm</code>) using <code>11.5 mm</code> standoffs and splice keys. Leave Plate 2 tiles (<code>Z_board = 21.5–23.5 mm</code>) loose until Plane 0 &amp; Plane 1 gears (Ch 4) are test-spun!</li>
     </ol>
   </div>
@@ -895,23 +915,23 @@ tr:nth-child(even) td {
 <!-- ==================== CHAPTER 4: MACHINERY ==================== -->
 <section class="chapter">
   <div class="ch-header">
-    <div class="ch-num">Chapter 4 · Phase 1 Build · 65 Gears, Bellows &amp; Steel Ribcage</div>
+    <div class="ch-num">Chapter 4 · Phase 1 Build · 140 Gears, Bellows &amp; Steel Ribcage</div>
     <h1>Machinery: Gear Field, Mechanisms &amp; Motors</h1>
-    <p class="ch-lead">Build the 3-plane 65-gear field (56 active, 1 escapement, 8 static/jammed), pinch-safety slip clutches, lung bellows crank, disengaged voice machine, and bent mild-steel ribcage.</p>
+    <p class="ch-lead">Build the 3-plane 140-gear W29 field (135 active across trains M1–M4, 1 heart escape wheel, 4 static incl. 3 flesh-jammed fossil gears + the disengaged voice pulley), the 3 new W29 mechanisms (flywheel, tumbling counter, needle valve), pinch-safety slip clutches, lung bellows crank, disengaged voice machine, and bent mild-steel ribcage.</p>
   </div>
 
   <div class="fig">
     <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__gears__layout__gear_layout_topview.jpg" alt="Top view gear layout"/>
-    <div class="fig-cap"><strong>Canonical 65-Gear Field (W5 + W23 Reconciled, Y-down):</strong> 42 verified involute meshes + 7 coaxial transfers across Plane 0 (Z=1.5–8.5), Plane 1 (Z=14.5–21.5), and Plane 2 (Z=26.5–31.5). Zero collisions with Plate 1/2, Ribcage, Bellows, or Pipe Highway.</div>
+    <div class="fig-cap"><strong>Canonical 140-Gear Field (W5 + W23 + W29 compression, Y-down):</strong> 116 verified involute meshes + 13 coaxial transfers across Plane 0 (Z=1.5–8.5), Plane 1 (Z=14.5–21.5), and Plane 2 (Z=26.5–31.5). Zero collisions with Plate 1/2, Ribcage, Bellows, or Pipe Highway.</div>
   </div>
 
   <h2>4.1 Reconciled Motor &amp; Train Map (Fits 30 mm Rear Cavity)</h2>
   <table class="compact-table">
     <tr><th>Motor ID</th><th>Motor Type &amp; Depth</th><th>Canonical Shaft (X, Y)</th><th>Pinion STL</th><th>Role</th></tr>
-    <tr><td><strong>M1</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(289.1, 143.2)</code></td><td><code>pinion_28BYJ_m2.5_z12_n_t7</code></td><td>Big Drive <code>(308,195)</code> + 16 gears</td></tr>
-    <tr><td><strong>M2</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(469.6, 220.3)</code></td><td><code>pinion_28BYJ_m2.0_z14_n_t7</code></td><td>Upper-centre cluster (14 gears)</td></tr>
-    <tr><td><strong>M3</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(717.6, 189.6)</code></td><td><code>pinion_28BYJ_m2.0_z12_n_t7</code></td><td>REV4 Occluder + Cam Tapper (19 gears)</td></tr>
-    <tr><td><strong>M4</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(47.9, 110.0)</code></td><td><code>mech_worm_screw_m2.stl</code></td><td>Upper-left 20:1 worm cluster (5 gears)</td></tr>
+    <tr><td><strong>M1</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(289.1, 143.2)</code></td><td><code>pinion_28BYJ_m2.5_z12_n_t7</code></td><td>Heart, Big Drive <code>(308,195)</code>, left + bottom-left roots (42 gears)</td></tr>
+    <tr><td><strong>M2</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(469.6, 220.3)</code></td><td><code>pinion_28BYJ_m2.0_z14_n_t7</code></td><td>Trapped eye, upper-centre band <code>Y=55..220</code> + Ø76 flywheel (27 gears)</td></tr>
+    <tr><td><strong>M3</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(717.6, 189.6)</code></td><td><code>pinion_28BYJ_m2.0_z12_n_t7</code></td><td>REV4 occluder, upper-right, lower-centre/right, cam tapper + tumbling counter (49 gears)</td></tr>
+    <tr><td><strong>M4</strong></td><td>28BYJ-48 5 V stepper (19 mm)</td><td><code>(47.9, 110.0)</code></td><td><code>mech_worm_screw_m2.stl</code></td><td>Upper-left 20:1 worm cluster (17 gears)</td></tr>
     <tr><td><strong>LUNGS</strong></td><td>12 V JGY-370 right-angle (≤27 mm)</td><td><code>(384.85, 280.0)</code></td><td><code>A05_motor_pinion_m2_15t_petg</code></td><td>Dedicated W9 Bellows Crank <code>(430,280)</code></td></tr>
   </table>
 
@@ -994,7 +1014,7 @@ tr:nth-child(even) td {
     <ol>
       <li><strong>Leak-test <code>A01</code> TPU bellows first:</strong> cover the cuff with your palm and gently blow into the barb — check pleats with soapy water for pinholes. Seal any tiny pore with a smear of Sil-Poxy or flexible acrylic.</li>
       <li>Mount <code>A02</code> bellows frame directly on the Main Board at <code>(554, 280)</code> (NOT on Plate 1, to stay ≤79 mm deep!). Grease M4 guide rods with PTFE grease. Clamp <code>A01</code> cuffs with 16× M3×12 mm bolts.</li>
-      <li>Plumb <code>A08</code> Y-manifold: full-bore 6 mm tube to Big Lung <code>(710, 440)</code>, phase-lagged branch (M5 thumbscrew) to Small Lung <code>(400, 470)</code>, and decorative torn 10 mm trachea stub onto the solid-plugged 3rd barb. Stuff a 5 mm pinch of aquarium sponge into the Ø4 mm bleed vent to silence air hiss.</li>
+      <li>Plumb <code>A08</code> Y-manifold: full-bore 6 mm tube to Big Lung <code>(710, 440)</code>, phase-lagged branch (M5 thumbscrew) to Small Lung <code>(400, 470)</code>, and the routed torn 10 mm trachea onto the solid-plugged 3rd barb (route it in Step 4.8). Stuff a 5 mm pinch of aquarium sponge into the Ø4 mm bleed vent to silence air hiss.</li>
       <li><strong>Throat Voice Machine <code>(872, 260)</code> (W26 Art Direction):</strong> Omit the rounded <code>B01</code> tray — bolt <code>B02</code>, <code>B03</code>, and <code>B04</code> pulleys directly to weathered sheet-metal plate <code>CP-3</code> or the board. Drape a <strong>real black rubber O-ring (<code>RM-2</code>)</strong> loosely off the driven pulley (never print <code>B05</code>!). Mount <code>B06</code> throat collar + rear <code>B07</code> servo cam at <code>(855, 140)</code>.</li>
     </ol>
   </div>
@@ -1025,6 +1045,113 @@ tr:nth-child(even) td {
   </div>
 </div>
 
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 4.5</span>
+      <span class="step-title">W29 Ø76 mm Spoked Flywheel (Upper-Centre, Train M2)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>mech_flywheel_spoked_d76.stl</code> (plate <code>plate_w29_mech</code>), hub gear <code>M2_23_p1_fly_hub</code>, its shaft + 2× shaft collars &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Hex keys, feeler card
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Build Train M2 first and spin it by hand with the flywheel <strong>off</strong>.</li>
+      <li>Push the flywheel onto the <code>M2_23_p1_fly_hub</code> shaft on <strong>Plane 2</strong> at <code>(544.9, 77.0)</code> (coaxial transfer). Lock it with a shaft collar.</li>
+      <li>Check the Ø76 mm rim clears the top frame margin and its neighbours: rotate one full turn by hand. It must not rub.</li>
+      <li>Power M2 at low speed. If the stepper skips, the flywheel inertia is too high — run M2 slower or ramp up gently in firmware.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 4.6</span>
+      <span class="step-title">W29 3-Drum Tumbling Cycle Counter (Bottom-Centre, Train M3)</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>mech_tumbling_counter_frame.stl</code> + 3× <code>mech_tumbling_counter_drum.stl</code> (plate <code>plate_w29_mech</code>), drive gear <code>M3_33_bc_s2</code>, a drum axle &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Fine sandpaper, hex keys
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Thread the 3 drums onto the axle inside the frame. Each drum must spin freely by itself; sand the bores if they bind.</li>
+      <li>Mount the frame on <strong>Plane 2</strong> at <code>(556, 534)</code>, between Lung Small and Lung Big. Keep the 4 mm capillary <code>CAP-4</code> path clear under it.</li>
+      <li>Engage the first drum with <code>M3_33_bc_s2</code>. Turn the M3 train by hand: the right drum must step and carry to the next drum.</li>
+      <li>The carry action is untested. If the drums stall, run the counter as a single slowly turning drum.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 4.7</span>
+      <span class="step-title">W29 Inline Needle Valve — Bench Assembly</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> <code>mech_needle_valve_body.stl</code> + <code>mech_needle_valve_knob.stl</code> (plate <code>plate_w29_mech</code>), PTFE tape &nbsp;|&nbsp; <span class="parts-label">Tools:</span> 50 mL syringe, PTFE tape
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Screw the knurled T-knob into the valve body by hand. It should turn smoothly from open to closed.</li>
+      <li>Bench-test it with water and a syringe on two short 4 mm silicone stubs: open = flows, closed = stops, no seep at the knob.</li>
+      <li>Set it aside. It is spliced into capillary <code>CAP-4</code> at <code>(312, 512)</code> in Step 6.6. <strong>It is a visual bleed valve only — it never goes in the live pump loop.</strong></li>
+    </ol>
+  </div>
+</div>
+
+
+  <div class="box box-warn">
+    <div class="box-title">FOSSIL GEARS — STATIC, FLESH-JAMMED, NEVER DRIVEN</div>
+    <p style="margin-bottom:0;">Glue these in place broken and still: <code>STATIC_01_jammed_flesh</code> <code>(255, 395)</code> (Z=26), <code>STATIC_02_jammed_right</code> <code>(664, 234)</code> (Z=22), <code>STATIC_03_deep_ll</code> <code>(163, 537)</code> (Z=28, <code>gear_jammed_broken_m2.0_z28.stl</code>, crushed inside Flesh P-c). The 4th static part is the disengaged throat voice pulley. Fossil gears must not touch any moving gear: check with a feeler card before the flesh goes on.</p>
+  </div>
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 4.8</span>
+      <span class="step-title">Route the Torn Trachea — Low Run, Dive Behind CP-3, 2 Board Clips</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> 10 mm ID torn trachea hose from the <code>A08</code> plugged barb, 2× board clips (10 mm nylon P-clip + M3 screw), torn-end prop &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Heat gun (low) for gentle bends, M3 screwdriver
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>Start at the bellows <code>(570, 370)</code>. Run the hose <strong>low</strong> (Z ≈ 22–26 mm) and bend it gently to the right. No kinks: keep bends wider than a Ø60 mm can.</li>
+      <li>Fit <strong>board clip 1</strong> about 30% along the visible run and <strong>board clip 2</strong> about 62% along it. Screw them to the board, not to gears or tiles. The hose must not touch any moving gear.</li>
+      <li>Dive the hose <strong>behind the CP-3 plate</strong> at its left edge (<code>x = 745, y ≈ 320</code>). The hidden part runs behind the plate.</li>
+      <li>Let the torn end re-emerge at <code>(755, 368)</code> with the tear at <code>(760, 380)</code>, pointing toward the throat stub <code>(826, 424)</code> and throat <code>(855, 470)</code>. It is a dead, torn prop: it carries no air.</li>
+    </ol>
+  </div>
+</div>
+
 </section>
 
 <!-- ==================== CHAPTER 5: ORGANS ==================== -->
@@ -1050,8 +1177,8 @@ tr:nth-child(even) td {
   </div>
 
   <div class="box box-warn">
-    <div class="box-title">HONEST STATUS — FULL-SIZE ORGAN MOULD STLs NOT YET IN CHECKOUT</div>
-    <p style="margin-bottom:0;">Only the Phase 0 mini-lung mould (<code>study-piece/cad/stl/membrane_master_mould.stl</code>) is currently in this repository; full-size Heart &amp; Lung mould STLs (W8) are not yet shipped in <code>print/plates/</code>. Until W8 moulds land, use <strong>Path B below</strong> (hand-sculpt full-size forms in sulfur-free Monster Clay over foam/PLA cores) or complete Phase 0 &amp; Phase 1 first.</p>
+    <div class="box-title">HONEST STATUS — W29 SHELL-PRINTED MOULDS, UNTESTED</div>
+    <p style="margin-bottom:0;">Full-size Heart &amp; Lung mould blocks/lids and the flesh press moulds are in the package (<code>plate_71</code>–<code>plate_86</code>, class <code>SHELL_MOULD_LIGHTNING</code>). They are <strong>shell-printed</strong> (2–3 walls over 10% Lightning infill), so they are light but can flex. Clamp them gently between flat boards, bed them in a tub of sand or rice during the pour, and seal the inside with primer before release agent. No full-size pour has been tested yet. <strong>Path B</strong> (hand-sculpted Monster Clay) is still a fallback.</p>
   </div>
 
   
@@ -1067,7 +1194,7 @@ tr:nth-child(even) td {
     </div>
   </div>
   <div class="parts-strip">
-    <span class="parts-label">Parts:</span> Full-size Heart &amp; Lung moulds (<strong>Path A:</strong> W8 printed moulds when available; <strong>Path B available now:</strong> sulfur-free Monster Clay sculpted over foam/PLA core), Timbermate filler (<code>MAT-A13</code>), Polycraft Primer Filler (<code>MAT-A11</code>), 400/600 wet &amp; dry (<code>MAT-A12</code>), Rust-Oleum Ultra Matt Clear (<code>MAT-A10</code>), release (Ease Release 200 OR 1:3 Vaseline/turps) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Nitrile gloves, 0.1 g scale, wet-sanding sponge
+    <span class="parts-label">Parts:</span> Full-size Heart &amp; Lung moulds (<strong>Path A:</strong> shell-printed moulds <code>plate_71</code>–<code>plate_86</code>; <strong>Path B available now:</strong> sulfur-free Monster Clay sculpted over foam/PLA core), Timbermate filler (<code>MAT-A13</code>), Polycraft Primer Filler (<code>MAT-A11</code>), 400/600 wet &amp; dry (<code>MAT-A12</code>), Rust-Oleum Ultra Matt Clear (<code>MAT-A10</code>), release (Ease Release 200 OR 1:3 Vaseline/turps) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Nitrile gloves, 0.1 g scale, wet-sanding sponge
   </div>
   <div class="step-body">
     <ol>
@@ -1170,7 +1297,7 @@ tr:nth-child(even) td {
     </div>
   </div>
   <div class="parts-strip">
-    <span class="parts-label">Parts:</span> <code>plate_30</code>–<code>plate_35</code> (PETG watertight settings: 0.16 mm, 5 walls, 100% infill, flow 1.02, random seams + TPU 95A gaskets), 12 mm OD × 10 mm ID clear acrylic tube, 4×6 mm clear silicone tube, 12×2 mm silicone O-rings, stainless mini jubilee clips (<code>RM-4</code>), blackened M3/M4 socket bolts (<code>RM-5</code>) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> 32 TPI hacksaw, mitre jig, silicone grease, 7 mm nut driver
+    <span class="parts-label">Parts:</span> <code>plate_98</code>–<code>plate_104</code> (PETG watertight settings: 0.16 mm, 5 walls, 100% infill, flow 1.02, random seams + TPU 95A gaskets), 12 mm OD × 10 mm ID clear acrylic tube, 4×6 mm clear silicone tube, 12×2 mm silicone O-rings, stainless mini jubilee clips (<code>RM-4</code>), blackened M3/M4 socket bolts (<code>RM-5</code>) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> 32 TPI hacksaw, mitre jig, silicone grease, 7 mm nut driver
   </div>
   <div class="step-body">
     <ol>
@@ -1258,6 +1385,62 @@ tr:nth-child(even) td {
   </div>
 </div>
 
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 6.5</span>
+      <span class="step-title">Dive the Pipe Highway Behind 4 Cover Points</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> Front mains from Step 6.4, 4× gentle 90° bends per dive, P-clips, blackened M3 bolts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Heat gun (low), Ø60 mm bending former, M3 hex key
+  </div>
+  <div class="step-body">
+    <p>W29 makes the 12 mm mains disappear four times so they look swallowed by the body. At each point both mains drop behind the cover and come back out on the far side:</p>
+    <ol>
+      <li><strong>Dive 1 — behind CP-1</strong>, <code>x ≈ 75–148</code>.</li>
+      <li><strong>Dive 2 — under Flesh P-d</strong>, <code>x ≈ 225–288</code>.</li>
+      <li><strong>Dive 3 — behind CP-2</strong>, <code>x ≈ 548–628</code>.</li>
+      <li><strong>Dive 4 — behind CP-3</strong>, <code>x ≈ 780–842</code>.</li>
+      <li>Fit the covers only after the 24 h leak test. Leave a finger-gap so you can feel every hidden joint for drips.</li>
+      <li>Don't put a clamp, tee or barb in a hidden section unless you can reach it with the cover off.</li>
+    </ol>
+  </div>
+</div>
+
+
+  
+<div class="step-card">
+  <div class="step-top">
+    <div class="step-title-wrap">
+      <span class="step-badge">STEP 6.6</span>
+      <span class="step-title">Clip the 4 mm Capillary Web (CAP-1..4) &amp; Splice the Needle Valve</span>
+    </div>
+    <div class="step-right">
+      <span class="untested-tag">⚠ UNTESTED ON HARDWARE</span>
+      <span class="check-box" title="Check off when complete"></span>
+    </div>
+  </div>
+  <div class="parts-strip">
+    <span class="parts-label">Parts:</span> 4 mm ID × 6 mm OD silicone tube, 4 mm barbs + tees, black nylon P-clips / stainless mini jubilee clips, needle valve from Step 4.7, dark-red static fill &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Side cutters, mini screwdriver, syringe, paper towels
+  </div>
+  <div class="step-body">
+    <ol>
+      <li>The capillaries are <strong>sealed, static-filled visual vessels</strong>. They are not part of the live pump loop, so they can't starve the series flow.</li>
+      <li>Fill each run on the bench with dark-red fluid, plug both ends and leave it on paper towels for 24 h. Any wet spot = redo the joint.</li>
+      <li>Lay <code>CAP-1</code>..<code>CAP-3</code> along the paths in <code>docs/LAYOUT.md</code>. Lay <code>CAP-4</code> along the bottom edge: <code>P-c</code> → needle valve <code>(312, 512)</code> → under Lung Small → past the tumbling counter <code>(556, 534)</code> (keep clear of the radar at <code>(457, 580)</code>) → Lung Big.</li>
+      <li>Clip every 80–120 mm with a P-clip screwed to the board or a standoff. Never clip to a gear, tile edge or moving part. Cinch every 4 mm barb with a mini jubilee clip.</li>
+      <li>Splice the needle valve into <code>CAP-4</code> on 4 mm barbs. <strong>Never put it in the 12 mm live loop — closing it there would dead-head the pump.</strong></li>
+    </ol>
+  </div>
+</div>
+
 </section>
 
 <!-- ==================== CHAPTER 7: EYES ==================== -->
@@ -1279,7 +1462,7 @@ tr:nth-child(even) td {
     </div>
     <div class="fig">
       <img src="file:///home/ubuntu/repos/human-on-display/booklet/_imgcache/cad__eyes__renders__hidden_peeking.jpg" alt="Hidden eye peeking"/>
-      <div class="fig-cap"><strong>Hidden Eye <code>(105, 535)</code>:</strong> 1× FS90MG pivoting <code>hidden_swing_arm</code> reveal (<code>plate_23</code>); hides in dark hood when approached.</div>
+      <div class="fig-cap"><strong>Hidden Eye <code>(105, 535)</code>:</strong> 1× FS90MG pivoting <code>hidden_swing_arm</code> reveal (<code>plate_68</code>); hides in dark hood when approached.</div>
     </div>
   </div>
 
@@ -1330,7 +1513,7 @@ tr:nth-child(even) td {
     </div>
   </div>
   <div class="parts-strip">
-    <span class="parts-label">Parts:</span> 2× 24 mm acrylic half-round reborn doll eyes (<code>RM-8</code>, dark brown/hazel), 2× 10 mm clear glass cabochons + commercial macro iris prints (<code>assets/iris/</code>), UV resin or clear acrylic medium, <code>plate_23</code>–<code>plate_25</code> eye parts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Epoxy/silicone, 1200-grit paper, needle-nose pliers
+    <span class="parts-label">Parts:</span> 2× 24 mm acrylic half-round reborn doll eyes (<code>RM-8</code>, dark brown/hazel), 2× 10 mm clear glass cabochons + commercial macro iris prints (<code>assets/iris/</code>), UV resin or clear acrylic medium, <code>plate_68</code>–<code>plate_70</code> eye parts &nbsp;|&nbsp; <span class="parts-label">Tools:</span> Epoxy/silicone, 1200-grit paper, needle-nose pliers
   </div>
   <div class="step-body">
     <ol>
@@ -1355,13 +1538,13 @@ tr:nth-child(even) td {
     </div>
   </div>
   <div class="parts-strip">
-    <span class="parts-label">Parts:</span> Eye gimbals &amp; rear mounts (<code>plate_23</code>–<code>plate_25</code>), M2/M3 bolts, 1.0 mm paperclip/music wire pushrods, cast Dominant eyelid skins (Step 5.3) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M2/M3 hex keys, side cutters, silicone adhesive
+    <span class="parts-label">Parts:</span> Eye gimbals &amp; rear mounts (<code>plate_68</code>–<code>plate_70</code>), M2/M3 bolts, 1.0 mm paperclip/music wire pushrods, cast Dominant eyelid skins (Step 5.3) &nbsp;|&nbsp; <span class="parts-label">Tools:</span> M2/M3 hex keys, side cutters, silicone adhesive
   </div>
   <div class="step-body">
     <ol>
       <li><strong>Dominant Eye:</strong> Mount rear yaw/pitch servo yoke behind the Main Board at <code>(600, 180)</code>. Link upper &amp; lower eyelids via the scissor gear so CH2 opens/closes smoothly with <strong>0.8–1.0 mm clearance</strong> to the eyeball.</li>
       <li><strong>REV4 Eye:</strong> Bolt rear mount at <code>(795, 330)</code>. Mount <code>rev4_occluding_gear</code> on its <strong>offset hub (<code>ΔX = +26 mm</code>)</strong> via <code>rev4_gear_mount</code> on the right-hand M3 holes of <code>simple_housing</code> so open tooth gaps — never the central hub — sweep across the iris with ≥3 mm front clearance.</li>
-      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_23</code>) at <code>(105, 535)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth 86° swing-out and clean retraction into the shroud by hand before attaching servo horn (stock <code>eye_hidden.scad</code> has no built-in endstop; leave <code>reveal_endstop_enabled = false</code> unless you add an optional microswitch on <code>GPIO 7</code>).</li>
+      <li><strong>Hidden Eye:</strong> Assemble the pivoting <code>hidden_swing_arm.stl</code> (<code>plate_68</code>) at <code>(105, 535)</code> inside its matte-black shadow hood and link to <code>CH8</code> (<code>SERVO_HIDDEN_REVEAL</code>). Check smooth 86° swing-out and clean retraction into the shroud by hand before attaching servo horn (stock <code>eye_hidden.scad</code> has no built-in endstop; leave <code>reveal_endstop_enabled = false</code> unless you add an optional microswitch on <code>GPIO 7</code>).</li>
       <li><strong>Socket Dressing (No Naked Plastic!):</strong> Wrap every eye cutout rim with torn adipose silicone membrane so eyeballs sit inside wet recessed sockets rather than exposed 3D-printed circles.</li>
     </ol>
   </div>
@@ -1602,7 +1785,7 @@ tr:nth-child(even) td {
     <ol>
       <li><strong>Zone 1 (Crossed-Out Eye):</strong> Dark matte-brown clotted blood at the rusted staple puncture holes only, plus 1–2 tiny gravity tear runs down the lower socket.</li>
       <li><strong>Zone 2 (Heart-to-Ribcage &amp; Valve):</strong> Subtle dark venous pooling in the lower ribcage cradle and seam under the CLOSED throat valve.</li>
-      <li><strong>Zone 3 (Flesh-Jammed Gears):</strong> Press torn silicone flesh directly into the 8 static jammed gear teeth; glaze strictly inside the jammed crevices with Tamiya X-27 + X-19 so only the "freshly chewed" jam glistens wet.</li>
+      <li><strong>Zone 3 (Flesh-Jammed Gears):</strong> Press torn silicone flesh directly into the 3 flesh-jammed fossil gears (<code>STATIC_01..03</code>, Ch 4); glaze strictly inside the jammed crevices with Tamiya X-27 + X-19 so only the "freshly chewed" jam glistens wet.</li>
       <li><strong>Zone 4 (Torn Trachea) &amp; Zone 5 (Centrifugal Arc):</strong> Dark red-brown rim around the torn trachea end, and a subtle fine arc of droplets flung tangentially off ONE active gear near a flesh seam (using a flicked stiff brush on a test card first!).</li>
       <li><strong>4 Clinical Marks &amp; Plaque:</strong> Practice on scrap metal first, then write the 4 marks cleanly in steady clinical block lettering (see map above). Rivet/screw the small tarnished <code>STOP TALKING</code> tag at the bottom-right frame lip <code>(840, 560)</code>.</li>
     </ol>
@@ -1737,7 +1920,7 @@ tr:nth-child(even) td {
     <tr><td><code>P1</code></td><td>6 mm MDF sheets cut to 890×586 mm (×2; 2nd ripped 110+474)</td><td class="num">2</td><td>Bunnings (Panel Saw)</td><td class="num">$24.00</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>Hangman 45 kg Aluminium French Cleat + stud screws</td><td class="num">1</td><td>Bunnings</td><td class="num">$24.90</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>1.5 mm 316 Stainless Wire Rope + thimbles/ferrules/eye-bolts</td><td class="num">1 set</td><td>Bunnings</td><td class="num">$18.00</td><td>Est.</td></tr>
-    <tr><td><code>P1</code></td><td>Filament: PLA+ Black (1 kg), PETG Black (2 kg), TPU 95A (0.25–0.5 kg)</td><td class="num">3.5 kg</td><td>Siddament / 3DFillies AU</td><td class="num">$95.00</td><td>Verified</td></tr>
+    <tr><td><code>P1</code></td><td>Filament: PLA+ Black (2× 1 kg), PETG Black (2× 1 kg), TPU 95A (1× 1 kg) — W29 package prints 2,884.2 g</td><td class="num">5 kg</td><td>Siddament / 3DFillies AU</td><td class="num">$159.00</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>ESP32-S3 DevKitC-1 (or WROOM-1)</td><td class="num">1</td><td>Core Electronics</td><td class="num">$19.50</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>Hi-Link HLK-LD2450 24 GHz mmWave Radar + 1.25 mm JST cable</td><td class="num">1</td><td>AliExpress / Core AU</td><td class="num">$14.00</td><td>Verified</td></tr>
     <tr><td><code>P1</code></td><td>PCA9685 16-Ch 12-bit I²C PWM Servo Driver</td><td class="num">1</td><td>Core Electronics</td><td class="num">$12.00</td><td>Verified</td></tr>
@@ -1759,15 +1942,15 @@ tr:nth-child(even) td {
   <p class="small"><strong>Note on Total Cost:</strong> Full vision sums to ~A$970–1,095 including shipping &amp; consumables (see <code>docs/BUDGET.md</code> for live URLs and lean-trim options). Building Phase 0 first costs ~A$54 core; Phase 1 standalone costs ~A$350–420.</p>
 </section>
 
-<!-- ==================== APPENDIX B: 35-PLATE PRINT INDEX ==================== -->
+<!-- ==================== APPENDIX B: PLATE PRINT INDEX ==================== -->
 <section class="chapter">
   <div class="ch-header">
     <div class="ch-num">Appendix B · Bambu Lab A1 Mini (180 × 180 × 180 mm)</div>
-    <h1>Master 35-Plate Print Index</h1>
-    <p class="ch-lead">Generated directly from <code>print/plates/plates_summary.json</code>. Tick each plate off in pencil as it comes off your Textured PEI bed. Print <code>plate_01</code> &amp; <code>plate_02</code> FIRST!</p>
+    <h1>Master 69-Plate Print Index</h1>
+    <p class="ch-lead">Generated directly from <code>print/inventory.csv</code> (per-part W29 infill class + mass). <strong>Honest status:</strong> the <code>.3mf</code> files in <code>print/plates/</code> are still the pre-W29 pack — re-slice each plate with the per-part profile shown here. Tick each plate off in pencil as it comes off your Textured PEI bed. Print <code>plate_01</code> &amp; <code>plate_02</code> FIRST!</p>
   </div>
 
-  <p class="small"><strong>Totals (Bambu Lab A1 Mini (180x180x180mm, 0.4mm nozzle)):</strong> 35 plates · 159 STLs · 198h 38m · 2417.7 g (800.2 m) — PLA+: 940 g (13 plates) · PETG: 1402 g (19 plates) · TPU 95A: 75 g (3 plates).</p>
+  <p class="small"><strong>Totals (W29 lightweighted, <code>print/inventory.csv</code>):</strong> 69 plates · 202 printed part rows · 2,884.2 g — PLA+: 1,255.0 g (30 plates) · PETG: 1,550.2 g (34 plates) · TPU 95A: 79.0 g (6 plates). Masses are W29 slicer-model estimates; print times are not yet re-estimated for the lightweight profiles.</p>
 
   <table class="compact-table">
     <tr>
@@ -1775,46 +1958,79 @@ tr:nth-child(even) td {
       <th>Build Phase</th>
       <th>Material</th>
       <th class="num">Parts</th>
-      <th class="num">Profile</th>
-      <th class="num">Est. Time</th>
-      <th class="num">Filament</th>
+      <th class="num">Profile(s)</th>
+      <th class="num">Est. Mass</th>
       <th style="text-align:center;">Done</th>
     </tr>
-    <tr><td><code>plate_01</code></td><td>Phase 0 — Fit-Test Calibration Kit</td><td><strong>PLA+</strong></td><td class='num'>4</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>7h 37m</td><td class='num'>86.4 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_02</code></td><td>Phase 0 — Fit-Test Calibration Kit</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>9h 09m</td><td class='num'>108.2 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_03</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PLA+</strong></td><td class='num'>5</td><td class='num'>0.20 mm / 3w / 15%</td><td class='num'>14h 34m</td><td class='num'>297.5 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_04</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 3w / 15%</td><td class='num'>3h 28m</td><td class='num'>72.1 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_05</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>2h 52m</td><td class='num'>54.9 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_06</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>2h 50m</td><td class='num'>54.1 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_07</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>2h 00m</td><td class='num'>41.4 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_08</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 3w / 15%</td><td class='num'>3h 38m</td><td class='num'>79.1 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_09</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>4</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>3h 28m</td><td class='num'>56.4 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_10</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>2h 09m</td><td class='num'>43.1 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_11</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>3h 54m</td><td class='num'>82.6 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_12</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>7</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>6h 07m</td><td class='num'>83.9 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_13</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>TPU 95A</strong></td><td class='num'>1</td><td class='num'>0.20 mm / 3w / 20%</td><td class='num'>30m</td><td class='num'>4.4 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_14</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>5h 57m</td><td class='num'>67.5 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_15</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>6h 05m</td><td class='num'>60.4 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_16</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>8h 26m</td><td class='num'>63.9 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_17</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>8h 49m</td><td class='num'>50.0 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_18</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>3h 15m</td><td class='num'>30.9 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_19</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>2h 34m</td><td class='num'>25.2 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_20</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>2h 55m</td><td class='num'>15.4 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_21</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>16m</td><td class='num'>1.4 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_22</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>2h 19m</td><td class='num'>15.7 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_23</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PLA+</strong></td><td class='num'>10</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>14h 05m</td><td class='num'>90.2 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_24</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PLA+</strong></td><td class='num'>9</td><td class='num'>0.12 mm / 4w / 35%</td><td class='num'>9h 48m</td><td class='num'>79.5 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_25</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>13m</td><td class='num'>1.6 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_26</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>7</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>13h 48m</td><td class='num'>173.3 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_27</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>6</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>10h 23m</td><td class='num'>114.6 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_28</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>2</td><td class='num'>0.16 mm / 4w / 35%</td><td class='num'>2h 02m</td><td class='num'>22.9 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_29</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>TPU 95A</strong></td><td class='num'>3</td><td class='num'>0.16 mm / 3w / 20%</td><td class='num'>9h 56m</td><td class='num'>59.7 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_30</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>4</td><td class='num'>0.20 mm / 4w / 25%</td><td class='num'>5h 32m</td><td class='num'>120.8 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_31</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>5</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>9h 36m</td><td class='num'>135.6 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_32</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>7</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>10h 13m</td><td class='num'>125.9 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_33</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>10</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>7h 27m</td><td class='num'>78.1 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_34</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>0.16 mm / 4w / 25%</td><td class='num'>1h 29m</td><td class='num'>10.1 g</td><td style='text-align:center;'>☐</td></tr>
-<tr><td><code>plate_35</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>TPU 95A</strong></td><td class='num'>8</td><td class='num'>0.20 mm / 3w / 20%</td><td class='num'>1h 20m</td><td class='num'>10.9 g</td><td style='text-align:center;'>☐</td></tr>
+    <tr><td><code>plate_01</code></td><td>Phase 0 — Fit-Test Calibration Kit</td><td><strong>PLA+</strong></td><td class='num'>4</td><td class='num'>2w / 10% gyroid</td><td class='num'>47.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_02</code></td><td>Phase 0 — Fit-Test Calibration Kit</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>2w / 10% gyroid</td><td class='num'>59.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_03</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PLA+</strong></td><td class='num'>5</td><td class='num'>3w / 12% gyroid</td><td class='num'>208.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_04</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>3w / 12% gyroid</td><td class='num'>50.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_05</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>35.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_06</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>2w / 12% gyroid · 3w / 15% gyroid · 4w / 25% gyroid</td><td class='num'>13.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_07</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>2</td><td class='num'>3w / 15% gyroid · 4w / 25% gyroid</td><td class='num'>9.2 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_14</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>20.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_15</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>13.0 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_17</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>18.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_21</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>18.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_23</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>20.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_25</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>23.0 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_26</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>17.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_38</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>19.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_41</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>17.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_43</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>2w / 10% gyroid</td><td class='num'>14.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_54</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>2w / 12% gyroid · 4w / 25% gyroid</td><td class='num'>70.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_55</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>4</td><td class='num'>2w / 12% gyroid · 3w / 15% gyroid · 4w / 25% gyroid</td><td class='num'>73.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_56</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>PETG</strong></td><td class='num'>8</td><td class='num'>2w / 12% gyroid · 3w / 15% gyroid · 4w / 15% gyroid · 4w / 25% gyroid · 4w / 35% gyroid</td><td class='num'>68.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_57</code></td><td>Phase 1 — Structural Frame, Plates & Rear Cavity</td><td><strong>TPU 95A</strong></td><td class='num'>1</td><td class='num'>3w / 20% gyroid</td><td class='num'>4.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_58</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>4</td><td class='num'>4w / 35% gyroid</td><td class='num'>50.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_59</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>5</td><td class='num'>3w / 15% gyroid · 3w / 20% gyroid</td><td class='num'>43.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_60</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>5</td><td class='num'>3w / 15% gyroid · 3w / 20% gyroid</td><td class='num'>41.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_61</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>5</td><td class='num'>3w / 20% gyroid · 4w / 35% gyroid</td><td class='num'>31.2 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_62</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>3w / 20% gyroid · 4w / 35% gyroid</td><td class='num'>24.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_63</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>3w / 20% gyroid · 4w / 35% gyroid</td><td class='num'>23.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_64</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>6</td><td class='num'>4w / 35% gyroid</td><td class='num'>16.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_65</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PLA+</strong></td><td class='num'>4</td><td class='num'>4w / 35% gyroid</td><td class='num'>7.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_66</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PETG</strong></td><td class='num'>2</td><td class='num'>4w / 35% gyroid</td><td class='num'>10.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_67</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>TPU 95A</strong></td><td class='num'>1</td><td class='num'>3w / 20% gyroid</td><td class='num'>0.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_68</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PLA+</strong></td><td class='num'>8</td><td class='num'>3w / 15% gyroid · 3w / 20% gyroid · 4w / 35% gyroid</td><td class='num'>76.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_69</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PLA+</strong></td><td class='num'>8</td><td class='num'>3w / 15% gyroid · 3w / 20% gyroid · 4w / 35% gyroid</td><td class='num'>61.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_70</code></td><td>Phase 3 — Eye Modules (x5)</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>4w / 35% gyroid</td><td class='num'>1.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_71</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>2</td><td class='num'>3w / 10% lightning</td><td class='num'>97.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_72</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>3w / 10% lightning</td><td class='num'>35.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_73</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>3w / 10% lightning</td><td class='num'>60.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_74</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>3w / 10% lightning</td><td class='num'>29.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_75</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>2</td><td class='num'>3w / 10% lightning · 4w / 25% gyroid</td><td class='num'>83.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_76</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>3w / 10% lightning</td><td class='num'>50.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_77</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>3w / 10% lightning</td><td class='num'>23.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_78</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>3w / 10% lightning</td><td class='num'>26.2 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_79</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>15.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_80</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>22.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_81</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>14.5 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_82</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>20.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_83</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>12.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_84</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>18.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_85</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>10.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_86</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PLA+</strong></td><td class='num'>1</td><td class='num'>2w / 10% lightning</td><td class='num'>15.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_87</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>4w / 25% gyroid</td><td class='num'>75.1 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_88</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>4w / 25% gyroid</td><td class='num'>33.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_89</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PETG</strong></td><td class='num'>5</td><td class='num'>4w / 25% gyroid</td><td class='num'>83.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_90</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PETG</strong></td><td class='num'>3</td><td class='num'>4w / 25% gyroid</td><td class='num'>42.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_91</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>4w / 25% gyroid</td><td class='num'>25.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_92</code></td><td>Phase 4 — Heart, Ribcage & Organs</td><td><strong>TPU 95A</strong></td><td class='num'>1</td><td class='num'>3w / 20% gyroid</td><td class='num'>0.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_93</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>4w / 25% gyroid</td><td class='num'>82.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_94</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>1</td><td class='num'>4w / 25% gyroid</td><td class='num'>36.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_95</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>6</td><td class='num'>4w / 25% gyroid · 4w / 35% gyroid</td><td class='num'>96.8 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_96</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>PETG</strong></td><td class='num'>6</td><td class='num'>4w / 25% gyroid · 4w / 35% gyroid</td><td class='num'>67.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_97</code></td><td>Phase 5 — Lung Pneumatics & Throat Voice</td><td><strong>TPU 95A</strong></td><td class='num'>2</td><td class='num'>3w / 100% rectilinear</td><td class='num'>60.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_98</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>4</td><td class='num'>3w / 15% gyroid · 4w / 25% gyroid</td><td class='num'>98.3 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_99</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>5</td><td class='num'>3w / 15% gyroid · 4w / 25% gyroid</td><td class='num'>119.2 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_100</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>7</td><td class='num'>3w / 15% gyroid · 4w / 25% gyroid</td><td class='num'>114.4 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_101</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>10</td><td class='num'>4w / 25% gyroid</td><td class='num'>98.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_102</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>PETG</strong></td><td class='num'>7</td><td class='num'>3w / 15% gyroid · 4w / 25% gyroid</td><td class='num'>30.6 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_103</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>TPU 95A</strong></td><td class='num'>8</td><td class='num'>3w / 20% gyroid</td><td class='num'>10.9 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_104</code></td><td>Phase 6 — Liquid Circulation & Pipe Highway</td><td><strong>TPU 95A</strong></td><td class='num'>1</td><td class='num'>2w / 0% gyroid</td><td class='num'>1.7 g</td><td style='text-align:center;'>☐</td></tr>
+<tr><td><code>plate_w29_mech</code></td><td>Phase 2 — Gear Field & Mechanisms</td><td><strong>PETG + PLA+</strong></td><td class='num'>8</td><td class='num'>3w / 15% gyroid · 3w / 20% gyroid · 4w / 25% gyroid</td><td class='num'>54.7 g</td><td style='text-align:center;'>☐</td></tr>
   </table>
 
   <div class="box box-gate">
