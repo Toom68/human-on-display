@@ -45,6 +45,11 @@ from mechanisms_gen import (
     make_sprocket,
     make_chain_link,
     make_timing_pulley,
+    make_spoked_flywheel,
+    make_needle_valve_body,
+    make_needle_valve_knob,
+    make_tumbling_counter_frame,
+    make_tumbling_counter_drum,
 )
 
 
@@ -308,7 +313,10 @@ def main():
         man = build_manifold_for_signature(sig)
         export_queue.append((fname, man, len(ids), ids))
 
-    # 2. Add auxiliary mechanism parts, 28BYJ clamp alt, R3-B9 slip clutches, and reconciled W5+W6 spacers
+    # 2. Add auxiliary mechanism parts, 28BYJ clamp alt, R3-B9 slip clutches, W29 mechanisms, and reconciled spacers
+    n_p0 = sum(1 for g in layout["gears"] if g["plane"] == 0 and g["motor_type"] is None)
+    n_p1 = sum(1 for g in layout["gears"] if g["plane"] == 1 and g["motor_type"] is None)
+    n_p2 = sum(1 for g in layout["gears"] if g["plane"] == 2 and g["motor_type"] is None)
     extras = [
         ("mech_escapement_anchor.stl", make_escapement_anchor(), 1, ["MECH_escapement_anchor"]),
         ("mech_cam_lobe_2l.stl", make_cam_lobe(), 1, ["MECH_cam_tapper"]),
@@ -316,6 +324,12 @@ def main():
         ("mech_worm_screw_m2.stl", make_worm_screw(), 1, ["MECH_worm_drive"]),
         ("mech_worm_bracket.stl", make_worm_bracket(), 1, ["MECH_worm_drive"]),
         ("mech_chain_link_8mm.stl", make_chain_link(), 46, ["MECH_chain_run"]),
+        # W29 Compression Pass Mechanisms (Flywheel, Needle Valve, 3-Drum Tumbling Counter)
+        ("mech_flywheel_spoked_d76.stl", make_spoked_flywheel(), 1, ["MECH_flywheel_upper"]),
+        ("mech_needle_valve_body.stl", make_needle_valve_body(), 1, ["MECH_needle_valve"]),
+        ("mech_needle_valve_knob.stl", make_needle_valve_knob(), 1, ["MECH_needle_valve"]),
+        ("mech_tumbling_counter_frame.stl", make_tumbling_counter_frame(), 1, ["MECH_tumbling_counter"]),
+        ("mech_tumbling_counter_drum.stl", make_tumbling_counter_drum(), 3, ["MECH_tumbling_counter"]),
         ("pinion_28BYJ_clamp_m2.0_z12_n.stl",
          make_motor_pinion("28BYJ", module=2.0, teeth=12, thickness=7.0, helix_angle=-20.0, clamp=True),
          1, ["ALT_28BYJ_clamp_pinion"]),
@@ -332,10 +346,10 @@ def main():
         ("slip_clutch_spring_cap_m4.stl",
          make_slip_clutch_spring_cap(outer_dia=24.0, bore_dia=4.3, height=6.5),
          3, ["M1_01_big_drive", "M3_01_rev4_occluder", "W9_A04_crank_gear"]),
-        # Reconciled W5+W6 Plane Standoff Bushings (Z_base = 1.5, 14.5, 26.5 mm)
-        ("spacer_p0_h1.5mm_m4.stl", make_shaft_spacer(4.0, 1.5), 22, ["Plane_0_standoffs"]),
-        ("spacer_p1_h14.5mm_m4.stl", make_shaft_spacer(4.0, 14.5), 24, ["Plane_1_standoffs"]),
-        ("spacer_p2_h26.5mm_m4.stl", make_shaft_spacer(4.0, 26.5), 8, ["Plane_2_standoffs"]),
+        # Reconciled W5+W6+W29 Plane Standoff Bushings (Z_base = 1.5, 14.5, 26.5 mm)
+        ("spacer_p0_h1.5mm_m4.stl", make_shaft_spacer(4.0, 1.5), n_p0, ["Plane_0_standoffs"]),
+        ("spacer_p1_h14.5mm_m4.stl", make_shaft_spacer(4.0, 14.5), n_p1, ["Plane_1_standoffs"]),
+        ("spacer_p2_h26.5mm_m4.stl", make_shaft_spacer(4.0, 26.5), n_p2, ["Plane_2_standoffs"]),
     ]
     export_queue.extend(extras)
 

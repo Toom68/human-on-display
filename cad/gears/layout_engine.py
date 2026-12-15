@@ -299,6 +299,56 @@ def build_layout() -> GearLayoutBuilder:
                   helix_sign=-1, role="compound_upper", notes="Plane 2 front accent above heart")
     b.try_add_near_angle("M1_15_p2_accent2", "M1_14_p2_accent1", 18, [10, 25, -5, 40])
 
+    # W29 COMPRESSION ROOT: M1 South & West branches behind Pipe Highway -> left edge & bottom-left
+    b.try_add_near_angle("M1_16_s1", "M1_05_p0_hub", 22, [85, 95, 75, 105],
+                         notes="W29 south root behind Pipe Highway (Plane 0)")
+    b.try_add_near_angle("M1_17_s2", "M1_16_s1", 20, [95, 85, 105, 75])
+    b.try_add_near_angle("M1_18_s3", "M1_17_s2", 24, [85, 95, 75, 105])
+    b.try_add_near_angle("M1_19_s4", "M1_18_s3", 20, [95, 85, 105, 75])
+    b.try_add_near_angle("M1_20_s5", "M1_19_s4", 22, [85, 75, 95, 65])
+    b.try_add_near_angle("M1_21_s6", "M1_20_s5", 18, [95, 105, 85, 115],
+                         notes="W29 reaches bottom-center-left edge")
+    b.try_add_near_angle("M1_22_se1", "M1_18_s3", 18, [10, 20, 0, 30])
+    b.try_add_near_angle("M1_23_se2", "M1_20_s5", 20, [15, 5, 25, -5])
+    b.try_add_near_angle("M1_24_se3", "M1_23_se2", 18, [15, 25, 5, 35],
+                         notes="W29 extends under Small Lung toward bottom-center")
+
+    # W29 West root from M1_16_s1 behind Pipe Highway & CP-1 -> left frame edge & bottom-left corner
+    b.try_add_near_angle("M1_25_w1", "M1_16_s1", 20, [175, 165, 185, 155])
+    b.try_add_near_angle("M1_26_w2", "M1_25_w1", 22, [175, 165, 185, 155])
+    b.try_add_near_angle("M1_27_w3", "M1_26_w2", 20, [175, 165, 185, 155])
+    b.try_add_near_angle("M1_28_w4", "M1_27_w3", 18, [175, 165, 185, 155],
+                         notes="W29 active mesh visible through CP-1 inspection cutout")
+    b.try_add_near_angle("M1_29_w5", "M1_28_w4", 20, [175, 165, 185, 155])
+    b.try_add_near_angle("M1_30_w6", "M1_29_w5", 18, [180, 170, -170, 160],
+                         notes="W29 left frame-edge compression gear")
+    b.try_add_near_angle("M1_31_w_s1", "M1_30_w6", 20, [100, 90, 110, 80])
+    b.try_add_near_angle("M1_32_w_s2", "M1_31_w_s1", 18, [105, 95, 115, 85],
+                         notes="W29 left edge crowding Crossed-Out Eye")
+    b.try_add_near_angle("M1_33_w_s3", "M1_32_w_s2", 16, [85, 95, 75, 105])
+    b.try_add_near_angle("M1_34_w_s4", "M1_33_w_s3", 20, [80, 90, 70, 100])
+    b.try_add_near_angle("M1_35_w_s5", "M1_34_w_s4", 18, [75, 65, 85, 55],
+                         notes="W29 bottom-left corner compression gear")
+
+    # W29 South-West sub-branch filling between Crossed-Out Eye and M1 south spine
+    b.try_add_near_angle("M1_36_sw1", "M1_18_s3", 20, [155, 145, 165, 135])
+    b.try_add_near_angle("M1_37_sw2", "M1_36_sw1", 22, [155, 145, 165, 135])
+    b.try_add_near_angle("M1_38_sw3", "M1_37_sw2", 18, [115, 105, 125, 95])
+    b.try_add_near_angle("M1_39_sw4", "M1_38_sw3", 20, [70, 60, 80, 50])
+    if "M1_36_sw1" in b.gears:
+        b.add_coaxial("M1_40_p1_bl1", "M1_36_sw1", new_plane=1, module=2.0, teeth=18,
+                      helix_sign=-1, role="compound_upper", notes="W29 Plane 1 mid-layer in bottom-left-center")
+        b.try_add_near_angle("M1_41_p1_bl2", "M1_40_p1_bl1", 20, [140, 130, 150, 120])
+        b.try_add_near_angle("M1_42_p1_bl3", "M1_41_p1_bl2", 16, [75, 65, 85, 55])
+
+    # W29 Mechanism: Inline Needle Valve on bottom-left-center 4mm capillary return manifold
+    b.mechanisms.append({
+        "id": "MECH_needle_valve",
+        "type": "needle_valve",
+        "x": 312.0, "y": 512.0, "plane": 2,
+        "notes": "W29 inline 4mm silicone capillary bleed/return needle valve (body + knurled T-knob)"
+    })
+
     # =========================================================================
     # HEART-PULSE RATCHET / ESCAPEMENT ANCHOR at canonical (280, 310) Y-down
     # =========================================================================
@@ -354,6 +404,34 @@ def build_layout() -> GearLayoutBuilder:
     b.add_coaxial("M2_13_p2_front", "M2_06_up_right", new_plane=2, module=2.0, teeth=14,
                   helix_sign=1, role="compound_upper")
     b.try_add_near_angle("M2_14_p2_front2", "M2_13_p2_front", 18, [-135, -125, -145, -115])
+
+    # W29 COMPRESSION ROOT: M2 Upper-Center Edge extension + Spoked Flywheel
+    b.try_add_near_angle("M2_15_top_nw", "M2_08_up_far_l", 18, [-95, -85, -105, -75])
+    b.try_add_near_angle("M2_16_top_nw2", "M2_15_top_nw", 20, [-80, -90, -70, -100],
+                         notes="W29 upper-center-left top edge gear")
+    b.try_add_near_angle("M2_17_top_w", "M2_16_top_nw2", 16, [175, 165, 185, 155],
+                         notes="W29 bridges above Dominant Eye")
+    b.try_add_near_angle("M2_18_p0_n1", "M2_10_p0_top2", 20, [-85, -75, -95, -65])
+    b.try_add_near_angle("M2_19_p0_n2", "M2_18_p0_n1", 22, [-45, -35, -55, -25])
+    b.try_add_near_angle("M2_20_p0_n3", "M2_19_p0_n2", 18, [0, -10, 10, -20],
+                         notes="W29 drives coaxial Upper-Zone Spoked Flywheel")
+    b.try_add_near_angle("M2_21_p0_n4", "M2_20_p0_n3", 24, [-10, 0, -20, 10],
+                         notes="W29 upper-center top-edge compression gear")
+    b.try_add_near_angle("M2_22_p0_n5", "M2_21_p0_n4", 18, [15, 5, 25, -5])
+    b.try_add_near_angle("M2_24_p0_ne", "M2_12_p0_top4", 20, [-15, -5, -25, 5])
+    b.try_add_near_angle("M2_25_p0_ne2", "M2_24_p0_ne", 18, [10, 0, 20, -10])
+    if "M2_20_p0_n3" in b.gears:
+        g_fly = b.gears["M2_20_p0_n3"]
+        b.add_coaxial("M2_23_p1_fly_hub", "M2_20_p0_n3", new_plane=1, module=2.0, teeth=16,
+                      helix_sign=-1, role="compound_upper", notes="W29 Plane 1 coaxial shaft for Upper Flywheel")
+        b.mechanisms.append({
+            "id": "MECH_flywheel_upper",
+            "type": "spoked_flywheel",
+            "x": g_fly.x, "y": g_fly.y, "plane": 2,
+            "paired_with": "M2_23_p1_fly_hub",
+            "outer_radius_mm": 38.0,
+            "notes": "W29 Ø76mm heavy spoked flywheel in upper-center zone driven coaxially by Train M2"
+        })
 
     # =========================================================================
     # TRAIN M3: Right-Upper Cluster (660, 190) + REV4 Occluder (795, 330)
@@ -419,6 +497,64 @@ def build_layout() -> GearLayoutBuilder:
         "notes": "2-lobe snail drop cam + pivoted rocker hammer tapping Flesh P-b at (655,500) Y-down"
     })
 
+    # W29 COMPRESSION ROOT: M3 Top-Right Edge extension crowding Throat (855, 140)
+    b.try_add_near_angle("M3_19_tr_n1", "M3_07_c660_top", 20, [-95, -85, -105, -75])
+    b.try_add_near_angle("M3_20_tr_n2", "M3_19_tr_n1", 22, [-75, -65, -85, -55])
+    b.try_add_near_angle("M3_21_tr_n3", "M3_20_tr_n2", 18, [-25, -15, -35, -5],
+                         notes="W29 top-right edge compression gear")
+    b.try_add_near_angle("M3_22_tr_n4", "M3_21_tr_n3", 24, [-5, 5, -15, 15],
+                         notes="W29 top-right near frame edge")
+    b.try_add_near_angle("M3_23_tr_n5", "M3_22_tr_n4", 18, [5, 15, -5, 25],
+                         notes="W29 crowds exiled Throat upper-right")
+    b.try_add_near_angle("M3_24_tr_mid", "M3_10_ur_far", 18, [-70, -60, -80, -50])
+    if "M3_22_tr_n4" in b.gears:
+        b.add_coaxial("M3_25_p1_tr1", "M3_22_tr_n4", new_plane=1, module=2.0, teeth=16,
+                      helix_sign=-1, role="compound_upper", notes="W29 Plane 1 depth layer in top-right")
+        b.try_add_near_angle("M3_26_p1_tr2", "M3_25_p1_tr1", 20, [150, 140, 160, 130])
+
+    # W29 COMPRESSION ROOT: M3 Bottom-Center-Right extension + 3-Drum Tumbling Counter
+    b.try_add_near_angle("M3_27_bc_w1", "M3_16_south3", 20, [175, 165, 185, 155])
+    b.try_add_near_angle("M3_28_bc_w2", "M3_27_bc_w1", 22, [170, 160, 180, 150])
+    b.try_add_near_angle("M3_29_bc_w3", "M3_28_bc_w2", 24, [160, 150, 170, 140])
+    b.try_add_near_angle("M3_30_bc_w4", "M3_29_bc_w3", 20, [175, 165, 185, 155])
+    b.try_add_near_angle("M3_31_bc_w5", "M3_30_bc_w4", 22, [165, 155, 175, 145],
+                         notes="W29 bridges toward Small Lung (clears Radar 457,580)")
+    b.try_add_near_angle("M3_32_bc_s1", "M3_29_bc_w3", 20, [85, 75, 95, 65])
+    b.try_add_near_angle("M3_33_bc_s2", "M3_32_bc_s1", 18, [95, 85, 105, 75],
+                         notes="W29 drives adjacent 3-drum Tumbling Counter")
+    b.try_add_near_angle("M3_34_bc_s3", "M3_33_bc_s2", 22, [130, 120, 140, 110],
+                         notes="W29 reaches bottom-center-right frame edge")
+    b.try_add_near_angle("M3_35_bc_s4", "M3_30_bc_w4", 18, [105, 95, 115, 85])
+    b.try_add_near_angle("M3_36_bc_s5", "M3_35_bc_s4", 20, [100, 90, 110, 80])
+    if "M3_29_bc_w3" in b.gears:
+        b.add_coaxial("M3_37_p1_bc1", "M3_29_bc_w3", new_plane=1, module=2.0, teeth=18,
+                      helix_sign=-1, role="compound_upper", notes="W29 Plane 1 depth layer in bottom-center-right")
+        b.try_add_near_angle("M3_38_p1_bc2", "M3_37_p1_bc1", 20, [155, 145, 165, 135])
+        b.try_add_near_angle("M3_39_p1_bc3", "M3_38_p1_bc2", 16, [70, 60, 80, 50])
+    b.mechanisms.append({
+        "id": "MECH_tumbling_counter",
+        "type": "tumbling_counter",
+        "x": 556.0, "y": 534.0, "plane": 2,
+        "paired_with": "M3_33_bc_s2",
+        "notes": "W29 3-drum mechanical cycle counter (odometer frame + 3 drums) driven by Train M3 south-west root"
+    })
+
+    # W29 COMPRESSION ROOT: M3 Bottom-Right Corner extension (behind/right of Big Lung & Chain)
+    b.try_add_near_angle("M3_40_br_e1", "M3_15_south2", 20, [25, 15, 35, 5])
+    b.try_add_near_angle("M3_41_br_e2", "M3_40_br_e1", 22, [15, 5, 25, -5])
+    b.try_add_near_angle("M3_42_br_e3", "M3_41_br_e2", 20, [25, 15, 35, 5],
+                         notes="W29 right frame-edge compression gear")
+    b.try_add_near_angle("M3_43_br_s1", "M3_42_br_e3", 22, [85, 75, 95, 65])
+    b.try_add_near_angle("M3_44_br_s2", "M3_43_br_s1", 20, [75, 85, 65, 95],
+                         notes="W29 crowds right edge beside Big Lung")
+    b.try_add_near_angle("M3_45_br_s3", "M3_44_br_s2", 18, [85, 95, 75, 105],
+                         notes="W29 bottom-right corner compression gear")
+    b.try_add_near_angle("M3_46_br_sw", "M3_43_br_s1", 18, [155, 145, 165, 135])
+    if "M3_43_br_s1" in b.gears:
+        b.add_coaxial("M3_47_p1_br1", "M3_43_br_s1", new_plane=1, module=2.0, teeth=16,
+                      helix_sign=-1, role="compound_upper", notes="W29 Plane 1 depth layer in bottom-right corner")
+        b.try_add_near_angle("M3_48_p1_br2", "M3_47_p1_br1", 20, [80, 90, 70, 100])
+
     # =========================================================================
     # TRAIN M4: Slow Worm Drive Cluster on Upper-Left Edge at (75, 110) Y-down
     # Moved from (75, 300) -> (75, 110) to clear W15 Ribcage (X=26..262, Y=172..322) by >40mm!
@@ -441,6 +577,27 @@ def build_layout() -> GearLayoutBuilder:
     b.try_add_near_angle("M4_03_p0_slow2", "M4_02_p0_slow1", 20, [-45, -35, -55, -25])
     b.try_add_near_angle("M4_04_p0_slow3", "M4_03_p0_slow2", 16, [15, 5, 25, -5])
     b.try_add_near_angle("M4_05_p0_slow4", "M4_02_p0_slow1", 18, [30, 20, 40, 10])
+
+    # W29 COMPRESSION ROOT: M4 Top-Left Corner & Top-Edge band across above W15 Ribcage -> Dominant Eye
+    b.try_add_near_angle("M4_06_tl_up", "M4_03_p0_slow2", 18, [-120, -110, -130, -100],
+                         notes="W29 top-left edge compression gear")
+    b.try_add_near_angle("M4_07_tl_corner", "M4_06_tl_up", 16, [175, 165, 185, 155],
+                         notes="W29 top-left corner pressing toward frame")
+    b.try_add_near_angle("M4_08_top_e1", "M4_04_p0_slow3", 22, [-20, -10, -30, 0])
+    b.try_add_near_angle("M4_09_top_e2", "M4_08_top_e1", 18, [-25, -15, -35, -5],
+                         notes="W29 top-left-center edge gear")
+    b.try_add_near_angle("M4_10_top_e3", "M4_09_top_e2", 24, [15, 5, 25, -5])
+    b.try_add_near_angle("M4_11_top_e4", "M4_10_top_e3", 20, [-15, -5, -25, 5],
+                         notes="W29 top edge approaching Dominant Eye")
+    b.try_add_near_angle("M4_12_top_e5", "M4_11_top_e4", 18, [15, 5, 25, -5])
+    b.try_add_near_angle("M4_13_top_rib", "M4_08_top_e1", 20, [55, 45, 65, 35],
+                         notes="W29 packs gap directly above W15 Ribcage")
+    b.try_add_near_angle("M4_14_top_rib2", "M4_13_top_rib", 18, [15, 5, 25, -5])
+    if "M4_10_top_e3" in b.gears:
+        b.add_coaxial("M4_15_p1_top1", "M4_10_top_e3", new_plane=1, module=2.0, teeth=18,
+                      helix_sign=-1, role="compound_upper", notes="W29 Plane 1 depth layer in top-left-center")
+        b.try_add_near_angle("M4_16_p1_top2", "M4_15_p1_top1", 22, [175, 165, 185, 155])
+        b.try_add_near_angle("M4_17_p1_top3", "M4_15_p1_top1", 16, [15, 5, 25, -5])
 
     # =========================================================================
     # CHAIN & SPROCKETS RUN (Bottom-right, canonical Y-down)
@@ -476,17 +633,13 @@ def build_layout() -> GearLayoutBuilder:
     ))
 
     # =========================================================================
-    # SPARSE FIELD & STATIC FLESH-JAMMED GEARS (canonical Y-down)
+    # STATIC FLESH-JAMMED FOSSIL GEARS ONLY (ZERO floating orphan gears per ART_DIRECTION.md)
+    # Former orphans STATIC_04..07 & STATIC_08 permanently removed — replaced by real meshed roots!
     # =========================================================================
     static_specs = [
         ("STATIC_01_jammed_flesh", 255.0, 395.0, 1, 2.0, 26, [2, 3, 4], "Jammed solid with flesh + stripped teeth (left)"),
         ("STATIC_02_jammed_right", 700.0, 210.0, 1, 2.0, 22, [7, 8, 9], "Jammed solid with flesh + stripped teeth (canonical right 700,210)"),
-        ("STATIC_03_deep_ll",      175.0, 525.0, 0, 2.0, 28, [], "Sparse lower-left deep static gear"),
-        ("STATIC_04_deep_lc",      310.0, 535.0, 0, 2.0, 24, [], "Sparse lower-center deep static gear"),
-        ("STATIC_05_deep_top",     455.0,  75.0, 0, 2.0, 26, [], "Sparse upper-center deep static gear"),
-        ("STATIC_06_deep_ur",      845.0,  65.0, 0, 2.0, 22, [], "Sparse upper-right deep static gear"),
-        ("STATIC_07_deep_lr",      855.0, 445.0, 0, 2.0, 24, [], "Sparse lower-right deep static gear"),
-        ("STATIC_08_mid_ll",       120.0, 370.0, 0, 2.0, 22, [], "Sparse mid-left deep static gear below ribcage"),
+        ("STATIC_03_deep_ll",      175.0, 525.0, 0, 2.0, 28, [5, 6, 7], "Crushed inside Flesh P-c bottom-left corner spill (stripped teeth)"),
     ]
     for sid, sx, sy, splane, sm, sz, sbroken, snote in static_specs:
         r_out = 0.5 * sm * sz + sm
@@ -700,6 +853,21 @@ def plot_layout(b: GearLayoutBuilder, report: dict, out_dir: str):
             ax.scatter([m["x"]], [m["y"]], color="#f6ad55", s=60, marker="D", zorder=14)
             ax.text(m["x"] + 16, m["y"] + 14, "CAM-TAPPER\n(Flesh P-b)", color="#fbd38d", fontsize=6.5,
                     fontweight="bold", ha="left", zorder=14)
+        elif m["type"] == "spoked_flywheel":
+            ax.add_patch(patches.Circle((m["x"], m["y"]), m.get("outer_radius_mm", 38.0),
+                                        facecolor="none", edgecolor="#f6e05e", linewidth=2.6, linestyle="-.", zorder=14))
+            ax.text(m["x"], m["y"] - 42, "FLYWHEEL\nØ76mm (P2)", color="#fefcbf", fontsize=6.5,
+                    fontweight="bold", ha="center", va="bottom", zorder=15)
+        elif m["type"] == "needle_valve":
+            ax.add_patch(patches.Rectangle((m["x"] - 22, m["y"] - 14), 44, 28,
+                                           facecolor="#9b2c2c", edgecolor="#feb2b2", alpha=0.85, zorder=14))
+            ax.text(m["x"], m["y"] - 18, "NEEDLE VALVE\n(4mm bleed)", color="#feb2b2", fontsize=6.2,
+                    fontweight="bold", ha="center", va="bottom", zorder=15)
+        elif m["type"] == "tumbling_counter":
+            ax.add_patch(patches.Rectangle((m["x"] - 33, m["y"] - 14), 66, 28,
+                                           facecolor="#2b6cb0", edgecolor="#bee3f8", alpha=0.85, zorder=14))
+            ax.text(m["x"], m["y"] + 18, "TUMBLING COUNTER\n(3-drum)", color="#bee3f8", fontsize=6.2,
+                    fontweight="bold", ha="center", va="top", zorder=15)
 
     ax.set_xlim(-20, BOARD_W + 20)
     ax.set_ylim(BOARD_H + 25, -25)  # Canonical Y-down (origin top-left!)
@@ -710,11 +878,11 @@ def plot_layout(b: GearLayoutBuilder, report: dict, out_dir: str):
     ax.grid(True, color="#2d3748", linestyle=":", linewidth=0.5, alpha=0.5)
 
     title = (
-        f"HUMAN ON DISPLAY (W5+W23) — Reconciled 3-Plane Gear Field ({BOARD_W:.0f} x {BOARD_H:.0f} mm, Canonical Y-Down)\n"
+        f"HUMAN ON DISPLAY (W5+W23+W29 Compression Pass) — 3-Plane Gear Field ({BOARD_W:.0f} x {BOARD_H:.0f} mm, Canonical Y-Down)\n"
         f"{report['total_gears']} Gears | {report['total_meshes']} Verified Meshes "
         f"(Max CD Error: {report['max_cd_error_mm']:.4f} mm) | "
         f"Min Clearance: {report['min_non_mesh_clearance_mm']:.2f} mm | "
-        f"4x 28BYJ-48 Steppers + Heart Escapement"
+        f"4x 28BYJ-48 Steppers + Flywheel + Needle Valve + Counter"
     )
     ax.set_title(title, color="#f7fafc", fontsize=11.5, fontweight="bold", pad=12)
 
