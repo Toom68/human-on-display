@@ -1,0 +1,26 @@
+Acknowledged — I will inspect the repo, read `docs/INTEGRATION.md`, `docs/DECISIONS.md`, and `REVIEW_R3.md`, and set up branch `w23-mech-fixes` to execute the mechanical integration fixes.
+
+Completed W23 mechanical integration fixes and pushed branch `w23-mech-fixes` (`4a4a7ab`).
+
+**Verification**
+- Gears (`cad/gears/layout_engine.py`): **PASS** — 65 gears, 42 verified meshes, 7 coaxial transfers, max CD error `0.00006 mm`, min non-mesh clearance `2.13 mm`.
+- Hydraulics (`cad/hydraulics/src/build_all.py`): **43/43 PASS** — all watertight, single-body, within A1 Mini build volume (`cad/hydraulics/renders/sheet_4_pulse_chambers_and_guide.png` attached).
+- Scope check: only `cad/gears/`, `cad/pneumatics/`, `cad/hydraulics/`, <ref_file file="/home/ubuntu/repos/human-on-display/docs/INTEGRATION.md"/>, and <ref_file file="/home/ubuntu/repos/human-on-display/docs/integration_positions.json"/> modified.
+
+**Fixes applied**
+1. **Position reconciliation (canonical Y-down):** Moved W5 `MECH_voice_pulley` to `(818,250)`, `M3_01_rev4_occluder` to `(795,330)`, `STATIC_02_jammed_right` to `(664,234)`, `MECH_cam_tapper` to `(663.2,488.6)` (hits Flesh P-b), `M4_01_worm_wheel` to `(75,110)` (clears W15 ribcage), and W5 Z planes to `P0=1.5..8.5 / P1=14.5..21.5 / P2=26.5..31.5`; relocated W11 throat valve to `(715,290)`, shortened drip gutter to `X=160..760` + sump `(185,480)`, trimmed `06_pump_drip_tray` splash shield to `27 mm`, and added `(875,378)` `R=24 mm` 180° anti-kink guide (`07_return_bend_guide_petg`).
+2. **Duplicate parts resolved:** Standardized bellows crank on W9 `A04`/`A05` **`m=2.0 Z=30/15`** at `(430,280)` / `(384.85,280)` and deleted W5 duplicate crank + decoupled W5 `M2` pinion to `(469.6,220.3)`; deleted W9 `B08` duplicate valve body in favor of W11 `03_valve_*` while retaining optional `B08_alt_scalloped_handwheel_for_W11_petg.stl`.
+3. **Motor + driver architecture (W22 + TB6612 budget):** Locked in <ref_snippet file="/home/ubuntu/repos/human-on-display/docs/INTEGRATION.md" lines="212-229" live="true"/> — `M1` `(289.1,143.2)`, `M2` `(469.6,220.3)`, `M3` `(717.6,189.6)`, `M4` `(47.9,110.0)` on **4× 28BYJ-48 5V steppers** (`ULN2003` via `1× MCP23017` I2C `0x20`, `19 mm` deep); `MOTOR_LUNGS` `(384.85,280)` (`12V JGA25-370` / right-angle worm) + `MOTOR_PUMP` `(150,460)` (`Kamoer KPHM100`) on **`TB6612 #1` Ch A/B**, leaving **`TB6612 #2` (2 DC channels) spare**.
+4. **R3-B9 slip clutches:** Printable 3-piece spring-loaded TPU/felt friction slip-clutch hubs (`slip_clutch_*`) for `M1_01_big_drive`, `M3_01_rev4_occluder`, and `W9_A04_crank_gear`.
+5. **R2 aneurysm pulse chambers:** Added `cad/hydraulics/src/07_pulse_chambers.py` (6 watertight STLs/3MFs: PETG housing with `1.6 mm` downstream restrictor, direct-print thin TPU 95A bellows bulb, PETG clamp ring, plus 2-part PETG mould for optional Shore 00-30 silicone casting) at Heart Splice `(215,342)` and Lung Splice `(585,480)`.
+
+**Remaining cross-subsystem conflicts (with owners)**
+| Item | Remaining work | Owner |
+|---|---|---|
+| **B1 / B6 / B13** | Sync W6 `layer_plate_generator.scad`, `drilling_template.scad`, and `rear_cavity_modules.scad` to final M1–M4 + lung motor XY, 65 gear shaft holes, and 30 mm rear cavity clearance for lung/pump motors | **W24** (`cad/structure`) |
+| **B12** | Implement non-blocking `MCP23017` (`0x20`) 4-stepper driver in `hal_esp32.h` | **W25** (`firmware`) |
+| **B5 / B8** | Retire duplicate W7 `m=1.0` `rev4_occluding_gear.stl` (use W5 `m=2.0 Z=24` on W7 mount); trim Hidden Eye `(440,330)` shroud top edge to `Y>=314` | **W7** (`cad/eyes`) |
+| **B11** | Merge `cad/organs/` silicone moulds + organ-surface vessel attachment clips | **W8** (`organs`) |
+| **B3 / B15** | Physical trim check between W9 `A02` bellows frame left edge and Trapped Eye `(505,250)` bezel; bench-test TPU bellows fatigue | **W9** (`pneumatics`) |
+| **B14** | Confirm Australian RCM compliance mark on Mean Well `GST60A12-P1M` PSU before purchase | **W1** (`BOM`) |Image  sheet_4_pulse_chambers_and_guide.png
+

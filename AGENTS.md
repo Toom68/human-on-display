@@ -126,3 +126,8 @@ W17 study piece, W18 renders.
 ORCHESTRATOR NOTES: LAYOUT.md positions drifted vs W5 reality - reconcile at integration. Density gaps bottom-center
 and top-center of gear field - filler pass needed. Budget truth in docs/BUDGET.md: full vision ~$970-1095 NOT $350 -
 user must choose phased/trimmed/expanded in morning. Iris textures generated in assets/iris/.
+03:45 UPDATE: integration fix wave merged (W23 positions/motors/clutches/pulse-chambers, W24 structure/depth/
+plates/wall-mount, W25 firmware reluctant-eyes/deepidle/pinout, W26 art direction charter). W8 organs VM died
+before pushing TWICE (cloud instability) - third attempt armored with retries. Booklet launched. Remaining:
+organs, re-render v2, zip, brief. Remaining user decisions: organ depth >90mm options, trapped eye cut confirm,
+frame finish, budget path.
