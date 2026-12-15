@@ -7,31 +7,122 @@
   "material": "PETG",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.2,
+    "layer_height_mm": 0.16,
     "wall_loops": 4,
     "infill_pct": 25,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 116.3,
-    "time_formatted": "1h 56m",
-    "filament_grams": 38.6,
-    "filament_meters": 12.63,
-    "method": "prusa-slicer"
+    "time_minutes": 111.8,
+    "time_formatted": "1h 52m",
+    "filament_grams": 46.6,
+    "filament_meters": 15.26,
+    "method": "w29_shell_model"
   },
   "parts": [
     {
-      "name": "plate1_r3_c4",
-      "rel_path": "cad/structure/02_layer_plates/plate1_r3_c4.stl",
+      "name": "plate_standoff_spacer_pack",
+      "rel_path": "cad/structure/02_layer_plates/plate_standoff_spacer_pack.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 148.33,
-      "footprint_y_mm": 146.5,
-      "height_z_mm": 13.5,
+      "footprint_x_mm": 84.0,
+      "footprint_y_mm": 29.0,
+      "height_z_mm": 11.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
+    },
+    {
+      "name": "frame_service_foot",
+      "rel_path": "cad/structure/05_frame_adapter/frame_service_foot.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 38.0,
+      "footprint_x_mm": 48.0,
+      "footprint_y_mm": 48.0,
+      "height_z_mm": 32.0,
       "rot_z_deg": 0,
       "supports": "None",
       "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "motor_bracket_28byj48",
+      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_28byj48.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 57.0,
+      "bed_y_mm": 38.0,
+      "footprint_x_mm": 54.0,
+      "footprint_y_mm": 42.0,
+      "height_z_mm": 6.95,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
+    },
+    {
+      "name": "bearing_carrier_608zz_twin_32mm",
+      "rel_path": "cad/structure/02_layer_plates/bearing_carrier_608zz_twin_32mm.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 93.0,
+      "bed_y_mm": 4.0,
+      "footprint_x_mm": 78.0,
+      "footprint_y_mm": 28.0,
+      "height_z_mm": 9.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
+    },
+    {
+      "name": "frame_spacer_shim_pack",
+      "rel_path": "cad/structure/05_frame_adapter/frame_spacer_shim_pack.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 91.0,
+      "footprint_x_mm": 90.0,
+      "footprint_y_mm": 22.0,
+      "height_z_mm": 3.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (dovetails/slots facing up)"
+    },
+    {
+      "name": "bearing_carrier_motor_pinion_608zz",
+      "rel_path": "cad/structure/02_layer_plates/bearing_carrier_motor_pinion_608zz.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 116.0,
+      "bed_y_mm": 38.0,
+      "footprint_x_mm": 44.0,
+      "footprint_y_mm": 44.0,
+      "height_z_mm": 10.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp; 4 walls make teeth solid, 20% gyroid + W29 spoke cutouts)"
+    },
+    {
+      "name": "bearing_carrier_608zz_single",
+      "rel_path": "cad/structure/02_layer_plates/bearing_carrier_608zz_single.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 118.0,
+      "footprint_x_mm": 46.0,
+      "footprint_y_mm": 28.0,
+      "height_z_mm": 9.5,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
+    },
+    {
+      "name": "safety_tether_anchor",
+      "rel_path": "cad/structure/04_wall_mounting/safety_tether_anchor.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 55.0,
+      "bed_y_mm": 118.0,
+      "footprint_x_mm": 34.0,
+      "footprint_y_mm": 24.0,
+      "height_z_mm": 7.65,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (MUST STAY STRONG: structural/bearing/motor hardware)"
     }
   ]
 }

@@ -1288,7 +1288,125 @@
       "max_discrepancy_mm": 0.0,
       "status": "ASSIGNED_W23",
       "note": "High-point fill/bleed port above Heart (190,240), clearing W15 Ribcage top (Y>=172)."
+    },
+    {
+      "id": "mech_flywheel_upper",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        554.7,
+        84.7
+      ],
+      "envelope_xyz_mm": [
+        62.0,
+        62.0,
+        9.5
+      ],
+      "z_local_range_mm": [
+        26.5,
+        36.0
+      ],
+      "sources": {
+        "W29_compression": {
+          "x": 554.7,
+          "y_raw": 84.7,
+          "coord_sys": "Y-down",
+          "y_canonical": 84.7,
+          "part": "cad/gears/stl/mech_flywheel_r31.stl"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "ADDED_W29",
+      "note": "Coaxial Plane 2 heavy spoked flywheel on M2_18_top_ne1 in upper-center zone (FP-3 top-edge crowding)."
+    },
+    {
+      "id": "mech_needle_valve",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        225.0,
+        542.0
+      ],
+      "envelope_xyz_mm": [
+        36.0,
+        16.0,
+        28.0
+      ],
+      "z_local_range_mm": [
+        24.0,
+        52.0
+      ],
+      "sources": {
+        "W29_compression": {
+          "x": 225.0,
+          "y_raw": 542.0,
+          "coord_sys": "Y-down",
+          "y_canonical": 542.0,
+          "part": "cad/gears/stl/mech_needle_valve_body.stl + mech_needle_valve_stem.stl"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "ADDED_W29",
+      "note": "Inline capillary needle valve regulating lower-left 4mm silicone capillary branch."
+    },
+    {
+      "id": "mech_tumbling_counter",
+      "category": "mechanism",
+      "canonical_xy_mm": [
+        588.5,
+        542.5
+      ],
+      "envelope_xyz_mm": [
+        48.0,
+        26.0,
+        20.5
+      ],
+      "z_local_range_mm": [
+        24.0,
+        44.5
+      ],
+      "sources": {
+        "W29_compression": {
+          "x": 588.5,
+          "y_raw": 542.5,
+          "coord_sys": "Y-down",
+          "y_canonical": 542.5,
+          "part": "cad/gears/stl/mech_counter_frame.stl + 3x mech_counter_wheel_10t.stl + mech_counter_pawl.stl"
+        }
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "ADDED_W29",
+      "note": "3-digit mechanical ratchet tumbling counter indexed by pawl off M3_29_counter_drv."
+    },
+    {
+      "id": "w29_pipe_dives_and_capillaries",
+      "category": "hydraulics_w29",
+      "canonical_xy_mm": [
+        467.5,
+        378.0
+      ],
+      "pipe_dive_x_ranges_mm": [
+        [68.0, 138.0],
+        [235.0, 290.0],
+        [548.0, 625.0],
+        [745.0, 815.0]
+      ],
+      "frame_pressure_zones": {
+        "FP-1_bottom_left": [15.0, 510.0, 130.0, 605.0],
+        "FP-2_left_mid": [15.0, 175.0, 75.0, 385.0],
+        "FP-3_top_center": [320.0, 15.0, 610.0, 85.0],
+        "FP-4_right_edge": [840.0, 115.0, 905.0, 565.0]
+      },
+      "flesh_patches_w29": {
+        "P-a": [310.0, 35.0, 470.0, 165.0],
+        "P-b": [590.0, 435.0, 725.0, 565.0],
+        "P-c": [15.0, 480.0, 220.0, 605.0],
+        "P-d": [220.0, 290.0, 315.0, 420.0],
+        "P-e": [20.0, 20.0, 150.0, 160.0],
+        "P-f": [285.0, 495.0, 525.0, 595.0]
+      },
+      "max_discrepancy_mm": 0.0,
+      "status": "ADDED_W29",
+      "note": "Pipe Highway dives behind CP-1/P-d/CP-2/CP-3 at 4 points; 4mm capillary vessel network webs all 4 edges (clearing radar 457,580); 4 frame-pressure crowding zones."
     }
   ],
-  "updated_by": "W23 Mechanical Integration Fixer"
+  "updated_by": "W29 Compression Pass"
 }

@@ -2,36 +2,49 @@
   "plate_id": "plate_70",
   "plate_num": 70,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 3,
-  "phase_name": "Phase 3 \u2014 Eye Modules (x5)",
-  "material": "PETG",
+  "phase_num": 5,
+  "phase_name": "Phase 5 \u2014 Lung Pneumatics & Throat Voice",
+  "material": "TPU 95A",
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.16,
-    "wall_loops": 4,
-    "infill_pct": 35,
-    "infill_pattern": "gyroid"
+    "wall_loops": 3,
+    "infill_pct": 100,
+    "infill_pattern": "rectilinear"
   },
   "estimate": {
-    "time_minutes": 12.6,
-    "time_formatted": "13m",
-    "filament_grams": 1.6,
-    "filament_meters": 0.53,
-    "method": "prusa-slicer"
+    "time_minutes": 146.9,
+    "time_formatted": "2h 27m",
+    "filament_grams": 61.2,
+    "filament_meters": 21.03,
+    "method": "w29_shell_model"
   },
   "parts": [
     {
-      "name": "rev4_gear_mount",
-      "rel_path": "cad/eyes/stl/rev4_gear_mount.stl",
+      "name": "A01_lung_bellows_tpu",
+      "rel_path": "cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 33.0,
-      "footprint_y_mm": 14.0,
-      "height_z_mm": 10.6,
-      "rot_z_deg": 90,
+      "footprint_x_mm": 152.0,
+      "footprint_y_mm": 30.0,
+      "height_z_mm": 108.0,
+      "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+      "orientation": "Upright (pleat axis Z, 3 walls = 1.2mm solid, 100% infill, aligned rear seam, 25-35mm/s)"
+    },
+    {
+      "name": "B02_voice_mini_bellows_tpu",
+      "rel_path": "cad/pneumatics/stl/throat_voice/B02_voice_mini_bellows_tpu.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 39.0,
+      "footprint_x_mm": 30.0,
+      "footprint_y_mm": 20.0,
+      "height_z_mm": 34.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Upright (pleat axis Z, 3 walls = 1.2mm solid, 100% infill, aligned rear seam, 25-35mm/s)"
     }
   ]
 }

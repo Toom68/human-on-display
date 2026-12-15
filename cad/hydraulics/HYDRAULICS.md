@@ -258,3 +258,24 @@ REAR SERVICE CAVITY (30 mm) — WET ZONE LOWER-LEFT (150,460), ELECTRONICS UPPER
 - **NEEDS PHYSICAL PRESSURE TEST:**
   - Actual watertightness of FDM PETG fluid chambers and `03_valve_*` TPU diaphragm shutoff at 0.3 bar is **plausible engineering but physically untested** until the §6 24-hour water+dye bench test passes.
   - Exact Kamoer KPHM100 dimensions (~79×42.5×42.5 mm) are **UNVERIFIED** (per W2); measure the physical pump before cutting the MDF board slot.
+
+---
+
+## 11. W29 Pipe Integration & 4 mm Capillary Vessel Network
+
+To prevent the Pipe Highway from reading as two rigid plumbing bars bolted across a painting, W29 integrates the mains into the organism using existing W11 junction hardware (`02_junction_tee_detour`, `02_junction_tee_straight`, brass barbs + stainless jubilee clips) plus ~3.2 m of 4 mm ID × 6 mm OD clear silicone capillary tubing:
+
+### 11.1 Interrupted Routing (4 Dives Behind Cover Plates & Flesh)
+1. **Left Dive (`x = 68–138 mm`):** Supply & return mains dive behind the lower flange of `CP-1` steel cover plate and a left-edge adipose compression collar, re-emerging cleanly into the pulse chamber at `x = 155`.
+2. **Flesh-Swallow Crossing (`x = 235–290 mm`):** Flesh patch `P-d` and pulled fascia tendons grow directly OVER both bare mains, crushing `STATIC_01_jammed_flesh` beneath.
+3. **Bellows Shroud Dive (`x = 548–625 mm`):** `CP-2` stepped cutaway steel shroud bridges over both bare mains on P2 standoffs (`z ≈ +33 mm`), notched clear of the `(520, 365)` lung-big junction tee.
+4. **Right Aperture Dive (`x = 745–815 mm`):** `CP-3` lower steel flange and a dark fascia tendon swallow both mains before they re-emerge into the right-end 180° return bend (`07_return_bend_guide_petg` at `x = 865`).
+
+### 11.2 Capillary Vessel Network (4 mm ID × 6 mm OD Silicone)
+- **Live Series Detours (active pumped fluid):** Heart base feed/return `(155, 365) / (190, 391)` → Small Lung `(300, 365) / (430, 391)` → Big Lung `(520, 365) / (650, 391)`.
+- **Sealed Static Visual Capillary Web (pre-filled dark oxblood / venous-tinted silicone, crimped/plugged at barb stubs — zero pump head-loss or parallel flow-split risk!):**
+  - **Bottom-Edge Return Arc (`y = 540–590`):** `P-c` `(80, 565)` → W29 Inline Needle Valve `(225, 542)` → under Small Lung `(370, 555)` → arching above Rd-03D radar keep-out `(457, 580)` → Tumbling Counter `(588, 542)` → `P-b` `(680, 535)` → bottom-right corner `(845, 565)` → return main `(865, 391)`.
+  - **Left-Edge Ascending Capillaries (`x = 30–65`):** `P-c` `(65, 540)` behind `CP-1` → hugging left frame wall past ribcage spine `(35, 240)` → M4 worm cluster `(75, 110)` & `P-e`.
+  - **Top-Edge Capillary Arc (`y = 40–95`):** `P-e` `(120, 65)` → above Heart `(230, 85)` → `P-a` / Dominant Eye `(370, 75)` → upper Flywheel zone `(555, 85)` → top-right M3 cluster `(740, 75)` → severed Throat stub `(845, 145)`.
+  - **Upper-Center Feed (`x = 450, y = 365`):** Branch off supply main climbing behind `CP-2` toward Dominant Eye `(370, 140)` & `P-a`.
+- *Hydraulics integrity rule:* Only the Heart + Small Lung + Big Lung detours carry live pumped series flow (`research/fluids.md` §1.1); all secondary capillary arcs and the `CLOSED` throat valve branch are static-filled visual capillaries so total pumped volume stays small (~85–110 mL) and no air-lock/parallel-branch stagnation occurs.

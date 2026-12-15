@@ -2,62 +2,36 @@
   "plate_id": "plate_54",
   "plate_num": 54,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 1,
-  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
-  "material": "PETG",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
+  "material": "PLA+",
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
-    "wall_loops": 4,
-    "infill_pct": 25,
+    "wall_loops": 3,
+    "infill_pct": 10,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 296.4,
-    "time_formatted": "4h 56m",
-    "filament_grams": 94.4,
-    "filament_meters": 30.89,
-    "method": "prusa-slicer"
+    "time_minutes": 64.1,
+    "time_formatted": "1h 04m",
+    "filament_grams": 26.7,
+    "filament_meters": 8.95,
+    "method": "w29_shell_model"
   },
   "parts": [
     {
-      "name": "electronics_tray_logic",
-      "rel_path": "cad/structure/03_rear_cavity/electronics_tray_logic.stl",
+      "name": "F1_web_press_mould_lower",
+      "rel_path": "cad/organs/stl/flesh/F1_web_press_mould_lower.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 169.0,
-      "footprint_y_mm": 110.0,
-      "height_z_mm": 16.0,
+      "footprint_x_mm": 125.7,
+      "footprint_y_mm": 97.2,
+      "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
-    },
-    {
-      "name": "motor_bracket_37mm_horiz",
-      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_37mm_horiz.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 119.0,
-      "footprint_x_mm": 84.0,
-      "footprint_y_mm": 56.0,
-      "height_z_mm": 28.5,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
-    },
-    {
-      "name": "motor_bracket_25mm",
-      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_25mm.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 93.0,
-      "bed_y_mm": 119.0,
-      "footprint_x_mm": 68.0,
-      "footprint_y_mm": 44.0,
-      "height_z_mm": 27.5,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat bottom down (W29 lightweight shell: 3 walls, 10% lightning infill; support-free)"
     }
   ]
 }

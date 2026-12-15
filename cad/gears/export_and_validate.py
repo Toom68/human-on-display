@@ -45,6 +45,12 @@ from mechanisms_gen import (
     make_sprocket,
     make_chain_link,
     make_timing_pulley,
+    make_flywheel,
+    make_needle_valve_body,
+    make_needle_valve_stem,
+    make_tumbling_counter_frame,
+    make_tumbling_counter_wheel,
+    make_tumbling_counter_pawl,
 )
 
 
@@ -316,6 +322,13 @@ def main():
         ("mech_worm_screw_m2.stl", make_worm_screw(), 1, ["MECH_worm_drive"]),
         ("mech_worm_bracket.stl", make_worm_bracket(), 1, ["MECH_worm_drive"]),
         ("mech_chain_link_8mm.stl", make_chain_link(), 46, ["MECH_chain_run"]),
+        # W29 Compression Pass — Missing Little Mechanisms (Flywheel, Needle Valve, Tumbling Counter)
+        ("mech_flywheel_r31.stl", make_flywheel(), 1, ["MECH_flywheel"]),
+        ("mech_needle_valve_body.stl", make_needle_valve_body(), 1, ["MECH_needle_valve"]),
+        ("mech_needle_valve_stem.stl", make_needle_valve_stem(), 1, ["MECH_needle_valve"]),
+        ("mech_counter_frame.stl", make_tumbling_counter_frame(), 1, ["MECH_tumbling_counter"]),
+        ("mech_counter_wheel_10t.stl", make_tumbling_counter_wheel(), 3, ["MECH_tumbling_counter"]),
+        ("mech_counter_pawl.stl", make_tumbling_counter_pawl(), 1, ["MECH_tumbling_counter"]),
         ("pinion_28BYJ_clamp_m2.0_z12_n.stl",
          make_motor_pinion("28BYJ", module=2.0, teeth=12, thickness=7.0, helix_angle=-20.0, clamp=True),
          1, ["ALT_28BYJ_clamp_pinion"]),
