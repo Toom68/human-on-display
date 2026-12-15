@@ -136,6 +136,7 @@ class BoardRenderer:
 
         state_colors = {
             "IDLE": "#6aa876",
+            "DEEP_IDLE": "#526066",
             "STARTLE": "#f5b041",
             "TENSE": "#e74c3c",
             "RECOVER": "#5dade2",

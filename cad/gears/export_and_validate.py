@@ -27,6 +27,9 @@ from gears_gen import (
     make_occluding_eye_gear,
     make_motor_pinion,
     make_shaft_spacer,
+    make_slip_clutch_flange,
+    make_slip_clutch_tpu_pad,
+    make_slip_clutch_spring_cap,
     manifold_to_trimesh,
     validate_mesh,
     A1_MINI_MAX_MM,
@@ -286,6 +289,10 @@ def main():
     render_dir = os.path.join(base_dir, "renders")
     os.makedirs(stl_dir, exist_ok=True)
     os.makedirs(render_dir, exist_ok=True)
+    # Remove stale STLs (e.g. deleted duplicate bellows crank & legacy JGA25/N20 pinions)
+    for old_f in os.listdir(stl_dir):
+        if old_f.endswith(".stl"):
+            os.remove(os.path.join(stl_dir, old_f))
 
     with open(layout_path) as f:
         layout = json.load(f)
@@ -301,7 +308,7 @@ def main():
         man = build_manifold_for_signature(sig)
         export_queue.append((fname, man, len(ids), ids))
 
-    # 2. Add auxiliary mechanism parts, clamp motor pinions, and shaft spacers
+    # 2. Add auxiliary mechanism parts, 28BYJ clamp alt, R3-B9 slip clutches, and reconciled W5+W6 spacers
     extras = [
         ("mech_escapement_anchor.stl", make_escapement_anchor(), 1, ["MECH_escapement_anchor"]),
         ("mech_cam_lobe_2l.stl", make_cam_lobe(), 1, ["MECH_cam_tapper"]),
@@ -309,15 +316,26 @@ def main():
         ("mech_worm_screw_m2.stl", make_worm_screw(), 1, ["MECH_worm_drive"]),
         ("mech_worm_bracket.stl", make_worm_bracket(), 1, ["MECH_worm_drive"]),
         ("mech_chain_link_8mm.stl", make_chain_link(), 46, ["MECH_chain_run"]),
-        ("pinion_N20_clamp_m2.0_z12_n.stl",
-         make_motor_pinion("N20", module=2.0, teeth=12, thickness=7.0, helix_angle=-20.0, clamp=True),
-         1, ["ALT_N20_clamp_pinion"]),
-        ("pinion_JGA25_clamp_m2.0_z14_n.stl",
-         make_motor_pinion("JGA25", module=2.0, teeth=14, thickness=7.0, helix_angle=-20.0, clamp=True),
-         1, ["ALT_JGA25_clamp_pinion"]),
-        ("spacer_p0_h4mm_m4.stl", make_shaft_spacer(4.0, 4.0), 22, ["Plane_0_standoffs"]),
-        ("spacer_p1_h14mm_m4.stl", make_shaft_spacer(4.0, 14.0), 24, ["Plane_1_standoffs"]),
-        ("spacer_p2_h24mm_m4.stl", make_shaft_spacer(4.0, 24.0), 8, ["Plane_2_standoffs"]),
+        ("pinion_28BYJ_clamp_m2.0_z12_n.stl",
+         make_motor_pinion("28BYJ", module=2.0, teeth=12, thickness=7.0, helix_angle=-20.0, clamp=True),
+         1, ["ALT_28BYJ_clamp_pinion"]),
+        # R3-B9 Pinch-Safety Friction Slip-Clutch Kits (for M1_01_big_drive, M3_01_rev4_occluder, W9_A04_crank)
+        ("slip_clutch_flange_m4.stl",
+         make_slip_clutch_flange(outer_dia=26.0, bore_dia=4.2, bore_type="round"),
+         2, ["M1_01_big_drive", "M3_01_rev4_occluder"]),
+        ("slip_clutch_flange_6mmD.stl",
+         make_slip_clutch_flange(outer_dia=32.0, bore_dia=6.15, bore_type="d_shaft", d_flat=5.6),
+         1, ["W9_A04_crank_gear"]),
+        ("slip_clutch_tpu_pad_24mm.stl",
+         make_slip_clutch_tpu_pad(outer_dia=24.0, inner_dia=10.2, thickness=2.0),
+         6, ["M1_01_big_drive", "M3_01_rev4_occluder", "W9_A04_crank_gear"]),
+        ("slip_clutch_spring_cap_m4.stl",
+         make_slip_clutch_spring_cap(outer_dia=24.0, bore_dia=4.3, height=6.5),
+         3, ["M1_01_big_drive", "M3_01_rev4_occluder", "W9_A04_crank_gear"]),
+        # Reconciled W5+W6 Plane Standoff Bushings (Z_base = 1.5, 14.5, 26.5 mm)
+        ("spacer_p0_h1.5mm_m4.stl", make_shaft_spacer(4.0, 1.5), 22, ["Plane_0_standoffs"]),
+        ("spacer_p1_h14.5mm_m4.stl", make_shaft_spacer(4.0, 14.5), 24, ["Plane_1_standoffs"]),
+        ("spacer_p2_h26.5mm_m4.stl", make_shaft_spacer(4.0, 26.5), 8, ["Plane_2_standoffs"]),
     ]
     export_queue.extend(extras)
 
@@ -365,20 +383,20 @@ def main():
     plot_plates(plates, plates_png_path)
     print(f"Packed {total_print_instances} parts onto {len(plates)} Bambu A1 Mini plates -> {plates_png_path}")
 
-    # 5. Render 3D preview sheets of key gears, pinions, and mechanisms
+    # 5. Render 3D preview sheets of key gears, pinions, slip clutches, and mechanisms
     key_gears = [
-        ("Big Drive M2.5 Z32\n(Herringbone)", os.path.join(stl_dir, "gear_hb_m2.5_z32_p_t8_b5.2.stl")),
-        ("Bellows Crank M2 Z30\n(Eccentric Pin)", os.path.join(stl_dir, "anchor_bellows_crank_m2.0_z30_p.stl")),
+        ("Big Drive M2.5 Z32\n(Herringbone)", os.path.join(stl_dir, "gear_hb_m2.5_z32_p_t7_b5.2.stl")),
         ("Trapped-Eye Ring\n(Hollow M2 Z32)", os.path.join(stl_dir, "anchor_trapped_eye_m2.0_z32_p.stl")),
         ("REV4 Eye Occluder\n(5 Wide Teeth + Z24)", os.path.join(stl_dir, "anchor_rev4_occluder_5t_z24.stl")),
-        ("JGA25 Pinion M2.5 Z12\n(4mm D + M3 Nut)", os.path.join(stl_dir, "pinion_JGA25_m2.5_z12_n_t8.stl")),
-        ("N20 Split-Clamp Pinion\n(3mm D-Shaft)", os.path.join(stl_dir, "pinion_N20_clamp_m2.0_z12_n.stl")),
+        ("28BYJ-48 Pinion M2.5 Z12\n(5mm Double-Flat)", os.path.join(stl_dir, "pinion_28BYJ_m2.5_z12_n_t7.stl")),
+        ("Slip-Clutch Flange\n(R3-B9 Pinch Safety)", os.path.join(stl_dir, "slip_clutch_flange_m4.stl")),
+        ("Slip-Clutch TPU Pad\n(2mm Friction Washer)", os.path.join(stl_dir, "slip_clutch_tpu_pad_24mm.stl")),
+        ("Slip-Clutch Spring Cap\n(M4 Preload Adjust)", os.path.join(stl_dir, "slip_clutch_spring_cap_m4.stl")),
         ("Flesh-Jammed Static\n(Stripped Teeth)", os.path.join(stl_dir, "gear_jammed_broken_m2.0_z26.stl")),
-        ("Standoff Bushing\n(Plane 1, 14mm)", os.path.join(stl_dir, "spacer_p1_h14mm_m4.stl")),
     ]
     render_stl_grid(
         key_gears,
-        "HUMAN ON DISPLAY (W5) — 3D Shaded Previews: Key Gears & Motor Pinions",
+        "HUMAN ON DISPLAY (W5+W23) — 3D Shaded Previews: Key Gears, 28BYJ Pinion & Slip Clutches",
         os.path.join(render_dir, "preview_gears_and_pinions.png"),
     )
 

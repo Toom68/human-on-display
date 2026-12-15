@@ -183,16 +183,17 @@ def build_drip_sponge_carrier():
 
 def build_pump_drip_tray():
     """
-    Rear-cavity catchment tray (112 x 74 x 24 mm) directly beneath peristaltic pump & bulkheads.
-    - High 36 mm splash-guard wall along +Y (electronics-facing side) physically isolates electronics.
+    Rear-cavity catchment tray (112 x 74 x 27 mm) directly beneath peristaltic pump & bulkheads.
+    - 27 mm splash-guard wall along +Y (electronics-facing side) physically isolates electronics
+      while clearing the 30 mm rear service cavity with 3 mm margin (R3-B2 fix).
     - 4 mm barbed drain spout on front-facing (-X) lowest corner routes any rear weep forward
       through the backing board into the visible Tell-Tale Sponge Window Sump!
     """
     tw, td, th = 112.0, 74.0, 22.0
     wall = 3.0
     tray = C.chamfered_box(tw, td, th, ch=2.5)
-    # Tall electronics splash-shield wall along +Y edge
-    shield = C.chamfered_box(tw, 3.5, 36.0, ch=1.5).translate([0, td / 2.0 - 1.75, 0.0])
+    # Electronics splash-shield wall along +Y edge (27 mm max height fits 30 mm rear cavity)
+    shield = C.chamfered_box(tw, 3.5, 27.0, ch=1.5).translate([0, td / 2.0 - 1.75, 0.0])
     tray = tray + shield
 
     # 2x M4 rear mounting ears along -X/+X

@@ -1,20 +1,20 @@
 # HYDRAULICS HARDWARE CAD & PLUMBING MANUAL — *HUMAN ON DISPLAY*
 
-**Worker:** W11 (Hydraulics Hardware CAD)  
-**Aligned with:** `research/fluids.md` (W2), `docs/LAYOUT.md`, `docs/DECISIONS.md`, `research/mechanical.md` (W4)  
+**Worker:** W11 (Hydraulics Hardware CAD) + W23 (Mechanical Integration Reconciled)  
+**Aligned with:** `research/fluids.md` (W2), `docs/LAYOUT.md`, `docs/DECISIONS.md`, `docs/INTEGRATION.md`, `REVIEW_R2.md`  
 **Target Printer:** Bambu Lab A1 Mini (180 × 180 × 180 mm, 0.4 mm nozzle, PETG + TPU 95A)  
-**Status:** **DIGITALLY VALIDATED (37/37 STL & 3MF parts manifold/watertight)** — **NEEDS PRINT TEST & PHYSICAL PRESSURE TEST**
+**Status:** **DIGITALLY VALIDATED (43/43 STL & 3MF parts manifold/watertight)** — **NEEDS PRINT TEST & PHYSICAL PRESSURE TEST**
 
 ---
 
 ## 1. Design Basis & Parametric Assumptions
 
-All 37 printable parts are generated from a single parametric source (`src/params.py` + `src/build_all.py`). Dimensions are aligned with `research/fluids.md` (W2) and `docs/LAYOUT.md`:
+All 43 printable parts are generated from a single parametric source (`src/params.py` + `src/build_all.py`). Dimensions are aligned with `research/fluids.md` (W2) and `docs/INTEGRATION.md` (canonical Y-down):
 
 | Parameter | Locked Value | Source / Notes |
 |---|---|---|
 | Rigid clear mains (Pipe Highway) | **12.0 mm OD × 10.0 mm ID** clear acrylic | W2 lean recommendation + W11 spec (`MAIN_PIPE_OD = 12.0`) |
-| Dual-rail centre-to-centre spacing | **26.0 mm** (matches `LAYOUT.md` y≈365 & y≈392) | Parametric (`HIGHWAY_RAIL_SPACING = 26.0`) |
+| Dual-rail centre-to-centre spacing | **26.0 mm** (matches `INTEGRATION.md` `y=365` & `y=391`) | Parametric (`HIGHWAY_RAIL_SPACING = 26.0`) |
 | Pipe highway datum height | **14.0 mm** above layer plate | Identical across all clamps & junction blocks for dead-level runs |
 | Organic vessels (arteries/veins) | **4.0 mm ID × 6.0 mm OD** clear silicone | W2 verified eBay AU listing (`ORGANIC_TUBE_ID = 4.0`) |
 | Pump leads | **3.0 mm ID × 5.0 mm OD** BPT/silicone | Fits 4 mm barbs with warm-water stretch |
@@ -24,13 +24,13 @@ All 37 printable parts are generated from a single parametric source (`src/param
 | Fasteners | **M3 & M4 stainless** (matches W4 BOM kit) | Captive hex nut pockets + self-tapping 2.8 mm PETG bosses |
 | Fluid | **Thermaltake T1000 Red** (PG-based coolant) | W2 §4; **treat as staining** — leak containment is mandatory |
 
-> **Regenerating for different pipe/tube sizes (e.g., 16 mm OD acrylic mains):** Edit `src/params.py` and run `python3 src/build_all.py`. All 37 STLs, 3MFs, validation reports, and preview sheets regenerate in ~11 seconds.
+> **Regenerating for different pipe/tube sizes (e.g., 16 mm OD acrylic mains):** Edit `src/params.py` and run `python3 src/build_all.py`. All 43 STLs, 3MFs, validation reports, and preview sheets regenerate in ~13 seconds.
 
 ---
 
 ## 2. Complete Part Inventory & Print Settings (Bambu Lab A1 Mini)
 
-All 37 parts are validated **watertight, single-body, manifold**, and fit comfortably inside 180 × 180 × 180 mm (largest part: `06_drip_gutter_segment` at 162.0 × 42.5 × 32.0 mm).
+All 43 parts are validated **watertight, single-body, manifold**, and fit comfortably inside 180 × 180 × 180 mm (largest part: `06_drip_gutter_segment` at 162.0 × 42.5 × 32.0 mm).
 
 ### 2.1 Print Quantity & Material Schedule
 
@@ -65,14 +65,20 @@ All 37 parts are validated **watertight, single-body, manifold**, and fit comfor
 | | `05_drain_body` | PETG | 1 | 72 × 36 × 28 | Low-point tee + protected internal drain barb |
 | | `05_drain_cap` | PETG | 1 | 27 × 22 × 15 | Knurled M14×2.0 cap with tether-cord lug |
 | | `05_drain_gasket_tpu` | TPU 95A | 1 | 12 × 12 × 2 | Cap face-seal disc |
-| **6. Drip System** | `06_drip_gutter_segment` | PETG | 5 | 162 × 43 × 32 | Modular 150 mm sloped (1.8°) lap+dovetail gutter |
+| **6. Drip System** | `06_drip_gutter_segment` | PETG | 4 | 162 × 43 × 32 | Modular 150 mm sloped (1.8°) lap+dovetail gutter (`X=160..760`, clears Crossed-Out Eye `(110,470)`) |
 | | `06_drip_gutter_endcap` | PETG | 1 | 17 × 36 × 22 | Upstream high-end plug |
-| | `06_drip_sump_window` | PETG | 1 | 92 × 73 × 54 | Visible tell-tale sponge window sump |
+| | `06_drip_sump_window` | PETG | 1 | 92 × 73 × 54 | Visible tell-tale sponge window sump at `(185, 480)` |
 | | `06_drip_sponge_carrier` | PETG | 1 | 75 × 39 × 24 | Slide-out tray for white cellulose/melamine sponge |
-| | `06_pump_drip_tray` | PETG | 1 | 146 × 74 × 36 | Rear catchment tray + electronics splash shield |
+| | `06_pump_drip_tray` | PETG | 1 | 146 × 74 × 27 | Rear catchment tray + 27 mm electronics splash shield (fits 30 mm rear cavity, R3-B2 fix) |
 | **7. Reservoir** | `05_reservoir_body` | PETG (clear) | 1 | 118 × 64 × 23 | ~42 mL baffled rear-cavity header/de-aerator |
 | | `05_reservoir_lid` | PETG (clear) | 1 | 76 × 54 × 5 | 6-bolt cover plate |
 | | `05_reservoir_gasket_tpu` | TPU 95A | 1 | 76 × 54 × 2 | Full-perimeter sealing gasket |
+| **8. Pulse Chambers & Anti-Kink (W23 / R2)** | `07_pulse_housing_petg` | PETG | 2 | 69 × 46 × 13 | Inline 4 mm barbed saddle + Ø15 mm chamber + 1.6 mm downstream restriction orifice |
+| | `07_pulse_bulb_tpu` | TPU 95A | 2 | 26 × 26 × 17 | Path A: direct-printed 0.85 mm thin-wall 2-pleat compliant aneurysm dome |
+| | `07_pulse_clamp_ring_petg` | PETG | 2 | 28 × 28 × 4 | 4-bolt M3 compression bezel ring (clamps either TPU or cast silicone dome) |
+| | `07_pulse_mold_outer_petg` | PETG | 1 | 39 × 39 × 21 | Path B: outer mould shell for casting Shore 00-30 Ecoflex silicone aneurysm dome |
+| | `07_pulse_mold_core_petg` | PETG | 1 | 39 × 39 × 22 | Path B: inner mandrel (1.2 mm wall gap, 4 alignment pins + overflow vents) |
+| | `07_return_bend_guide_petg` | PETG | 1 | 39 × 58 × 10 | Right-end `(875, 378)` R=24 mm 180° anti-kink tube guide (`865, 365→391`) |
 
 ### 2.2 Slicer Settings for Watertight FDM Parts (Bambu Studio, A1 Mini)
 
@@ -99,7 +105,7 @@ All 37 parts are validated **watertight, single-body, manifold**, and fit comfor
 - **Chosen Design — Two-Part Diaphragm Shutoff Valve (`03_valve_*`):**
   - A clamped **TPU 95A diaphragm** separates the wetted chamber from the M10×1.75 threaded bonnet and stem completely — **zero dynamic stem seal**.
   - Screwing the 8-spoke handwheel down presses the TPU diaphragm onto a rounded internal weir, holding **>0.3 bar** dead-tight.
-  - **CRITICAL SAFETY RULE (per W2 §1.1 & §5.6):** A peristaltic pump is positive-displacement — **NEVER install a closed valve in series downstream of the pump.** Mount this valve **ONLY** on the dead-end throat branch (`(770,365) → (770,300)`), OR run the throat artery as a **pre-filled, sealed dark-fluid decorative stub** (W2 §5.6 recommendation) so the live loop has zero dead legs and zero extra leak paths.
+  - **CRITICAL SAFETY RULE (per W2 §1.1 & §5.6):** A peristaltic pump is positive-displacement — **NEVER install a closed valve in series downstream of the pump.** Mount this valve **ONLY** on the dead-end throat branch (relocated in W23 to canonical **`(715, 290)`** to clear REV4 Eye `(795, 330)` by >30 mm; duplicate W9 `B08` valve body deleted, optional W9 `B08_alt_scalloped_handwheel_for_W11_petg.stl` fits stem), OR run the throat artery as a **pre-filled, sealed dark-fluid decorative stub** (W2 §5.6 recommendation) so the live loop has zero dead legs and zero extra leak paths.
 
 ### 3.2 Deliverable 7 — Reservoir Decision: Header Reservoir vs Sealed Loop
 - **Pure Sealed Loop (No Reservoir):** Rejected. Silicone tubing is vapour-permeable; in Brisbane's warm climate, losing even 2–3 mL over weeks pulls static air gaps into the clear 12 mm pipe highway and makes initial bleeding miserable for a beginner.
@@ -115,6 +121,19 @@ All 37 parts are validated **watertight, single-body, manifold**, and fit comfor
 ### 3.4 Hybrid Zero-Printed-Wetted-Parts Fallback (W2 §5.8 Alignment)
 If print testing reveals weeping in any printed wetted junction block, the builder can keep 100% of the printed clamps (`01_clamp_*`), pump mount (`04_pump_*`), drip containment (`06_drip_*`), and throat valve prop (`03_valve_*`), and substitute off-the-shelf **Pope 10 mm clear vinyl sleeves + brass 10→4 mm barbed reducers + stainless mini clamps** (from `research/fluids.md`) concealed inside our printed flange clamps.
 
+### 3.5 Deliverable 8 — R2 Compliant "Aneurysm" Pulse Chambers (`07_pulse_*`) & Anti-Kink Return Guide
+Addresses `REVIEW_R2.md` §P0-3 (*rigid 12 mm acrylic pipes cannot visibly flex on a peristaltic pulse*):
+- **Two canonical inline locations (Y-down, verified collision-free against W5 gears, W15 ribcage, W11 pipes, and drip gutter):**
+  1. **Heart Splice Pulse Chamber — `(215, 342)`** (`Z = 0..29 mm`): inline between Heart `(190, 240)` and Supply Main `Y = 365` (clears W15 ribcage `Y <= 322` by 7 mm and Supply Main top `Y = 359` by 4 mm).
+  2. **Lung Splice Pulse Chamber — `(585, 480)`** (`Z = 0..29 mm`): inline on the Lung Big detour between `(520, 365)` and Lung Big `(710, 440)` (clears Drip Gutter `Y <= 463` by 4 mm, Lung Big `X >= 655` by 36 mm, and Cam Tapper `(663.2, 488.6)` by >25 mm).
+- **Amplified visible swell:** `07_pulse_housing_petg` has a full `2.6 mm` inlet bore into a `Ø15 mm` chamber followed by a gentle **`1.6 mm` downstream restriction orifice**, converting each peristaltic roller bolus into a `~0.10–0.25 bar` local transient pressure pulse that visibly inflates the thin dome.
+- **Two drop-in dome options (same housing + 4-bolt `07_pulse_clamp_ring_petg`):**
+  - **Path A (Direct-Printed TPU 95A):** `07_pulse_bulb_tpu` (`0.85 mm` thin-wall 2-pleat bellows-cap, prints upright support-free).
+  - **Path B (Recommended — Cast Shore 00-30 Ecoflex Silicone):** Pour leftover organ Ecoflex 00-30 into `07_pulse_mold_outer_petg` and press `07_pulse_mold_core_petg` home (`1.2 mm` wall, 4 alignment pins + overflow vents). Soft 00-30 swells **3–5×** more visibly than TPU 95A at low pump pressure.
+- **Right-End Anti-Kink Guide (`07_return_bend_guide_petg`) at `(875, 378)`:** Sweeps the `4×6 mm` silicone tube around an `R = 24 mm` snap-in C-channel (`> 20 mm` min bend radius) between `(865, 365)` and `(865, 391)`.
+
+![R2 Pulse Chambers & Anti-Kink Guide](renders/sheet_4_pulse_chambers_and_guide.png)
+
 ---
 
 ## 4. Series Loop Routing Schematic
@@ -122,27 +141,28 @@ If print testing reveals weeping in any printed wetted junction block, the build
 Per `docs/DECISIONS.md` and `research/fluids.md §5.2`, **the loop is strictly pure series** (parallel 4 mm branches off a 10 mm ID main suffer ~390× higher flow resistance and starve).
 
 ```
-FRONT FACE (914 x 610 mm, Y up) — Pipe Highway at P2 plane (+24 mm)
+FRONT FACE (914 x 610 mm, canonical Y-down) — Pipe Highway at P2 plane (+24 mm)
 ================================================================================
-  [High Point: 05_fill_bleed_body above heart / top of return]
+  [High Point: 05_fill_bleed_body above heart (190,145) clearing W15 ribcage]
+  [Pulse Bulb #1: (215,342) inline between Heart (190,240) & Supply Main]
                                                                  (855,140)
   (70,365)                                                       THROAT
   [End Barb]═══[Clamp]═══[Detour 300,365]═══[Detour 520,365]═══╗ (dry/dark stub)
   SUPPLY MAIN (12mm OD)       │    ▲             │    ▲        ║   ▲
   (bright red)                ▼    │             ▼    │        ║  [03_valve] CLOSED
-                         Lung Small          Lung Big          ║  (770,300)
-                         (400,470)           (710,440)         ║
-                                                               ║ (865,365->392)
-  (70,392)                                                     ║ End-Barb U-loop
+                         Lung Small     [Pulse #2]  Lung Big   ║  (715,290)
+                         (400,470)      (585,480)   (710,440)  ║
+                                                               ║ [07_return_bend_guide]
+  (70,391)                                                     ║ (875,378) R=24mm U-loop
   [End Barb]═══[Clamp]═══[Clamp]════════════[Clamp]════════════╝
   RETURN MAIN (12mm OD, darker/tinted return)
       │
-      ▼ (through 04_bulkhead_body at ~(150,150) into rear cavity)
+      ▼ (through 04_bulkhead_body at ~(150,460) into rear lower-left wet bay)
   ──────────────────────────────────────────────────────────────────────────────
-  [06_drip_gutter_segment x5 (sloped 1.8° → left)] ──► [06_drip_sump_window]
-                                                         (WHITE TELL-TALE SPONGE)
-                                                               ▲
-REAR SERVICE CAVITY (30 mm) — WET ZONE LOWER-LEFT, ELECTRONICS UPPER-RIGHT!
+  [06_drip_gutter_segment x4 (X=160..760, sloped 1.8° → left)] ──► [06_drip_sump_window]
+                                                                    (185,480) WHITE SPONGE
+                                                                    ▲
+REAR SERVICE CAVITY (30 mm) — WET ZONE LOWER-LEFT (150,460), ELECTRONICS UPPER-RIGHT!
 ================================================================================
   Bulkhead Return ──► [05_reservoir_body] (42 mL header/de-aerator, HIGH point)
                             │ (lower outlet, bubble-free)
@@ -153,7 +173,7 @@ REAR SERVICE CAVITY (30 mm) — WET ZONE LOWER-LEFT, ELECTRONICS UPPER-RIGHT!
                   ┌─── [04_pump_cradle on 4x TPU grommets] ───┐
                   │         Kamoer KPHM100 / 12V Pump         │
                   └───► Bulkhead Supply ──► (70,365) Supply   │
-                  ┌─── [06_pump_drip_tray + splash shield] ───┘
+                  ┌─── [06_pump_drip_tray + 27mm shield] ─────┘
                   │     (optional Adafruit leak sensor)
                   └──── 4 mm weep tube ──► [06_drip_sump_window] (visible front!)
 ```
@@ -169,8 +189,8 @@ REAR SERVICE CAVITY (30 mm) — WET ZONE LOWER-LEFT, ELECTRONICS UPPER-RIGHT!
 5. **Pre-assemble Pipe Highway on Bench:** Slide `02_junction_gland_collar` + `02_junction_tpu_seal` onto each 12 mm acrylic pipe end, lubricate two `12×2 mm` silicone O-rings with food-grade silicone grease inside each junction socket, push acrylic pipe 15 mm home to internal stop, and tighten the 2× M3×16 mm gland bolts evenly.
 6. **Attach 4 mm Silicone Organic Tubing:** Warm tube tips in hot tap water (~60 °C) for 10 seconds if tight, push fully over all 3 barb tiers until seated against the octagonal collar, and tighten a **mini stainless jubilee clip (8–12 mm)** squarely in the recessed jubilee land.
 7. **Bench Pressure / Tightness Test (§6) — DO NOT MOUNT IN FRAME YET!**
-8. **Mount Rear Wet Zone & Bulkheads:** Drill 14 mm holes in MDF at bulkhead positions, install `04_bulkhead_body` with `04_bulkhead_gasket_tpu` on **both** faces of MDF + `04_bulkhead_nut`. Mount `04_pump_cradle` via 4× `04_pump_grommet_tpu` + M4 bolts with wide washers. Mount `06_pump_drip_tray` directly underneath with its 36 mm splash shield facing the electronics bay, and run its 4 mm weep tube forward to `06_drip_sump_window`.
-9. **Mount Front Pipe Highway & Drip Gutters:** Bolt `01_clamp_dual_base` every 100–150 mm using a straightedge/level, snap `01_clamp_gasket_tpu` onto mains, slide `01_clamp_dual_cap` on, secure with M3×20 mm bolts fitted with `01_clamp_thumbscrew_m3`. Chain 5× `06_drip_gutter_segment` + `06_drip_gutter_endcap` (dab neutral-cure silicone in each lap+dovetail joint + M3 bolt tabs) sloping down into `06_drip_sump_window`, and slide in `06_drip_sponge_carrier` loaded with a dry **white** cellulose/melamine sponge.
+8. **Mount Rear Wet Zone & Bulkheads:** Drill 14 mm holes in MDF at bulkhead positions (`~(150, 460)` lower-left wet bay), install `04_bulkhead_body` with `04_bulkhead_gasket_tpu` on **both** faces of MDF + `04_bulkhead_nut`. Mount `04_pump_cradle` via 4× `04_pump_grommet_tpu` + M4 bolts with wide washers. Mount `06_pump_drip_tray` directly underneath with its 27 mm splash shield facing the electronics bay (clears 30 mm rear cavity), and run its 4 mm weep tube forward to `06_drip_sump_window`.
+9. **Mount Front Pipe Highway, Pulse Chambers & Drip Gutters:** Bolt `01_clamp_dual_base` every 100–150 mm using a straightedge/level, snap `01_clamp_gasket_tpu` onto mains, slide `01_clamp_dual_cap` on, secure with M3×20 mm bolts (or stainless socket-head cap screws). Mount the two `07_pulse_housing_petg` + compliant aneurysm domes at `(215, 342)` (Heart Splice) and `(585, 480)` (Lung Splice) and snap the right-end return loop into `07_return_bend_guide_petg` at `(875, 378)`. Chain 4× `06_drip_gutter_segment` (`X=160..760`, clearing Crossed-Out Eye `(110, 470)`) + `06_drip_gutter_endcap` sloping down into `06_drip_sump_window` at `(185, 480)`, and slide in `06_drip_sponge_carrier` loaded with a dry **white** cellulose/melamine sponge.
 
 ---
 

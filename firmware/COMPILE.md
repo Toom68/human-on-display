@@ -3,8 +3,8 @@
 Verified compile target: **ESP32S3 Dev Module** (`esp32:esp32:esp32s3`) using `arduino-cli 1.6.0` on Ubuntu Linux.
 Zero compile errors and zero warnings (`--warnings all`). No firmware source edits were required to compile on Arduino-ESP32 `4.0.0`.
 
-> **IMPORTANT — ESP32-S3 Pinout Caveat Before Wiring Hardware:**
-> The sketch compiles cleanly for `ESP32S3 Dev Module`, **but** the default pin constants in `firmware/human_on_display/hal_esp32.h` (`Esp32Pins`) were originally written for a classic ESP32 Dev Module. On an **ESP32-S3-DevKitC-1**, GPIOs `22–25` do not exist, GPIOs `26–32` are reserved for internal SPI flash/PSRAM, and GPIOs `19–20` are native USB D-/D+. Per `docs/DECISIONS.md`, reconcile `Esp32Pins` to valid ESP32-S3 GPIOs before connecting motors, radar, or endstops. Bench-testing the Serial CLI over USB works as-is with nothing wired.
+> **ESP32-S3 Pinout & W25 Safety Refinements:**
+> `firmware/human_on_display/hal_esp32.h` (`Esp32Pins`) selects verified safe **ESP32-S3-DevKitC-1** GPIOs automatically via `#if defined(CONFIG_IDF_TARGET_ESP32S3)` (matching `docs/WIRING.md`, avoiding flash/PSRAM `26–37`, USB `19–20`, and strapping pins `0, 3, 45, 46`). W25 adds MOSFET servo rail shutdown (`GPIO 47`) + TB6612 `STBY` (`GPIO 15`) power-down in `DEEP_IDLE`, external NTC thermistor vs internal silicon die thermal thresholds with `5 °C` hysteresis (`R3-M6`), 0–180° ribcage cam range (`R3-B7`), and configurable reveal endstop polarity (`reveal_endstop_enabled` / `reveal_endstop_active_low`).
 
 ---
 
@@ -32,7 +32,7 @@ Compiled from `firmware/human_on_display/human_on_display.ino` with `--warnings 
 | `esp32:esp32:esp32s3:CDCOnBoot=cdc` (Native USB) | `399,467` / `1,310,720` B | **30%** | `28,268` / `327,680` B | **8%** | `299,412` B |
 | `esp32:esp32:esp32` (classic ESP32 Dev Module) | `372,203` / `1,310,720` B | **28%** | `28,468` / `327,680` B | **8%** | `299,212` B |
 
-Host C++17 unit tests (`g++ -std=c++17 -Wall -Wextra -Werror firmware/tests/test_firmware.cpp`) also pass 6/6 suites.
+Host C++17 unit tests (`g++ -std=c++17 -Wall -Wextra -Werror -I firmware/human_on_display -I firmware/tests firmware/tests/test_firmware.cpp`) pass **7/7** suites (including variable freeze, reluctant eyes/refusal, 20 bpm breathing cap, `DEEP_IDLE` power-rail shutdown, thermal source/hysteresis, and endstop polarity).
 
 ---
 

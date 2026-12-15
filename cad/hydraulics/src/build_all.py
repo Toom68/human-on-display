@@ -32,6 +32,7 @@ MODULES = [
     "04_pump_and_bulkhead",
     "05_fill_drain_reservoir",
     "06_drip_containment",
+    "07_pulse_chambers",
 ]
 
 
@@ -118,9 +119,11 @@ def main():
     g1 = [r for r in all_results if r["name"].startswith(("01_", "02_"))]
     g2 = [r for r in all_results if r["name"].startswith(("03_", "04_"))]
     g3 = [r for r in all_results if r["name"].startswith(("05_", "06_"))]
+    g4 = [r for r in all_results if r["name"].startswith("07_")]
     render_contact_sheet(g1, os.path.join(RENDER_DIR, "sheet_1_clamps_junctions.png"), "W11 Hydraulics — Pipe Clamps & Industrial Junction Blocks")
     render_contact_sheet(g2, os.path.join(RENDER_DIR, "sheet_2_valve_pump_bulkhead.png"), "W11 Hydraulics — Throat Valve, Pump Mount & Bulkheads")
     render_contact_sheet(g3, os.path.join(RENDER_DIR, "sheet_3_fill_drain_reservoir_drip.png"), "W11 Hydraulics — Fill/Bleed, Drain, Reservoir & Drip Containment")
+    render_contact_sheet(g4, os.path.join(RENDER_DIR, "sheet_4_pulse_chambers_and_guide.png"), "W11 + W23 Hydraulics — R2 Aneurysm Pulse Chambers & 180-deg Anti-Kink Guide")
 
     n_pass = sum(1 for r in all_results if r["pass"])
     n_tot = len(all_results)

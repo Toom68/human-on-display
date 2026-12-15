@@ -1,0 +1,30 @@
+On it — I'll check repo access and available CAD/validation tools first, then design, validate, and render the W15 heart ribcage and takeover clamp assembly.
+
+### 1. Completion Summary
+Designed, validated, and rendered the **W15 Heart Ribcage + Takeover Clamp** assembly for the `(190, 240)` heart zone, pushed to branch `w15-ribcage-devin` (note: `origin/w15-ribcage` already existed on remote from an earlier commit `4c7a120`, so I pushed to `w15-ribcage-devin` without overwriting it) and mirrored to `/home/ubuntu/work/w15-ribcage/`.
+
+- **Storytelling & Structure**: Single-piece `144 × 156 mm` backplate frame (`ribcage_backplate.stl`) with **4 active steel-look curved ribs** on the left spine (3 smooth cubic-Bézier progressive curvatures + 1 sharply kinked/scarred bent misfit rib), **6 empty mounting posts** (`L5` + `R1–R5`) with dual M3 heat-set insert (`Ø4.6 mm`) / pilot (`Ø2.8 mm`) bores, `"V1"` marker tab + rib strut boss, and a lower-right ratchet clearance chamfer leaving **>22 mm** to the ratchet/escapement at `(280, 310)`.
+- **Single-Servo Two-Stage Actuation (`SERVO_RIBCAGE`, matches `behaviour.h` default `separate_takeover_clamp = false`)**:
+  - **Stage 1 (`0° → 38.5°`)**: Dual-track cam Track A drives a 4:1 reduction rocker → spring compliance stage → rear actuator bar, closing all 4 ribs smoothly inward (**2.52 mm** crest / **5.87 mm** tip travel, **4.57–5.94 mm** rest clearance → **0.68–2.03 mm** tightened clearance; zero hard contact). Takeover clamp dwells clear at `+3.17 mm`.
+  - **Stage 2 (`38.5° → 55.0°`)**: Track A holds dwell while Track B pulls a braided-line tendon over Rib 2's pivot axis, swinging the TPU 95A compliant takeover clamp pad (`19°`) to gently depress the silicone heart (**~4.5 mm** depression, **1.38 N / ~141 gf**).
+  - **Compliance & Quietness**: Worst-case blocked-rib crest contact force is **0.31 N (~32 gf)** with an optional drop-in `Ø6×15 mm` steel compression spring (`0.45 N/mm`, 89.8% SG90 torque margin) or **2.41 N (~246 gf)** at 0.8 mm over-travel with the zero-cost printed PETG serpentine flexure (`~7 N/mm`, 76.2% margin). Dwell flats + TPU damped endstop bumpers + firmware `servo_detach_ms = 650` prevent hold buzz and click.
+
+### 2. Files Produced
+All 30 files delivered in both `/home/ubuntu/work/w15-ribcage/` and repo branch `w15-ribcage-devin` under `cad/ribcage/`:
+- **Docs & Scripts**: <ref_file file="/home/ubuntu/repos/human-on-display/cad/ribcage/RIBCAGE.md" live="true"/>, <ref_file file="/home/ubuntu/repos/human-on-display/cad/ribcage/build_and_validate.py"/>, <ref_file file="/home/ubuntu/repos/human-on-display/cad/ribcage/validation_report.json"/>, <ref_file file="/home/ubuntu/repos/human-on-display/cad/ribcage/analysis/motion_study.py"/>, <ref_file file="/home/ubuntu/repos/human-on-display/cad/ribcage/analysis/motion_study.json"/>
+- **OpenSCAD Sources (`scad/`)**: `ribcage_params.scad`, `ribcage_parts.scad`, `ribcage_assembly.scad`
+- **Validated STLs (`stl/`, 14 parts)**: `ribcage_backplate.stl`, `rib_01_upper.stl`, `rib_02_main_clamp.stl`, `rib_03_mid.stl`, `rib_04_bent_misfit.stl`, `pivot_clevis.stl` (×4), `actuator_bar.stl`, `spring_compliance_stage.stl`, `reduction_rocker.stl`, `servo_dual_cam.stl`, `servo_mount_rear.stl`, `takeover_clamp_arm.stl`, `takeover_clamp_pad.stl`, `endstop_bumper.stl` (×2)
+- **Renders (`renders/`, 8 PNGs)**: `pose_01_rest_front34.png`, `pose_02_tightened_front34.png`, `pose_03_clamped_front34.png`, `pose_04_rest_side_profile.png`, `pose_05_clamped_side_profile.png`, `pose_06_rear_mechanism.png`, `pose_07_top_layout_ratchet.png`, `motion_study_charts.png`
+
+### 3. Validation Results
+- **14/14 STLs PASS** (`trimesh` + `admesh`): `watertight=True`, `is_volume=True`, `winding_consistent=True`, `components=1`, `0` degenerate facets / `0` edges fixed / `0` backwards edges / `0` normals fixed, `0` OpenSCAD warnings.
+- **Bambu Lab A1 Mini Fit**: **14/14 PASS** (largest part `ribcage_backplate.stl` is `144.0 × 156.0 × 10.0 mm`, well inside `180 × 180 × 180 mm`; all parts print flat without supports; ~85–95 g total filament).
+
+### 4. Unfinished / Needs Physical Print Testing
+- **Not physically printed yet** on a Bambu Lab A1 Mini — all checks are CAD/mesh/analytical.
+- Physically verify on first test print: (1) M3 pivot clevis axial clearance (`9.6 mm` gap for `9.0 mm` rib + 2× washers), (2) PETG serpentine flexure feel vs dropping in a `Ø6×15 mm` light steel spring, (3) stock SG90/MG90S horn pocket fit (`22 × 5.4 mm`) in `servo_dual_cam.stl`, and (4) Stage 2 tendon slack calibration against the actual cast silicone heart.
+- Hardware BOM prices in `RIBCAGE.md` are marked **UNVERIFIED** (no live AU store scraping run in this CAD pass).Image  pose_01_rest_front34.png
+Image  pose_03_clamped_front34.png
+Image  motion_study_charts.png
+
+W15b EXITED code 0

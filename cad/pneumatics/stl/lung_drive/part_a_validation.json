@@ -8,7 +8,7 @@
   },
   "files": [
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
@@ -26,7 +26,7 @@
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A02_bellows_base_frame_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A02_bellows_base_frame_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
@@ -44,7 +44,7 @@
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A03_bellows_moving_platen_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A03_bellows_moving_platen_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
@@ -62,43 +62,43 @@
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_24t_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_m2_30t_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
       "is_volume": true,
       "euler_number": -8,
-      "triangles": 26916,
-      "vertices": 13450,
-      "volume_mm3": 25106.459487185,
-      "volume_cm3": 25.106459487185,
+      "triangles": 33264,
+      "vertices": 16624,
+      "volume_mm3": 25293.20692560196,
+      "volume_cm3": 25.29320692560196,
       "dims_mm": [
-        64.75,
-        64.75,
+        63.8,
+        63.78,
         20.0
       ],
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A05_motor_pinion_12t_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A05_motor_pinion_m2_15t_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
       "is_volume": true,
       "euler_number": -2,
-      "triangles": 13256,
-      "vertices": 6626,
-      "volume_mm3": 8158.460247130412,
-      "volume_cm3": 8.158460247130412,
+      "triangles": 16496,
+      "vertices": 8246,
+      "volume_mm3": 8246.33837017762,
+      "volume_cm3": 8.24633837017762,
       "dims_mm": [
-        34.75,
-        34.75,
+        33.78,
+        33.76,
         18.0
       ],
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A06_walking_beam_rocker_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A06_walking_beam_rocker_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
@@ -116,7 +116,7 @@
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A07_conrod_and_pushrod_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A07_conrod_and_pushrod_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
@@ -134,7 +134,7 @@
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A08_airway_y_manifold_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A08_airway_y_manifold_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
@@ -152,7 +152,7 @@
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A09_leak_valve_needle_knob_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A09_leak_valve_needle_knob_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
@@ -170,7 +170,7 @@
       "fits_a1_mini": true
     },
     {
-      "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/lung_drive/A10_bellows_clamp_ring_petg.stl",
+      "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/lung_drive/A10_bellows_clamp_ring_petg.stl",
       "manifold3d_status": "No error",
       "watertight": true,
       "winding_consistent": true,
@@ -189,18 +189,18 @@
     }
   ],
   "assembly": {
-    "file": "/home/ubuntu/work/human-on-display/cad/pneumatics/stl/assemblies/ASM_lung_drive_complete.stl",
+    "file": "/home/ubuntu/repos/human-on-display/cad/pneumatics/stl/assemblies/ASM_lung_drive_complete.stl",
     "manifold3d_status": "No error",
     "watertight": true,
     "winding_consistent": true,
     "is_volume": true,
-    "euler_number": -116,
-    "triangles": 59312,
-    "vertices": 29540,
-    "volume_mm3": 306286.1632182799,
-    "volume_cm3": 306.2861632182799,
+    "euler_number": -118,
+    "triangles": 69128,
+    "vertices": 34446,
+    "volume_mm3": 306591.57653973316,
+    "volume_cm3": 306.5915765397332,
     "dims_mm": [
-      273.52,
+      273.03,
       252.73,
       31.0
     ],

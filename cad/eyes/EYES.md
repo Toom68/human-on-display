@@ -33,7 +33,7 @@ Coordinate system across all modules: `Z = 0` is the front bezel / board surface
 | 1 | **Dominant** (`eye_dominant.scad`) | `(370, 140)` | Pan ±35°, Tilt ±25°, Blink/Squint/Wide | 3 | `60.0 × 60.0` | `39.5` | Concentric upper+lower smooth eyelid cores for silicone skin; 1-servo asymmetric blink |
 | 2 | **REV4** (`eye_simple_pantilt.scad` + `rev4_occluding_gear.scad`) | `(795, 330)` | Pan ±35°, Tilt ±25° + passive occluding gear | 2 | `58.0 × 58.0` | `39.5` | 5-tooth Ø72 mm thin occluding gear on offset hub (`ΔX = +26 mm`) with rear 24T mod-1.0 passive drive pinion |
 | 3 | **Crossed-Out** (`eye_simple_pantilt.scad`) | `(110, 470)` | Pan ±35°, Tilt ±25° (off-target in firmware) | 2 | `58.0 × 58.0` | `39.5` | Identical hardware to REV4; firmware adds deliberate ~6–10° gaze error |
-| 4 | **Trapped** (`eye_trapped.scad`) | `(505, 360)` | Pan-only ±32° | 1 | `38.0 × 38.0` front (`44 × 54` rear) | `38.5` | Chamfered octagonal bezel clears surrounding gear cluster; no gimbal ring needed |
+| 4 | **Trapped** (`eye_trapped.scad`) | `(505, 250)` *(reconciled from 360 typo)* | Pan-only ±32° | 1 | `38.0 × 38.0` front (`44 × 54` rear) | `38.5` | Chamfered octagonal bezel clears surrounding gear cluster; no gimbal ring needed |
 | 5 | **Hidden** (`eye_hidden.scad`) | `(440, 330)` | Rotate-out reveal (86° swing) | 1 | `60.0 × 56.0` | `39.0` | Swings out of opaque left shroud into dark recessed cavity only when room is empty |
 | — | **Total across artwork** | — | — | **9 servos** | All ≤ 60 mm | All ≤ 39.5 mm | Every module has a 4-bolt M3 removable rear service plate |
 

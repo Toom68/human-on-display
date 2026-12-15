@@ -1,30 +1,48 @@
 // ============================================================================
-// HUMAN ON DISPLAY — W6 STRUCTURAL CAD
+// HUMAN ON DISPLAY — W24 STRUCTURAL CAD (REVISED FOR BUILDABILITY & <=90mm Z)
 // 01_frame_extension/frame_extension.scad
-// Modular matte-black depth extension behind Kmart 61x91.5cm poster frame.
-// All parts <= 160 mm for Bambu Lab A1 Mini (180x180x180 mm build volume).
+// Modular matte-black PETG depth extension behind Kmart 61x91.5cm poster frame.
+//
+// W24 FIXES (R1-B1, R1-M2, R3-B2, R3-B8):
+//   1. DOUBLE-OPEN STEPPED REBATE: Both rear (Z=0..14.5) and front (Z=44.5..75)
+//      have full 898 x 594 mm open pockets (8.0 mm solid outer wall).
+//      Store-cut 890 x 586 mm boards (+-2 mm Bunnings tolerance = 4 mm/side
+//      clearance) drop straight into an already-assembled perimeter frame:
+//        - Main Board (6 mm) drops in from the FRONT onto Z=44.5 mm ledge,
+//          bolted from the front into M3 heat-set inserts in the ledge.
+//        - Backing Board (6 mm, split into 110 mm fixed upper cleat rail +
+//          474 mm removable lower service hatch) drops in from the REAR onto
+//          the Z=14.5 mm ledge, held by 12x rear retainer clips.
+//   2. COMPRESSED Z-STACK: Cleat recess 8.0 mm (fits 7.0 mm Bunnings Hangman
+//      aluminium French cleat) + 6 mm backing + 30 mm cavity + 6 mm main board
+//      -> Main Board front face at Z_wall = 50.5 mm (reclaims 7.0 mm vs W6!).
+//   3. RADIAL KMART ADAPTER BOLTS: Countersunk M3 holes at Z=67 mm allow the
+//      Kmart frame (with pre-mounted adapter clips) to telescope onto the front
+//      rim and lock from the outside with full screwdriver access.
+//   4. MATERIAL: Print in matte-black PETG (NEVER PLA+ — creep hazard in
+//      Brisbane summers under 11-14 kg load).
+// All parts <= 165 mm for Bambu Lab A1 Mini (180x180x180 mm build volume).
 // ============================================================================
 
 $fn = 36;
 
-// --- Master Parameters (adjust after measuring purchased Kmart frame & board) ---
+// --- Master Parameters (measure purchased Kmart frame & boards first) ---
 ext_w         = 914.0;  // Outer width of printed extension (mm)
 ext_h         = 610.0;  // Outer height of printed extension (mm)
 ext_depth     = 75.0;   // Depth of printed extension: Z=0 (wall) to Z=75 (frame rear)
 
-board_w       = 900.0;  // Store-cut backing & main board width (mm)
-board_h       = 600.0;  // Store-cut backing & main board height (mm)
-backing_t     = 9.0;    // Backing board thickness (6-9 mm MDF/ply)
-board_clear   = 0.5;    // Fit clearance for store-cut boards
+board_w       = 890.0;  // Store-cut backing & main board width (mm, +-2mm Bunnings tol)
+board_h       = 586.0;  // Store-cut backing & main board height (mm, +-2mm Bunnings tol)
+backing_t     = 6.0;    // Backing board thickness (6 mm MDF/ply, split rail + hatch)
+board_clear   = 0.5;    // Fit clearance
 cavity_depth  = 30.0;   // Rear service cavity depth between backing & main board
-main_board_t  = 6.0;    // Main board thickness (mm)
+main_board_t  = 6.0;    // Main board thickness (6 mm MDF/ply)
 
-cleat_recess  = 12.0;   // Rear recess Z=0..12 mm hides 10 mm wall French cleat
-wall_total_t  = 18.0;   // Total radial thickness of extension profile (mm)
-outer_shell_t = 4.5;    // Solid outer wall thickness outside board edge (mm)
-ledge_w       = 11.0;   // Support ledge width under boards (mm)
+cleat_recess  = 8.0;    // Rear recess Z=0..8 mm hides 7.0 mm Hangman Al French cleat
+wall_total_t  = 18.0;   // Total radial thickness of middle structural web (mm)
+outer_shell_t = 8.0;    // Solid outer wall at front & rear open pockets (898x594 opening)
 
-// --- Modular Tiling ---
+// --- Modular Tiling (20 segments total) ---
 corner_arm    = 82.0;   // Corner outer arm length (mm)
 horiz_segs    = 5;      // 5 * 150.0 mm = 750.0 mm (+ 2*82 = 914 mm)
 vert_segs     = 3;      // 3 * 148.67 mm = 446.0 mm (+ 2*82 = 610 mm)
@@ -32,60 +50,48 @@ vert_segs     = 3;      // 3 * 148.67 mm = 446.0 mm (+ 2*82 = 610 mm)
 horiz_len     = (ext_w - 2 * corner_arm) / horiz_segs; // 150.0 mm
 vert_len      = (ext_h - 2 * corner_arm) / vert_segs;  // 148.667 mm
 
-// --- Dovetail & Fastener Parameters ---
+// --- Dovetail & Fastener Parameters (synced with build_frame_and_adapter.py) ---
 dt_len        = 10.0;   // Dovetail protrusion length (mm)
-dt_w_base     = 7.0;    // Dovetail neck width (mm)
-dt_w_tip      = 10.5;   // Dovetail tip width (mm)
+dt_w_base     = 5.6;    // Dovetail neck width (mm)
+dt_w_tip      = 7.8;    // Dovetail tip width (mm)
 dt_tol        = 0.25;   // Print clearance per side (mm)
 
 m3_clear      = 3.4;    // M3 clearance hole dia
-m3_insert_d   = 4.6;    // M3 heat-set insert bore (Voron/CNCKitchen standard)
+m3_csk_d      = 6.4;    // M3 countersunk / socket head recess
+m3_insert_d   = 4.6;    // M3 heat-set insert bore (Voron/CNCKitchen M3x5x4.6)
 m3_insert_h   = 5.5;    // M3 heat-set insert depth
 m3_nut_af     = 5.7;    // M3 hex nut across-flats (with clearance)
-m3_nut_h      = 2.8;    // M3 hex nut pocket thickness
-wood_pilot_d  = 3.6;    // Clearance for 3.5 mm (6G) wood screws into MDF
 
 // Derived Z levels
-z_backing_bot = cleat_recess;                                 // 12.0 mm
-z_backing_top = z_backing_bot + backing_t + board_clear;      // 21.5 mm
-z_main_bot    = z_backing_top + cavity_depth;                 // 51.5 mm
-z_main_top    = z_main_bot + main_board_t + board_clear;      // 58.0 mm
+z_backing_bot = cleat_recess;                                 //  8.0 mm
+z_backing_top = z_backing_bot + backing_t + board_clear;      // 14.5 mm
+z_main_bot    = z_backing_top + cavity_depth;                 // 44.5 mm
+z_main_top    = z_main_bot + main_board_t + board_clear;      // 51.0 mm (front face ~50.5 mm)
+z_kmart_bolt  = 67.0;                                         // Radial Kmart clip lock bolt
 
 eps = 0.05;
-
-// Select part via -D 'part="..."'
 part = "corner";
 
 // ============================================================================
-// 2D Cross-Section Profile (Y = 0 is OUTER face, Y = wall_total_t is INNER face;
-// Z = 0 is WALL side, Z = ext_depth is FRONT/FRAME side)
+// 2D Cross-Section Profile (Y=0 OUTER face, Y=wall_total_t INNER cavity face)
+// Double-open stepped rebate: NO rear lip at Z=0..14.5, NO front lip at Z=44.5..75!
 // ============================================================================
 module profile_2d() {
-    // Solid outer shell + rear lip + backing stop ledge + main-board stop ledge + front rim
     polygon([
         [0, 0],                                         // outer wall bottom (Z=0)
-        [wall_total_t - 4, 0],                          // rear lip inner bottom
-        [wall_total_t - 4, z_backing_bot],              // rear lip top (backing board rear face)
-        [outer_shell_t, z_backing_bot],                 // backing board capture channel bottom
-        [outer_shell_t, z_backing_top],                 // backing board capture channel top
-        [wall_total_t, z_backing_top],                  // backing board stop ledge (Z=21.5)
-        [wall_total_t, z_backing_top + 6.0],            // ledge thickness (6 mm)
-        [outer_shell_t + 3.0, z_backing_top + 10.0],    // 45-deg print-friendly chamfer into cavity
-        [outer_shell_t + 3.0, z_main_bot - 6.0],        // cavity inner wall
-        [wall_total_t, z_main_bot - 2.0],               // 45-deg chamfer up to main board ledge
-        [wall_total_t, z_main_bot],                     // main board support ledge (Z=51.5)
-        [outer_shell_t, z_main_bot],                    // main board pocket bottom
-        [outer_shell_t, z_main_top],                    // main board pocket top (Z=58.0)
-        [wall_total_t, z_main_top + 4.0],               // chamfer into front rim
-        [wall_total_t, ext_depth],                      // front rim inner top (Z=75.0)
+        [outer_shell_t, 0],                             // rear open pocket inner edge (898x594)
+        [outer_shell_t, z_backing_top],                 // rear pocket top (Z=14.5)
+        [wall_total_t, z_backing_top],                  // backing board stop ledge (10 mm wide)
+        [wall_total_t, z_main_bot],                     // solid 18 mm structural web (fully encloses dovetail & nut traps)
+        [outer_shell_t, z_main_bot],                    // front open pocket bottom (898x594)
+        [outer_shell_t, ext_depth],                     // front open pocket top (Z=75.0)
         [0, ext_depth]                                  // outer wall top (Z=75.0)
     ]);
 }
 
-// Dovetail 2D shape in (X=protrusion, Y=across wall thickness)
+// Dovetail 2D shape in (X=protrusion, Y=across structural web)
 module dovetail_2d(tol = 0) {
-    // Centered on Y = outer_shell_t + 5.5 (inside solid structural web)
-    yc = outer_shell_t + 5.5;
+    yc = outer_shell_t + 5.0; // Y = 13.0 mm, centered inside solid 18 mm middle web (Y=9.1..16.9)
     polygon([
         [-eps,           yc - dt_w_base/2 - tol],
         [dt_len + tol,   yc - dt_w_tip/2  - tol],
@@ -94,93 +100,73 @@ module dovetail_2d(tol = 0) {
     ]);
 }
 
-// Dovetail 3D block spanning two Z bands (rear band Z=22..46, front band Z=59..73)
-// so it stays 100% inside the solid structural web without colliding with board pockets.
+// Single tall dovetail block inside middle cavity web (Z = 16.5 .. 42.5 mm, 26 mm tall)
 module dovetail_3d(tol = 0) {
-    for (zb = [[z_backing_top + 1.0, z_backing_top + 22.0],
-               [z_main_top + 4.0,    ext_depth - 2.0]]) {
-        translate([0, 0, zb[0] - tol])
-            linear_extrude(height = (zb[1] - zb[0]) + 2 * tol)
-                dovetail_2d(tol);
-    }
+    z0 = z_backing_top + 2.0;
+    z1 = z_main_bot - 2.0;
+    translate([0, 0, z0 - tol])
+        linear_extrude(height = (z1 - z0) + 2 * tol)
+            dovetail_2d(tol);
 }
 
-// Cross-bolt holes locking a dovetail joint (two M3 bolts along Y through the dovetail)
+// Cross-bolt holes locking a dovetail joint (2x M3 bolts along Y)
 module joint_bolt_holes(x_center) {
-    for (z_bolt = [z_backing_top + 12.0, ext_depth - 8.0]) {
-        // Through-hole from inner face to outer recess (countersunk on inner face)
+    for (z_bolt = [z_backing_top + 8.0, z_main_bot - 8.0]) {
         translate([x_center, -eps, z_bolt])
             rotate([-90, 0, 0])
                 cylinder(d = m3_clear, h = wall_total_t + 2*eps);
-        // Counterbore on outer face (hidden when painted/plugged, or hex nut pocket on inner face)
         translate([x_center, wall_total_t - 4.0, z_bolt])
             rotate([-90, 0, 0])
                 cylinder(d = m3_nut_af / cos(30), h = 4.5, $fn = 6);
     }
 }
 
-// Standard mounting holes along a straight segment of length L (along X: 0..L)
+// Standard mounting holes along straight segment (L along X)
 module segment_mounting_holes(L) {
-    n_holes = 2;
-    for (i = [1 : n_holes]) {
-        xh = L * i / (n_holes + 1);
-        // 1. Rear retainer clip M3 heat-set insert (Z=0 face, going +Z)
-        translate([xh, (wall_total_t - 4)/2, -eps])
+    for (i = [1 : 2]) {
+        xh = L * i / 3;
+        // 1. Rear retainer clip M3 heat-set insert (Z=0 face, centered in 8mm outer wall)
+        translate([xh, outer_shell_t / 2, -eps])
             cylinder(d = m3_insert_d, h = m3_insert_h + eps);
-        // 2. Front Kmart frame adapter M3 heat-set insert (Z=ext_depth face, going -Z)
-        translate([xh, wall_total_t/2, ext_depth - m3_insert_h])
+        // 2. Main board FRONT-ACCESS M3 heat-set insert in Z=44.5 mm ledge (going -Z)
+        translate([xh, outer_shell_t + 5.0, z_main_bot - m3_insert_h])
             cylinder(d = m3_insert_d, h = m3_insert_h + eps);
-        // 3. Main board retention screw hole through main-board ledge (vertical Z)
-        translate([xh, wall_total_t - 4.5, z_main_bot - 7.0])
-            cylinder(d = wood_pilot_d, h = 8.0);
+        // 3. Radial Kmart frame adapter lock bolt (at Z=67 mm, countersunk on outer face)
+        translate([xh, -eps, z_kmart_bolt])
+            rotate([-90, 0, 0])
+                cylinder(d = m3_clear, h = outer_shell_t + 2*eps);
+        translate([xh, -eps, z_kmart_bolt])
+            rotate([-90, 0, 0])
+                cylinder(d = m3_csk_d, h = 2.4 + eps);
     }
 }
 
-// ============================================================================
-// PART 1: Straight Segment (plain, vented, or cable-notch)
-// ============================================================================
 module straight_segment(L, vented = false, cable_notch = false) {
     difference() {
         union() {
-            // Extrude profile along X = 0..L
-            translate([0, 0, 0])
-                rotate([90, 0, 90])
-                    linear_extrude(height = L)
-                        profile_2d();
-            // Male dovetail on +X end
+            rotate([90, 0, 90])
+                linear_extrude(height = L)
+                    profile_2d();
             translate([L, 0, 0])
                 dovetail_3d(tol = 0);
         }
-
-        // Female dovetail socket on X=0 end
-        translate([0, 0, 0])
-            dovetail_3d(tol = dt_tol);
-
-        // Joint locking bolts near both ends (x = dt_len/2 and x = L + dt_len/2)
+        dovetail_3d(tol = dt_tol);
         joint_bolt_holes(dt_len / 2);
         joint_bolt_holes(L + dt_len / 2);
-
-        // Standard mounting holes (retainer inserts, front adapter inserts, board screws)
         segment_mounting_holes(L);
 
-        // Optional: Hidden Chimney Ventilation Slots (opens into 30 mm rear cavity)
         if (vented) {
             for (xv = [L*0.25, L*0.50, L*0.75]) {
-                // Angled slot (30 deg) acts as light/dust baffle
-                translate([xv, -eps, z_backing_top + 14.0])
+                translate([xv, -eps, z_backing_top + 15.0])
                     rotate([25, 0, 0])
                         cube([22.0, wall_total_t + 6.0, 5.5], center = true);
             }
         }
-
-        // Optional: Power Cable Pass-Through Notch (at rear edge Z=0..16 mm)
         if (cable_notch) {
-            // U-notch through outer wall at center of segment
             translate([L/2 - 7.0, -eps, -eps])
-                cube([14.0, wall_total_t + 2*eps, 16.0 + eps]);
-            // Zip-tie strain-relief holes flanking the notch
+                cube([14.0, wall_total_t + 2*eps, 14.0 + eps]);
             for (dx = [-14.0, 14.0]) {
-                translate([L/2 + dx, outer_shell_t + 4.0, z_backing_top + 8.0])
+                translate([L/2 + dx, outer_shell_t + 4.0, z_backing_top + 10.0])
                     rotate([90, 0, 0])
                         cylinder(d = 4.2, h = 10.0, center = true);
             }
@@ -188,25 +174,17 @@ module straight_segment(L, vented = false, cable_notch = false) {
     }
 }
 
-// ============================================================================
-// PART 2: Universal 90-Degree Corner Segment (4 identical corners tile CW!)
-// Arm A runs along +X from (0,0) to (corner_arm, 0) with MALE dovetail at X=corner_arm
-// Arm B runs along +Y from (0,0) to (0, corner_arm) with FEMALE dovetail at Y=corner_arm
-// ============================================================================
 module corner_segment() {
     difference() {
         union() {
-            // Arm A along +X (0 .. corner_arm), outer face at Y=0
             intersection() {
                 rotate([90, 0, 90])
                     linear_extrude(height = corner_arm)
                         profile_2d();
-                // 45-degree miter clip with small overlap so union is cleanly manifold
                 translate([0, 0, -1])
                 linear_extrude(height = ext_depth + 2)
                     polygon([[-0.1, -0.1], [corner_arm + 1, -0.1], [corner_arm + 1, wall_total_t + 1], [wall_total_t + 1, wall_total_t + 1]]);
             }
-            // Arm B along +Y (0 .. corner_arm), outer face at X=0
             intersection() {
                 translate([0, corner_arm, 0])
                     rotate([90, 0, 0])
@@ -216,89 +194,68 @@ module corner_segment() {
                 linear_extrude(height = ext_depth + 2)
                     polygon([[-0.1, -0.1], [wall_total_t + 1.1, wall_total_t + 1], [wall_total_t + 1, corner_arm + 1], [-0.1, corner_arm + 1]]);
             }
-            // Solid corner gusset reinforcement inside the 30mm cavity (Z=21.5..51.5)
-            // Adds massive torsional/racking stiffness at all 4 corners!
+            // Solid corner gusset inside 30 mm rear cavity (Z=14.5..44.5)
             translate([outer_shell_t, outer_shell_t, z_backing_top])
                 linear_extrude(height = cavity_depth)
-                    polygon([
-                        [0, 0],
-                        [34, 0],
-                        [34, wall_total_t - outer_shell_t],
-                        [wall_total_t - outer_shell_t, 34],
-                        [0, 34]
-                    ]);
-            // Male dovetail on +X arm end
+                    polygon([[0,0], [32,0], [32, wall_total_t - outer_shell_t], [wall_total_t - outer_shell_t, 32], [0,32]]);
             translate([corner_arm, 0, 0])
                 dovetail_3d(tol = 0);
         }
-
-        // Female dovetail socket on +Y arm end (facing -Y into arm)
         translate([0, corner_arm, 0])
             rotate([0, 0, -90])
                 dovetail_3d(tol = dt_tol);
-
-        // Locking bolts for both dovetails
         joint_bolt_holes(corner_arm + dt_len / 2);
         translate([0, corner_arm, 0])
             rotate([0, 0, -90])
                 joint_bolt_holes(dt_len / 2);
 
-        // Front corner adapter M3 heat-set inserts (2 per corner)
-        translate([corner_arm * 0.55, wall_total_t/2, ext_depth - m3_insert_h])
+        // Rear retainer inserts (2 per corner)
+        translate([corner_arm * 0.55, outer_shell_t / 2, -eps])
             cylinder(d = m3_insert_d, h = m3_insert_h + eps);
-        translate([wall_total_t/2, corner_arm * 0.55, ext_depth - m3_insert_h])
+        translate([outer_shell_t / 2, corner_arm * 0.55, -eps])
             cylinder(d = m3_insert_d, h = m3_insert_h + eps);
 
-        // Rear retainer clip M3 inserts (2 per corner)
-        translate([corner_arm * 0.55, (wall_total_t - 4)/2, -eps])
+        // Main board front-access ledge inserts (2 per corner)
+        translate([corner_arm * 0.55, outer_shell_t + 5.0, z_main_bot - m3_insert_h])
             cylinder(d = m3_insert_d, h = m3_insert_h + eps);
-        translate([(wall_total_t - 4)/2, corner_arm * 0.55, -eps])
+        translate([outer_shell_t + 5.0, corner_arm * 0.55, z_main_bot - m3_insert_h])
             cylinder(d = m3_insert_d, h = m3_insert_h + eps);
+
+        // Radial Kmart corner adapter lock bolts (Z=67 mm)
+        translate([corner_arm * 0.55, -eps, z_kmart_bolt])
+            rotate([-90, 0, 0]) cylinder(d = m3_clear, h = outer_shell_t + 2*eps);
+        translate([corner_arm * 0.55, -eps, z_kmart_bolt])
+            rotate([-90, 0, 0]) cylinder(d = m3_csk_d, h = 2.4 + eps);
+        translate([-eps, corner_arm * 0.55, z_kmart_bolt])
+            rotate([0, 90, 0]) cylinder(d = m3_clear, h = outer_shell_t + 2*eps);
+        translate([-eps, corner_arm * 0.55, z_kmart_bolt])
+            rotate([0, 90, 0]) cylinder(d = m3_csk_d, h = 2.4 + eps);
     }
 }
 
-// ============================================================================
-// PART 3: Removable Rear Backing-Board Retainer Clip (qty 12)
-// Bolts into rear lip M3 inserts at Z=0, holds 9 mm backing board in channel
-// ============================================================================
+// Rear Backing-Board Retainer Clip (qty 12, stepped to Z=8.0 mm backing board rear face)
 module rear_retainer_clip() {
-    clip_w = 24.0;
-    clip_l = 32.0;
-    base_t = 4.5;
-    step_h = cleat_recess - base_t; // Reaches Z=12 mm backing board rear face
-
+    clip_w = 22.0;
+    clip_l = 28.0;
+    base_t = 3.5;
     difference() {
         union() {
-            // Base plate sitting flush at Z=0 on frame rear lip
             cube([clip_w, clip_l, base_t]);
-            // Stepped finger pressing against backing board at Z=12 mm
-            translate([0, clip_l - 14.0, 0])
-                cube([clip_w, 14.0, cleat_recess]);
-            // Stiffening rib
-            translate([clip_w/2 - 2.0, 12.0, base_t])
-                cube([4.0, clip_l - 22.0, step_h]);
+            translate([0, clip_l - 12.0, 0])
+                cube([clip_w, 12.0, cleat_recess]);
+            translate([clip_w/2 - 2.0, 10.0, base_t])
+                cube([4.0, clip_l - 20.0, cleat_recess - base_t]);
         }
-        // M3 mounting screw hole (countersunk so it stays below Z=0 wall plane!)
-        translate([clip_w/2, 8.0, -eps])
+        translate([clip_w/2, 4.0, -eps])
             cylinder(d = m3_clear, h = base_t + 2*eps);
-        translate([clip_w/2, 8.0, -eps])
-            cylinder(d = 6.6, h = 2.6 + eps);
+        translate([clip_w/2, 4.0, -eps])
+            cylinder(d = 6.4, h = 2.2 + eps);
     }
 }
 
-// ============================================================================
-// Render selector
-// ============================================================================
-if (part == "corner") {
-    corner_segment();
-} else if (part == "horiz") {
-    straight_segment(horiz_len, vented = false, cable_notch = false);
-} else if (part == "horiz_vent") {
-    straight_segment(horiz_len, vented = true, cable_notch = false);
-} else if (part == "horiz_cable") {
-    straight_segment(horiz_len, vented = false, cable_notch = true);
-} else if (part == "vert") {
-    straight_segment(vert_len, vented = false, cable_notch = false);
-} else if (part == "retainer") {
-    rear_retainer_clip();
-}
+if (part == "corner") corner_segment();
+else if (part == "horiz") straight_segment(horiz_len, false, false);
+else if (part == "horiz_vent") straight_segment(horiz_len, true, false);
+else if (part == "horiz_cable") straight_segment(horiz_len, false, true);
+else if (part == "vert") straight_segment(vert_len, false, false);
+else if (part == "retainer") rear_retainer_clip();

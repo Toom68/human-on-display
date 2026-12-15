@@ -1,0 +1,24 @@
+I'll review `REVIEW_R2.md`, `REVIEW_R3.md`, `docs/COMMUNITY_VALIDATION.md`, `docs/INTEGRATION.md`, and `firmware/`, then implement the W25 firmware art and safety refinements on branch `w25-firmware-refine`.
+
+W25 firmware art and safety refinements are verified and pushed on `w25-firmware-refine` (`98d6ab7`, building on `d2fa406`).
+
+**Verification & polish applied (`98d6ab7`):**
+- **Reluctant eyes:** Dominant holds a `0.4–1.2 s` stillness beat; REV4 lags `1.5–2.5 s` with mid-track off-target drift; Crossed stares past the shoulder (`+12.5° / -5.5°`) with spasms; per-eye refusal (`eye_refusal_prob = 0.18`). Aligned REV4 pre-lock `waiting_lock` / `tracking_idx` parity and drift reset in <ref_file file="/home/ubuntu/repos/human-on-display/simulator/behaviour_engine.py"/>.
+- **Breathing cap & variable freeze:** Hard `20 bpm` cap (`lung_bpm_tense = 18.0`, shallower tense depth `0.52`, hitches + idle sighs); `1–6 s` short-weighted startle freeze, `12%` exhausted non-response skip, and `±30%` cascade jitter.
+- **Deep idle, MOSFET kill, S3 pinout & thermal:** `DEEP_IDLE` (`600 s` default) parks motors and kills servo MOSFET (`GPIO 47`) + TB6612 `STBY` (`GPIO 15`), waking on radar; verified ESP32-S3 pins in <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/hal_esp32.h"/> match <ref_file file="/home/ubuntu/repos/human-on-display/docs/WIRING.md"/>; `SERVO_RIBCAGE` is `0–180°` (`90°` tense / `180°` takeover); configurable endstop enable + polarity; NTC (`55/70 °C`) vs die (`75/88 °C`) thermal thresholds with `5 °C` hysteresis. Zeroed stale `DEEP_IDLE` telemetry and guarded unused `SERVO_HIDDEN_PAN` (Ch 9) in `TEST EYES` in <ref_file file="/home/ubuntu/repos/human-on-display/firmware/human_on_display/behaviour.h"/>.
+
+**Behavioural keyframes (`simulator/behaviour_engine.py`, `seed=17`, P1 at `+500, 950 mm`, freeze `3.19 s`, cascade `0.34 / 0.64 / 1.26 s`):**
+
+| t_enc | State | Lungs (bpm) | Dominant | REV4 | Crossed | Trapped |
+|---|---|---:|---|---|---|---|
+| 0.10 s | STARTLE | 10.5 | +18.0° (WAIT) | +0.0° (WAIT) | +0.2° (WAIT) | +0.9° (REF) |
+| 0.45 s | STARTLE | 10.5 | +18.0° (WAIT) | +0.0° (WAIT) | +0.2° (WAIT) | +0.9° (REF) |
+| 0.85 s | STARTLE | 10.5 | +31.4° (T0) | +0.0° (WAIT) | +0.2° (WAIT) | +1.0° (REF) |
+| 1.80 s | STARTLE | 16.9 | +31.5° (T0) | +0.0° (WAIT) | +40.0° (T0) | +18.0° (REF) |
+| 2.50 s | STARTLE | 17.2 | +31.7° (T0) | +9.0° (T0) | +40.0° (T0) | +18.0° (REF) |
+| 3.50 s | TENSE | 17.2 | +31.8° (T0) | +9.0° (T0) | +40.0° (T0) | +13.3° (REF) |
+
+**Compile & tests:**
+- Host C++17 (`g++ -std=c++17 -Wall -Wextra -Werror`): clean compile, **7/7** unit test suites pass.
+- Python simulator (`python3 -B simulator/test_sim.py`): all parity tests pass.
+- Note: `arduino-cli` is not installed on this VM, so ESP32-S3 cross-compile was not re-run locally (no `hal_esp32.h` changes were made in `98d6ab7`).
