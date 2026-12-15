@@ -1,0 +1,264 @@
+# HUMAN ON DISPLAY — Pneumatics & Voice Machinery CAD Package (Worker W9)
+
+**Status:** `DIGITALLY VALIDATED` (all 18 printable STLs + 3 reference assemblies verified watertight/manifold via `manifold3d` + `trimesh`, all printable parts fit Bambu Lab A1 Mini `180 x 180 x 180 mm`).  
+**Physical status:** `NEEDS PRINT TEST` / `NEEDS PHYSICAL TEST` — no parts have been printed or bench-tested yet.
+
+---
+
+## 1. System Overview & Board Coordinates
+
+Origin is **bottom-left of the 914 x 610 mm landscape backing board** (`+X` right, `+Y` up, `+Z` forward off the board).
+
+| Subsystem | Board Center `(X, Y)` mm | Z Envelope (mm) | Notes |
+|---|---:|---:|---|
+| Crank Drive Gear (`A04`, 24T, m2.5) | `(430, 330)` | `4 .. 24` | Exact W5/W9 anchor; OD `64.75 mm` (`X` max `462.4 mm`) |
+| Motor Pinion (`A05`, 12T, m2.5) | `(384.85, 330)` | `4 .. 22` | Meshes with `A04` at center distance `45.15 mm` (2:1) |
+| Walking-Beam Rocker Pivot (`A06`) | `(492, 400)` | `9 .. 23` | `62 mm` left arm -> `X=430`; `62 mm` right arm -> `X=554` |
+| Flat Lung Bellows Unit (`A01–A03`) | `(554, 280)` | `0 .. 28` | Shifted `+14 mm` from nominal `540` to give `4.6 mm` clear radial gap from `A04` teeth |
+| Airway Y-Manifold (`A08`) | `(554, 188)` | `4 .. 30` | Splits to Big Lung `(710, 440)` & Small Lung `(400, 470)` + sealed torn-trachea stub |
+| Disconnected Voice Machine (`B01–B05`) | `(872, 350)` | `0 .. 32.1` | Beside/below exiled throat; compact `84 x 72 x 32.1 mm` |
+| Throat Strain Collar (`B06–B07`) | `(855, 470)` | `-14 .. 42` | Front armor plates + rear-cavity 9g servo & eccentric cam |
+| Closed Artery Valve Wheel (`B08`) | `(770, 310)` | `0 .. 36` | Clamps onto 12 mm OD vertical throat-artery pipe branch |
+
+---
+
+## 2. Part A — Lung Drive System
+
+![Part A Lung Drive Assembly](renders/ASM_lung_drive_views.png)
+
+### 2.1 Orientation Choice: In-Plane Vertical Compression (`Y`-Axis)
+The bellows compresses **vertically in the board plane (`Y`-axis)** rather than out-of-plane (`Z`-axis), driven by the crank gear via a pivoted walking-beam rocker:
+1. **Fits the 25–30 mm machinery layer budget:** Bellows outer thickness is `28 mm` (`Z = 0..28 mm`, full assembly max `31 mm` at clevis pin), while achieving a full `44 mm` stroke along `Y`. An out-of-plane `Z`-bellows could never achieve `44 mm` stroke inside a `30 mm` depth layer.
+2. **Maximum visual legibility:** Viewers looking straight at the wall piece immediately read the mechanical causation: *herringbone gears -> crank -> walking beam -> accordion pleats compressing -> tubing to lungs*.
+3. **Zero binding / low side-load:** The walking-beam rocker (`L/r = 70/22 = 3.18`, max conrod obliquity `18.3 deg`) converts crank rotation into near-pure vertical force along two M4 stainless steel guide rods.
+
+### 2.2 Displacement Math (Exact CAD-Verified)
+
+#### Required Lung Inflation Volume
+Model each half-relief silicone lung as a shallow clamped elliptical dome (`2a x 2b` footprint, forward inflation height `h = 15 mm`):
+- **Realistic clamped-membrane deflection (elliptical paraboloid):** \(V_{\text{par}} = \frac{\pi}{2} a b h\)
+- **Stiff-crown upper bound (half-ellipsoid cap):** \(V_{\text{ell}} = \frac{2\pi}{3} a b h\)
+
+| Model | Footprint (mm) | Paraboloid Volume (`h=15 mm`) | Ellipsoid Upper Bound (`h=15 mm`) |
+|---|---|---:|---:|
+| Nominal single lung | `100 x 70` | `41.2 mL` | `55.0 mL` |
+| **Two nominal lungs** | `2x (100 x 70)` | **`82.5 mL`** | **`110.0 mL`** |
+| Asymmetric Big Lung `(710, 440)` | `110 x 75` | `48.6 mL` | `64.8 mL` |
+| Asymmetric Small Lung `(400, 470)` | `90 x 65` | `34.5 mL` | `45.9 mL` |
+| **Combined asymmetric pair** | `110x75 + 90x65` | **`83.1 mL`** | **`110.7 mL`** |
+
+#### Pressure, Air Compressibility, Dead Volume & Leak Budget
+- **Membrane inflation pressure** (\(\Delta P \approx \frac{4 E t h^3}{r_{\text{eff}}^4}\)):
+  - Soft Shore 00-30 silicone (`E ~ 0.10 MPa`, `t = 1.5 mm`): \(\Delta P \approx 0.65\text{–}1.0\text{ kPa}\).
+  - Stiffer Shore 10A silicone (`E ~ 0.35 MPa`, `t = 2.0 mm`): \(\Delta P \approx 3.0\text{–}3.5\text{ kPa}\) (conservative design worst-case).
+- **Dead volume:** Compressed bellows cavity (`175.3 mL`) + manifold (`~6 mL`) + `~800 mm` of `6 mm` ID tubing (`22.6 mL`) = `~204 mL`.
+- **Isothermal compression loss at worst-case `3.5 kPa`:** \((204 + 110) \times \frac{3.5}{101.3} \approx \mathbf{10.8\text{ mL}}\).
+- **Slow-leak bleed during a `0.8 s` inhale** (at `~6 mL/s` tuned leak): **`~4.8 mL`**.
+- **Required bellows swept volume:** `83.1 + 10.8 + 4.8 = 98.7 mL` (paraboloid) to `126.3 mL` (ellipsoid upper bound).
+
+#### CAD-Verified Bellows Displacement (`A01_lung_bellows_tpu.stl`)
+- **Geometry:** 7 accordion pleats, outer `150 x 28 mm` (cuff `152 x 30 mm`), pleat depth `6.0 mm` (inner `138 x 16 mm`), `1.2 mm` TPU 95A wall, extended length `108 mm`, compressed length `64 mm` (**stroke `S = 44.0 mm`**, crank radius `r_c = 22.0 mm`).
+- **Overhang angle:** `42.9 deg` from vertical — prints **100% support-free** standing upright on the A1 Mini.
+- **Exact `manifold3d` internal cavity volumes:**
+  - Extended internal volume: **`297.57 mL`**
+  - Compressed internal volume: **`175.34 mL`**
+  - **Swept displacement:** **`122.23 mL`** (`A_eff = 27.78 cm^2`)
+  - Margin: **1.47x** over paraboloid lung volume (`83.1 mL`), covers the full compliance + bleed budget with margin to spare.
+
+---
+
+### 2.3 Breathing-Cycle Shaping & Out-of-Phase Distribution
+
+![Breathing Cycle & Torque Margin Plots](renders/engineering_plots.png)
+
+1. **Fast inhale -> slow exhale -> pause** (firmware + pneumatic shaping):
+   - **Inhale (`0..180 deg` crank):** Motor runs fast (`60–85%` PWM, `0.6–1.4 s`), compressing the bellows and driving air into both lungs faster than the slow-leak needle valve can bleed.
+   - **Hold / Peak (`~180 deg`):** Brief `0.15–0.4 s` firmware dwell at bottom-dead-center.
+   - **Slow Exhale (`180..360 deg`):** Motor returns slowly (`25–40%` PWM) while the **M6 adjustable slow-leak needle valve (`A09` in `A08`)** bleeds residual pressure smoothly to atmospheric, preventing vacuum-suck collapse of the silicone lungs and keeping baseline pressure drift-free over hours of operation.
+   - **Pause (`0 deg`):** Variable `0.5–2.5 s` dwell (shortens to `<0.2 s` in `TENSE` state; freezes indefinitely during `STARTLE`).
+2. **Natural out-of-phase lung breathing:**
+   - The `A08` Y-manifold has a full-bore `6 mm` ID branch to the Big Lung and an **M5 phase-lag restrictor thumbscrew** intersecting the Small Lung branch. Turning the screw partially into the channel adds gentle laminar flow resistance, delaying Small Lung inflation by `~0.25–0.45 s` behind the Big Lung with zero extra motors.
+3. **Torn-trachea integration:**
+   - `A08` includes a third `10 mm` barbed stub angled upper-right toward `(640, 300)` that is **internally solid-plugged**. The organic trachea tube clamps onto this stub and runs toward the throat before terminating in a jagged torn end — visually unified with the real airway without leaking a single mL of air.
+
+---
+
+### 2.4 Crank Torque & Low-RPM Anti-Stall Margin
+
+Peak axial load on the bellows platen during compression:
+- **Pneumatic force** (\(F_p = \Delta P \cdot A_{\text{eff}}\)):
+  - Nominal (`1.0 kPa`, Shore 00-30): `2.78 N`
+  - Worst-case (`3.5 kPa`, Shore 10A): `9.72 N`
+- **TPU 95A pleat elastic resistance** (`1.2 mm` wall, 7 pleats, conservative estimate — `NEEDS PHYSICAL TEST`): `4.5 N` nominal / `6.0 N` worst-case.
+- **Dual M4 guide-rod + clevis friction** (PTFE-greased PETG on stainless rods, \(\mu \approx 0.12\)): `1.2–1.5 N`.
+- **Total peak axial force:** `8.5 N` nominal / `17.2 N` worst-case.
+- **Peak crank torque** (\(T = F \cdot r_c \cdot \sin\theta \cdot (1 + \frac{r_c}{L}\cos\theta)\), with `r_c = 0.022 m`, `L = 0.070 m`, occurring near \(\theta \approx 105^\circ\)):
+  - Nominal peak torque: **`0.115 N·m`** (conservative 100%-force bound `0.187 N·m`)
+  - Worst-case peak torque: **`0.220 N·m`** (conservative 100%-force bound `0.379 N·m`)
+
+**Recommended Drive Motor (`UNVERIFIED` live listing — verify price/stock at Core Electronics / Jaycar / AliExpress before purchase):**
+- **12V JGA25-370 DC metal-gear motor, 45–60 RPM rated** (`4 mm` D-shaft, typical rated torque `~0.40 N·m`, stall torque `~1.4 N·m`; est. A$12–20 — `UNVERIFIED`).
+- Coupled via **2:1 herringbone reduction** (`A05` 12T -> `A04` 24T, 85% mesh efficiency):
+  - Max crank speed: `22.5–30 RPM` (covers `TENSE` fast breathing up to 30 breaths/min).
+  - Rated crank torque: **`0.68 N·m`** (**3.1x** worst-case peak `0.22 N·m`).
+  - Available torque at **35% PWM slow irregular crawl**: **`~0.83 N·m`** (**3.8x** worst-case peak).
+  - **Firmware anti-stall rule:** Whenever starting from a dead stop (after a `STARTLE` freeze or idle pause), apply a `20 ms` kick-start pulse at `60%` PWM before dropping to the target crawl PWM so static friction never stalls the crank.
+
+---
+
+### 2.5 Noise Mitigation (Hard Requirement)
+
+| Noise Source | Engineering Mitigation Built Into CAD / Assembly |
+|---|---|
+| Air hiss at manifold/fittings | Oversized `10 mm` ID main port & `6 mm` ID lung branches keep peak air velocity `< 2.1 m/s` (laminar, inaudible). Multi-ribbed barbs + mini spring/worm clamps eliminate micro-leaks. |
+| Bleed valve whistle | `A08` needle-valve vents into a side chamber — stuff a `5 mm` pinch of open-cell aquarium sponge/foam into the `Ø4 mm` side vent hole to muffle any high-frequency hiss. |
+| Gear clatter | `A04` & `A05` use **20° double-helical (herringbone) involute teeth** with `0.25 mm` FDM backlash; lubricate lightly with silicone or PTFE grease. |
+| Bellows slap / end-stop thump | `A01` pleats stay between `7.7 mm` and `14.0 mm` pitch (never bottom out flat); add `2 mm` craft-foam pads on `A02` top/bottom stops if needed. |
+| Guide-rod squeak | Print `A03` in PETG, ream `Ø4.4 mm` guide bores cleanly, and grease M4 stainless rods with dry PTFE or silicone grease. |
+| Motor whine | Mount JGA25-370 behind the MDF backing board on `2 mm` TPU/rubber isolation washers; drive with `>= 20 kHz` ultrasonic PWM (ESP32 LEDC). |
+
+![Part A Components](renders/part_a_components.png)
+
+---
+
+## 3. Part B — Throat Voice Machinery, Silent Strain & Closed Artery Valve
+
+![Part B Throat Voice Machinery Assembly](renders/ASM_throat_voice_views.png)
+
+### 3.1 Elaborate Disconnected Voice Machine (`B01–B05`)
+Mounted beside the exiled throat at `(872, 350)`, total assembled envelope **`84.0 x 72.1 x 32.1 mm`** (fits the `~80 x 60 x 40 mm` steampunk-organ aesthetic):
+- **`B01` Chassis Base (`78 x 58 x 15 mm`, PETG):** Riveted cast-iron-style frame with integral pulley axle bosses, mini-bellows pedestal, reed-box pad, and 4x M3 board mounting holes.
+- **`B02` Mini Voice Bellows (`30 x 20 x 34 mm`, TPU 95A):** 5 fine accordion pleats (`1.0 mm` wall, support-free), oriented vertically along `Y` on the right side of the chassis.
+- **`B03` Steampunk Organ Reed Box (`51 x 42.5 x 25.6 mm`, PETG):** Ribbed windchest with bolted front inspection cover, **4 graduated organ-pipe resonator stubs** (with carved organ mouths), side wind-duct to the mini bellows, and a **`10 mm` barbed + flanged trachea airway port** pointing upper-left toward the torn trachea run.
+- **`B04` Pulleys & Linkage Kit (PETG):** `Ø28 mm` 6-spoke drive pulley, `Ø20 mm` 5-spoke driven pulley with eccentric crank pin (`r = 5.5 mm`), mini-bellows cap plate, and `24 mm` connecting link showing how the driven pulley *would* pump the mini bellows into the reed box if connected.
+- **`B05` Slipped Slack Belt (TPU 95A):** Modeled as a `Ø3.1 mm` cord draped loosely around the lower-left drive pulley, slipped completely off the driven pulley rim, and hanging in a gravity catenary loop. *Zero-print alternative:* drape a standard `3 mm x Ø55 mm ID` Buna-N O-ring (`UNVERIFIED` local listing — typically A$1–3 at Bunnings plumbing aisle or eBay AU) in the same slipped-off pose.
+
+### 3.2 Silent Live Movement — Throat Strain ("The Scream You Don't Hear")
+- **`B06` Plated-Shut Throat Collar (`54 x 70.4 x 42 mm`, PETG):** Two curved industrial armor plates straddling the `~30 mm` OD silicone throat tube. The upper plate bolts rigidly to the board; the lower jaw-like constriction plate hinges on an M3 pin on its left side and has a drive tab extending through a `12 x 16 mm` slot in the backing board.
+- **`B07` Rear Servo & Silent Eccentric Cam (`76.5 x 47 x 14 mm`, PETG):** Mounts a standard 9g micro-servo (`SG90` / `MG90S`, `23 x 12.5 mm` body) inside the `30 mm` rear service cavity. The `3.5 mm`-throw eccentric cam bolts onto a stock servo horn and drives the `38 mm` guided pushrod to constrict the throat collar by **`3.5 mm`** when `TENSE`.
+- **Silence protocol:** Ramp servo angle slowly in firmware (`15–25 deg/s`, `0.6–1.0 s` squeeze) and isolate the bracket with a `1 mm` foam pad behind the MDF board; the silicone throat absorbs all mechanical backlash.
+
+### 3.3 Closed Throat-Artery Valve Wheel (`B08`)
+- **`B08` Artery Valve Assembly (`59.5 x 32.9 x 32.7 mm` print plate; assembled `30 x 30 x 36 mm`, PETG):**
+  - Pipe-branch saddle bonnet sized for `12 mm` OD rigid clear pipe (Pipe Highway branch; add one wrap of black electrical tape if clamping onto `10 mm` OD flexible tube).
+  - Hex packing nut + short stem (screwed fully down to read unmistakably as **CLOSED**).
+  - `Ø30 mm` 6-spoke scalloped industrial handwheel secured with one `M3 x 12 mm` bolt. Paint weathered oxide-red or dark gunmetal with grime wash.
+
+![Part B Components](renders/part_b_components.png)
+
+---
+
+## 4. Print Settings (Bambu Lab A1 Mini — `180 x 180 x 180 mm`)
+
+| Material | Parts | Nozzle / Layer | Walls / Infill | Supports | Key Notes |
+|---|---|---|---|---|---|
+| **TPU 95A** | `A01`, `B02`, `B05` | `0.4 mm` / `0.16 mm` | 3 walls (`1.2 mm` solid) / 100% | **None** | Dry filament first! Slow print (`25–35 mm/s`), `0.5 mm` retraction, `Seam = Aligned` on rear face of `A01` for airtight pleats. |
+| **PETG** | `A02–A10`, `B01`, `B03`, `B04`, `B06–B08` | `0.4 mm` / `0.20 mm` | 4 walls / 25% gyroid | **None** (except light tree support under `A08` side barbs if drooping) | Print `A04`/`A05` gears at `0.16 mm` layer height for silent herringbone teeth. |
+
+---
+
+## 5. Hardware BOM (Fasteners & Tubing)
+
+*Note: Costs below are rough Australian retail estimates (`UNVERIFIED` — confirm exact listings at Bunnings / Jaycar / Core Electronics / AliExpress before purchase).*
+
+- **Guide rods (2x):** `M4 x 140 mm` stainless steel smooth rod or threaded rod (smooth preferred; Bunnings / eBay AU, ~A$3–6 `UNVERIFIED`)
+- **Tubing:**
+  - `12 mm ID` (or `10 mm ID` stretched warm) flexible silicone/PVC tube, `~60 mm` short coupler from `A02` base barb to `A08` manifold inlet
+  - `6 mm ID x 9 mm OD` soft silicone tubing, `~1.0 m` total for Big Lung + Small Lung bronchi (covered in tissue-textured sleeve later)
+  - `10 mm ID` tubing stub (`~250 mm`) for the decorative torn trachea run
+- **Clamps:** 4x mini spring hose clips or zip-ties for barbed fittings
+- **Fasteners:**
+  - `16x M3 x 12 mm` bolts + nuts (bellows `A10` cuff clamp rings, 8 bottom + 8 top)
+  - `6x M3 x 10 mm` screws (voice machine `B01`, reed box `B03`, valve wheel `B08`, throat hinge `B06`)
+  - `4x M4 x 16 mm` bolts + nyloc nuts (crank pin, rocker ends, pushrod clevis)
+  - `2x M5 x 25 mm` shoulder bolts / shafts (crank gear `A04` & walking-beam `A06` pivots into backing board)
+  - `4x M4 x 20 mm` wood/MDF screws (mount `A02` frame & `A08` manifold to backing board)
+  - `1x M3 x 6 mm` setscrew (`A05` pinion to motor D-shaft)
+  - `2x M2 x 8 mm` screws (mount `B07` eccentric cam to 9g servo horn)
+- **Lubricant:** Silicone grease or PTFE dry lube (Bunnings, ~A$8 `UNVERIFIED`)
+
+---
+
+## 6. Assembly Steps
+
+### Part A — Lung Drive
+1. **Seal & Clamp Bellows:** Place `A01` TPU bellows bottom cuff onto `A02` base frame (`Y = 0`), lay one `A10` clamp ring on top, and tighten `8x M3 x 12` bolts evenly in a star pattern (add a thin smear of neutral-cure silicone sealant if bench test shows any seam weep).
+2. **Install Guides & Platen:** Slide the two greased `M4 x 140 mm` guide rods through `A02` top retainer blocks, through `A03` moving platen bushings, and into `A02` base sockets. Clamp `A01` top cuff to `A03` with the second `A10` clamp ring (`8x M3 x 12`). Confirm platen slides smoothly by hand with zero bind.
+3. **Mount Gear & Linkage:** Bolt `A02` to the backing board at `(554, 280)`. Mount the JGA25-370 motor behind the board at `(384.85, 330)` with its `4 mm` D-shaft protruding through; secure `A05` pinion with M3 setscrew. Mount `A04` crank gear on an M5 shaft at `(430, 330)` meshing smoothly with `A05`. Mount `A06` walking-beam rocker on an M5 pivot at `(492, 400)`. Connect `A07` `70 mm` conrod (crank pin -> rocker left arm) and `66 mm` pushrod (rocker right arm -> `A03` clevis) with M4 bolts + nyloc nuts (tighten to snug-free pivot, not crushed).
+4. **Plumb Airway Manifold:** Mount `A08` at `(554, 188)`. Couple `A02` bottom barb to `A08` top inlet with a short `~40 mm` length of `12 mm` ID tubing + clamps. Thread `A09` M6 leak needle into the left boss and M5 phase-lag screw into the front boss. Tuck a `5 mm` pinch of open-cell foam into the `Ø4 mm` muffler vent hole.
+
+### Part B — Throat Voice Machine & Strain Collar
+1. **Assemble Voice Machine:** Mount `B03` reed box onto `B01` chassis left pad (M3 screw from rear). Glue/seat `B02` mini bellows onto right pedestal and glue top cap plate (`B04`). Install drive (`Ø28`) and driven (`Ø20`) pulleys on M4 screws; snap `24 mm` link between driven pulley eccentric pin and mini-bellows cap pin. Drape `B05` TPU slipped belt over the drive pulley and hanging slack off the driven pulley. Bolt chassis to board at `(872, 350)`.
+2. **Assemble Silent Throat Strain:** Cut a `12 x 16 mm` slot in the MDF backing board at `(855, 470)` for the `B07` pushrod. Bolt `B06` fixed upper armor plate over the silicone throat tube; hinge the pivoting jaw plate on an M3 pin with its drive tab aligned to the slot. On the rear of the board, mount `B07` servo bracket + 9g servo + eccentric cam + pushrod connected to the jaw tab. Test slow-ramp `0..90 deg` travel (`3.5 mm` constriction) before final tightening.
+3. **Install Closed Artery Valve:** Slip `B08` bonnet saddle over the `12 mm` OD throat-artery branch at `(770, 310)`, secure handwheel onto the short stem with `M3 x 12`, and add a dab of glue so it stays visually locked **CLOSED**.
+
+---
+
+## 7. Pre-Installation Bench Test Procedure (Before Installing Silicone Lungs)
+
+Perform all 5 checks on the workbench *before* casting or attaching the final silicone lungs:
+
+1. **Bellows Airtightness Check (Soap-Bubble Test):**
+   - Plug both `6 mm` lung outlets on `A08` with short folded-over tubes + clamps, and screw the M6 leak needle (`A09`) fully closed.
+   - Compress `A03` moving platen halfway down by hand and hold for `10 s`. You should feel steady pneumatic spring-back.
+   - Brush soapy water over the `A01` TPU pleat seams and `A10` cuff joints: **zero bubbles** should appear. (If pleats weep, bump TPU flow rate `+4%` and re-print `A01`.)
+2. **Swept Volume Verification (Water Displacement or Syringe Test):**
+   - Connect one `6 mm` outlet to an inverted water-filled `250 mL` measuring jug submerged in a bowl (plug the second outlet, close leak valve).
+   - Cycle the crank through one full compression stroke (`44 mm`): confirm **`>= 105 mL`** of air displaced into the jug (target `~115–122 mL`).
+3. **Dummy-Lung Inflation & Exhale Shaping Test:**
+   - Slip two cheap nitrile gloves (fingers knotted) or `~100 mm` balloons onto the two `6 mm` lung outlets as dummy lungs.
+   - Run the motor at `60%` PWM for `1.0 s` inhale, then `30%` PWM return. Open the `A09` M6 leak needle `1/4` turn at a time until the dummy lungs deflate smoothly over `2.5–3.5 s` without sucking concave.
+   - Turn the `A09` M5 phase-lag screw inward until the Small Lung dummy clearly lags `~0.3 s` behind the Big Lung dummy.
+4. **Low-RPM Anti-Stall Stress Test:**
+   - With a simple water-column U-tube manometer (clear tube taped to a ruler with `35 cm` water = `3.4 kPa` worst-case back-pressure) on one branch, step motor PWM down to `35%` and verify the crank completes 10 consecutive revolutions without stalling, including dead-stop restarts with the `20 ms / 60%` kick-start pulse.
+5. **Quietness Audit (Room-Level):**
+   - Run the complete Part A assembly + Part B throat strain servo from `1.5 m` away in a quiet bedroom. Confirm: no gear clatter, no air hiss from `A08` muffler, no bellows end-stop slap, and silent throat constriction.
+
+---
+
+## 8. STL Validation Results (100% Pass)
+
+All files independently validated after writing to disk using `trimesh 5.2.5` + `manifold3d 4.0.0`.
+
+### Part A — `cad/pneumatics/stl/lung_drive/`
+| File | Material | BBox `X x Y x Z` (mm) | Volume (`cm^3`) | Triangles | Watertight / Manifold | Fits A1 Mini (`<=180`) |
+|---|---|---:|---:|---:|:---:|:---:|
+| `A01_lung_bellows_tpu.stl` | TPU 95A | `152.0 x 30.0 x 108.0` | `47.36` | `8,416` | PASS | PASS |
+| `A02_bellows_base_frame_petg.stl` | PETG | `174.0 x 163.0 x 28.0` | `108.56` | `2,408` | PASS | PASS |
+| `A03_bellows_moving_platen_petg.stl` | PETG | `174.0 x 27.0 x 28.0` | `49.73` | `924` | PASS | PASS |
+| `A04_crank_drive_gear_24t_petg.stl` | PETG | `64.8 x 64.8 x 20.0` | `25.11` | `26,916` | PASS | PASS |
+| `A05_motor_pinion_12t_petg.stl` | PETG | `34.8 x 34.8 x 18.0` | `8.16` | `13,256` | PASS | PASS |
+| `A06_walking_beam_rocker_petg.stl` | PETG | `138.0 x 22.0 x 14.0` | `22.68` | `840` | PASS | PASS |
+| `A07_conrod_and_pushrod_petg.stl` | PETG | `82.0 x 31.5 x 6.0` | `9.12` | `776` | PASS | PASS |
+| `A08_airway_y_manifold_petg.stl` | PETG | `67.0 x 62.7 x 26.0` | `32.28` | `4,676` | PASS | PASS |
+| `A09_leak_valve_needle_knob_petg.stl` | PETG | `38.3 x 17.8 x 24.0` | `2.98` | `1,208` | PASS | PASS |
+| `A10_bellows_clamp_ring_petg.stl` | PETG | `152.0 x 30.0 x 4.0` | `8.71` | `960` | PASS | PASS |
+
+### Part B — `cad/pneumatics/stl/throat_voice/`
+| File | Material | BBox `X x Y x Z` (mm) | Volume (`cm^3`) | Triangles | Watertight / Manifold | Fits A1 Mini (`<=180`) |
+|---|---|---:|---:|---:|:---:|:---:|
+| `B01_voice_chassis_base_petg.stl` | PETG | `78.0 x 58.0 x 15.0` | `28.74` | `2,098` | PASS | PASS |
+| `B02_voice_mini_bellows_tpu.stl` | TPU 95A | `30.0 x 20.0 x 34.0` | `3.23` | `5,568` | PASS | PASS |
+| `B03_voice_reed_box_petg.stl` | PETG | `51.0 x 42.5 x 25.6` | `18.79` | `2,904` | PASS | PASS |
+| `B04_voice_pulleys_and_linkage_petg.stl` | PETG | `67.5 x 55.0 x 13.0` | `8.11` | `3,812` | PASS | PASS |
+| `B05_voice_slipped_belt_tpu.stl` | TPU 95A | `47.5 x 32.7 x 5.6` | `0.81` | `1,512` | PASS | PASS |
+| `B06_throat_strain_collar_petg.stl` | PETG | `54.0 x 70.4 x 42.0` | `26.29` | `1,144` | PASS | PASS |
+| `B07_throat_servo_cam_mount_petg.stl` | PETG | `76.5 x 47.0 x 14.0` | `13.43` | `1,040` | PASS | PASS |
+| `B08_artery_valve_wheel_petg.stl` | PETG | `59.5 x 32.9 x 32.7` | `8.39` | `1,764` | PASS | PASS |
+
+### Reference Assemblies (Visual / Integration Only — Not Printed as One Piece)
+| File | BBox `X x Y x Z` (mm) | Triangles | Watertight |
+|---|---:|---:|:---:|
+| `ASM_lung_drive_complete.stl` | `273.5 x 252.7 x 31.0` | `59,312` | PASS |
+| `ASM_throat_voice_complete.stl` | `84.0 x 72.1 x 32.1` | `15,870` | PASS |
+| `ASM_artery_valve_complete.stl` | `30.0 x 30.0 x 36.0` | `1,532` | PASS |
+
+---
+
+## 9. Honest Risks & First-Article Print Tests Needed
+
+1. **TPU 95A airtightness & fatigue life (`A01`):** FDM TPU pleats can develop pinhole leaks at the Z-seam or crack after tens of thousands of cycles if filament is damp or layer adhesion is weak. *Mitigation:* dry TPU before printing, test-print a 2-pleat slice first, and keep a fallback plan of a printed PETG piston + silicone O-ring if long-term TPU fatigue appears.
+2. **Thread tapping on `A08` leak/phase bosses:** `A08` provides pilot bores (`5.2 mm` for M6, `4.3 mm` for M5) intended to be tapped or heat-set with brass inserts (`M6` / `M5`) so `A09` screws seal cleanly without wobble; verify thread fit on a test print.
+3. **Herringbone backlash (`0.25 mm`) on A1 Mini:** Every printer's PETG extrusion varies slightly. Test-print `A05` + a 10-tooth sector of `A04` first to confirm silent, bind-free mesh at `45.15 mm` center distance before committing to the full assembly.
+4. **Coordinate handoff with W5 (Gear Field):** `A04` sits at W5's exact `(430, 330)` anchor (`m=2.5, Z=24`). Confirm with W5 that `A05` at `(384.85, 330)` does not collide with any neighboring mid-plane gear; `A05` can be rotated to any angle around `(430, 330)` at radius `45.15 mm` without changing any CAD part!
+5. **Silicone lung wall thickness:** Actual inflation pressure depends strongly on the builder's silicone shore hardness and cast thickness; keep lung membranes `1.5–2.0 mm` in Shore 00-30 / 10A so peak pressure stays well below `3.5 kPa`.
