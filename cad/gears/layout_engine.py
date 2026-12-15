@@ -164,10 +164,17 @@ class GearLayoutBuilder:
                 if d < (r_outer + g.r_outer + MIN_CLEARANCE):
                     return False
             elif avoid_cross_plane_shafts and d >= 0.5:
-                if plane > g.plane and d < (g.r_outer + 3.5):
+                # 6.5 mm covers Ø12 mm printed shaft spacer flange (6.0 mm radius) + 0.5 mm clearance
+                if plane > g.plane and d < (g.r_outer + 6.5):
                     return False
-                if plane < g.plane and d < (r_outer + 3.5):
+                if plane < g.plane and d < (r_outer + 6.5):
                     return False
+        if avoid_cross_plane_shafts and plane >= 1:
+            # Keep Plane 1/2 shaft holes clear of the 11 mm solid perimeter rim of 6x4 Plate 1/2 tiles
+            tx = (x - 12.0) % (890.0 / 6.0)
+            ty = ((610.0 - y) - 12.0) % (586.0 / 4.0)
+            if tx < 14.0 or tx > (890.0 / 6.0 - 14.0) or ty < 14.0 or ty > (586.0 / 4.0 - 14.0):
+                return False
         return True
 
     def add_gear(self, node: GearNode, force: bool = False) -> GearNode:
@@ -564,9 +571,9 @@ def build_layout() -> GearLayoutBuilder:
     b.try_add_near_angle("M3_30_bc7_bot_e2", "M3_29_bc6_bot_e", 18, [5, -5, 15, -15])
     b.try_add_near_angle("M3_31_bc8_mid", "M3_25_bc2", 18, [95, 85, 105, 75])
 
-    # Coaxial Plane 1 depth layer in bottom-center void
-    if "M3_25_bc2" in b.gears:
-        b.add_coaxial("M3_32_p1_bc1", "M3_25_bc2", new_plane=1, module=2.0, teeth=18,
+    # Coaxial Plane 1 depth layer in bottom-center void (hosted on M3_26_bc3 to clear 6x4 tile rim)
+    if "M3_26_bc3" in b.gears:
+        b.add_coaxial("M3_32_p1_bc1", "M3_26_bc3", new_plane=1, module=2.0, teeth=18,
                       helix_sign=-1, role="compound_upper",
                       notes="W29 Plane 1 depth layer in bottom-center void")
         b.try_add_near_angle("M3_33_p1_bc2", "M3_32_p1_bc1", 22, [120, 110, 130, 100],
