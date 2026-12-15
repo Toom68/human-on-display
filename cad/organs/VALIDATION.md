@@ -16,8 +16,8 @@
 | flesh/F4_drape_master.stl | True | True | 6.951 | 75.6 x 78.6 x 9.13 | 33360 | True |
 | flesh/F4_drape_press_mould_lower.stl | True | True | 72.772 | 103.8 x 106.8 x 12.55 | 18710 | True |
 | flesh/F4_drape_press_mould_upper.stl | True | True | 130.591 | 103.8 x 106.8 x 13.4 | 26536 | True |
-| heart/heart_master_hollow_6mm.stl | True | True | 88.651 | 94.4 x 140.0 x 39.91 | 94672 | True |
-| heart/heart_master_solid.stl | True | True | 168.07 | 94.4 x 140.0 x 39.91 | 60796 | True |
+| heart/heart_master_hollow_6mm.stl | True | True | 88.444 | 94.4 x 140.0 x 40.0 | 93718 | True |
+| heart/heart_master_solid.stl | True | True | 168.275 | 94.4 x 140.0 x 40.0 | 60782 | True |
 | lungs/lung_L_small_backing_plate.stl | True | True | 47.679 | 94.8 x 130.4 x 23.0 | 5968 | True |
 | lungs/lung_L_small_clamp_collar.stl | True | True | 28.442 | 83.2 x 132.4 x 8.0 | 6438 | True |
 | lungs/lung_L_small_master_hollow_2p5mm.stl | True | True | 37.937 | 81.6 x 130.8 x 26.03 | 92406 | True |
@@ -28,9 +28,9 @@
 | lungs/lung_R_big_master_hollow_2p5mm.stl | True | True | 58.787 | 103.6 x 171.2 x 30.02 | 170408 | True |
 | lungs/lung_R_big_master_hollow_3p0mm.stl | True | True | 65.811 | 103.6 x 171.2 x 30.02 | 168172 | True |
 | lungs/lung_R_big_master_solid.stl | True | True | 186.768 | 103.6 x 171.2 x 30.02 | 90926 | True |
-| moulds_heart/heart_mould_block.stl | True | True | 739.26 | 125.6 x 171.2 x 43.91 | 66162 | True |
-| moulds_heart/heart_mould_lid_core_6mm.stl | True | True | 206.213 | 125.6 x 171.2 x 38.29 | 38410 | True |
-| moulds_heart/heart_mould_lid_solid.stl | True | True | 127.951 | 125.6 x 171.2 x 11.0 | 4912 | True |
+| moulds_heart/heart_mould_block.stl | True | True | 740.944 | 125.6 x 171.2 x 44.0 | 66058 | True |
+| moulds_heart/heart_mould_lid_core_6mm.stl | True | True | 206.634 | 125.6 x 171.2 x 38.61 | 37492 | True |
+| moulds_heart/heart_mould_lid_solid.stl | True | True | 127.95 | 125.6 x 171.2 x 11.0 | 4910 | True |
 | moulds_lung_L_small/lung_L_small_mould_block.stl | True | True | 434.283 | 112.8 x 162.0 x 30.04 | 56920 | True |
 | moulds_lung_L_small/lung_L_small_mould_lid_core2p5.stl | True | True | 161.206 | 112.8 x 162.0 x 29.53 | 45036 | True |
 | moulds_lung_L_small/lung_L_small_mould_lid_core3p0.stl | True | True | 157.46 | 112.8 x 162.0 x 29.03 | 43330 | True |

@@ -13,8 +13,11 @@ ZCUT = -2.0             # cut plane depth in source-at-130mm frame (keeps vessel
 MIRROR = True           # LAYOUT.md wants apex down-LEFT; anatomical anterior view has apex down-right
 WALL = 6.0              # hollow skin wall (mm)
 BOARD_C = (190.0, 240.0)  # LAYOUT.md heart centre (Y-down)
-RIB_Y_BOARD = [238.0, 251.0, 264.0, 277.0]  # W15 rib planes R4..R7 (origin/w15-ribcage RIBCAGE.md)
-RIB_X_END = 30.0        # grooves run from left silhouette to x_local=+30 (ribs arch from left spine)
+# W15 ribcage (origin/w15-ribcage-devin cad/ribcage/scad): ACTIVE_RIB_YS = [46,20,-6,-32] (local Y-up) -> board y = 240 - Y;
+# ribs pivot at local x = -54 and arch rightward; Bezier/polyline tip U = 80/95/90/78 -> tip local x = U - 54.
+RIB_Y_BOARD = [194.0, 220.0, 246.0, 272.0]
+RIB_X_END = [26.0, 41.0, 36.0, 24.0]
+RIB_IDS = ['L1_upper', 'L2_main_clamp', 'L3_mid', 'L4_bent_misfit']
 GROOVE_D, GROOVE_W = 1.2, 6.0
 
 
@@ -54,7 +57,7 @@ def build():
         row = int(round((yl - oy) / RES))
         cols = np.nonzero(org[row])[0]
         xl0 = ox + RES * cols.min() + 2.0
-        xl1 = min(RIB_X_END, ox + RES * cols.max() - 2.0)
+        xl1 = min(RIB_X_END[n] - 2.0, ox + RES * cols.max() - 2.0)
         xs = np.clip(X, xl0, xl1)
         d = np.hypot(X - xs, Y - yl)
         taper = np.clip((xl1 - X) / 8.0, 0, 1) * np.clip((X - xl0 + 2) / 4.0, 0, 1)
@@ -82,13 +85,13 @@ def build():
                'footprint bbox centre, X right, Y DOWN (LAYOUT.md convention), Z forward off board (flange back = 0). '
                'board = LAYOUT.md Y-down board coords (heart centre (190,240)). STL files are exported Y-UP: '
                'stl_y = -local_y.', groove_depth_mm=GROOVE_D, groove_width_mm=GROOVE_W,
-               rib_source='origin/w15-ribcage cad/ribcage/RIBCAGE.md rib planes y=238/251/264/277 (R4..R7)',
+               rib_source='origin/w15-ribcage-devin cad/ribcage/scad/ribcage_params.scad ACTIVE_RIB_YS=[46,20,-6,-32] (Y-up local) -> board y 194/220/246/272; tips from ribcage_parts.scad RIB1-4_PTS',
                mirrored_from_anatomical=MIRROR, grooves=[])
     from scipy.ndimage import map_coordinates
     for n, yb, yl, xl0, xl1 in lines:
         xs = np.arange(xl0, xl1 + 1e-6, 2.0)
         zs = map_coordinates(H, [(yl - oy) / RES * np.ones_like(xs), (xs - ox) / RES], order=1)
-        out['grooves'].append(dict(id=f'RIB_R{4+n}', board_y=yb, points_local=[[round(float(a), 2), round(yl, 2), round(float(z), 2)] for a, z in zip(xs, zs)],
+        out['grooves'].append(dict(id=RIB_IDS[n], board_y=yb, points_local=[[round(float(a), 2), round(yl, 2), round(float(z), 2)] for a, z in zip(xs, zs)],
                                    points_board=[[round(float(a + BOARD_C[0]), 2), yb, round(float(z), 2)] for a, z in zip(xs, zs)]))
     write_json('heart_rib_grooves.json', out)
     info = dict(k_depth=float(k), footprint_w=float(RES * (ii.max() - ii.min())), footprint_h=float(RES * (jj.max() - jj.min())),

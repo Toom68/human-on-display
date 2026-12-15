@@ -174,13 +174,13 @@
    "file": "heart/heart_master_hollow_6mm.stl",
    "watertight": true,
    "winding_consistent": true,
-   "volume_cm3": 88.651,
+   "volume_cm3": 88.444,
    "bbox_mm": [
     94.4,
     140.0,
-    39.91
+    40.0
    ],
-   "triangles": 94672,
+   "triangles": 93718,
    "fits_a1_mini": true,
    "manifold3d_ok": true
   },
@@ -188,13 +188,13 @@
    "file": "heart/heart_master_solid.stl",
    "watertight": true,
    "winding_consistent": true,
-   "volume_cm3": 168.07,
+   "volume_cm3": 168.275,
    "bbox_mm": [
     94.4,
     140.0,
-    39.91
+    40.0
    ],
-   "triangles": 60796,
+   "triangles": 60782,
    "fits_a1_mini": true,
    "manifold3d_ok": true
   },
@@ -342,13 +342,13 @@
    "file": "moulds_heart/heart_mould_block.stl",
    "watertight": true,
    "winding_consistent": true,
-   "volume_cm3": 739.26,
+   "volume_cm3": 740.944,
    "bbox_mm": [
     125.6,
     171.2,
-    43.91
+    44.0
    ],
-   "triangles": 66162,
+   "triangles": 66058,
    "fits_a1_mini": true,
    "manifold3d_ok": true
   },
@@ -356,13 +356,13 @@
    "file": "moulds_heart/heart_mould_lid_core_6mm.stl",
    "watertight": true,
    "winding_consistent": true,
-   "volume_cm3": 206.213,
+   "volume_cm3": 206.634,
    "bbox_mm": [
     125.6,
     171.2,
-    38.29
+    38.61
    ],
-   "triangles": 38410,
+   "triangles": 37492,
    "fits_a1_mini": true,
    "manifold3d_ok": true
   },
@@ -370,13 +370,13 @@
    "file": "moulds_heart/heart_mould_lid_solid.stl",
    "watertight": true,
    "winding_consistent": true,
-   "volume_cm3": 127.951,
+   "volume_cm3": 127.95,
    "bbox_mm": [
     125.6,
     171.2,
     11.0
    ],
-   "triangles": 4912,
+   "triangles": 4910,
    "fits_a1_mini": true,
    "manifold3d_ok": true
   },
