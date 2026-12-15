@@ -509,9 +509,13 @@ def make_needle_valve_body(
 ) -> m3d.Manifold:
     """
     Industrial brass-style inline needle valve body for 4 mm silicone capillary
-    return branches (lower-center/left manifold zone). Includes 2 mounting ears,
-    opposed 4 mm barbed ports, and a raised hex bonnet turret.
+    return branches (lower-center/left manifold zone). Uses a sealed-septum
+    full-bore pass-through conduit (flow bore at z=6.0 mm, 4.2 mm solid barrier
+    wall, blind upper stem pocket starting at z=11.5 mm) so the positive-
+    displacement peristaltic series loop cannot leak around the printed stem or
+    be accidentally dead-headed, while the T-bar knob turns freely.
     """
+    bore_z = 6.0
     core = m3d.Manifold.cube([body_len, body_w, body_h], center=False).translate(
         [-0.5 * body_len, -0.5 * body_w, 0.0]
     )
@@ -519,28 +523,28 @@ def make_needle_valve_body(
     flange = m3d.Manifold.cube([body_len - 4.0, body_w + 14.0, 3.5], center=False).translate(
         [-0.5 * (body_len - 4.0), -0.5 * (body_w + 14.0), 0.0]
     )
-    # Hex bonnet turret rising on +Z
+    # Hex bonnet turret rising on +Z (z=15..26 mm)
     turret = m3d.Manifold.cylinder(11.0, 7.5, 7.0, 6).translate([0.0, 0.0, body_h - 1.0])
-    # Opposed 4 mm barbed inlet/outlet nipples along +/- X
+    # Opposed 4 mm barbed inlet/outlet nipples along +/- X at z=bore_z
     barbs = m3d.Manifold.cylinder(body_len + 20.0, 0.5 * barb_od, 0.5 * barb_od, 24).rotate([0, 90, 0]).translate(
-        [-0.5 * (body_len + 20.0), 0.0, 0.5 * body_h]
+        [-0.5 * (body_len + 20.0), 0.0, bore_z]
     )
     for sx in (-1.0, 1.0):
         for off in (4.0, 8.0):
             ridge = (
                 m3d.Manifold.cylinder(2.0, 0.5 * barb_od + 0.7, 0.5 * barb_od, 24)
                 .rotate([0, 90 if sx > 0 else -90, 0])
-                .translate([sx * (0.5 * body_len + off), 0.0, 0.5 * body_h])
+                .translate([sx * (0.5 * body_len + off), 0.0, bore_z])
             )
             barbs = barbs + ridge
 
     body = core + flange + turret + barbs
 
-    # Internal flow bore + stem bore + mounting holes
+    # Sealed full-bore flow conduit (z=4.7..7.3 mm) + isolated blind stem pocket (z=11.5..27 mm)
     flow_bore = m3d.Manifold.cylinder(body_len + 24.0, 1.3, 1.3, 20).rotate([0, 90, 0]).translate(
-        [-0.5 * (body_len + 24.0), 0.0, 0.5 * body_h]
+        [-0.5 * (body_len + 24.0), 0.0, bore_z]
     )
-    stem_bore = m3d.Manifold.cylinder(body_h + 14.0, 3.1, 3.1, 24).translate([0.0, 0.0, 5.0])
+    stem_bore = m3d.Manifold.cylinder(body_h + 4.0, 3.1, 3.1, 24).translate([0.0, 0.0, 11.5])
     body = body - flow_bore - stem_bore
     for sy in (-1.0, 1.0):
         mh = m3d.Manifold.cylinder(6.0, 1.65, 1.65, 18).translate([0.0, sy * (0.5 * body_w + 3.8), -1.0])
@@ -549,11 +553,11 @@ def make_needle_valve_body(
 
 
 def make_needle_valve_knob(
-    stem_h: float = 16.0,
+    stem_h: float = 14.0,
     stem_r: float = 2.9,
     bar_len: float = 26.0,
 ) -> m3d.Manifold:
-    """Knurled T-bar / cross needle-valve adjustment knob mating with make_needle_valve_body."""
+    """Knurled T-bar / cross needle-valve knob seating in the sealed blind turret of make_needle_valve_body."""
     stem = m3d.Manifold.cylinder(stem_h, stem_r, stem_r, 24)
     collar = m3d.Manifold.cylinder(5.5, 6.2, 6.2, 16).translate([0.0, 0.0, stem_h - 1.5])
     tbar = m3d.Manifold.cylinder(bar_len, 2.6, 2.6, 20).rotate([0, 90, 0]).translate(

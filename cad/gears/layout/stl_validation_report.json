@@ -1045,25 +1045,25 @@
     },
     {
       "name": "mech_needle_valve_body.stl",
-      "vertices": 580,
-      "faces": 1172,
+      "vertices": 532,
+      "faces": 1072,
       "is_watertight": true,
       "is_winding_consistent": true,
       "is_volume": true,
-      "volume_mm3": 12167.3,
+      "volume_mm3": 12329.83,
       "extents_mm": [
         58.0,
         30.0,
         26.0
       ],
       "fits_a1_mini": true,
-      "euler_number": -6,
+      "euler_number": -4,
       "passed": true,
       "qty": 1,
       "used_by": [
         "MECH_needle_valve"
       ],
-      "file_size_kb": 57.3,
+      "file_size_kb": 52.4,
       "stl": "mech_needle_valve_body.stl"
     },
     {
@@ -1073,11 +1073,11 @@
       "is_watertight": true,
       "is_winding_consistent": true,
       "is_volume": true,
-      "volume_mm3": 1485.75,
+      "volume_mm3": 1433.51,
       "extents_mm": [
         32.6,
         12.4,
-        20.7
+        18.7
       ],
       "fits_a1_mini": true,
       "euler_number": 2,
