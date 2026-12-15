@@ -2,6 +2,10 @@
 
 **Status:** DIGITALLY VALIDATED (host C++17 unit tests + Python 2D visual simulator). **NEEDS PHYSICAL BENCH TEST** on actual ESP32 + PCA9685 + HLK-LD2450 + servos/motors.
 
+> **W26 / R2 Art-Direction Config Note (Recommended Default — User Confirms in Morning):**
+> - **4-Eye Default (Trapped Eye Disabled):** The firmware (`eyes.h`, `config.h`) keeps all 5 eye-personality code paths intact so W25/future builds never lose capability, **but the recommended default build configuration cuts the Trapped eye** (leave PCA9685 channel `7` `SERVO_TRAPPED_PAN` unpopulated / disabled in config; active eyes = **Dominant, REV4, Crossed-Out, Hidden**). This matches the user's original 3–4 eye brief, eliminates the W9 bellows / W5 gear collision at `(505, 250)`, and saves ~A$30 + 1–2 servos.
+> - **Behavioural Restraint Tuning Targets (`REVIEW_R2.md` P3-1, for W25):** Prefer reluctant/staggered eye-lock (Dominant locks after a beat, REV4 lags 1.5–2.5 s, occasional refusal), cap `lung_bpm_tense` at **16–20 bpm** (shallow, hitched, quiet suffocated gasps rather than 32–34 bpm noisy panting), and add occasional variable freeze holds (4–6 s) or non-response so the radar trigger cannot be "solved" in 30 seconds.
+
 ---
 
 ## 1. Platform Choice & Architecture

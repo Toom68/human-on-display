@@ -1,1 +1,27 @@
 On it — I'll inspect the repo, existing CAD/docs/sketches, and set up Blender headless to build the beauty renders, lighting study, and annotated composition diagram.
+
+Created PR: [W18: Beauty renders, dim-red lighting study, annotated diagram & Cycles pipeline](https://github.com/Toom68/human-on-display/pull/2)
+
+W18 beauty renders, dim-red lighting study, annotated booklet diagram, and reproducible headless Blender Cycles pipeline are ready in [PR #2](https://github.com/Toom68/human-on-display/pull/2).
+
+**Deliverables attached (all 1600px–2480px):**
+- **Hero gallery views (`1920x1280`):** 3/4 wall-mounted shot and moody front shot.
+- **4 close-ups (`1600x1200`):** heart + half-built ribcage (`V1`), dominant eye, pipe highway + barb/jubilee splices, and exiled throat corner (slipped voice belt, closed valve, torn trachea, REV 4 eye behind 5-tooth occluder).
+- **Lighting study:** internal dim-red dark-inlet render (`1920x1280`) + side-by-side comparison split (`1920x1356`).
+- **Annotated composition diagram (`2480x1460`):** orthographic top-view booklet map with 16 numbered callouts.
+
+**Honest CAD vs. procedural stand-in audit** (full details in <ref_file file="/home/ubuntu/repos/human-on-display/renders/RENDERS.md"/> and <ref_file file="/home/ubuntu/repos/human-on-display/renders/cad_audit.json"/>):
+- **Real CAD loaded (14 groups, 109 STL instances):** 65 verified W5 gears (`cad/gears/stl/`), W5 escapement/cam/worm/32x chain links, 3x W6 layer plates (`cad/structure/02_layer_plates/`), plus W7 eye housings (`dominant_housing.stl`, `trapped_housing.stl`) and W9 throat/valve assemblies (`ASM_artery_valve_complete.stl`, `ASM_throat_voice_complete.stl`) loaded from sibling branches `origin/w7-eyes` and `origin/w9-pneumatics`.
+- **Procedural stand-ins (9 groups):** dark planked board + Kmart frame/depth extension, silicone heart + ribcage, lungs + torn trachea, pleated TPU bellows (W9 bellows STL used a larger side-mounted envelope), 5 optical eyeballs/lids, clear pipe highway + fluid + splices, plated throat tissue, gunky flesh/blood finishing, and `STOP TALKING` plaque + placeholder marker notes.
+
+No web UI surface to test; scripts compile cleanly and all 9 renders were visually verified from Cycles output.Image  01_hero_gallery_3quarter.png
+Image  02_hero_front_moody.png
+Image  03_closeup_heart_ribcage.png
+Image  04_closeup_dominant_eye.png
+Image  05_closeup_pipe_highway.png
+Image  06_closeup_throat_corner.png
+Image  07_lighting_dark_inlets_red.png
+Image  08_lighting_comparison_split.png
+Image  09_annotated_composition_diagram.png
+
+W18 EXITED code 0

@@ -1,1 +1,72 @@
 W8 starting: will check GitHub push access, source CC0/CC-BY heart+lung models, then build half-relief masters, inflatable lung variants, flesh patches, split moulds, renders, validation and ORGANS.md in ~/work.
+
+**W8 is done. Nothing has been printed or cast yet, and I couldn't push to GitHub (no push access, and the git proxy failed DNS).** Everything is under `/home/ubuntu/work/organs/`. A tarball without the cache, about 179 MB, is at `/home/ubuntu/work/organs_W8_deliverables.tar.gz` for scp.
+
+**1. Completion summary**
+- **Heart:** made from NIH 3DPX-022787 (CC0), scaled to 130 mm (98×145×36 mm with flange). The cut edge has a squashed lip and a flange that thins to 1 mm. It has 4 rib grooves; their centrelines are in `heart_rib_grooves.json` for the ribcage worker. There is no undercut in the pull direction, plus a 6 mm hollow-skin version for an air bladder or pusher.
+- **Lungs:** made from NIH 3DPX-023883 (CC BY 4.0, BoardCerts). **Attribution is required on the artwork label;** the credit line is in ORGANS.md.
+  - Right lung is 150 mm, left 110 mm, both with real lobes, pleura texture, and bronchus/artery/vein stubs.
+  - Measured wall thickness: the 2.5 mm variants have p1 = 2.39 mm; the 3.0 mm variants have p1 = 2.90 mm.
+  - Each lung has a backing plate (air barb, M3 nut traps) and a collar, so it can only inflate forward.
+- **Flesh F1–F4:** procedural, since no source models exist for this. Each is a membrane sagging between anchor points, with holes, fat lumps, and edges down to 0.6 mm. 5–11 cm³ of silicone each. Each has a 2-part press mould.
+- **Moulds:**
+  - Heart and lungs each use one cavity block plus swappable lids: a solid lid, or a lid with a core, which casts the hollow skin.
+  - Every mould has cone keys, M4 clamp bolts, a 7 mm sprue, and vents. The cores also have vents at the spots where air would get trapped.
+  - The right-lung mould is 192 mm long, so it is split into two parts joined by 4 mm dowels and bolted ears.
+  - All mould parts print without supports.
+- **Bugs fixed during final checks:**
+  - The right lung's backing bolts only ran around half the outline.
+  - The hollow lungs had an air path out through the cut ends of the stubs; those ends are now capped.
+  - The F4 patch had a crease line across it.
+- ORGANS.md covers sources, the repeatable process, Shore targets, pigment, casting steps, and limitations.
+
+**2. Files** (paths relative to `/home/ubuntu/work/organs/`)
+- **Docs:** `ORGANS.md`, `VALIDATION.md`, `validation.json`, `sources/LICENSES.md`
+- **Sources:** `sources/heart_nih_3DPX-022787.glb`, `.blend`, `sources/lungs_nih_3DPX-023883.glb`
+- **masters/:**
+  - `heart_master.stl`, `heart_master_hollow6mm.stl`, `heart_rib_grooves.json`
+  - `lungR_master_external.stl`, `lungR_hollow_2p5mm.stl`, `lungR_hollow_3p0mm.stl`, `lungR_report.json`
+  - `lungL_master_external.stl`, `lungL_hollow_2p5mm.stl`, `lungL_hollow_3p0mm.stl`, `lungL_report.json`
+  - `flesh_F1_web.stl`, `flesh_F2_gearcap.stl`, `flesh_F3_fatpad.stl`, `flesh_F4_drape.stl`
+- **backing/:** `lungR_backing_baseplate.stl`, `lungR_backing_collar_PRINT-UPSIDE-DOWN.stl`, `lungL_backing_baseplate.stl`, `lungL_backing_collar_PRINT-UPSIDE-DOWN.stl`
+- **moulds/heart/:** `heart_mould_block_PRINT-UPSIDE-DOWN.stl`, `heart_mould_lid_solid.stl`, `heart_mould_lid_core-hollow6mm.stl`, `heart_mould_report.json`
+- **moulds/lungL/:** `lungL_mould_block_PRINT-UPSIDE-DOWN.stl`, `lungL_mould_lid_solid.stl`, `lungL_mould_lid_core-hollow2p5mm.stl`, `lungL_mould_lid_core-hollow3p0mm.stl`, `lungL_mould_report.json`
+- **moulds/lungR/:** each part comes as `_A-top.stl` and `_B-bottom.stl`:
+  - `lungR_mould_block_PRINT-UPSIDE-DOWN`
+  - `lungR_mould_lid_solid`
+  - `lungR_mould_lid_core-hollow2p5mm`
+  - `lungR_mould_lid_core-hollow3p0mm`
+  - plus `lungR_mould_report.json`
+- **moulds/F1_web, F2_gearcap, F3_fatpad, F4_drape/:** each has `flesh_<id>_mould_lower.stl`, `flesh_<id>_mould_upper_PRINT-UPSIDE-DOWN.stl`, `flesh_<id>_report.json`
+- **renders/** (`*_turntable.png`):
+  - heart_master, heart_hollow6mm_back
+  - lungR_master, lungL_master, lungR_hollow2p5_back, lungL_hollow3p0_back
+  - flesh_F1_web, flesh_F2_gearcap, flesh_F3_fatpad, flesh_F4_drape
+  - mould_heart_block, mould_heart_lid_core, mould_lungR_blockA, mould_lungR_lidA_core2p5, mould_F2_lower
+  - backing_lungR_baseplate, backing_lungR_collar
+- **tools/:** `sdflib.py`, `mouldlib.py`, `heart_sdf_cache.py`, `lung_sdf_cache.py`, `build_heart.py`, `build_lungs.py`, `build_flesh.py`, `build_moulds.py`, `validate_all.py`, `render.py`, `render_all.sh`, `montage.py`
+
+**3. Validation:** all 39 of 39 STLs pass both trimesh and manifold3d (watertight, consistent winding, manifold "No error", single body, positive volume, fits 180×180×180 mm). This was re-run after the final rebuild. There are no 3MF files.
+
+**4. Unfinished / needs physical testing** (in this order)
+1. Check that platinum silicone cures fully against your PETG/PLA, sealer and release, and how much FDM layer texture shows on the casting.
+2. Print the smallest lid first to check the 0.3 mm key clearance and the M4 nut traps.
+3. **Lung inflation test:**
+   - Can the 2.5 mm and 3.0 mm walls reach 15 mm forward without ballooning unevenly?
+   - Does the clamped flange seal? The flange holes are punched by hand after casting.
+   - How much air does the bellows need? My estimate of 60–100 cm³ for the right lung is untested.
+   - Is Shore 00-30 the right hardness?
+4. Can the hollow heart's 6 mm skin come off its core without tearing, and do the core vents and sprue fill properly?
+5. Does the right-lung mould's split seam leak?
+6. Do the flesh moulds fill to the 0.6 mm edges? The final "blend to nothing" is finished by hand.
+7. Nothing has been sliced, so print times, filament use and bed fit with a brim are unverified. The heart block is 173 mm long.
+8. I didn't research any silicone or pigment products; any named in ORGANS.md are UNVERIFIED.
+9. Artistic call: the heart's rib grooves read as strong bands. They can be rebuilt shallower in about 3 minutes once the ribcage spacing is known.File   ORGANS.md
+File   VALIDATION.md
+Image  heart_master_turntable.png
+Image  lungR_master_turntable.png
+Image  lungL_master_turntable.png
+Image  flesh_F2_gearcap_turntable.png
+Image  mould_lungR_lidA_core2p5_turntable.png
+
+W8 EXITED code 0

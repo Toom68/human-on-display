@@ -54,11 +54,36 @@
   },
   "trapped": {
    "x": 505,
-   "y": 250
+   "y": 250,
+   "enabled_default": false,
+   "status": "cut_recommended_default_user_confirms"
   },
   "hidden": {
    "x": 440,
    "y": 330
+  }
+ },
+ "cover_plates": {
+  "CP-1": {
+   "x0": 60,
+   "y0": 280,
+   "x1": 175,
+   "y1": 430,
+   "role": "heart_flank_baffle_and_static_gear_burial"
+  },
+  "CP-2": {
+   "x0": 465,
+   "y0": 195,
+   "x1": 635,
+   "y1": 415,
+   "role": "bellows_cutaway_hidden_eye_lip_and_pipe_swallow"
+  },
+  "CP-3": {
+   "x0": 745,
+   "y0": 245,
+   "x1": 895,
+   "y1": 385,
+   "role": "rev4_steel_aperture_and_voice_machine_backing"
   }
  },
  "highway": {
@@ -66,6 +91,10 @@
   "return_y": 391,
   "x0": 70,
   "x1": 865,
+  "swallowed_x_zones": [
+   [220, 285],
+   [550, 620]
+  ],
   "valve": {
    "x": 770,
    "y": 300
@@ -94,7 +123,10 @@
   "y": 580
  },
  "plaque": {
-  "x": 600,
-  "y": 568
+  "x": 815,
+  "y": 195,
+  "w": 70,
+  "h": 22,
+  "style": "tarnished_industrial_equipment_tag_near_throat_or_rebate"
  }
 }

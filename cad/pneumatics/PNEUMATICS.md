@@ -14,9 +14,9 @@ Origin is **bottom-left of the 914 x 610 mm landscape backing board** (`+X` righ
 | Crank Drive Gear (`A04`, 24T, m2.5) | `(430, 330)` | `4 .. 24` | Exact W5/W9 anchor; OD `64.75 mm` (`X` max `462.4 mm`) |
 | Motor Pinion (`A05`, 12T, m2.5) | `(384.85, 330)` | `4 .. 22` | Meshes with `A04` at center distance `45.15 mm` (2:1) |
 | Walking-Beam Rocker Pivot (`A06`) | `(492, 400)` | `9 .. 23` | `62 mm` left arm -> `X=430`; `62 mm` right arm -> `X=554` |
-| Flat Lung Bellows Unit (`A01–A03`) | `(554, 280)` | `0 .. 28` | Shifted `+14 mm` from nominal `540` to give `4.6 mm` clear radial gap from `A04` teeth |
+| Flat Lung Bellows Unit (`A01–A03`) | `(554, 280)` | `0 .. 28` | Shifted `+14 mm` from nominal `540` to give `4.6 mm` clear radial gap from `A04` teeth; **recessed behind dark steel cutaway cover plate `CP-2`** (`docs/LAYOUT.md`) so only the black pleated diaphragm & steel crank rod are glimpsed |
 | Airway Y-Manifold (`A08`) | `(554, 188)` | `4 .. 30` | Splits to Big Lung `(710, 440)` & Small Lung `(400, 470)` + sealed torn-trachea stub |
-| Disconnected Voice Machine (`B01–B05`) | `(872, 350)` | `0 .. 32.1` | Beside/below exiled throat; compact `84 x 72 x 32.1 mm` |
+| Disconnected Voice Machine (`B01–B04`) | `(872, 350)` | `0 .. 32.1` | Beside/below exiled throat; bolt pulleys/reed box directly to weathered steel plate `CP-3` or board (omit rounded `B01` tray); **real black rubber O-ring belt** replaces rigid printed `B05` |
 | Throat Strain Collar (`B06–B07`) | `(855, 470)` | `-14 .. 42` | Front armor plates + rear-cavity 9g servo & eccentric cam |
 | Closed Artery Valve Wheel (`B08`) | `(770, 310)` | `0 .. 36` | Clamps onto 12 mm OD vertical throat-artery pipe branch |
 
@@ -125,13 +125,13 @@ Peak axial load on the bellows platen during compression:
 
 ![Part B Throat Voice Machinery Assembly](renders/ASM_throat_voice_views.png)
 
-### 3.1 Elaborate Disconnected Voice Machine (`B01–B05`)
-Mounted beside the exiled throat at `(872, 350)`, total assembled envelope **`84.0 x 72.1 x 32.1 mm`** (fits the `~80 x 60 x 40 mm` steampunk-organ aesthetic):
-- **`B01` Chassis Base (`78 x 58 x 15 mm`, PETG):** Riveted cast-iron-style frame with integral pulley axle bosses, mini-bellows pedestal, reed-box pad, and 4x M3 board mounting holes.
-- **`B02` Mini Voice Bellows (`30 x 20 x 34 mm`, TPU 95A):** 5 fine accordion pleats (`1.0 mm` wall, support-free), oriented vertically along `Y` on the right side of the chassis.
+### 3.1 Elaborate Disconnected Voice Machine (`B01–B04` + Real Rubber O-Ring Belt)
+Mounted beside the exiled throat at `(872, 350)`, total assembled envelope **`84.0 x 72.1 x 32.1 mm`**:
+- **`B01` Chassis Base (OPTIONAL — OMIT PER W26/R2):** To avoid a "Warhammer terrain tray" look (`REVIEW_R2.md` P1-1), **omit the rounded-rectangle `B01` printed tray** and bolt the pulleys, mini-bellows pedestal, and `B03` reed box directly onto the weathered sheet-metal plate `CP-3` (`docs/LAYOUT.md`, `docs/REAL_MATERIALS.md`) or main board with blackened M3 socket-head screws.
+- **`B02` Mini Voice Bellows (`30 x 20 x 34 mm`, TPU 95A):** 5 fine accordion pleats (`1.0 mm` wall, support-free), oriented vertically along `Y` on the right side of the assembly.
 - **`B03` Steampunk Organ Reed Box (`51 x 42.5 x 25.6 mm`, PETG):** Ribbed windchest with bolted front inspection cover, **4 graduated organ-pipe resonator stubs** (with carved organ mouths), side wind-duct to the mini bellows, and a **`10 mm` barbed + flanged trachea airway port** pointing upper-left toward the torn trachea run.
 - **`B04` Pulleys & Linkage Kit (PETG):** `Ø28 mm` 6-spoke drive pulley, `Ø20 mm` 5-spoke driven pulley with eccentric crank pin (`r = 5.5 mm`), mini-bellows cap plate, and `24 mm` connecting link showing how the driven pulley *would* pump the mini bellows into the reed box if connected.
-- **`B05` Slipped Slack Belt (TPU 95A):** Modeled as a `Ø3.1 mm` cord draped loosely around the lower-left drive pulley, slipped completely off the driven pulley rim, and hanging in a gravity catenary loop. *Zero-print alternative:* drape a standard `3 mm x Ø55 mm ID` Buna-N O-ring (`UNVERIFIED` local listing — typically A$1–3 at Bunnings plumbing aisle or eBay AU) in the same slipped-off pose.
+- **Slipped Slack Belt — REAL BLACK RUBBER O-RING (`B05` RIGID PRINTED BELT DELETED per W26/R2):** **Do NOT print `B05` in TPU/PLA.** A rigid 3D-printed loop pretending to be a limp slipped belt reads as comedy at 50 cm (`REVIEW_R2.md` P1-1). Instead, drape a **real `3 mm × Ø55 mm ID` black Buna-N/nitrile rubber O-ring** or a **salvaged black rubber printer/cassette/DVD drive belt** (`docs/REAL_MATERIALS.md`, `RM-2`) loosely around the lower-left drive pulley, slipped off the driven pulley rim and hanging in a natural gravity catenary.
 
 ### 3.2 Silent Live Movement — Throat Strain ("The Scream You Don't Hear")
 - **`B06` Plated-Shut Throat Collar (`54 x 70.4 x 42 mm`, PETG):** Two curved industrial armor plates straddling the `~30 mm` OD silicone throat tube. The upper plate bolts rigidly to the board; the lower jaw-like constriction plate hinges on an M3 pin on its left side and has a drive tab extending through a `12 x 16 mm` slot in the backing board.
@@ -152,7 +152,7 @@ Mounted beside the exiled throat at `(872, 350)`, total assembled envelope **`84
 
 | Material | Parts | Nozzle / Layer | Walls / Infill | Supports | Key Notes |
 |---|---|---|---|---|---|
-| **TPU 95A** | `A01`, `B02`, `B05` | `0.4 mm` / `0.16 mm` | 3 walls (`1.2 mm` solid) / 100% | **None** | Dry filament first! Slow print (`25–35 mm/s`), `0.5 mm` retraction, `Seam = Aligned` on rear face of `A01` for airtight pleats. |
+| **TPU 95A** | `A01`, `B02` *(print in matte black; **`B05` deleted — use real rubber O-ring**)* | `0.4 mm` / `0.16 mm` | 3 walls (`1.2 mm` solid) / 100% | **None** | Dry filament first! Slow print (`25–35 mm/s`), `0.5 mm` retraction, `Seam = Aligned` on rear face of `A01` for airtight pleats. |
 | **PETG** | `A02–A10`, `B01`, `B03`, `B04`, `B06–B08` | `0.4 mm` / `0.20 mm` | 4 walls / 25% gyroid | **None** (except light tree support under `A08` side barbs if drooping) | Print `A04`/`A05` gears at `0.16 mm` layer height for silent herringbone teeth. |
 
 ---
@@ -188,7 +188,7 @@ Mounted beside the exiled throat at `(872, 350)`, total assembled envelope **`84
 4. **Plumb Airway Manifold:** Mount `A08` at `(554, 188)`. Couple `A02` bottom barb to `A08` top inlet with a short `~40 mm` length of `12 mm` ID tubing + clamps. Thread `A09` M6 leak needle into the left boss and M5 phase-lag screw into the front boss. Tuck a `5 mm` pinch of open-cell foam into the `Ø4 mm` muffler vent hole.
 
 ### Part B — Throat Voice Machine & Strain Collar
-1. **Assemble Voice Machine:** Mount `B03` reed box onto `B01` chassis left pad (M3 screw from rear). Glue/seat `B02` mini bellows onto right pedestal and glue top cap plate (`B04`). Install drive (`Ø28`) and driven (`Ø20`) pulleys on M4 screws; snap `24 mm` link between driven pulley eccentric pin and mini-bellows cap pin. Drape `B05` TPU slipped belt over the drive pulley and hanging slack off the driven pulley. Bolt chassis to board at `(872, 350)`.
+1. **Assemble Voice Machine:** Mount `B03` reed box and `B02` mini bellows (with `B04` top cap plate) directly onto weathered steel plate `CP-3` (or board; omit `B01` tray). Install drive (`Ø28`) and driven (`Ø20`) pulleys on blackened M4 socket screws; snap `24 mm` link between driven pulley eccentric pin and mini-bellows cap pin. Drape a **real black rubber O-ring (`Ø55 mm ID × 3 mm`) or salvaged rubber belt** (`RM-2`) over the drive pulley and hanging slack off the driven pulley.
 2. **Assemble Silent Throat Strain:** Cut a `12 x 16 mm` slot in the MDF backing board at `(855, 470)` for the `B07` pushrod. Bolt `B06` fixed upper armor plate over the silicone throat tube; hinge the pivoting jaw plate on an M3 pin with its drive tab aligned to the slot. On the rear of the board, mount `B07` servo bracket + 9g servo + eccentric cam + pushrod connected to the jaw tab. Test slow-ramp `0..90 deg` travel (`3.5 mm` constriction) before final tightening.
 3. **Install Closed Artery Valve:** Slip `B08` bonnet saddle over the `12 mm` OD throat-artery branch at `(770, 310)`, secure handwheel onto the short stem with `M3 x 12`, and add a dab of glue so it stays visually locked **CLOSED**.
 
