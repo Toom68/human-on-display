@@ -1,0 +1,759 @@
+{
+  "total_stls": 28,
+  "stls_passed": 28,
+  "total_3mfs": 4,
+  "3mfs_passed": 4,
+  "all_passed": true,
+  "stls": [
+    {
+      "file": "01_frame_extension/frame_corner.stl",
+      "faces": 1424,
+      "extents_mm": [
+        92.0,
+        82.0,
+        75.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 146.3,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "01_frame_extension/frame_horiz.stl",
+      "faces": 1676,
+      "extents_mm": [
+        160.0,
+        18.0,
+        75.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 130.37,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "01_frame_extension/frame_horiz_cable.stl",
+      "faces": 2004,
+      "extents_mm": [
+        160.0,
+        18.0,
+        75.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 127.53,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "01_frame_extension/frame_horiz_vent.stl",
+      "faces": 1736,
+      "extents_mm": [
+        160.0,
+        18.0,
+        75.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 127.36,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "01_frame_extension/frame_retainer.stl",
+      "faces": 328,
+      "extents_mm": [
+        24.0,
+        32.0,
+        12.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 6.05,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "01_frame_extension/frame_vert.stl",
+      "faces": 1676,
+      "extents_mm": [
+        158.67,
+        18.0,
+        75.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 129.21,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/main_board_drill_jig.stl",
+      "faces": 5944,
+      "extents_mm": [
+        154.0,
+        154.0,
+        14.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 147.21,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/plate1_tile_A_heart.stl",
+      "faces": 5060,
+      "extents_mm": [
+        158.0,
+        158.0,
+        5.5
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 65.87,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 1,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/plate1_tile_B_eyes_center.stl",
+      "faces": 5052,
+      "extents_mm": [
+        158.0,
+        158.0,
+        5.5
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 64.63,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 2,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/plate1_tile_C_lungs_right.stl",
+      "faces": 4800,
+      "extents_mm": [
+        150.0,
+        158.0,
+        5.5
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 59.18,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 2,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/plate2_tile_A_front_left.stl",
+      "faces": 3556,
+      "extents_mm": [
+        158.0,
+        158.0,
+        4.5
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 46.7,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/plate2_tile_B_front_right.stl",
+      "faces": 4412,
+      "extents_mm": [
+        150.0,
+        150.0,
+        4.5
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 48.53,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 2,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/plate_splice_key.stl",
+      "faces": 500,
+      "extents_mm": [
+        34.0,
+        16.0,
+        3.5
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 1.7,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/standoff_10mm.stl",
+      "faces": 456,
+      "extents_mm": [
+        15.0,
+        15.0,
+        10.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 1.31,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/standoff_20mm.stl",
+      "faces": 456,
+      "extents_mm": [
+        15.0,
+        15.0,
+        20.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 2.27,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "02_layer_plates/standoff_30mm_cavity.stl",
+      "faces": 456,
+      "extents_mm": [
+        18.0,
+        18.0,
+        30.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 4.51,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "03_rear_cavity/cable_raceway_140mm.stl",
+      "faces": 728,
+      "extents_mm": [
+        140.0,
+        20.0,
+        14.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 12.53,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "03_rear_cavity/electronics_tray.stl",
+      "faces": 2684,
+      "extents_mm": [
+        169.0,
+        110.0,
+        16.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 64.91,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "03_rear_cavity/motor_bracket_25mm.stl",
+      "faces": 1420,
+      "extents_mm": [
+        64.0,
+        44.0,
+        27.5
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 12.72,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "03_rear_cavity/motor_bracket_n20.stl",
+      "faces": 852,
+      "extents_mm": [
+        38.0,
+        22.0,
+        18.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 6.17,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "03_rear_cavity/peristaltic_pump_mount.stl",
+      "faces": 2576,
+      "extents_mm": [
+        110.0,
+        80.0,
+        18.95
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 34.23,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "04_wall_mounting/french_cleat_piece_section.stl",
+      "faces": 860,
+      "extents_mm": [
+        158.0,
+        10.0,
+        48.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 63.32,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "04_wall_mounting/french_cleat_wall_section.stl",
+      "faces": 1292,
+      "extents_mm": [
+        158.0,
+        10.0,
+        48.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 63.31,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "04_wall_mounting/safety_tether_anchor.stl",
+      "faces": 600,
+      "extents_mm": [
+        54.0,
+        28.0,
+        10.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 11.96,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "04_wall_mounting/wall_spacer_pad.stl",
+      "faces": 432,
+      "extents_mm": [
+        32.0,
+        32.0,
+        10.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 7.71,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "05_frame_adapter/frame_adapter_clip_corner.stl",
+      "faces": 844,
+      "extents_mm": [
+        62.0,
+        62.0,
+        8.95
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 12.98,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "05_frame_adapter/frame_adapter_clip_straight.stl",
+      "faces": 540,
+      "extents_mm": [
+        40.0,
+        26.0,
+        8.45
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 5.24,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 1
+      },
+      "PASS": true
+    },
+    {
+      "file": "05_frame_adapter/frame_spacer_shim_pack.stl",
+      "faces": 720,
+      "extents_mm": [
+        96.0,
+        24.0,
+        3.0
+      ],
+      "fits_a1_mini": true,
+      "watertight": true,
+      "winding_ok": true,
+      "volume_cm3": 3.61,
+      "admesh_clean": true,
+      "admesh": {
+        "degenerate_facets": 0,
+        "edges_fixed": 0,
+        "facets_removed": 0,
+        "facets_added": 0,
+        "facets_reversed": 0,
+        "backwards_edges": 0,
+        "normals_fixed": 0,
+        "parts": 3
+      },
+      "PASS": true
+    }
+  ],
+  "3mfs": [
+    {
+      "file": "02_layer_plates/standoffs_and_keys_kit.3mf",
+      "submeshes": 16,
+      "extents_mm": [
+        154.0,
+        96.0,
+        30.0
+      ],
+      "fits_a1_mini": true,
+      "all_watertight": true,
+      "PASS": true
+    },
+    {
+      "file": "04_wall_mounting/wall_mounting_kit.3mf",
+      "submeshes": 5,
+      "extents_mm": [
+        158.0,
+        77.0,
+        48.0
+      ],
+      "fits_a1_mini": true,
+      "all_watertight": true,
+      "PASS": true
+    },
+    {
+      "file": "05_frame_adapter/frame_adapter_kit.3mf",
+      "submeshes": 7,
+      "extents_mm": [
+        169.0,
+        131.0,
+        8.95
+      ],
+      "fits_a1_mini": true,
+      "all_watertight": true,
+      "PASS": true
+    },
+    {
+      "file": "01_frame_extension/frame_extension_starter_plate.3mf",
+      "submeshes": 4,
+      "extents_mm": [
+        160.0,
+        109.0,
+        75.0
+      ],
+      "fits_a1_mini": true,
+      "all_watertight": true,
+      "PASS": true
+    }
+  ]
+}
