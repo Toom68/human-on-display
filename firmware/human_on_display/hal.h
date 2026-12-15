@@ -55,6 +55,28 @@ enum class TempSensorSource : uint8_t {
     EXTERNAL_NTC = 1  // External 10k NTC thermistor on heatsink / cavity
 };
 
+// Wrap-safe finite-width pulse timer using unsigned elapsed millis() math
+struct HeartPulseTimer {
+    bool     active   = false;
+    uint32_t start_ms = 0;
+    uint32_t width_ms = 0;
+
+    void start(uint32_t now_ms, uint32_t width) {
+        active   = true;
+        start_ms = now_ms;
+        width_ms = width;
+    }
+
+    // Returns true on the transition when the pulse expires and becomes inactive
+    bool service(uint32_t now_ms) {
+        if (active && static_cast<uint32_t>(now_ms - start_ms) >= width_ms) {
+            active = false;
+            return true;
+        }
+        return false;
+    }
+};
+
 struct IHal {
     virtual ~IHal() = default;
 

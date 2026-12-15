@@ -145,10 +145,10 @@ public:
     }
 
     void begin(IHal& hal) {
-        // Load saved config from NVS if valid
+        // Load saved config from NVS if valid (rejects corrupted / non-finite blobs)
         Config stored{};
         if (hal.nvsReadBlob("hod_cfg", &stored, sizeof(Config)) &&
-            stored.magic == CONFIG_MAGIC && stored.version == CONFIG_VERSION) {
+            isValidConfig(stored)) {
             cfg_ = stored;
         }
         takeover_.loadFromNvs(hal);
@@ -164,6 +164,9 @@ public:
         const uint32_t now_ms = hal.millis();
 
         hal.feedWatchdog();
+
+        // Accumulate cumulative takeover uptime independently of DEEP_IDLE / test / fault state
+        takeover_.accumulateUptime(dt, hal);
 
         // 1. Update radar & check hardware health
         radar_.updateFromHal(hal, cfg_, now_ms);
@@ -453,6 +456,7 @@ public:
     void                     setTestMode(TestMode m) { test_mode_ = m; }
 
     bool saveConfig(IHal& hal) const {
+        if (!isValidConfig(cfg_)) return false;
         return hal.nvsWriteBlob("hod_cfg", &cfg_, sizeof(Config));
     }
 
@@ -554,6 +558,11 @@ private:
         // R3-M6: select thresholds matching sensor source (external NTC vs ESP32-S3 silicon die)
         last_temp_c_      = hal.readTemperatureC();
         last_temp_source_ = hal.temperatureSource();
+        if (!isfinite(last_temp_c_)) {
+            hardware_faults_ |= (FAULT_THERMAL_WARN | FAULT_THERMAL_CRIT);
+            thermal_scale_ = 0.0f;
+            return;
+        }
         const float warn_c = (last_temp_source_ == TempSensorSource::EXTERNAL_NTC)
                            ? cfg_.thermal_warn_c : cfg_.thermal_die_warn_c;
         const float crit_c = (last_temp_source_ == TempSensorSource::EXTERNAL_NTC)

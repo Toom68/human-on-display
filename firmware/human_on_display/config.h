@@ -1,4 +1,5 @@
 #pragma once
+#include <math.h>
 #include <stdint.h>
 #include "hal.h"
 
@@ -228,6 +229,109 @@ inline Config makeDefaultConfig() {
     c.servo[SERVO_CLAMP_ALT]                    = {500, 1500, 2500, 0.0f, 180.0f, 95.0f, false};
 
     return c;
+}
+
+// Validate a Config blob (e.g. loaded from NVS) before accepting it.
+// Rejects non-finite floats (NaN/Inf) and out-of-range safety/timing parameters.
+inline bool isValidConfig(const Config& c) {
+    auto inRange = [](float v, float lo, float hi) -> bool {
+        return isfinite(v) && v >= lo && v <= hi;
+    };
+
+    if (c.magic != CONFIG_MAGIC || c.version != CONFIG_VERSION) return false;
+
+    // Board geometry
+    if (!inRange(c.board_width_mm, 100.0f, 5000.0f)) return false;
+    if (!inRange(c.board_height_mm, 100.0f, 5000.0f)) return false;
+    if (!isfinite(c.radar_x_mm) || !isfinite(c.radar_y_mm) ||
+        !isfinite(c.viewer_eye_height_offset_mm)) return false;
+    for (int i = 0; i < 5; ++i) {
+        if (!isfinite(c.eye_pos[i].x_mm) || !isfinite(c.eye_pos[i].y_mm)) return false;
+    }
+
+    // Radar
+    if (!inRange(c.detect_max_dist_mm, 500.0f, 6000.0f)) return false;
+    if (!inRange(c.close_dist_mm, 200.0f, 2500.0f)) return false;
+    if (c.close_dist_mm >= c.detect_max_dist_mm) return false;
+    if (!inRange(c.target_lost_timeout_s, 0.05f, 30.0f)) return false;
+    if (!inRange(c.sudden_move_cms, 5.0f, 500.0f)) return false;
+
+    // State machine
+    if (!inRange(c.startle_min_s, 0.3f, 8.0f)) return false;
+    if (!inRange(c.startle_max_s, c.startle_min_s, 10.0f)) return false;
+    if (!inRange(c.startle_skip_prob, 0.0f, 0.8f)) return false;
+    if (!inRange(c.recover_duration_s, 0.5f, 60.0f)) return false;
+    if (!inRange(c.habituation_tau_s, 5.0f, 300.0f)) return false;
+    if (!inRange(c.habituation_max, 0.0f, 1.0f)) return false;
+    if (!inRange(c.deep_idle_timeout_s, 0.0f, 7200.0f)) return false;
+
+    // Fear cascade
+    if (!inRange(c.cascade_ratchet_delay_s, 0.0f, 3.0f)) return false;
+    if (!inRange(c.cascade_gears_delay_s, 0.0f, 3.0f)) return false;
+    if (!inRange(c.cascade_lungs_delay_s, 0.0f, 3.1f)) return false;
+    if (!inRange(c.cascade_jitter_frac, 0.0f, 0.5f)) return false;
+
+    // Heart
+    if (!inRange(c.heart_bpm_idle, 40.0f, 90.0f)) return false;
+    if (!inRange(c.heart_bpm_tense, 80.0f, 175.0f)) return false;
+    if (!inRange(c.heart_bpm_metronome, 50.0f, 130.0f)) return false;
+    if (!inRange(c.heart_hrv_amount, 0.0f, 0.35f)) return false;
+    if (!inRange(c.heart_chaos_r, 3.50f, 4.0f)) return false;
+
+    // Lungs
+    if (!inRange(c.lung_bpm_idle, 6.0f, 16.0f)) return false;
+    if (!inRange(c.lung_bpm_tense, 12.0f, 20.0f)) return false;
+    if (!inRange(c.lung_phase_offset, 0.0f, 0.5f)) return false;
+    if (!inRange(c.lung_sigh_prob, 0.0f, 1.0f)) return false;
+
+    // Eye personalities
+    if (!inRange(c.dom_lock_delay_min_s, 0.0f, 2.0f)) return false;
+    if (!inRange(c.dom_lock_delay_max_s, c.dom_lock_delay_min_s, 3.0f)) return false;
+    if (!inRange(c.rev4_delay_s, 0.10f, 2.80f)) return false;
+    if (!inRange(c.rev4_delay_min_s, 0.10f, 2.80f)) return false;
+    if (!inRange(c.rev4_delay_max_s, c.rev4_delay_min_s, 2.90f)) return false;
+    if (!inRange(c.rev4_quantize_deg, 0.5f, 12.0f)) return false;
+    if (!inRange(c.rev4_drift_prob, 0.0f, 1.0f)) return false;
+    if (!inRange(c.crossed_bias_pan_deg, -25.0f, 25.0f)) return false;
+    if (!inRange(c.crossed_bias_tilt_deg, -15.0f, 15.0f)) return false;
+    if (!inRange(c.trapped_limit_deg, 5.0f, 30.0f)) return false;
+    if (!inRange(c.trapped_tremor_deg, 0.0f, 10.0f)) return false;
+    if (!inRange(c.eye_refusal_prob, 0.0f, 0.8f)) return false;
+    if (!inRange(c.hidden_alone_delay_s, 2.0f, 120.0f)) return false;
+
+    // Takeover
+    if (!inRange(c.takeover_base_interval_min, 1.0f, 1440.0f)) return false;
+    if (!inRange(c.takeover_min_interval_min, 0.5f, 1440.0f)) return false;
+    if (!inRange(c.takeover_escalation_hours, 0.5f, 1000.0f)) return false;
+    if (!inRange(c.takeover_metronome_s, 1.0f, 120.0f)) return false;
+    if (!inRange(c.takeover_fightback_s, 0.5f, 60.0f)) return false;
+
+    // Quiet servo, endstop & motor
+    if (c.servo_detach_ms < 100 || c.servo_detach_ms > 5000) return false;
+    if (!inRange(c.servo_deadband_deg, 0.0f, 10.0f)) return false;
+    if (!inRange(c.motor_max_duty, 0.2f, 1.0f)) return false;
+    if (c.reveal_timeout_ms < 100 || c.reveal_timeout_ms > 10000) return false;
+
+    // Thermal protection (critical safety thresholds)
+    if (!inRange(c.thermal_warn_c, 40.0f, 80.0f)) return false;
+    if (!inRange(c.thermal_crit_c, 50.0f, 95.0f)) return false;
+    if (c.thermal_warn_c >= c.thermal_crit_c) return false;
+    if (!inRange(c.thermal_die_warn_c, 55.0f, 90.0f)) return false;
+    if (!inRange(c.thermal_die_crit_c, 65.0f, 100.0f)) return false;
+    if (c.thermal_die_warn_c >= c.thermal_die_crit_c) return false;
+    if (!inRange(c.thermal_hysteresis_c, 1.0f, 15.0f)) return false;
+
+    // Servo calibration
+    for (uint8_t i = 0; i < NUM_SERVOS; ++i) {
+        const ServoCal& s = c.servo[i];
+        if (s.min_us < 400 || s.min_us > s.center_us ||
+            s.center_us > s.max_us || s.max_us > 2600) return false;
+        if (!isfinite(s.min_deg) || !isfinite(s.max_deg) ||
+            !isfinite(s.max_slew_deg_s)) return false;
+        if (s.min_deg >= s.max_deg || s.max_slew_deg_s <= 0.0f) return false;
+    }
+
+    return true;
 }
 
 } // namespace hod

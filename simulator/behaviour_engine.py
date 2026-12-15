@@ -19,6 +19,8 @@ from typing import Dict, List, Optional, Tuple
 
 
 def clamp(v: float, lo: float, hi: float) -> float:
+    if math.isnan(v):
+        return lo
     return lo if v < lo else (hi if v > hi else v)
 
 
@@ -144,6 +146,7 @@ class SimSnapshot:
     active_startle_duration_s: float = 1.5
     encounter_no_startle: bool = False
     eff_cascade_delays: Tuple[float, float, float] = (0.45, 0.90, 1.35)
+    uptime_min: int = 0
 
 
 def load_config(path: Optional[Path] = None) -> Dict:
@@ -196,6 +199,8 @@ class HostBehaviourEngine:
         # Takeover
         self.takeover_phase = "INACTIVE"
         self.takeover_timer = 0.0
+        self.uptime_accum_s = 0.0
+        self.total_uptime_min = 0
 
         # Gears & pipes visual integration
         self.gear_angles = [0.0, 0.0, 0.0]
@@ -254,6 +259,12 @@ class HostBehaviourEngine:
     def abort_takeover(self) -> None:
         self.takeover_phase = "INACTIVE"
         self.takeover_timer = 0.0
+
+    def current_takeover_mean_interval_min(self) -> float:
+        tcfg = self.cfg["takeover"]
+        hours = self.total_uptime_min / 60.0
+        frac = clamp(hours / max(tcfg["takeover_escalation_hours"], 0.5), 0.0, 1.0)
+        return lerp(tcfg["takeover_base_interval_min"], tcfg["takeover_min_interval_min"], frac)
 
     def _score_targets(self, people: List[SimPerson]) -> Tuple[int, int, float]:
         rcfg = self.cfg["radar"]
@@ -328,6 +339,12 @@ class HostBehaviourEngine:
         dt = clamp(dt, 0.005, 0.05)
         self.sim_time_s += dt
         self.state_timer_s += dt
+
+        # Accumulate cumulative takeover uptime independently of DEEP_IDLE
+        self.uptime_accum_s += dt
+        while self.uptime_accum_s >= 60.0:
+            self.uptime_accum_s -= 60.0
+            self.total_uptime_min += 1
 
         scfg = self.cfg["state_machine"]
         rcfg = self.cfg["radar"]
@@ -431,6 +448,7 @@ class HostBehaviourEngine:
                 active_startle_duration_s=self.active_startle_duration_s,
                 encounter_no_startle=self.encounter_no_startle,
                 eff_cascade_delays=(self.eff_cascade_ratchet_s, self.eff_cascade_gears_s, self.eff_cascade_lungs_s),
+                uptime_min=self.total_uptime_min,
             )
 
         self.servo_power_enabled = True
@@ -841,6 +859,7 @@ class HostBehaviourEngine:
             active_startle_duration_s=self.active_startle_duration_s,
             encounter_no_startle=self.encounter_no_startle,
             eff_cascade_delays=(self.eff_cascade_ratchet_s, self.eff_cascade_gears_s, self.eff_cascade_lungs_s),
+            uptime_min=self.total_uptime_min,
         )
 
     def _step_lids(self, dt: float, is_startle: bool, tension: float) -> float:

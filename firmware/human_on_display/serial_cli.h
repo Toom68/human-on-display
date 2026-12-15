@@ -1,4 +1,5 @@
 #pragma once
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -148,11 +149,17 @@ public:
                 return;
             }
             if (eqi(tok[1], "SIM") && ntok >= 4) {
+                float x_mm = 0.0f, y_mm = 0.0f, spd = 0.0f;
+                if (!parseFiniteFloat(tok[2], x_mm) || !parseFiniteFloat(tok[3], y_mm) ||
+                    (ntok >= 5 && !parseFiniteFloat(tok[4], spd))) {
+                    hal.serialPrintln("ERR invalid numeric value");
+                    return;
+                }
                 RadarTarget tgts[MAX_RADAR_TARGETS]{};
                 tgts[0].valid     = true;
-                tgts[0].x_mm      = static_cast<float>(atof(tok[2]));
-                tgts[0].y_mm      = static_cast<float>(atof(tok[3]));
-                tgts[0].speed_cms = (ntok >= 5) ? static_cast<float>(atof(tok[4])) : 0.0f;
+                tgts[0].x_mm      = x_mm;
+                tgts[0].y_mm      = y_mm;
+                tgts[0].speed_cms = spd;
                 eng.radar().setSimulatedTargets(tgts, 1);
                 hal.serialPrintln("OK RADAR SIM");
                 return;
@@ -163,7 +170,11 @@ public:
 
         if (eqi(tok[0], "SERVO") && ntok >= 3) {
             int ch = atoi(tok[1]);
-            float deg = static_cast<float>(atof(tok[2]));
+            float deg = 0.0f;
+            if (!parseFiniteFloat(tok[2], deg)) {
+                hal.serialPrintln("ERR invalid numeric value");
+                return;
+            }
             if (ch < 0 || ch >= NUM_SERVOS) {
                 hal.serialPrintln("ERR servo ch out of range (0..12)");
                 return;
@@ -188,7 +199,11 @@ public:
                 return;
             }
             if (eqi(tok[1], "SET") && ntok >= 4) {
-                float val = static_cast<float>(atof(tok[3]));
+                float val = 0.0f;
+                if (!parseFiniteFloat(tok[3], val)) {
+                    hal.serialPrintln("ERR invalid numeric value");
+                    return;
+                }
                 if (applyConfigKey(eng.config(), tok[2], val)) {
                     hal.serialPrintln("OK CONFIG SET");
                 } else {
@@ -212,9 +227,19 @@ private:
         return *a == '\0' && *b == '\0';
     }
 
+    static bool parseFiniteFloat(const char* s, float& out) {
+        if (!s || !*s) return false;
+        char* endp = nullptr;
+        float v = strtof(s, &endp);
+        if (endp == s || *endp != '\0' || !isfinite(v)) return false;
+        out = v;
+        return true;
+    }
+
     static bool applyConfigKey(Config& c, const char* k, float v) {
-        if (eqi(k, "detect_max_dist_mm"))        { c.detect_max_dist_mm = clampf(v, 500.0f, 6000.0f); return true; }
-        if (eqi(k, "close_dist_mm"))             { c.close_dist_mm = clampf(v, 200.0f, 2500.0f); return true; }
+        if (!isfinite(v)) return false;
+        if (eqi(k, "detect_max_dist_mm"))        { c.detect_max_dist_mm = clampf(v, 500.0f, 6000.0f); if (c.close_dist_mm >= c.detect_max_dist_mm) c.close_dist_mm = fmaxf(200.0f, c.detect_max_dist_mm - 100.0f); return true; }
+        if (eqi(k, "close_dist_mm"))             { c.close_dist_mm = clampf(v, 200.0f, fminf(2500.0f, c.detect_max_dist_mm - 100.0f)); return true; }
         if (eqi(k, "startle_min_s"))             { c.startle_min_s = clampf(v, 0.3f, 5.0f); if (c.startle_max_s < c.startle_min_s) c.startle_max_s = c.startle_min_s; return true; }
         if (eqi(k, "startle_max_s"))             { c.startle_max_s = clampf(v, c.startle_min_s, 10.0f); return true; }
         if (eqi(k, "startle_skip_prob"))         { c.startle_skip_prob = clampf(v, 0.0f, 0.5f); return true; }
@@ -232,10 +257,10 @@ private:
         if (eqi(k, "lung_bpm_idle"))             { c.lung_bpm_idle = clampf(v, 6.0f, 16.0f); return true; }
         if (eqi(k, "lung_bpm_tense"))            { c.lung_bpm_tense = clampf(v, 12.0f, 20.0f); return true; }
         if (eqi(k, "lung_phase_offset"))         { c.lung_phase_offset = clampf(v, 0.0f, 0.5f); return true; }
-        if (eqi(k, "dom_lock_delay_min_s"))      { c.dom_lock_delay_min_s = clampf(v, 0.0f, 2.0f); return true; }
+        if (eqi(k, "dom_lock_delay_min_s"))      { c.dom_lock_delay_min_s = clampf(v, 0.0f, 2.0f); if (c.dom_lock_delay_max_s < c.dom_lock_delay_min_s) c.dom_lock_delay_max_s = c.dom_lock_delay_min_s; return true; }
         if (eqi(k, "dom_lock_delay_max_s"))      { c.dom_lock_delay_max_s = clampf(v, c.dom_lock_delay_min_s, 3.0f); return true; }
         if (eqi(k, "rev4_delay_s"))              { c.rev4_delay_s = clampf(v, 0.10f, 2.80f); return true; }
-        if (eqi(k, "rev4_delay_min_s"))          { c.rev4_delay_min_s = clampf(v, 0.10f, 2.80f); return true; }
+        if (eqi(k, "rev4_delay_min_s"))          { c.rev4_delay_min_s = clampf(v, 0.10f, 2.80f); if (c.rev4_delay_max_s < c.rev4_delay_min_s) c.rev4_delay_max_s = c.rev4_delay_min_s; return true; }
         if (eqi(k, "rev4_delay_max_s"))          { c.rev4_delay_max_s = clampf(v, c.rev4_delay_min_s, 2.90f); return true; }
         if (eqi(k, "rev4_quantize_deg"))         { c.rev4_quantize_deg = clampf(v, 0.5f, 12.0f); return true; }
         if (eqi(k, "rev4_drift_prob"))           { c.rev4_drift_prob = clampf(v, 0.0f, 1.0f); return true; }
@@ -248,10 +273,10 @@ private:
         if (eqi(k, "motor_max_duty"))            { c.motor_max_duty = clampf(v, 0.2f, 1.0f); return true; }
         if (eqi(k, "reveal_endstop_enabled"))    { c.reveal_endstop_enabled = (v >= 0.5f); return true; }
         if (eqi(k, "reveal_endstop_active_low")) { c.reveal_endstop_active_low = (v >= 0.5f); return true; }
-        if (eqi(k, "thermal_warn_c"))            { c.thermal_warn_c = clampf(v, 40.0f, 80.0f); return true; }
-        if (eqi(k, "thermal_crit_c"))            { c.thermal_crit_c = clampf(v, 50.0f, 95.0f); return true; }
-        if (eqi(k, "thermal_die_warn_c"))        { c.thermal_die_warn_c = clampf(v, 55.0f, 90.0f); return true; }
-        if (eqi(k, "thermal_die_crit_c"))        { c.thermal_die_crit_c = clampf(v, 65.0f, 100.0f); return true; }
+        if (eqi(k, "thermal_warn_c"))            { c.thermal_warn_c = clampf(v, 40.0f, 80.0f); if (c.thermal_crit_c <= c.thermal_warn_c) c.thermal_crit_c = clampf(c.thermal_warn_c + 1.0f, 50.0f, 95.0f); return true; }
+        if (eqi(k, "thermal_crit_c"))            { c.thermal_crit_c = clampf(v, 50.0f, 95.0f); if (c.thermal_warn_c >= c.thermal_crit_c) c.thermal_warn_c = clampf(c.thermal_crit_c - 1.0f, 40.0f, 80.0f); return true; }
+        if (eqi(k, "thermal_die_warn_c"))        { c.thermal_die_warn_c = clampf(v, 55.0f, 90.0f); if (c.thermal_die_crit_c <= c.thermal_die_warn_c) c.thermal_die_crit_c = clampf(c.thermal_die_warn_c + 1.0f, 65.0f, 100.0f); return true; }
+        if (eqi(k, "thermal_die_crit_c"))        { c.thermal_die_crit_c = clampf(v, 65.0f, 100.0f); if (c.thermal_die_warn_c >= c.thermal_die_crit_c) c.thermal_die_warn_c = clampf(c.thermal_die_crit_c - 1.0f, 55.0f, 90.0f); return true; }
         if (eqi(k, "thermal_hysteresis_c"))      { c.thermal_hysteresis_c = clampf(v, 1.0f, 15.0f); return true; }
         return false;
     }
