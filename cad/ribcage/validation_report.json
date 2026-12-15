@@ -1,0 +1,394 @@
+[
+  {
+    "file": "ribcage_backplate.stl",
+    "faces": 6436,
+    "vertices": 3168,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 58.081,
+    "est_pla_grams": 32.4,
+    "bbox_mm": [
+      144.0,
+      156.0,
+      10.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "rib_01_upper.stl",
+    "faces": 1376,
+    "vertices": 674,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 7.057,
+    "est_pla_grams": 3.9,
+    "bbox_mm": [
+      88.3,
+      63.52,
+      10.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "rib_02_main_clamp.stl",
+    "faces": 1796,
+    "vertices": 878,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 9.061,
+    "est_pla_grams": 5.1,
+    "bbox_mm": [
+      103.5,
+      72.2,
+      10.5
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "rib_03_mid.stl",
+    "faces": 1368,
+    "vertices": 670,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 8.052,
+    "est_pla_grams": 4.5,
+    "bbox_mm": [
+      98.4,
+      69.46,
+      10.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "rib_04_bent_misfit.stl",
+    "faces": 1068,
+    "vertices": 526,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 7.711,
+    "est_pla_grams": 4.3,
+    "bbox_mm": [
+      86.25,
+      69.9,
+      10.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "pivot_clevis.stl",
+    "faces": 660,
+    "vertices": 326,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 0.775,
+    "est_pla_grams": 0.4,
+    "bbox_mm": [
+      16.0,
+      16.4,
+      11.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "actuator_bar.stl",
+    "faces": 1100,
+    "vertices": 542,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 5.702,
+    "est_pla_grams": 3.2,
+    "bbox_mm": [
+      23.25,
+      94.5,
+      6.2
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "spring_compliance_stage.stl",
+    "faces": 740,
+    "vertices": 364,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 2.187,
+    "est_pla_grams": 1.2,
+    "bbox_mm": [
+      42.0,
+      25.25,
+      6.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "reduction_rocker.stl",
+    "faces": 480,
+    "vertices": 238,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 3.036,
+    "est_pla_grams": 1.7,
+    "bbox_mm": [
+      14.75,
+      53.8,
+      9.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "servo_dual_cam.stl",
+    "faces": 960,
+    "vertices": 476,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 3.409,
+    "est_pla_grams": 1.9,
+    "bbox_mm": [
+      26.31,
+      27.43,
+      9.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "servo_mount_rear.stl",
+    "faces": 1522,
+    "vertices": 747,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 40.494,
+    "est_pla_grams": 22.6,
+    "bbox_mm": [
+      82.0,
+      92.0,
+      21.5
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "takeover_clamp_arm.stl",
+    "faces": 596,
+    "vertices": 294,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 2.022,
+    "est_pla_grams": 1.1,
+    "bbox_mm": [
+      40.6,
+      14.95,
+      7.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "takeover_clamp_pad.stl",
+    "faces": 644,
+    "vertices": 316,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 1.195,
+    "est_pla_grams": 0.7,
+    "bbox_mm": [
+      24.2,
+      13.1,
+      14.0
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  },
+  {
+    "file": "endstop_bumper.stl",
+    "faces": 444,
+    "vertices": 224,
+    "watertight": true,
+    "winding_consistent": true,
+    "is_volume": true,
+    "volume_cm3": 0.384,
+    "est_pla_grams": 0.2,
+    "bbox_mm": [
+      9.0,
+      9.0,
+      9.95
+    ],
+    "fits_a1_mini": true,
+    "components": 1,
+    "admesh": {
+      "Degenerate facets": 0,
+      "Edges fixed": 0,
+      "Facets removed": 0,
+      "Facets added": 0,
+      "Facets reversed": 0,
+      "Backwards edges": 0,
+      "Normals fixed": 0
+    },
+    "admesh_clean": true,
+    "openscad_warnings": []
+  }
+]
