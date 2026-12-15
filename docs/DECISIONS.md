@@ -85,3 +85,7 @@ mass target < 3kg (from 5.7kg) via shell moulds, sparse thin plates, elimination
 - FLESH INTEGRATION checkpoint (user note 2026-12-16): flesh must bridge/wrap/connect into machinery
   (membrane webs, strands into mechanism gaps, growth over pipes), never read as disconnected islands.
   Verify in W29 compression re-render; physical build reinforces via fascia-strand fabrication techniques.
+- DEFECT + REVIEW GATE (user 2026-12-16): trachea render geometry is a straight diagonal sweep that clips
+  through gears/valve — reads as accident. Physical trachea must be a ROUTED path: bent around machinery,
+  clipped to standoffs, diving behind plates. When W29 compression render lands, verify trachea routing;
+  if still clipping, run targeted routing fix (waypoint path + clips in LAYOUT, routed curve in render script).
