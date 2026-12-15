@@ -1378,10 +1378,14 @@
     },
     {
       "id": "pipe_integration_dives",
-      "category": "hydraulics",
+      "category": "cosmetic",
       "canonical_xy_mm": [
         467.5,
         378.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        0.0
       ],
       "dives_x_ranges_mm": [
         [72.0, 145.0, "CP-1 lower steel lip"],
@@ -1395,7 +1399,15 @@
     },
     {
       "id": "frame_pressure_points",
-      "category": "composition",
+      "category": "cosmetic",
+      "canonical_xy_mm": [
+        457.0,
+        305.0
+      ],
+      "z_local_range_mm": [
+        0.0,
+        0.0
+      ],
       "points": [
         {"id": "FP-1", "edge": "top-center", "bbox_xy_mm": [545.0, 15.0, 620.0, 70.0], "element": "MECH_flywheel + M2 top gears"},
         {"id": "FP-2", "edge": "bottom-left", "bbox_xy_mm": [15.0, 520.0, 95.0, 595.0], "element": "P-c flesh spill + M1_35 + CAP-3 capillary"},
