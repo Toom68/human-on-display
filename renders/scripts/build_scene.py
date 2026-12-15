@@ -838,19 +838,59 @@ class SceneBuilder:
         self._make_tube_curve("BronchusBig", bronchus_b, radius=6.0, mat=self.mats["trachea_cartilage"])
 
         tx, ty = FEATURES["trachea_torn_pt"]  # (760, 380)
-        trachea_pts = [(548, 242, 32.0), (632, 294, 38.5), (702, 344, 37.0), (tx, ty, 35.0)]
+        # ROUTED trachea: visible fragment leaves the bronchi low, bends right like a clipped
+        # flexible hose, then DIVES behind the CP-3 plate's left edge (x=745). The run is hidden
+        # behind the machine; only the torn end re-emerges above the plate top edge (y~365).
+        trachea_pts = [
+            (548, 242, 32.0), (592, 250, 26.0), (648, 270, 23.0), (706, 292, 22.0), (749, 320, 21.5),
+        ]
         self._make_tube_curve("TracheaMain", trachea_pts, radius=6.8, mat=self.mats["trachea_cartilage"])
+        trachea_emerge = [(750, 368, 21.8), (755, 373, 28.0), (tx, ty, 35.0)]
+        self._make_tube_curve("TracheaEmerge", trachea_emerge, radius=6.8, mat=self.mats["trachea_cartilage"])
 
-        ang_tr = math.atan2(ty - 242.0, tx - 548.0)
-        for k in range(18):
-            t = k / 17.0
-            rx_t = 548.0 + (tx - 548.0) * t
-            ry_t = 242.0 + (ty - 242.0) * t
-            rz_t = 32.0 + 6.5 * math.sin(t * math.pi)
+        # Cartilage rings sampled along the ACTUAL bent path, oriented to the local tangent
+        def _path_sample(pts, t):
+            segs = []
+            total = 0.0
+            for a, b in zip(pts[:-1], pts[1:]):
+                L = math.dist(a, b)
+                segs.append((a, b, L))
+                total += L
+            d = t * total
+            for i, (a, b, L) in enumerate(segs):
+                if d <= L or i == len(segs) - 1:
+                    f = min(max(d / max(L, 1e-6), 0.0), 1.0)
+                    pos = tuple(a[j] + (b[j] - a[j]) * f for j in range(3))
+                    tang = math.atan2(b[1] - a[1], b[0] - a[0])
+                    rise = (b[2] - a[2]) / max(L, 1e-6)
+                    return pos, tang, rise
+                d -= L
+            return pts[-1], 0.0, 0.0
+
+        for k in range(15):
+            t = (k / 14.0) * 0.86
+            (rx_t, ry_t, rz_t), tang, rise = _path_sample(trachea_pts, t)
+            pitch = math.asin(max(-1.0, min(1.0, rise)))
             self._make_cyl(
                 f"TracheaRing_{k}", 7.9, 2.6, (rx_t, ry_t, rz_t),
-                self.mats["trachea_cartilage"], rot=(0.0, math.pi * 0.5, ang_tr), segs=16,
+                self.mats["trachea_cartilage"], rot=(0.0, math.pi * 0.5 - pitch, tang), segs=16,
             )
+        # Two board clips anchoring the hose mid-run (dark strap ring + bolt)
+        for ci, ct in enumerate((0.30, 0.62)):
+            (ccx, ccy, ccz), ctang, _crise = _path_sample(trachea_pts, ct)
+            self._make_cyl(
+                f"TracheaClip_{ci}", 9.2, 2.2, (ccx, ccy, ccz),
+                self.mats["dark_plate"], rot=(0.0, math.pi * 0.5, ctang), segs=16,
+            )
+            self._make_socket_bolt(f"TracheaClipBolt_{ci}", ccx, ccy - 7.5, ccz - 6.5, radius=2.0, height=2.6)
+        for k in range(2):
+            t = 0.30 + 0.45 * k
+            (ex_t, ey_t, ez_t), etang, epitch = _path_sample(trachea_emerge, t)
+            self._make_cyl(
+                f"TracheaRingE_{k}", 7.9, 2.6, (ex_t, ey_t, ez_t),
+                self.mats["trachea_cartilage"], rot=(0.0, math.pi * 0.5, etang), segs=16,
+            )
+        ang_tr = math.atan2(ty - 755.0, tx - 755.0) if tx != 755.0 else 0.0
         # Torn bloodied lumen at violent break point
         self._make_cyl(
             "TracheaTornLumen", 5.0, 4.0, (tx + 2, ty + 1, 35.0),

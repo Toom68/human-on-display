@@ -16,7 +16,7 @@ organ relief P3=+30-45mm, rear cavity z=-9..-39mm behind board.
 | lung SMALL | 400 | 470 | half-relief ~110mm, lying ~sideways |
 | throat | 855 | 140 | exiled upper-right; voice machine beside it at (830-890, 230-300) |
 | voice bellows+reed | 872 | 260 | compact ~80x60x40 bolted direct to weathered steel plate `CP-3`/board (no rounded printed tray); **real rubber O-ring** slipped off pulley |
-| trachea path | bellows(570,370) → torn(760,230) → throat(830,185) | — | severed mid-run |
+| trachea path | bellows(570,370) → visible run low z~22-26 bending right → DIVES behind CP-3 left edge (x=745,y~320) → hidden behind plate → torn end re-emerges (755,368)→tear(760,380) → throat stub(826,424)→throat(855,470) | 2 board clips at t=0.30/0.62 of visible run | violently torn mid-run; most of run hidden behind machinery (routed, not diagonal) |
 | equipment tag (`STOP TALKING`) | 815-885 | 195-220 | **small tarnished stamped brass/aluminium industrial tag (60–80 × 18–24 mm)** near severed throat (alt: tucked in inner frame rebate), oil-dulled — discovered, not announced *(replaces 155 mm silver trophy plaque)* |
 
 ## Eyes — Recommended default: 4 eyes (user confirms in morning)
