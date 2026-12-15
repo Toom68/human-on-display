@@ -2,7 +2,6 @@
 
 Loads real CAD STLs across all subsystems:
   - W5 verified 3-plane gear field (Y-down converted; orphan STATIC_03..07 removed) + mechanisms
-  - W6 structure layer plates
   - W7 eye housings & sculpted dominant eyelids (all square faceplates buried!)
   - W8 anatomical heart, big/small lungs, lung clamp collars, and F1..F4 adipose flesh masters
   - W9 lung bellows & crank/rocker drive (recessed behind CP-2) + throat voice rig (on CP-3, no B01/B05)
@@ -368,18 +367,6 @@ class SceneBuilder:
             self.mats["wood_frame"], bevel=1.4,
         )
 
-        # Real CAD W6 structure layer plates (recessed mechanical sub-plates)
-        plate_placements = [
-            ("cad/structure/02_layer_plates/plate1_tile_A_heart.stl", (110.0, 290.0, 1.5)),
-            ("cad/structure/02_layer_plates/plate1_tile_B_eyes_center.stl", (380.0, 260.0, 1.5)),
-            ("cad/structure/02_layer_plates/plate1_tile_C_lungs_right.stl", (640.0, 250.0, 1.5)),
-        ]
-        for rel, pos in plate_placements:
-            p = resolve_cad(rel)
-            if p:
-                self._place_stl(p.stem, p, pos, mat=self.mats["dark_plate"])
-                self._record_cad(f"W6 Structure Plate ({p.name})", p, 1)
-
         # 3 Real Sheet-Metal Architectural Cover Plates (CP-1, CP-2, CP-3 per docs/LAYOUT.md & RM-6)
         # CP-1: (60-175, y_down=280-430 -> y_up=180-330), irregular notched plate w/ Ø55 inspection cutout
         self._make_sheet_plate_with_cutouts(
@@ -599,20 +586,22 @@ class SceneBuilder:
             self._make_socket_bolt(f"SpinePivotBolt_{ry_off:.0f}", (hx - 54.0, hy + ry_off, 22.5), radius=2.6, height=3.2)
 
         # 4 BENT 6.3 mm MILD STEEL ROD RIBS (RM-1: hammered, heat-blued, lightly rusted)
-        # Exact W15 ACTIVE_RIB_YS = [46, 20, -6, -32] local Y-up -> clearing 45mm heart dome by 5-7mm!
+        # Exact W15 ACTIVE_RIB_YS = [46, 20, -6, -32] local Y-up.
+        # W8 heart_master_solid.stl placed at Z=5.0 peaks at Z=43.9 (ry=-6) and Z=44.9 (ry=-32),
+        # so lower ribs arch to Z=55.5..56.0 with high shoulders (0.94) to clear the mesh by >=5.4 mm!
         rib_specs = [
-            (hy + 46.0, 50.0, 0.0, 0.96),
-            (hy + 20.0, 53.5, 0.02, 1.00),   # R4 main clamp rib (carries W15 clamp_shoe_TPU!)
-            (hy - 6.0,  52.5, -0.02, 0.95),
-            (hy - 32.0, 47.0, -0.09, 0.86),  # R7 slightly kinked/misfit rib
+            (hy + 46.0, 50.0, 0.0,   0.96, 0.85, 24.0),
+            (hy + 20.0, 53.5, 0.02,  1.00, 0.86, 25.0),   # R4 main clamp rib (carries W15 clamp_shoe_TPU!)
+            (hy - 6.0,  55.5, -0.02, 0.96, 0.94, 30.0),
+            (hy - 32.0, 56.0, -0.08, 0.90, 0.94, 31.0),   # R7 slightly kinked/misfit rib clearing 44.9 mm dome
         ]
-        for idx, (ry, apex_z, kink, span) in enumerate(rib_specs):
+        for idx, (ry, apex_z, kink, span, sh_fac, tip_z) in enumerate(rib_specs):
             pts = [
                 (hx - 54.0, ry, 18.0),
-                (hx - 42.0, ry + 3.0, apex_z * 0.85),
+                (hx - 42.0, ry + 3.0, apex_z * sh_fac),
                 (hx - 6.0,  ry + 5.0 + idx * 0.8, apex_z),
-                (hx + 32.0 * span, ry + 2.0 + kink * 35.0, apex_z * 0.84),
-                (hx + 52.0 * span, ry - 4.0 + kink * 48.0, 24.0),
+                (hx + 32.0 * span, ry + 2.0 + kink * 35.0, apex_z * sh_fac),
+                (hx + 52.0 * span, ry - 4.0 + kink * 48.0, tip_z),
             ]
             # 6.3 mm OD round mild steel bar (radius 3.15 mm)
             self._make_tube_curve(
@@ -1013,24 +1002,34 @@ class SceneBuilder:
         length = x1 - x0
         xc = (x0 + x1) * 0.5
 
-        # Rigid 12 mm OD frosted lab sight-glass supply main + dark oxblood fluid
-        self._make_cyl(
-            "PipeSupply_FrostedGlass", 6.0, length, (xc, ys, zs),
-            self.mats["clear_pipe"], rot=(0, math.pi * 0.5, 0), segs=28,
-        )
-        self._make_cyl(
-            "PipeSupply_OxbloodFluid", 4.3, length - 1.0, (xc, ys, zs),
-            self.mats["fluid_artery"], rot=(0, math.pi * 0.5, 0), segs=24,
-        )
-        # Rigid 12 mm OD smoked/dark-tinted return main + dark venous fluid
-        self._make_cyl(
-            "PipeReturn_SmokedGlass", 6.0, length, (xc, yr, zr),
-            self.mats["smoked_pipe"], rot=(0, math.pi * 0.5, 0), segs=28,
-        )
-        self._make_cyl(
-            "PipeReturn_VenousFluid", 4.3, length - 1.0, (xc, yr, zr),
-            self.mats["fluid_vein"], rot=(0, math.pi * 0.5, 0), segs=24,
-        )
+        # Rigid 12 mm OD supply & return mains segmented at series-detour blocks
+        # (02_junction_tee_detour has an internal 5 mm solid septum at x=±2.5 mm, L=62 mm,
+        #  so the rigid tube terminates in the ±22 mm sockets rather than passing through the septum!)
+        def _build_segmented_main(prefix, y_pos, z_pos, glass_mat, fluid_mat, detour_xs):
+            breaks = sorted(detour_xs)
+            segs = []
+            cur = x0
+            for dx in breaks:
+                seg_end = dx - 20.0
+                if seg_end > cur + 2.0:
+                    segs.append((cur, seg_end))
+                cur = dx + 20.0
+            if x1 > cur + 2.0:
+                segs.append((cur, x1))
+            for idx, (sx0, sx1) in enumerate(segs):
+                seg_len = sx1 - sx0
+                seg_xc = 0.5 * (sx0 + sx1)
+                self._make_cyl(
+                    f"{prefix}_Glass_{idx}", 6.0, seg_len, (seg_xc, y_pos, z_pos),
+                    glass_mat, rot=(0, math.pi * 0.5, 0), segs=28,
+                )
+                self._make_cyl(
+                    f"{prefix}_Fluid_{idx}", 4.3, max(1.0, seg_len - 1.0), (seg_xc, y_pos, z_pos),
+                    fluid_mat, rot=(0, math.pi * 0.5, 0), segs=24,
+                )
+
+        _build_segmented_main("PipeSupply", ys, zs, self.mats["clear_pipe"], self.mats["fluid_artery"], [300.0, 520.0])
+        _build_segmented_main("PipeReturn", yr, zr, self.mats["smoked_pipe"], self.mats["fluid_vein"], [430.0, 650.0])
 
         # End U-loop at x1
         loop_pts = [(x1, ys, zs), (x1 + 16, (ys + yr) * 0.5, zs), (x1, yr, zr)]
@@ -1069,22 +1068,46 @@ class SceneBuilder:
         tee_straight = resolve_cad("cad/hydraulics/stl/02_junction_tee_straight.stl")
         n_tees = 0
 
-        def add_splice(name, sx, sy, sz, target_pts, is_artery=True, use_detour=True):
+        def add_splice(name, sx, sy, sz, target_pts, is_artery=True, use_detour=True, return_pts=None):
             nonlocal n_tees
             stl = tee_detour if (use_detour and tee_detour) else tee_straight
+            dir_y = 1.0 if target_pts[1][1] > sy else -1.0
             if stl:
-                rot_z = 0.0 if target_pts[1][1] > sy else math.pi
+                rot_z = 0.0 if dir_y > 0 else math.pi
                 self._place_stl(f"W11_{name}_Tee", stl, (sx, sy, sz - 13.0), rot=(0, 0, rot_z), mat=self.mats["matte_black"])
                 n_tees += 1
-            # Real brass barb + crisp stainless steel jubilee worm-drive clamp (RM-4)
-            dir_y = 1.0 if target_pts[1][1] > sy else -1.0
-            self._make_cyl(f"{name}_BrassBarb", 5.2, 12.0, (sx, sy + dir_y * 16.0, sz), self.mats["gear_brass"], rot=(math.pi * 0.5, 0, 0), segs=18)
-            self._make_cyl(f"{name}_SSJubilee", 6.2, 5.5, (sx, sy + dir_y * 21.0, sz), self.mats["silver_hardware"], rot=(math.pi * 0.5, 0, 0), segs=20)
-            self._make_box(f"{name}_JubileeScrew", (4.5, 6.5, 4.5), (sx + 5.5, sy + dir_y * 21.0, sz + 3.0), self.mats["silver_hardware"], bevel=0.4)
-            self._make_tube_curve(
-                f"{name}_Vessel", target_pts, radius=3.5 if is_artery else 3.1,
-                mat=self.mats["vessel_artery"] if is_artery else self.mats["vessel_vein"],
-            )
+
+            v_mat = self.mats["vessel_artery"] if is_artery else self.mats["vessel_vein"]
+            v_rad = 3.5 if is_artery else 3.1
+
+            if use_detour:
+                # Series-detour block (02_junction_blocks.py:141) has twin side-by-side ports at x = sx - 9.5 and sx + 9.5
+                port_a_x = sx - 9.5
+                port_b_x = sx + 9.5
+                for tag, px in (("A", port_a_x), ("B", port_b_x)):
+                    self._make_cyl(f"{name}_{tag}_BrassBarb", 4.4, 10.0, (px, sy + dir_y * 16.0, sz), self.mats["gear_brass"], rot=(math.pi * 0.5, 0, 0), segs=18)
+                    self._make_cyl(f"{name}_{tag}_SSJubilee", 5.4, 4.8, (px, sy + dir_y * 20.5, sz), self.mats["silver_hardware"], rot=(math.pi * 0.5, 0, 0), segs=20)
+                    self._make_box(f"{name}_{tag}_JubileeScrew", (3.8, 5.5, 3.8), (px + (4.5 if tag == "B" else -4.5), sy + dir_y * 20.5, sz + 2.6), self.mats["silver_hardware"], bevel=0.4)
+                # Port A outgoing vessel -> organ; Port B return vessel <- organ
+                pts_a = [(port_a_x, sy + dir_y * 18.0, sz)] + list(target_pts[1:])
+                self._make_tube_curve(f"{name}_VesselOut", pts_a, radius=v_rad, mat=v_mat)
+                if return_pts is not None:
+                    pts_b = [(port_b_x, sy + dir_y * 18.0, sz)] + list(return_pts)
+                else:
+                    mid = target_pts[1]
+                    end = target_pts[-1]
+                    pts_b = [
+                        (port_b_x, sy + dir_y * 18.0, sz),
+                        (mid[0] + 18.0, mid[1] - dir_y * 6.0, mid[2]),
+                        (end[0] + 14.0, end[1], end[2]),
+                    ]
+                self._make_tube_curve(f"{name}_VesselRet", pts_b, radius=v_rad * 0.92, mat=v_mat)
+            else:
+                # Straight tee has single central barb at x = sx
+                self._make_cyl(f"{name}_BrassBarb", 5.2, 12.0, (sx, sy + dir_y * 16.0, sz), self.mats["gear_brass"], rot=(math.pi * 0.5, 0, 0), segs=18)
+                self._make_cyl(f"{name}_SSJubilee", 6.2, 5.5, (sx, sy + dir_y * 21.0, sz), self.mats["silver_hardware"], rot=(math.pi * 0.5, 0, 0), segs=20)
+                self._make_box(f"{name}_JubileeScrew", (4.5, 6.5, 4.5), (sx + 5.5, sy + dir_y * 21.0, sz + 3.0), self.mats["silver_hardware"], bevel=0.4)
+                self._make_tube_curve(f"{name}_Vessel", target_pts, radius=v_rad, mat=v_mat)
 
         hx, hy = FEATURES["heart"]
         lsx, lsy = FEATURES["lung_small"]
@@ -1116,11 +1139,16 @@ class SceneBuilder:
             "ThroatPipeLower_Fluid", 3.2, vy - ys - 2.0, (vx, (ys + vy) * 0.5, zs),
             self.mats["fluid_artery"], rot=(math.pi * 0.5, 0, 0), segs=18,
         )
-        # Dry/empty frosted clear tube continuing above CLOSED valve cleanly along right of torn trachea
+        # Dry/empty frosted clear tube exiting straight +Y off the W11 valve outlet barb
+        # (W11_ValveBody is rotated +90 deg Z so its +X outlet barb points along +Y from vy+14 to vy+28)
         thx, thy = FEATURES["throat"]
+        self._make_cyl(
+            "ThroatValveOutlet_SSJubilee", 5.4, 4.8, (vx, vy + 24.0, zs),
+            self.mats["silver_hardware"], rot=(math.pi * 0.5, 0, 0), segs=20,
+        )
         self._make_tube_curve(
             "ThroatPipeDryUpper",
-            [(vx, vy + 14, zs), (vx + 68, 362, 23), (thx - 16, thy - 16, 22)],
+            [(vx, vy + 24.0, zs), (vx, vy + 46.0, zs), (vx + 56.0, 392.0, 23.0), (thx - 16.0, thy - 16.0, 22.0)],
             radius=3.5, mat=self.mats["clear_pipe"],
         )
 
