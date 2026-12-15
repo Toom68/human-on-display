@@ -13,25 +13,64 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 89.3,
-    "time_formatted": "1h 29m",
-    "filament_grams": 30.5,
-    "filament_meters": 10.0,
-    "method": "prusa-slicer"
+    "time_minutes": 88.5,
+    "time_formatted": "1h 28m",
+    "filament_grams": 35.4,
+    "filament_meters": 11.59,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
-      "name": "plate2_r0_c3",
-      "rel_path": "cad/structure/02_layer_plates/plate2_r0_c3.stl",
+      "name": "electronics_tray_power",
+      "rel_path": "cad/structure/03_rear_cavity/electronics_tray_power.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 148.33,
-      "footprint_y_mm": 146.5,
-      "height_z_mm": 10.0,
+      "footprint_x_mm": 169.0,
+      "footprint_y_mm": 110.0,
+      "height_z_mm": 16.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
+    },
+    {
+      "name": "motor_bracket_jgy370_rightangle",
+      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_jgy370_rightangle.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 4.0,
+      "bed_y_mm": 119.0,
+      "footprint_x_mm": 86.0,
+      "footprint_y_mm": 52.0,
+      "height_z_mm": 15.0,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
+    },
+    {
+      "name": "frame_adapter_clip_corner",
+      "rel_path": "cad/structure/05_frame_adapter/frame_adapter_clip_corner.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 95.0,
+      "bed_y_mm": 119.0,
+      "footprint_x_mm": 49.8,
+      "footprint_y_mm": 49.8,
+      "height_z_mm": 14.95,
+      "rot_z_deg": 0,
+      "supports": "None",
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
+    },
+    {
+      "name": "motor_bracket_n20",
+      "rel_path": "cad/structure/03_rear_cavity/motor_bracket_n20.stl",
+      "source_branch": "local/main",
+      "bed_x_mm": 149.8,
+      "bed_y_mm": 119.0,
+      "footprint_x_mm": 22.0,
+      "footprint_y_mm": 38.0,
+      "height_z_mm": 16.0,
+      "rot_z_deg": 90,
+      "supports": "None",
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     }
   ]
 }

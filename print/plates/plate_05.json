@@ -9,15 +9,15 @@
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.2,
     "wall_loops": 3,
-    "infill_pct": 15,
+    "infill_pct": 10,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 217.7,
-    "time_formatted": "3h 38m",
-    "filament_grams": 79.1,
-    "filament_meters": 25.91,
-    "method": "prusa-slicer"
+    "time_minutes": 121.5,
+    "time_formatted": "2h 02m",
+    "filament_grams": 48.6,
+    "filament_meters": 15.91,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 14.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (one-time drill template, 10% lightning infill)"
     }
   ]
 }

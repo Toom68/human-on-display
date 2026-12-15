@@ -2,101 +2,36 @@
   "plate_id": "plate_62",
   "plate_num": 62,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 2,
-  "phase_name": "Phase 2 \u2014 Gear Field & Mechanisms",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
   "material": "PLA+",
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.16,
-    "wall_loops": 4,
-    "infill_pct": 35,
+    "wall_loops": 3,
+    "infill_pct": 10,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 168.8,
-    "time_formatted": "2h 49m",
-    "filament_grams": 29.1,
-    "filament_meters": 9.77,
-    "method": "prusa-slicer"
+    "time_minutes": 90.2,
+    "time_formatted": "1h 30m",
+    "filament_grams": 42.1,
+    "filament_meters": 14.12,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
-      "name": "mech_escapement_anchor",
-      "rel_path": "cad/gears/stl/mech_escapement_anchor.stl",
+      "name": "F4_drape_press_mould_upper",
+      "rel_path": "cad/organs/stl/flesh/F4_drape_press_mould_upper.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 47.16,
-      "footprint_y_mm": 38.81,
-      "height_z_mm": 8.0,
+      "footprint_x_mm": 106.8,
+      "footprint_y_mm": 103.8,
+      "height_z_mm": 13.4,
       "rot_z_deg": 90,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
-    },
-    {
-      "name": "gear_hb_m2.0_z18_n_t7_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z18_n_t7_b4.2.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 47.81,
-      "footprint_x_mm": 40.0,
-      "footprint_y_mm": 39.9,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
-    },
-    {
-      "name": "gear_hb_m2.0_z18_p_t7_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z18_p_t7_b4.2.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 49.0,
-      "bed_y_mm": 47.81,
-      "footprint_x_mm": 40.0,
-      "footprint_y_mm": 39.9,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
-    },
-    {
-      "name": "gear_hb_m2.0_z18_n_t5_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z18_n_t5_b4.2.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 94.0,
-      "bed_y_mm": 47.81,
-      "footprint_x_mm": 40.0,
-      "footprint_y_mm": 39.83,
-      "height_z_mm": 5.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
-    },
-    {
-      "name": "gear_hb_m2.0_z18_p_t5_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z18_p_t5_b4.2.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 4.0,
-      "bed_y_mm": 92.71,
-      "footprint_x_mm": 40.0,
-      "footprint_y_mm": 39.83,
-      "height_z_mm": 5.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
-    },
-    {
-      "name": "gear_hb_m2.0_z16_n_t7_b4.2",
-      "rel_path": "cad/gears/stl/gear_hb_m2.0_z16_n_t7_b4.2.stl",
-      "source_branch": "local/main",
-      "bed_x_mm": 56.16,
-      "bed_y_mm": 4.0,
-      "footprint_x_mm": 36.0,
-      "footprint_y_mm": 36.0,
-      "height_z_mm": 7.0,
-      "rot_z_deg": 0,
-      "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+      "orientation": "Flat bottom down (W29 lightweight shell: 3 walls + 10% lightning infill, support-free)"
     }
   ]
 }

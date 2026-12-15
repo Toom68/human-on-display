@@ -2,36 +2,36 @@
   "plate_id": "plate_57",
   "plate_num": 57,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 1,
-  "phase_name": "Phase 1 \u2014 Structural Frame, Plates & Rear Cavity",
-  "material": "TPU 95A",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
+  "material": "PLA+",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.2,
+    "layer_height_mm": 0.16,
     "wall_loops": 3,
-    "infill_pct": 20,
+    "infill_pct": 10,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 29.3,
-    "time_formatted": "29m",
-    "filament_grams": 4.5,
-    "filament_meters": 1.54,
-    "method": "prusa-slicer"
+    "time_minutes": 72.2,
+    "time_formatted": "1h 12m",
+    "filament_grams": 33.7,
+    "filament_meters": 11.3,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
-      "name": "wall_spacer_pad",
-      "rel_path": "cad/structure/04_wall_mounting/wall_spacer_pad.stl",
+      "name": "F2_gearcap_press_mould_lower",
+      "rel_path": "cad/organs/stl/flesh/F2_gearcap_press_mould_lower.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 32.0,
-      "footprint_y_mm": 32.0,
-      "height_z_mm": 7.5,
+      "footprint_x_mm": 117.9,
+      "footprint_y_mm": 109.8,
+      "height_z_mm": 13.51,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
+      "orientation": "Flat bottom down (W29 lightweight shell: 3 walls + 10% lightning infill, support-free)"
     }
   ]
 }

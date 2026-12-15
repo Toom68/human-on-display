@@ -2,36 +2,36 @@
   "plate_id": "plate_70",
   "plate_num": 70,
   "printer": "Bambu Lab A1 Mini (180x180x180mm)",
-  "phase_num": 3,
-  "phase_name": "Phase 3 \u2014 Eye Modules (x5)",
-  "material": "PETG",
+  "phase_num": 4,
+  "phase_name": "Phase 4 \u2014 Heart, Ribcage & Organs",
+  "material": "TPU 95A",
   "settings": {
     "nozzle_mm": 0.4,
-    "layer_height_mm": 0.16,
-    "wall_loops": 4,
-    "infill_pct": 35,
+    "layer_height_mm": 0.2,
+    "wall_loops": 3,
+    "infill_pct": 20,
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 12.6,
-    "time_formatted": "13m",
-    "filament_grams": 1.6,
-    "filament_meters": 0.53,
-    "method": "prusa-slicer"
+    "time_minutes": 15.0,
+    "time_formatted": "15m",
+    "filament_grams": 0.2,
+    "filament_meters": 0.07,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
-      "name": "rev4_gear_mount",
-      "rel_path": "cad/eyes/stl/rev4_gear_mount.stl",
+      "name": "clamp_shoe_TPU",
+      "rel_path": "cad/ribcage/stl/clamp_shoe_TPU.stl",
       "source_branch": "local/main",
       "bed_x_mm": 4.0,
       "bed_y_mm": 4.0,
-      "footprint_x_mm": 33.0,
-      "footprint_y_mm": 14.0,
-      "height_z_mm": 10.6,
-      "rot_z_deg": 90,
+      "footprint_x_mm": 12.0,
+      "footprint_y_mm": 12.0,
+      "height_z_mm": 3.3,
+      "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (hub up, Scarf Joint seam, 0.15mm elephant-foot comp, 60-80mm/s outer wall)"
+      "orientation": "Flat on bed (15-25mm/s, max 3.6 mm3/s flow)"
     }
   ]
 }

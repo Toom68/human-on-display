@@ -13,11 +13,11 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 196.2,
-    "time_formatted": "3h 16m",
-    "filament_grams": 58.6,
-    "filament_meters": 19.18,
-    "method": "prusa-slicer"
+    "time_minutes": 47.0,
+    "time_formatted": "47m",
+    "filament_grams": 18.8,
+    "filament_meters": 6.15,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 13.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (W29 1.6-2mm shell tile, 2 walls / 12% gyroid)"
     },
     {
       "name": "bearing_carrier_m4_624zz_single",
@@ -44,7 +44,7 @@
       "height_z_mm": 7.5,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     },
     {
       "name": "standoff_30mm_cavity",
@@ -57,7 +57,7 @@
       "height_z_mm": 30.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     }
   ]
 }

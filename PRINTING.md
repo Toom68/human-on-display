@@ -30,13 +30,45 @@
 
 No AMS is needed — print everything in **solid matte black** (or neutral grey/white for eyeballs) and apply all metallic gunmetal dry-brushing, rust, blood, and marker notes by hand after printing.
 
-| Filament | Recommended AU Spool | Spools (1-of-each) | Assigned Part Groups | Why This Material |
+| Filament | Recommended AU Spool | Spools (1-of-each, W29) | Assigned Part Groups | Why This Material |
 |---|---|---|---|---|
-| **PLA+ (Black)** | eSUN PLA+ 1 kg (~A$27, Amazon AU) | **3 spools** *(2,333 g / 29 plates)* | **Fit-test gears**, **all active & static gears**, **slip-clutch flanges/caps**, **eye housings/gimbals/eyeballs/eyelids**, **frame depth extension segments**, **hero organ & flesh silicone moulds**, **ribcage drive cover** | Highest stiffness, crispest involute herringbone teeth, easiest to wet-sand/fill/prime for zero-layer-line silicone organ moulds, easiest to paint. |
-| **PETG (Black)** | eSUN HS PETG 1 kg (~A$33, Amazon AU) | **4 spools** *(3,305 g / 69 plates)* | **All 48 custom layer-plate tiles (`plate1_*`, `plate2_*`)**, **bearing carriers**, **motor brackets & split electronics trays**, **standoffs, splice keys & frame adapter clips**, **ribcage spine/rocker/comb/cam/mount**, **lung backing plates & clamp collars**, **pipe-highway clamps, junctions & pulse chambers**, **lung bellows frame/platen/manifold** | Higher heat deflection (~70–75 °C vs PLA's ~55 °C) near warm motors/servos; ductile enough for snap-in C-clamps and Brisbane summer stability without cracking. |
-| **TPU 95A** | eSUN TPU 95A 1 kg (~A$39, Amazon AU) | **1 spool** *(79 g / 6 plates)* | **Lung accordion bellows (`A01`)**, **throat mini bellows (`B02`)**, **aneurysm pulse bulbs (`07_pulse_bulb_tpu`)**, **slip-clutch friction pads**, **ribcage `clamp_shoe_TPU`**, **pipe gaskets/seals/diaphragms**, **motor vibration-isolation grommets**, **rear wall bumper pads** | Silent elastomeric flexing, acoustic isolation so the MDF board doesn't act as a loudspeaker, high fatigue life at low pressure (~3 kPa). |
+| **PLA+ (Black)** | eSUN PLA+ 1 kg (~A$27, Amazon AU) | **2 spools** *(1,463.9 g / 29 plates)* | **Fit-test gears**, **all active & static spoke-lightened gears + W29 flywheel/needle valve/counter**, **slip-clutch flanges/caps**, **eye housings/gimbals/eyeballs/eyelids**, **frame depth extension segments**, **lightweight shell organ & flesh moulds (3w / 10% lightning)**, **ribcage drive cover** | Highest stiffness, crispest involute herringbone teeth, easiest to wet-sand/fill/prime for zero-layer-line silicone organ moulds, easiest to paint. |
+| **PETG (Black)** | eSUN HS PETG 1 kg (~A$33, Amazon AU) | **2 spools** *(1,081.1 g / 47 plates)* | **26 visible shell layer-plate tiles (22 hidden tiles omitted in W29)**, **bearing carriers**, **motor brackets & split electronics trays**, **standoffs, splice keys & frame adapter clips**, **ribcage spine/rocker/comb/cam/mount**, **lung backing plates & clamp collars**, **pipe-highway clamps, junctions & pulse chambers**, **lung bellows frame/platen/manifold** | Higher heat deflection (~70–75 °C vs PLA's ~55 °C) near warm motors/servos; ductile enough for snap-in C-clamps and Brisbane summer stability without cracking. |
+| **TPU 95A** | eSUN TPU 95A 1 kg (~A$39, Amazon AU) | **1 spool** *(61.1 g / 6 plates)* | **Lung accordion bellows (`A01`)**, **throat mini bellows (`B02`)**, **aneurysm pulse bulbs (`07_pulse_bulb_tpu`)**, **slip-clutch friction pads**, **ribcage `clamp_shoe_TPU`**, **pipe gaskets/seals/diaphragms**, **motor vibration-isolation grommets**, **rear wall bumper pads** | Silent elastomeric flexing, acoustic isolation so the MDF board doesn't act as a loudspeaker, high fatigue life at low pressure (~3 kPa). |
 
 > **Brisbane Humidity Warning:** PETG and especially **TPU 95A** absorb moisture rapidly in Brisbane humidity, causing popping, stringing, and pinhole leaks in bellows. Store spools in a sealed tub with silica gel and dry TPU at **65–70 °C for 4–6 hours** (or on the A1 Mini bed at 70 °C under a vented cardboard box) before printing bellows.
+
+---
+
+## 2b. W29 Lightweighting & Subsystem Weight Budget (Target: < 3.0 kg)
+
+The W27 schedule projected **5,708 g (5.71 kg)** across 104 plates. W29 cuts projected 1-of-each printed mass by **54.3%** to **2,606.1 g (2.61 kg)** across **82 plates** — **under the 3.0 kg ceiling** — while keeping every load-bearing, motor, bearing, and watertight part at full structural strength.
+
+### Subsystem Weight Budget Table (Verified Arithmetic from `print/inventory.csv`)
+
+| Subsystem | Plated Unique STLs | Pre-W29 Est. (g) | W29 Projected (g) | Saving (g) | Primary Lightweighting Lever |
+|---|---:|---:|---:|---:|---|
+| **Organs, Moulds & Ribcage** (`organs_heart`) | 32 | 2,620.0 | **1,155.6** | -1,464.4 | Mould blocks/lids/press moulds (988.5 g) → **3 walls, 10% lightning infill** (short-use casting tools); ribcage & backing plates (167.1 g) stay 4w/25% PETG |
+| **Structure, Frame & Layer Plates** (`structure`) | 54 | 1,928.8 | **667.3** | -1,261.5 | **22 hidden layer-plate tiles eliminated**; remaining 26 tiles → **1.6–2.0 mm shells (2w / 12% gyroid)**; `main_board_drill_jig` → 3w/10% lightning; frame/brackets/carriers stay strong |
+| **Hydraulics** (`hydraulics`) | 42 | 385.7 | **249.4** | -136.3 | Physics-based shell+infill mass model; **retains 4 walls / 25% gyroid PETG** for watertightness |
+| **Pneumatics** (`pneumatics`) | 16 | 266.2 | **197.8** | -68.4 | Retains **4 walls / 25% gyroid PETG** + 100% solid 3-wall TPU bellows |
+| **Gear Field & Mechanisms** (`gears`) | 50 | 216.4 | **154.7** | -61.7 | W29 automatic **lightening spoke cutouts** (`r_f >= 20 mm`) & **lightening holes** (`r_f >= 13 mm`) + 3w/20% gyroid (includes new flywheel, needle valve, counter) |
+| **Fit-Test Calibration Kit** (`fit_test_kit`) | 7 | 173.6 | **124.2** | -49.4 | One-time calibration coupons (not mounted on wall) |
+| **Eye Modules (x5)** (`eyes`) | 20 | 117.2 | **57.1** | -60.1 | Thin-walled 3w/15–20% PLA+ housings/gimbals |
+| **TOTAL (1-of-each unique plated)** | **221** | **5,707.9** | **2,606.1** | **-3,101.8 (-54.3%)** | **PASS — under 3,000 g target** (`print/inventory.csv` `est_mass_g` column) |
+
+- **Mounted-on-Wall vs Tooling Note:** Of the **2,606.1 g** unique plated total, **988.5 g** are disposable silicone casting moulds and **124.2 g** are fit-test coupons (neither hangs on the wall). Net unique mounted printed parts = **1,493.4 g**; adding multi-copy wall instances (extra frame extension segments + 82 repeated gear instances from the 132-gear W29 field) brings total printed plastic actually hanging on the wall to **~2.38 kg** — still comfortably **under 3.0 kg**.
+
+### Explicitly Eliminated Hidden Layer-Plate Tiles (22 of 48 Omitted)
+Because the W29 dense gear field, organs, and real steel cover plates `CP-1`/`CP-2`/`CP-3` completely conceal these zones (and all bearings/motors bolt through `bearing_carrier_*` standoffs directly into the MDF backing board), these 22 tiles are excluded (`EXCLUDED_W29_HIDDEN_TILE` in `print/inventory.csv`):
+- **Plate 1 omitted (10 tiles, 14 kept):** `plate1_r1_c1`, `r1_c3`, `r1_c4`, `r2_c0`, `r2_c1`, `r2_c2`, `r2_c3`, `r2_c4`, `r2_c5`, `r3_c4`.
+- **Plate 2 omitted (12 tiles, 12 kept):** `plate2_r0_c2`, `r1_c0`, `r1_c1`, `r1_c3`, `r1_c5`, `r2_c0`, `r2_c1`, `r2_c2`, `r2_c3`, `r2_c4`, `r2_c5`, `r3_c0`.
+
+### Parts That MUST Stay Strong (Zero Structural Compromise)
+- **Frame extension & wall safety:** `frame_corner`, `frame_horiz*`, `frame_vert*`, `frame_retainer`, `frame_adapter_*`, `safety_tether_anchor` (3–4 walls, 15–25% gyroid; wall hang still uses **Bunnings Hangman 45 kg aluminium French cleat**).
+- **Motor brackets, bearing carriers & standoffs:** all `motor_bracket_*`, `bearing_carrier_*`, `standoff_30mm_cavity`, `plate_splice_key` (**4 walls, 25–35% gyroid PETG**).
+- **Ribcage & lung drive load path:** `spine_plate`, `rocker_B`, `comb_R5_R7`, `cam_stack`, `sternum_rail`, `lung_*_backing_plate`, `A02_bellows_base_frame_petg`, `A03_bellows_moving_platen_petg` (**4 walls, 25% gyroid PETG**).
+- **Hydraulics:** all fluid-bearing junctions, bulkheads, pump cradle, pulse housings, reservoir, and clamps (**4 walls, 25% gyroid PETG** + 3-wall TPU gaskets).
 
 ---
 

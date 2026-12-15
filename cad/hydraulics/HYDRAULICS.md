@@ -258,3 +258,16 @@ REAR SERVICE CAVITY (30 mm) — WET ZONE LOWER-LEFT (150,460), ELECTRONICS UPPER
 - **NEEDS PHYSICAL PRESSURE TEST:**
   - Actual watertightness of FDM PETG fluid chambers and `03_valve_*` TPU diaphragm shutoff at 0.3 bar is **plausible engineering but physically untested** until the §6 24-hour water+dye bench test passes.
   - Exact Kamoer KPHM100 dimensions (~79×42.5×42.5 mm) are **UNVERIFIED** (per W2); measure the physical pump before cutting the MDF board slot.
+
+---
+
+## 11. W29 Pipe Integration & 4 mm Capillary Vessel Network
+
+To eliminate the "two horizontal bars crossing a painting" look while keeping the industrial flange/clamp contrast and the W2 **series-loop flow rule** (never starving the primary series path):
+
+1. **4 Dive / Re-Emerge Interruptions:** Both 12 mm acrylic mains dive behind `CP-1` (`x ≈ 72–145`), are overgrown by `P-d` adipose flesh (`x ≈ 235–292`), pass behind `CP-2` stepped cutaway shroud (`x ≈ 545–632`), and are partially bridged by `CP-3` / `P-e` serous membrane (`x ≈ 755–815`).
+2. **Branch Events (W11 Tees):** Live series detours branch at `(190, 365)` (Heart via `07_pulse_housing_petg`), `(300, 365)` (Lung Small + lower-left return via `MECH_needle_valve (318, 548)`), `(520, 365)` (Lung Big via `07_pulse_housing_petg`), `(715, 365)` (closed dead-end Throat Valve `(715, 290)`), and return tees at `(430, 391)` and `(650, 391)`.
+3. **4 mm Silicone Capillary Web (`CAP-1..10`):** Uses standard 4 mm ID × 6 mm OD clear silicone tubing (pre-filled & sealed with dark/arterial coolant for peripheral decorative runs `CAP-1, 2, 3, 6, 8, 9, 10` so they add zero dead-leg air-bleed headaches to the live series loop, while `CAP-4, 5, 7` carry live series return flow):
+   - **Upper quadrant (`CAP-1`, `CAP-2`, `CAP-10`):** web from Heart `(190, 200)` and `P-e (660, 215)` across upper gears toward the top frame rebate (`Y ≈ 52–78`) and Dominant Eye.
+   - **Lower quadrant & bottom edge (`CAP-3`, `CAP-4`, `CAP-5`, `CAP-6`, `CAP-7`, `CAP-8`):** web from the supply/return tees down through both lungs, through the inline `MECH_needle_valve (318, 548)`, along the bottom-left (`FP-2`) and bottom-center-right edges (clearing the LD2450 radar window `X=435..480, Y>=555`), and up the right edge behind the steel chain.
+   - **Throat cutoff (`CAP-9`):** dark, under-perfused sealed stub from `03_valve_* (715, 290)` to Exiled Throat `(855, 165)`.

@@ -13,11 +13,11 @@
     "infill_pattern": "gyroid"
   },
   "estimate": {
-    "time_minutes": 775.5,
-    "time_formatted": "12h 56m",
-    "filament_grams": 267.7,
-    "filament_meters": 89.77,
-    "method": "prusa-slicer"
+    "time_minutes": 346.9,
+    "time_formatted": "5h 47m",
+    "filament_grams": 161.9,
+    "filament_meters": 54.28,
+    "method": "volumetric_w29"
   },
   "parts": [
     {
@@ -31,7 +31,7 @@
       "height_z_mm": 75.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     },
     {
       "name": "frame_horiz",
@@ -44,7 +44,7 @@
       "height_z_mm": 75.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     },
     {
       "name": "frame_horiz_cable",
@@ -57,7 +57,7 @@
       "height_z_mm": 75.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     },
     {
       "name": "frame_horiz_vent",
@@ -70,7 +70,7 @@
       "height_z_mm": 75.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     },
     {
       "name": "frame_retainer",
@@ -83,7 +83,7 @@
       "height_z_mm": 8.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Flat on bed (dovetails/slots facing up)"
+      "orientation": "Flat on bed (structural part \u2014 retains full strength)"
     }
   ]
 }
