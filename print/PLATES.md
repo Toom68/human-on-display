@@ -1,16 +1,16 @@
 # Build Plate Schedule & Print Estimates — Bambu Lab A1 Mini
 
 - **Total build plates:** 103 (1-of-each unique STL; multi-copy structural parts like frame segments & standoffs noted in `PRINTING.md`)
-- **Total estimated print time:** **427h 18m** (427.3 hours)
-- **Total estimated filament:** **5713.8 g** (5.71 kg, 1890.5 m)
+- **Total estimated print time:** **427h 48m** (427.8 hours)
+- **Total estimated filament:** **5717.4 g** (5.72 kg, 1891.7 m)
 
 ## Filament & Time Totals by Material
 
 | Material | Plates | Parts | Est. Time | Filament (g) | Spools (1 kg) |
 |---|---:|---:|---:|---:|---:|
 | **PLA+** | 29 | 92 | 215h 21m | 2333.2 g | 3 |
-| **PETG** | 69 | 135 | 199h 51m | 3305.1 g | 4 |
-| **TPU 95A** | 5 | 14 | 12h 06m | 75.5 g | 1 |
+| **PETG** | 69 | 135 | 199h 52m | 3305.1 g | 4 |
+| **TPU 95A** | 5 | 14 | 12h 36m | 79.1 g | 1 |
 
 ## Numbered Build Plates (Print in Order)
 
@@ -22,7 +22,7 @@
 | **plate_04** | Phase 1 — Structural Frame, Plates & Rear Cavity | PLA+ | 1 | 0.2mm / 3w / 15% | 3h 03m | 64.8 g | `plates/plate_04.3mf`, `.svg`, `.json` |
 | **plate_05** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 3w / 15% | 3h 38m | 79.1 g | `plates/plate_05.3mf`, `.svg`, `.json` |
 | **plate_06** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 4 | 0.2mm / 4w / 25% | 3h 38m | 67.3 g | `plates/plate_06.3mf`, `.svg`, `.json` |
-| **plate_07** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 3 | 0.2mm / 4w / 25% | 3h 16m | 58.6 g | `plates/plate_07.3mf`, `.svg`, `.json` |
+| **plate_07** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 3 | 0.2mm / 4w / 25% | 3h 17m | 58.6 g | `plates/plate_07.3mf`, `.svg`, `.json` |
 | **plate_08** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 4w / 25% | 2h 05m | 44.0 g | `plates/plate_08.3mf`, `.svg`, `.json` |
 | **plate_09** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 4w / 25% | 2h 10m | 48.0 g | `plates/plate_09.3mf`, `.svg`, `.json` |
 | **plate_10** | Phase 1 — Structural Frame, Plates & Rear Cavity | PETG | 1 | 0.2mm / 4w / 25% | 2h 10m | 48.0 g | `plates/plate_10.3mf`, `.svg`, `.json` |
@@ -89,7 +89,7 @@
 | **plate_71** | Phase 4 — Heart, Ribcage & Organs | PLA+ | 2 | 0.12mm / 4w / 15% | 27h 50m | 269.6 g | `plates/plate_71.3mf`, `.svg`, `.json` |
 | **plate_72** | Phase 4 — Heart, Ribcage & Organs | PLA+ | 1 | 0.16mm / 3w / 15% | 6h 05m | 85.1 g | `plates/plate_72.3mf`, `.svg`, `.json` |
 | **plate_73** | Phase 4 — Heart, Ribcage & Organs | PLA+ | 1 | 0.12mm / 4w / 15% | 17h 47m | 167.6 g | `plates/plate_73.3mf`, `.svg`, `.json` |
-| **plate_74** | Phase 4 — Heart, Ribcage & Organs | PLA+ | 1 | 0.16mm / 3w / 15% | 5h 18m | 70.7 g | `plates/plate_74.3mf`, `.svg`, `.json` |
+| **plate_74** | Phase 4 — Heart, Ribcage & Organs | PLA+ | 1 | 0.16mm / 3w / 15% | 5h 17m | 70.7 g | `plates/plate_74.3mf`, `.svg`, `.json` |
 | **plate_75** | Phase 4 — Heart, Ribcage & Organs | PLA+ | 2 | 0.12mm / 4w / 25% | 22h 16m | 207.5 g | `plates/plate_75.3mf`, `.svg`, `.json` |
 | **plate_76** | Phase 4 — Heart, Ribcage & Organs | PLA+ | 1 | 0.12mm / 4w / 15% | 14h 03m | 139.8 g | `plates/plate_76.3mf`, `.svg`, `.json` |
 | **plate_77** | Phase 4 — Heart, Ribcage & Organs | PLA+ | 1 | 0.16mm / 3w / 15% | 3h 56m | 55.7 g | `plates/plate_77.3mf`, `.svg`, `.json` |
@@ -112,10 +112,10 @@
 | **plate_94** | Phase 5 — Lung Pneumatics & Throat Voice | PETG | 1 | 0.2mm / 4w / 25% | 1h 57m | 36.3 g | `plates/plate_94.3mf`, `.svg`, `.json` |
 | **plate_95** | Phase 5 — Lung Pneumatics & Throat Voice | PETG | 6 | 0.16mm / 4w / 35% | 9h 14m | 96.8 g | `plates/plate_95.3mf`, `.svg`, `.json` |
 | **plate_96** | Phase 5 — Lung Pneumatics & Throat Voice | PETG | 6 | 0.16mm / 4w / 35% | 6h 19m | 67.4 g | `plates/plate_96.3mf`, `.svg`, `.json` |
-| **plate_97** | Phase 5 — Lung Pneumatics & Throat Voice | TPU 95A | 2 | 0.16mm / 2w / 0% | 9h 32m | 57.1 g | `plates/plate_97.3mf`, `.svg`, `.json` |
+| **plate_97** | Phase 5 — Lung Pneumatics & Throat Voice | TPU 95A | 2 | 0.16mm / 3w / 100% | 10h 02m | 60.7 g | `plates/plate_97.3mf`, `.svg`, `.json` |
 | **plate_98** | Phase 6 — Liquid Circulation & Pipe Highway | PETG | 4 | 0.2mm / 4w / 25% | 5h 22m | 117.0 g | `plates/plate_98.3mf`, `.svg`, `.json` |
 | **plate_99** | Phase 6 — Liquid Circulation & Pipe Highway | PETG | 5 | 0.16mm / 4w / 25% | 8h 49m | 130.1 g | `plates/plate_99.3mf`, `.svg`, `.json` |
 | **plate_100** | Phase 6 — Liquid Circulation & Pipe Highway | PETG | 7 | 0.16mm / 4w / 25% | 10h 13m | 125.9 g | `plates/plate_100.3mf`, `.svg`, `.json` |
-| **plate_101** | Phase 6 — Liquid Circulation & Pipe Highway | PETG | 10 | 0.16mm / 4w / 25% | 9h 15m | 98.6 g | `plates/plate_101.3mf`, `.svg`, `.json` |
+| **plate_101** | Phase 6 — Liquid Circulation & Pipe Highway | PETG | 10 | 0.16mm / 4w / 25% | 9h 16m | 98.6 g | `plates/plate_101.3mf`, `.svg`, `.json` |
 | **plate_102** | Phase 6 — Liquid Circulation & Pipe Highway | PETG | 7 | 0.16mm / 4w / 25% | 3h 31m | 33.3 g | `plates/plate_102.3mf`, `.svg`, `.json` |
 | **plate_103** | Phase 6 — Liquid Circulation & Pipe Highway | TPU 95A | 9 | 0.16mm / 3w / 20% | 1h 54m | 12.7 g | `plates/plate_103.3mf`, `.svg`, `.json` |

@@ -57,7 +57,7 @@
       "height_z_mm": 16.7,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Upright (pleat axis Z, 2 walls = 0.8mm airtight, 15-25mm/s, fan 25%)"
+      "orientation": "Upright (pleat axis Z, 2 walls = 0.8mm thin-wall dome, 0% infill, 15-25mm/s, fan 25%)"
     },
     {
       "name": "04_bulkhead_gasket_tpu",

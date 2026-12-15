@@ -239,7 +239,7 @@
 | `cad/organs/stl/moulds_lung_R_big/lung_R_big_mould_lid_solid_B_bottom.stl` | `local/main` | *(skip)* | 134.8×101.2×11.0 | OK | PASS | PLA+ | 0.16mm / 3w / 15% | None |
 | `cad/pneumatics/stl/assemblies/ASM_lung_drive_complete.stl` | `local/main` | *(skip)* | 273.03×252.73×31.0 | OVERSIZE_REDESIGN | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/assemblies/ASM_throat_voice_complete.stl` | `local/main` | *(skip)* | 84.0×72.15×32.1 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
-| `cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl` | `local/main` | plate_97 | 152.0×30.0×108.0 | OK | PASS | TPU 95A | 0.16mm / 2w / 0% | None |
+| `cad/pneumatics/stl/lung_drive/A01_lung_bellows_tpu.stl` | `local/main` | plate_97 | 152.0×30.0×108.0 | OK | PASS | TPU 95A | 0.16mm / 3w / 100% | None |
 | `cad/pneumatics/stl/lung_drive/A02_bellows_base_frame_petg.stl` | `local/main` | plate_93 | 174.0×163.0×28.0 | TIGHT_FIT | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/lung_drive/A03_bellows_moving_platen_petg.stl` | `local/main` | plate_94 | 174.0×27.0×28.0 | TIGHT_FIT | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/lung_drive/A04_crank_drive_gear_m2_30t_petg.stl` | `local/main` | plate_95 | 63.8×63.78×20.0 | OK | PASS | PETG | 0.16mm / 4w / 35% | None |
@@ -250,7 +250,7 @@
 | `cad/pneumatics/stl/lung_drive/A09_leak_valve_needle_knob_petg.stl` | `local/main` | plate_95 | 38.3×17.8×24.0 | OK | PASS | PETG | 0.16mm / 4w / 25% | None |
 | `cad/pneumatics/stl/lung_drive/A10_bellows_clamp_ring_petg.stl` | `local/main` | plate_95 | 152.0×30.0×4.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/throat_voice/B01_voice_chassis_base_petg.stl` | `local/main` | *(skip)* | 78.0×58.0×15.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | Tree (auto, build plate only) |
-| `cad/pneumatics/stl/throat_voice/B02_voice_mini_bellows_tpu.stl` | `local/main` | plate_97 | 30.0×20.0×34.0 | OK | PASS | TPU 95A | 0.16mm / 2w / 0% | None |
+| `cad/pneumatics/stl/throat_voice/B02_voice_mini_bellows_tpu.stl` | `local/main` | plate_97 | 30.0×20.0×34.0 | OK | PASS | TPU 95A | 0.16mm / 3w / 100% | None |
 | `cad/pneumatics/stl/throat_voice/B03_voice_reed_box_petg.stl` | `local/main` | plate_96 | 51.0×42.5×25.6 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/throat_voice/B04_voice_pulleys_and_linkage_petg.stl` | `local/main` | plate_95 | 67.5×55.0×13.0 | OK | PASS | PETG | 0.2mm / 4w / 25% | None |
 | `cad/pneumatics/stl/throat_voice/B05_voice_slipped_belt_tpu.stl` | `local/main` | *(skip)* | 47.53×32.7×5.64 | OK | PASS | TPU 95A | 0.2mm / 3w / 20% | None |

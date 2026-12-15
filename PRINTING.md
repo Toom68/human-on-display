@@ -85,7 +85,8 @@ Open any `print/plates/plate_XX.3mf` in **Bambu Studio**, select **Bambu Lab A1 
 | **Organ Mould Lids & Flesh Press Moulds** | PLA+ | **0.16 mm** | 3 | 15% Gyroid | 100 mm/s | None | Flat bottom down (core boss / cavity face UP); support-free |
 | **Ribcage Mechanics & Lung Backing/Collars** | PETG | **0.20 mm** | **4** | 25% Gyroid | 80 mm/s | None | Print `test_coupon_tolerances` first; teardrop bores print support-free; bed 70 °C |
 | **Pipe Clamps, Junctions, Pulse Chambers, Prop Valve** | PETG | 0.16–0.20 mm | **4** | 25% Gyroid | 70 mm/s | Tree (build plate only) on tees/valve body | Orient C-clamps flat so perimeter loops wrap around snap arms; `07_pulse_mold_*` smooth before casting 00-30 dome |
-| **TPU Bellows & Pulse Bulbs (`A01`, `B02`, `07_pulse_bulb_tpu`)** | TPU 95A | **0.16 mm** | **2** (0.8 mm) | **0%** | **15–25 mm/s** | **None** | **Max volumetric speed = 3.6 mm³/s**; nozzle 230–235 °C; bed 35 °C; **part fan 20–30%**; **NO vase mode**; disable retraction or ≤ 0.4 mm |
+| **TPU Bellows (`A01`, `B02`)** | TPU 95A | **0.16 mm** | **3** (1.2 mm solid) | **100%** (rectilinear) | **25–35 mm/s** | **None** | **Max volumetric speed = 3.6 mm³/s**; nozzle 230–235 °C; bed 35 °C; `Seam = Aligned` on rear face of `A01` for airtight pleats; `0.5 mm` retraction (`PNEUMATICS.md` §4) |
+| **TPU Pulse Bulbs (`07_pulse_bulb_tpu`)** | TPU 95A | **0.16 mm** | **2** (0.8 mm) | **0%** | **15–25 mm/s** | **None** | **Max volumetric speed = 3.6 mm³/s**; nozzle 230–235 °C; bed 35 °C; **part fan 20–30%**; **NO vase mode**; thin-wall compliant dome (`HYDRAULICS.md` §3.5) |
 | **TPU Gaskets, Seals, Slip-Clutch Pads, Clamp Shoe** | TPU 95A | 0.20 mm | 3 | 20% Gyroid | 20–25 mm/s | None | Same 3.6 mm³/s flow cap; glue-stick release layer on PEI |
 
 ---

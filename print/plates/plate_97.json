@@ -8,15 +8,15 @@
   "settings": {
     "nozzle_mm": 0.4,
     "layer_height_mm": 0.16,
-    "wall_loops": 2,
-    "infill_pct": 0,
-    "infill_pattern": "gyroid"
+    "wall_loops": 3,
+    "infill_pct": 100,
+    "infill_pattern": "rectilinear"
   },
   "estimate": {
-    "time_minutes": 572.3,
-    "time_formatted": "9h 32m",
-    "filament_grams": 57.1,
-    "filament_meters": 19.61,
+    "time_minutes": 601.9,
+    "time_formatted": "10h 02m",
+    "filament_grams": 60.7,
+    "filament_meters": 20.85,
     "method": "prusa-slicer"
   },
   "parts": [
@@ -31,7 +31,7 @@
       "height_z_mm": 108.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Upright (pleat axis Z, 2 walls = 0.8mm airtight, 15-25mm/s, fan 25%)"
+      "orientation": "Upright (pleat axis Z, 3 walls = 1.2mm solid, 100% infill, aligned rear seam, 25-35mm/s)"
     },
     {
       "name": "B02_voice_mini_bellows_tpu",
@@ -44,7 +44,7 @@
       "height_z_mm": 34.0,
       "rot_z_deg": 0,
       "supports": "None",
-      "orientation": "Upright (pleat axis Z, 2 walls = 0.8mm airtight, 15-25mm/s, fan 25%)"
+      "orientation": "Upright (pleat axis Z, 3 walls = 1.2mm solid, 100% infill, aligned rear seam, 25-35mm/s)"
     }
   ]
 }

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="605" height="650" viewBox="0 0 605 650">
 <rect width="100%" height="100%" fill="#0f172a"/>
 <text x="40" y="26" fill="#f8fafc" font-family="sans-serif" font-size="16" font-weight="bold">PLATE_97 — Phase 5 — Lung Pneumatics & Throat Voice</text>
-<text x="40" y="46" fill="#cbd5e1" font-family="sans-serif" font-size="12">Material: TPU 95A | 0.16mm layers, 2 walls, 0% gyroid | Est: 9h 32m, 57.1g (prusa-slicer)</text>
+<text x="40" y="46" fill="#cbd5e1" font-family="sans-serif" font-size="12">Material: TPU 95A | 0.16mm layers, 3 walls, 100% gyroid | Est: 10h 02m, 60.7g (prusa-slicer)</text>
 <rect x="40" y="65" width="540.0" height="540.0" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
 <rect x="52.0" y="77.0" width="516.0" height="516.0" fill="none" stroke="#475569" stroke-dasharray="6,4" stroke-width="1"/>
 <line x1="130.0" y1="65" x2="130.0" y2="605.0" stroke="#334155" stroke-width="0.6"/>

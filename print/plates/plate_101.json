@@ -14,7 +14,7 @@
   },
   "estimate": {
     "time_minutes": 555.5,
-    "time_formatted": "9h 15m",
+    "time_formatted": "9h 16m",
     "filament_grams": 98.6,
     "filament_meters": 32.29,
     "method": "prusa-slicer"

@@ -235,13 +235,20 @@ def classify_part(rel_path: str, ext: Tuple[float, float, float]) -> dict:
 
     # Print settings per material & geometry
     if material == "TPU 95A":
-        if "bellows" in fname or "pulse_bulb" in fname:
+        if "bellows" in fname:
+            layer_height = 0.16
+            walls = 3
+            infill_pct = 100
+            infill_pattern = "rectilinear"
+            supports = "None"
+            orientation = "Upright (pleat axis Z, 3 walls = 1.2mm solid, 100% infill, aligned rear seam, 25-35mm/s)"
+        elif "pulse_bulb" in fname:
             layer_height = 0.16
             walls = 2
             infill_pct = 0
             infill_pattern = "gyroid"
             supports = "None"
-            orientation = "Upright (pleat axis Z, 2 walls = 0.8mm airtight, 15-25mm/s, fan 25%)"
+            orientation = "Upright (pleat axis Z, 2 walls = 0.8mm thin-wall dome, 0% infill, 15-25mm/s, fan 25%)"
         else:
             layer_height = 0.20
             walls = 3
@@ -711,6 +718,7 @@ def slice_plate_headless(plate: BuildPlate, threemf_path: Path) -> None:
     with tempfile.NamedTemporaryFile(suffix=".gcode", delete=False) as tf:
         gcode_path = tf.name
 
+    fill_pattern = "rectilinear" if plate.infill_pct >= 100 else "gyroid"
     cmd = [
         "prusa-slicer",
         "--export-gcode",
@@ -718,7 +726,7 @@ def slice_plate_headless(plate: BuildPlate, threemf_path: Path) -> None:
         f"--layer-height={plate.layer_height}",
         f"--perimeters={plate.walls}",
         f"--fill-density={plate.infill_pct}%",
-        "--fill-pattern=gyroid",
+        f"--fill-pattern={fill_pattern}",
         "--nozzle-diameter=0.4",
         "--filament-diameter=1.75",
         f"--filament-density={density}",
@@ -852,7 +860,7 @@ def export_plate_json(plate: BuildPlate, out_path: Path) -> None:
             "layer_height_mm": plate.layer_height,
             "wall_loops": plate.walls,
             "infill_pct": plate.infill_pct,
-            "infill_pattern": "gyroid",
+            "infill_pattern": "rectilinear" if plate.infill_pct >= 100 else "gyroid",
         },
         "estimate": {
             "time_minutes": plate.est_time_min,
