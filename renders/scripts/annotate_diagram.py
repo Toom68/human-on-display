@@ -6,6 +6,7 @@ Also builds a side-by-side / split lighting study comparison from 02_hero_front_
 and 07_lighting_dark_inlets_red.png.
 """
 
+import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -165,9 +166,33 @@ def build_annotated_diagram():
         fill=(180, 174, 166, 255),
         font=f_sub,
     )
+    # Derive CAD honesty footer from renders/cad_audit.json so unmerged sibling CAD is never credited when absent
+    cad_parts: list[str] = []
+    audit_path = RENDERS_ROOT / "cad_audit.json"
+    if audit_path.exists():
+        audit = json.loads(audit_path.read_text())
+        labels = [entry.get("label", "") for entry in audit.get("real_cad_loaded", [])]
+        if any("W5" in lb for lb in labels):
+            cad_parts.append("65 W5 gears + mechanisms")
+        if any("Structure plate" in lb for lb in labels):
+            cad_parts.append("W6 layer plates")
+        if any("W7" in lb for lb in labels):
+            cad_parts.append("W7 dominant/trapped housings")
+        if any("W9" in lb for lb in labels):
+            cad_parts.append("W9 voice rig & valve")
+    if cad_parts:
+        honesty_text = (
+            "CAD HONESTY NOTE:  Real CAD STLs rendered for "
+            + ", ".join(cad_parts)
+            + ".  Procedural stand-ins for remaining organs, ribcage, pipes, flesh, blood & frame."
+        )
+    else:
+        honesty_text = (
+            "CAD HONESTY NOTE:  No CAD audit found; see renders/cad_audit.json after running render_all.py."
+        )
     draw.text(
         (40, H - 72),
-        "CAD HONESTY NOTE:  Real CAD STLs rendered for 65 W5 gears + mechanisms, W6 layer plates, W7 dominant/trapped housings, W9 voice rig & valve.  Procedural stand-ins for silicone organs, ribcage, pipes, flesh, blood & frame.",
+        honesty_text,
         fill=(136, 132, 128, 255),
         font=f_foot,
     )
