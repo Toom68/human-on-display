@@ -53,7 +53,7 @@ LAYOUT VALID
 | `w30_eye_pressure_collar.stl` | 1 | 77.0 x 87.0 x 5.8 | True | 3.66 | True | 1.8 | PASS |
 | `w30_bl_spill_armature.stl` | 1 | 48.0 x 47.57 x 7.15 | True | 4.51 | True | 2.0 | PASS |
 | `w30_idler_axle_pin.stl` | 3 | 16.9 x 9.0 x 6.32 | True | 0.34 | True | 0.4 | PASS |
-| `w30_vessel_clip_3mm.stl` | 20 | 4.0 x 10.2 x 5.09 | True | 0.06 | True | 0.1 | PASS |
+| `w30_vessel_clip_3mm.stl` | 20 | 4.0 x 10.2 x 4.65 | True | 0.06 | True | 0.1 | PASS |
 
 ## Interference checks (assembly position, manifold3d boolean intersection volume)
 ```

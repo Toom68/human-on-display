@@ -209,7 +209,9 @@ module w30_idler_axle_pin() {
 // ---- vessel clip for 3 mm tube / acetoxy strand (print upright, 18 + spares) -
 module w30_vessel_clip() {
     W = 4; zc = 1.6; ri = 1.6; ro = 2.6;
-    rotate([90, 0, 90]) translate([0, 0, -W / 2]) linear_extrude(W) difference() {
+    rotate([90, 0, 90]) translate([0, 0, -W / 2]) linear_extrude(W) intersection() {
+        translate([-10, 0]) square([20, 10]);   // nothing below the mounting plane: foot and heel sit flush
+        difference() {
         union() {
             translate([0, zc]) circle(r=ro, $fn=40);
             translate([-3.6, 0]) square([3.6 - 1.6 + 0.01, zc]);   // closed heel
@@ -218,6 +220,7 @@ module w30_vessel_clip() {
         }
         translate([0, zc]) circle(r=ri, $fn=32);
         translate([-ri, -1]) square([2 * ri, zc + 1]);
+        }
     }
     // sinew band across the arch
     rotate([90, 0, 90]) translate([0, 0, -0.5]) linear_extrude(1) difference() {
