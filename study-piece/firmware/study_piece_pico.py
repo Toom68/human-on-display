@@ -8,9 +8,12 @@
 #   - S-curve eased eye motion + PWM-off quiet holding (kills servo buzz!)
 #   - Automatic ULN2003 coil de-energise (0,0,0,0) during pauses (cool & silent)
 #   - Calm -> Startle-Freeze -> Tense -> Uneven Recovery demo loop
+#   - Study Edition (W30): no radar - the eye SWEEPS / SEARCHES on scripted
+#     patterns (raster search, saccade darts, right-edge press tremor)
 # =============================================================================
 
 import math
+import random
 import time
 from machine import Pin, PWM
 
@@ -96,6 +99,38 @@ class QuietServo:
             self.release()
 
 
+def _rand(lo, hi):
+    return lo + (hi - lo) * (random.getrandbits(10) / 1023.0)
+
+
+def eye_raster_search(pan, tilt, rows=(80, 100, 90)):
+    """Slow searchlight sweep: pan across the room once per tilt row (no radar in the study edition)."""
+    for i, row in enumerate(rows):
+        tilt.ease_to(row, 500, release_after=False)
+        for target in ((60, 120) if i % 2 == 0 else (120, 60)):
+            pan.ease_to(target, 1600, release_after=False)
+            time.sleep_ms(250)
+    pan.release()
+    tilt.release()
+
+
+def eye_saccade_darts(pan, tilt, n=6):
+    """Fast darting glances with frozen holds - reads as something looking for a way out."""
+    for _ in range(n):
+        pan.ease_to(_rand(55, 125), int(_rand(120, 220)))
+        tilt.ease_to(_rand(75, 105), int(_rand(120, 220)))
+        time.sleep_ms(int(_rand(300, 1400)))
+
+
+def eye_edge_press(pan, n=10):
+    """Eye shoved against the right frame edge: hard right stare with a tremor."""
+    pan.ease_to(140, 500, release_after=False)
+    for _ in range(n):
+        pan.ease_to(140 - _rand(0, 4), 60, release_after=False)
+    pan.release()
+    time.sleep(1.2)
+
+
 def run_demo():
     pan = QuietServo(SERVO_PAN_PIN)
     tilt = QuietServo(SERVO_TILT_PIN)
@@ -113,6 +148,13 @@ def run_demo():
         stepper_run_rpm(5.0, 3.0)
         pan.ease_to(115, 1100)
         stepper_run_rpm(5.0, 3.0)
+
+        # 1b. SEARCH (Study Edition): sweep, dart, then press against the frame edge
+        print("[STATE] SEARCH (scripted - no radar in the study edition)")
+        eye_raster_search(pan, tilt)
+        stepper_run_rpm(5.0, 2.0)
+        eye_saccade_darts(pan, tilt)
+        eye_edge_press(pan)
 
         # 2. STARTLE FREEZE: instant zero-coast stop + eye snaps to centre
         print("[STATE] STARTLE FREEZE (coils OFF, servo PWM OFF)")

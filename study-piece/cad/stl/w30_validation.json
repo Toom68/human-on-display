@@ -1,0 +1,738 @@
+{
+ "parts": [
+  {
+   "name": "gear_G8_idler_24T",
+   "vertices": 4992,
+   "faces": 10004,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 9605.09,
+   "extents_mm": [
+    49.84,
+    49.84,
+    8.5
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -10,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 6.7
+  },
+  {
+   "name": "gear_G9_idler_24T",
+   "vertices": 4992,
+   "faces": 10004,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 9605.09,
+   "extents_mm": [
+    49.84,
+    49.84,
+    8.5
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -10,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 6.7
+  },
+  {
+   "name": "gear_G10_idler_20T",
+   "vertices": 4096,
+   "faces": 8208,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 7188.17,
+   "extents_mm": [
+    42.12,
+    42.12,
+    8.5
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -8,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 5.0
+  },
+  {
+   "name": "w30_carrier_A",
+   "vertices": 2188,
+   "faces": 4428,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 21815.7,
+   "extents_mm": [
+    132.63,
+    131.97,
+    6.0
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -26,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 13.5
+  },
+  {
+   "name": "w30_carrier_B",
+   "vertices": 644,
+   "faces": 1296,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 4588.81,
+   "extents_mm": [
+    73.12,
+    35.21,
+    6.0
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -4,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 2.8
+  },
+  {
+   "name": "w30_island_A_F1_F2",
+   "vertices": 8342,
+   "faces": 16680,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 26772.97,
+   "extents_mm": [
+    84.41,
+    47.57,
+    15.0
+   ],
+   "fits_a1_mini": true,
+   "euler_number": 2,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 9.5
+  },
+  {
+   "name": "w30_island_B_F3_F4_G7",
+   "vertices": 12318,
+   "faces": 24632,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 57219.86,
+   "extents_mm": [
+    104.54,
+    111.89,
+    15.0
+   ],
+   "fits_a1_mini": true,
+   "euler_number": 2,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 20.3
+  },
+  {
+   "name": "w30_island_C_F5",
+   "vertices": 3672,
+   "faces": 7340,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 19356.6,
+   "extents_mm": [
+    53.59,
+    53.1,
+    15.0
+   ],
+   "fits_a1_mini": true,
+   "euler_number": 2,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 6.9
+  },
+  {
+   "name": "w30_eye_pressure_collar",
+   "vertices": 2400,
+   "faces": 5132,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 3664.25,
+   "extents_mm": [
+    77.0,
+    87.0,
+    5.8
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -166,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 1.8
+  },
+  {
+   "name": "w30_bl_spill_armature",
+   "vertices": 2154,
+   "faces": 4404,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 4508.69,
+   "extents_mm": [
+    48.0,
+    47.57,
+    7.15
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -48,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 1,
+   "est_g_each": 2.0
+  },
+  {
+   "name": "w30_idler_axle_pin",
+   "vertices": 167,
+   "faces": 330,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 336.15,
+   "extents_mm": [
+    16.9,
+    9.0,
+    6.32
+   ],
+   "fits_a1_mini": true,
+   "euler_number": 2,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 3,
+   "est_g_each": 0.4
+  },
+  {
+   "name": "w30_vessel_clip_3mm",
+   "vertices": 206,
+   "faces": 412,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 64.0,
+   "extents_mm": [
+    4.0,
+    10.2,
+    4.65
+   ],
+   "fits_a1_mini": true,
+   "euler_number": 0,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 1
+   },
+   "admesh_clean": true,
+   "qty": 20,
+   "est_g_each": 0.1
+  }
+ ],
+ "plates": [
+  {
+   "name": "plate_4_w30_carrier_idler_vessel",
+   "vertices": 6809,
+   "faces": 13658,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 24104.05,
+   "extents_mm": [
+    161.5,
+    159.2,
+    6.32
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -20,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 24
+   },
+   "admesh_clean": true,
+   "parts": [
+    {
+     "stl": "w30_carrier_A",
+     "x": 6.0,
+     "y": 6.0,
+     "w": 132.6,
+     "h": 132.0,
+     "z": 6.0
+    },
+    {
+     "stl": "w30_idler_axle_pin",
+     "x": 142.6,
+     "y": 6.0,
+     "w": 16.9,
+     "h": 9.0,
+     "z": 6.3
+    },
+    {
+     "stl": "w30_idler_axle_pin",
+     "x": 6.0,
+     "y": 142.0,
+     "w": 16.9,
+     "h": 9.0,
+     "z": 6.3
+    },
+    {
+     "stl": "w30_idler_axle_pin",
+     "x": 26.9,
+     "y": 142.0,
+     "w": 16.9,
+     "h": 9.0,
+     "z": 6.3
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 163.5,
+     "y": 6.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 6.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 14.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 22.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 30.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 38.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 46.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 54.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 62.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 70.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 78.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 86.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 94.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 102.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 110.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 118.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 126.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 134.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 142.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    },
+    {
+     "stl": "w30_vessel_clip_3mm",
+     "x": 150.0,
+     "y": 155.0,
+     "w": 4.0,
+     "h": 10.2,
+     "z": 4.7
+    }
+   ],
+   "est_g": 16.7,
+   "est_h": [
+    0.6,
+    0.93
+   ]
+  },
+  {
+   "name": "plate_5_w30_carrier_island",
+   "vertices": 24976,
+   "faces": 49948,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 107938.23,
+   "extents_mm": [
+    162.09,
+    163.47,
+    15.0
+   ],
+   "fits_a1_mini": true,
+   "euler_number": 2,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 4
+   },
+   "admesh_clean": true,
+   "parts": [
+    {
+     "stl": "w30_island_B_F3_F4_G7",
+     "x": 6.0,
+     "y": 6.0,
+     "w": 104.5,
+     "h": 111.9,
+     "z": 15.0
+    },
+    {
+     "stl": "w30_island_A_F1_F2",
+     "x": 6.0,
+     "y": 121.9,
+     "w": 84.4,
+     "h": 47.6,
+     "z": 15.0
+    },
+    {
+     "stl": "w30_carrier_B",
+     "x": 94.4,
+     "y": 121.9,
+     "w": 73.1,
+     "h": 35.2,
+     "z": 6.0
+    },
+    {
+     "stl": "w30_island_C_F5",
+     "x": 114.5,
+     "y": 6.0,
+     "w": 53.6,
+     "h": 53.1,
+     "z": 15.0
+    }
+   ],
+   "est_g": 39.5,
+   "est_h": [
+    1.41,
+    2.19
+   ]
+  },
+  {
+   "name": "plate_6_w30_bl_eye_gear",
+   "vertices": 18634,
+   "faces": 37752,
+   "is_watertight": true,
+   "is_winding_consistent": true,
+   "is_volume": true,
+   "volume_mm3": 34571.3,
+   "extents_mm": [
+    147.92,
+    140.84,
+    8.5
+   ],
+   "fits_a1_mini": true,
+   "euler_number": -242,
+   "passed": true,
+   "admesh": {
+    "Degenerate facets": 0,
+    "Edges fixed": 0,
+    "Facets removed": 0,
+    "Facets added": 0,
+    "Facets reversed": 0,
+    "Backwards edges": 0,
+    "Normals fixed": 0,
+    "parts": 5
+   },
+   "admesh_clean": true,
+   "parts": [
+    {
+     "stl": "w30_eye_pressure_collar",
+     "x": 6.0,
+     "y": 6.0,
+     "w": 77.0,
+     "h": 87.0,
+     "z": 5.8
+    },
+    {
+     "stl": "gear_G8_idler_24T",
+     "x": 87.0,
+     "y": 6.0,
+     "w": 49.8,
+     "h": 49.8,
+     "z": 8.5
+    },
+    {
+     "stl": "gear_G9_idler_24T",
+     "x": 6.0,
+     "y": 97.0,
+     "w": 49.8,
+     "h": 49.8,
+     "z": 8.5
+    },
+    {
+     "stl": "w30_bl_spill_armature",
+     "x": 59.8,
+     "y": 97.0,
+     "w": 48.0,
+     "h": 47.6,
+     "z": 7.2
+    },
+    {
+     "stl": "gear_G10_idler_20T",
+     "x": 111.8,
+     "y": 97.0,
+     "w": 42.1,
+     "h": 42.1,
+     "z": 8.5
+    }
+   ],
+   "est_g": 22.2,
+   "est_h": [
+    0.79,
+    1.23
+   ]
+  }
+ ],
+ "grams_w30": 78.4,
+ "grams_w17_reused": 205.4,
+ "pass": true
+}
