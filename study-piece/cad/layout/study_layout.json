@@ -478,20 +478,20 @@
     76
    ],
    [
-    8,
+    9.5,
     100
    ],
    [
-    8,
+    9.5,
     135
    ],
    [
-    8,
-    165
+    9,
+    170
    ],
    [
-    10,
-    180
+    11,
+    182
    ],
    [
     16,
@@ -562,10 +562,10 @@
    5
   ],
   "V2 eye -> right EDGE (venous)": [
-   1
+   0
   ],
   "V3 eye -> top EDGE": [
-   1
+   0
   ],
   "V4 lung -> left EDGE run -> BL spill": [
    1,
@@ -622,6 +622,8 @@
   "PASS gear field reaches right  window edge: 3.21 mm gap (<= 6)",
   "PASS eye housing pressed to right window edge: 0.00 mm",
   "PASS all gears inside visible window and clear of eye/lung (min gaps: window 2.64, eye 6.77, lung 3.61 mm)",
+  "PASS 28BYJ-48 rotated 255 deg: ear-bolt heads clear live gears by 5.38 mm",
+  "PASS 18 vessel clips inside window (min 0.34 mm) and clear of live gear tips (min 4.66 mm >= 0.3)",
   "PASS vessels clear all live gear tips: min gap 5.21 mm (V6 vs G3) (>= 1.0)"
  ]
 }

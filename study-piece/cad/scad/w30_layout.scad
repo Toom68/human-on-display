@@ -19,3 +19,29 @@ F5_TEETH = 26;  F5_ANGLE = 285.0000;  // from G5; fossil: bottom-right fossil, c
 F1_STRIP0_ANGLE = 320.000;  F1_STRIP0_HALF = 31.746;  F1_STRIP0_R = 18.4400;  // chewed by G8
 F3_STRIP0_ANGLE = 30.000;  F3_STRIP0_HALF = 27.731;  F3_STRIP0_R = 22.3018;  // chewed by G10
 F5_STRIP0_ANGLE = 105.000;  F5_STRIP0_HALF = 27.096;  F5_STRIP0_R = 22.3018;  // chewed by G5
+// Herringbone handedness alternates along every mesh (tree depth parity from G1).
+G1_FLIP = false;  G1_REF = [0.0000, 0.0000];  // solver reference position (checked vs gear_dist)
+G2_FLIP = true;  G2_REF = [-36.2893, -13.2082];  // solver reference position (checked vs gear_dist)
+G3_FLIP = false;  G3_REF = [-83.4653, 3.9625];  // solver reference position (checked vs gear_dist)
+G4_FLIP = true;  G4_REF = [17.3782, -30.0999];  // solver reference position (checked vs gear_dist)
+G5_FLIP = false;  G5_REF = [53.5082, -36.4706];  // solver reference position (checked vs gear_dist)
+G6_FLIP = true;  G6_REF = [89.7974, -23.2624];  // solver reference position (checked vs gear_dist)
+G8_FLIP = true;  G8_REF = [6.7060, 38.0315];  // solver reference position (checked vs gear_dist)
+G9_FLIP = false;  G9_REF = [10.0016, -71.9346];  // solver reference position (checked vs gear_dist)
+G10_FLIP = false;  G10_REF = [-50.8183, -53.1264];  // solver reference position (checked vs gear_dist)
+F1_FLIP = false;  F1_REF = [-27.3148, 66.5783];  // solver reference position (checked vs gear_dist)
+F2_FLIP = true;  F2_REF = [-67.7096, 63.0443];  // solver reference position (checked vs gear_dist)
+F3_FLIP = true;  F3_REF = [-89.2793, -75.3319];  // solver reference position (checked vs gear_dist)
+F4_FLIP = false;  F4_REF = [-138.2698, -57.5008];  // solver reference position (checked vs gear_dist)
+G7_FLIP = true;  G7_REF = [-142.3088, -11.3353];  // solver reference position (checked vs gear_dist)
+F5_FLIP = true;  F5_REF = [64.5028, -77.5032];  // solver reference position (checked vs gear_dist)
+STEPPER_ROT = 255;  // 28BYJ-48 rotated about G1 shaft; ear heads clear live gears by 5.38 mm
+// tip radius per gear (for clearance cuts)
+G1_RA = 17.1973; G2_RA = 24.9209; G3_RA = 28.7828; G4_RA = 21.0591; G5_RA = 19.1282; G6_RA = 22.9900; G8_RA = 24.9209; G9_RA = 24.9209; G10_RA = 21.0591; F1_RA = 22.9900; F2_RA = 21.0591; F3_RA = 26.8518; F4_RA = 28.7828; G7_RA = 21.0591; F5_RA = 26.8518;
+EYE_C = [82.500, 40.000];  EYE_HALF = 33.5;
+LUNG_C = [-136.000, 48.000];  LUNG_R = 35.0;
+WIN_MIN = [-171.000, -107.000];  WIN_MAX = [116.000, 93.000];
+BOARD_MIN = [-176.000, -112.000];  BOARD_MAX = [121.000, 98.000];
+// vessel clips [x, y, tube direction deg, foot side +1 left of tube / -1 right] (local frame)
+CLIPS = [[-80.00, 43.00, -7.7, 1], [-50.00, 46.00, 24.8, 1], [-26.00, 68.00, 38.0, 1], [-4.00, 82.00, 6.8, -1], [24.00, 74.00, -25.6, 1], [110.00, 6.00, -61.2, -1], [64.00, 74.00, 116.6, 1], [-166.50, -2.00, -94.4, 1], [-166.50, -37.00, -90.4, 1], [-167.00, -72.00, -88.2, 1], [-165.00, -84.00, -76.0, 1], [-106.00, -92.00, 25.1, 1], [-89.00, -75.00, 5.7, -1], [-66.00, -88.00, -23.2, -1], [-26.00, -102.00, -23.6, 1], [-114.00, -17.00, -57.1, -1], [-91.00, -37.00, -15.8, -1], [34.00, -2.00, -153.4, -1]];
+VESSELS = [[[-102.00, 53.00], [-80.00, 43.00], [-50.00, 46.00], [-26.00, 68.00], [-4.00, 82.00], [24.00, 74.00], [46.00, 58.00]], [[110.00, 6.00], [114.40, -2.00]], [[64.00, 74.00], [56.00, 90.00]], [[-162.00, 22.00], [-166.50, -2.00], [-166.50, -37.00], [-167.00, -72.00], [-165.00, -84.00], [-160.00, -100.00]], [[-136.00, -97.00], [-106.00, -92.00], [-89.00, -75.00], [-66.00, -88.00], [-26.00, -102.00], [-26.00, -105.50]], [[-124.00, 14.00], [-114.00, -17.00], [-91.00, -37.00], [-68.00, -30.00]], [[50.00, 6.00], [34.00, -2.00]]];

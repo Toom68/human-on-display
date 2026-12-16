@@ -91,7 +91,7 @@ VESSELS = {
     "V1 lung -> over F2/F1 fossils -> eye (arterial)": [(74, 45), (96, 55), (126, 52), (150, 30), (172, 16), (200, 24), (222, 40)],
     "V2 eye -> right EDGE (venous)":                 [(286, 92), (290.4, 100)],
     "V3 eye -> top EDGE":                            [(240, 24), (232, 8)],
-    "V4 lung -> left EDGE run -> BL spill":            [(14, 76), (8, 100), (8, 135), (8, 165), (10, 180), (16, 198)],
+    "V4 lung -> left EDGE run -> BL spill":            [(14, 76), (9.5, 100), (9.5, 135), (9, 170), (11, 182), (16, 198)],
     "V5 BL spill -> over F3 fossil -> bottom EDGE":    [(40, 195), (70, 190), (87, 173), (110, 186), (150, 200), (150, 203.5)],
     "V6 lung -> G3/G10 gap -> FIELD":                [(52, 84), (62, 115), (85, 135), (108, 128)],
     "V7 eye -> G1/G4 gap -> FIELD":                  [(226, 92), (210, 100)],
@@ -99,8 +99,8 @@ VESSELS = {
 # clip = vessel_clip_3mm.stl, at these waypoint indices of each run
 CLIP_AT = {
     "V1 lung -> over F2/F1 fossils -> eye (arterial)": [1, 2, 3, 4, 5],
-    "V2 eye -> right EDGE (venous)": [1],
-    "V3 eye -> top EDGE": [1],
+    "V2 eye -> right EDGE (venous)": [0],
+    "V3 eye -> top EDGE": [0],
     "V4 lung -> left EDGE run -> BL spill": [1, 2, 3, 4],
     "V5 BL spill -> over F3 fossil -> bottom EDGE": [1, 2, 3, 4],
     "V6 lung -> G3/G10 gap -> FIELD": [1, 2],
@@ -109,8 +109,51 @@ CLIP_AT = {
 CLIPS_PER_VESSEL = {k: len(v) for k, v in CLIP_AT.items()}
 
 
+# vessel_clip_3mm footprint in tube frame: along +/-CLIP_ALONG, across from -CLIP_HEEL (closed heel)
+# to +CLIP_FOOT (glue/pin foot). Side (+1/-1) picked per clip for max clearance.
+CLIP_ALONG, CLIP_HEEL, CLIP_FOOT = 2.0, 3.6, 6.6
+
+
+def clip_frames(lab, pts, i):
+    a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+    return pts[i], math.atan2(b[1] - a[1], b[0] - a[0])
+
+
+def clip_corners(c, th, side):
+    ux, uy = math.cos(th), math.sin(th)
+    nx, ny = -uy * side, ux * side
+    return [(c[0] + ux * al + nx * ac, c[1] + uy * al + ny * ac)
+            for al in (-CLIP_ALONG, CLIP_ALONG) for ac in (-CLIP_HEEL, CLIP_FOOT)]
+
+
+def clip_clearance(g, corners):
+    win = min(min(x, y, BOARD_W - x, BOARD_H - y) - REBATE for x, y in corners)
+    gear = min(math.dist(p, v["board"]) - v["ra"] for p in corners for v in g.values() if v["kind"] == "live")
+    return win, gear
+
+
+def clip_sides(g):
+    out = {}
+    for lab, pts in VESSELS.items():
+        for i in CLIP_AT[lab]:
+            c, th = clip_frames(lab, pts, i)
+            best = max((1, -1), key=lambda sd: min(clip_clearance(g, clip_corners(c, th, sd))))
+            out[(lab, i)] = best
+    return out
+
+
 def validate_vessels(g):
     res, ok = [], True
+    sides = clip_sides(g)
+    wmin, gmin = 1e9, 1e9
+    for (lab, i), sd in sides.items():
+        c, th = clip_frames(lab, VESSELS[lab], i)
+        w, gg = clip_clearance(g, clip_corners(c, th, sd))
+        wmin, gmin = min(wmin, w), min(gmin, gg)
+    cgood = wmin >= 0 and gmin >= 0.3
+    ok &= cgood
+    res.append(f"{'PASS' if cgood else 'FAIL'} {len(sides)} vessel clips inside window (min {wmin:.2f} mm) "
+               f"and clear of live gear tips (min {gmin:.2f} mm >= 0.3)")
     worst = (1e9, "")
     for lab, pts in VESSELS.items():
         for p, q in zip(pts, pts[1:]):
@@ -132,6 +175,27 @@ def validate_vessels(g):
     ok &= good
     res.append(f"{'PASS' if good else 'FAIL'} vessels clear all live gear tips: min gap {worst[0]:.2f} mm ({worst[1]}) (>= {VESSEL_CLEAR})")
     return ok, res
+
+
+STEPPER_EAR = (-8.0, 17.5)   # 28BYJ-48 ear offset from shaft (gear_train.scad STEPPER_OFFSET, EAR_CC/2)
+HEAD_R = 3.0                 # M3 pan-head radius + margin (heads sit under the gear plane)
+
+
+def stepper_rotation(g):
+    """Rotate the 28BYJ-48 about its shaft so both ear-bolt heads clear every live gear but G1."""
+    best = None
+    for rot in range(0, 360, 5):
+        c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+        gap = 1e9
+        for sy in (1, -1):
+            ex, ey = STEPPER_EAR[0] * c - STEPPER_EAR[1] * sy * s_, STEPPER_EAR[0] * s_ + STEPPER_EAR[1] * sy * c
+            b = (G1_BOARD[0] + ex, G1_BOARD[1] - ey)
+            for n, v in g.items():
+                if n != "G1" and v["kind"] == "live":
+                    gap = min(gap, math.dist(b, v["board"]) - v["ra"] - HEAD_R)
+        if best is None or gap > best[1]:
+            best = (rot, gap)
+    return best
 
 
 def solve():
@@ -258,6 +322,39 @@ def write_scad(g):
             la = (-s["board_angle"]) % 360.0
             lines.append(f"{n}_STRIP{i}_ANGLE = {la:.3f};  {n}_STRIP{i}_HALF = {s['half_angle']:.3f};  "
                          f"{n}_STRIP{i}_R = {s['r_strip']:.4f};  // chewed by {s['against']}")
+    def loc(p):
+        return (p[0] - G1_BOARD[0], G1_BOARD[1] - p[1])
+    depth = {}
+    for name, par, *_ in GEARS:
+        depth[name] = 0 if par is None else depth[par] + 1
+    lines.append("// Herringbone handedness alternates along every mesh (tree depth parity from G1).")
+    for name, *_ in GEARS:
+        lx, ly = g[name]["local"]
+        lines.append(f"{name}_FLIP = {'true' if depth[name] % 2 else 'false'};  "
+                     f"{name}_REF = [{lx:.4f}, {ly:.4f}];  // solver reference position (checked vs gear_dist)")
+    ex, ey = loc(EYE["c"])
+    lx, ly = loc(LUNG["c"])
+    w0, w1 = loc((REBATE, BOARD_H - REBATE)), loc((BOARD_W - REBATE, REBATE))
+    rot, gap = stepper_rotation(g)
+    lines.append(f"STEPPER_ROT = {rot};  // 28BYJ-48 rotated about G1 shaft; ear heads clear live gears by {gap:.2f} mm")
+    lines.append("// tip radius per gear (for clearance cuts)")
+    lines.append(" ".join(f"{n}_RA = {v['ra']:.4f};" for n, v in g.items()))
+    lines += [f"EYE_C = [{ex:.3f}, {ey:.3f}];  EYE_HALF = {EYE['half']};",
+              f"LUNG_C = [{lx:.3f}, {ly:.3f}];  LUNG_R = {LUNG['r']};",
+              f"WIN_MIN = [{w0[0]:.3f}, {w0[1]:.3f}];  WIN_MAX = [{w1[0]:.3f}, {w1[1]:.3f}];",
+              f"BOARD_MIN = [{-G1_BOARD[0]:.3f}, {G1_BOARD[1] - BOARD_H:.3f}];  BOARD_MAX = [{BOARD_W - G1_BOARD[0]:.3f}, {G1_BOARD[1]:.3f}];"]
+    clips = []
+    sides = clip_sides(g)
+    for lab, pts in VESSELS.items():
+        for i in CLIP_AT[lab]:
+            c, th = clip_frames(lab, pts, i)
+            c = loc(c)
+            # board frame is Y-down: mirror direction and side into the Y-up local frame
+            clips.append(f"[{c[0]:.2f}, {c[1]:.2f}, {-math.degrees(th):.1f}, {-sides[(lab, i)]}]")
+    lines.append("// vessel clips [x, y, tube direction deg, foot side +1 left of tube / -1 right] (local frame)")
+    lines.append("CLIPS = [" + ", ".join(clips) + "];")
+    lines.append("VESSELS = [" + ", ".join("[" + ", ".join(f"[{loc(p)[0]:.2f}, {loc(p)[1]:.2f}]" for p in pts) + "]"
+                                         for pts in VESSELS.values()) + "];")
     with open(os.path.join(SCAD_DIR, "w30_layout.scad"), "w") as f:
         f.write("\n".join(lines) + "\n")
 
@@ -335,6 +432,9 @@ def draw(g, path_svg, path_png):
 def main():
     g = solve()
     ok, report = validate(g)
+    rot, gap = stepper_rotation(g)
+    report.append(f"{'PASS' if gap >= 0 else 'FAIL'} 28BYJ-48 rotated {rot} deg: ear-bolt heads clear live gears by {gap:.2f} mm")
+    ok &= gap >= 0
     vok, vrep = validate_vessels(g)
     ok &= vok
     report += vrep
