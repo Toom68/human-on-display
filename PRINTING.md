@@ -182,7 +182,7 @@ Verification output (2026-12-16, full report: `study-piece/cad/W30_VALIDATION.md
 LAYOUT VALID - 15 positions = 9 driven + 6 static fossils; flesh-packed F2, F4, G7
 14 meshes: actual centre distance == BOSL2 gear_dist (max err 2.8e-14 mm); OpenSCAD vs solver 2.2e-4 mm
 non-meshing tip gap >= 3.01 mm; chewed sectors >= 1.05 mm; field 2.6-4.0 mm from all four window edges
-PASS 42 static/static, static/live-swept, static/eye, static/lung pairs: max overlap 0.0000 mm3
+PASS 44 static/static, static/live-swept, static/eye, static/lung, eye/live-swept, lung/live-swept pairs: max overlap 0.0000 mm3
 PASS fused fossil mesh phase F1-F2 / F3-F4 / F4-G7: 0.000 mm3
 12 part STLs + 3 plates: watertight, admesh clean, <= 180 mm  -> OVERALL: PASS
 plate_4_w30_carrier_idler_vessel  161.5 x 159.2 x 6.3   16.7 g  0.6-0.9 h
