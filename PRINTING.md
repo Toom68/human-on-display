@@ -166,3 +166,29 @@ python3 print/scripts/print_pipeline.py --repo .
 ```
 
 All outputs update deterministically in `print/INVENTORY.md`, `print/inventory.csv`, `print/PLATES.md`, and `print/plates/`.
+
+## 8. Study Edition (A4) — W30 Parts & Verification
+
+The A4 Study Edition (`study-piece/STUDY-PIECE.md`) has its own export/validation pipeline, using the same validators as the main piece (`cad/gears/gears_gen.validate_mesh`, `admesh` as in `cad/ribcage/build_and_validate.py`, `pack_a1_mini_plates`, `print_pipeline.estimate_part_grams`):
+
+```bash
+python3 study-piece/cad/layout/study_layout.py --check-scad   # 15-position layout, gear_dist + clearance checks
+python3 study-piece/cad/w30_export.py                         # OpenSCAD/BOSL2 export, STL + plate validation, budget
+```
+
+Verification output (2026-12-16, full report: `study-piece/cad/W30_VALIDATION.md`):
+
+```
+LAYOUT VALID - 15 positions = 9 driven + 6 static fossils; flesh-packed F2, F4, G7
+14 meshes: actual centre distance == BOSL2 gear_dist (max err 2.8e-14 mm); OpenSCAD vs solver 2.2e-4 mm
+non-meshing tip gap >= 3.01 mm; chewed sectors >= 1.05 mm; field 2.6-4.0 mm from all four window edges
+PASS 42 static/static, static/live-swept, static/eye, static/lung pairs: max overlap 0.0000 mm3
+PASS fused fossil mesh phase F1-F2 / F3-F4 / F4-G7: 0.000 mm3
+12 part STLs + 3 plates: watertight, admesh clean, <= 180 mm  -> OVERALL: PASS
+plate_4_w30_carrier_idler_vessel  161.5 x 159.2 x 6.3   16.7 g  0.6-0.9 h
+plate_5_w30_carrier_island        162.1 x 163.5 x 15.0  39.5 g  1.4-2.2 h
+plate_6_w30_bl_eye_gear           147.9 x 140.8 x 8.5   22.2 g  0.8-1.2 h
+W30 new 78 g + W17 reused 205 g = ~284 g PLA+, ~10-16 h (28 / 18 g/h model, not slicer output)
+```
+
+Settings: gears/idlers as §4 gear group (0.16 mm, 4 walls, 35 % gyroid, scarf seams); carriers/islands 3 walls 15–20 %; vessel clips and axle pins print solid. The W17 `plate_3_box_pair_and_clamps.stl` reports non-watertight in `trimesh` — print its four part STLs individually.

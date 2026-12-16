@@ -44,7 +44,7 @@ LAYOUT VALID
 | `gear_G8_idler_24T.stl` | 1 | 49.84 x 49.84 x 8.5 | True | 9.61 | True | 6.7 | PASS |
 | `gear_G9_idler_24T.stl` | 1 | 49.84 x 49.84 x 8.5 | True | 9.61 | True | 6.7 | PASS |
 | `gear_G10_idler_20T.stl` | 1 | 42.12 x 42.12 x 8.5 | True | 7.19 | True | 5.0 | PASS |
-| `w30_carrier_A.stl` | 1 | 132.37 x 131.97 x 6.0 | True | 21.68 | True | 13.4 | PASS |
+| `w30_carrier_A.stl` | 1 | 132.63 x 131.97 x 6.0 | True | 21.82 | True | 13.5 | PASS |
 | `w30_carrier_B.stl` | 1 | 73.12 x 35.21 x 6.0 | True | 4.59 | True | 2.8 | PASS |
 | `w30_island_A_F1_F2.stl` | 1 | 84.41 x 47.57 x 15.0 | True | 26.77 | True | 9.5 | PASS |
 | `w30_island_B_F3_F4_G7.stl` | 1 | 104.54 x 111.89 x 15.0 | True | 57.22 | True | 20.3 | PASS |
@@ -66,13 +66,13 @@ PASS fused fossil mesh phase F4-G7: tooth interpenetration 0.000 mm3 (< 5 mm3 = 
 
 | Plate STL | parts | extents (mm) | watertight | admesh clean | est. g | est. time (28 / 18 g/h) | PASS |
 |---|---|---|---|---|---:|---|---|
-| `plate_4_w30_carrier_idler_vessel.stl` | w30_carrier_A, w30_idler_axle_pin x3, w30_vessel_clip_3mm x20 | 161.3 x 159.2 x 6.32 | True | True | 16.6 | 0.6-0.9 h | PASS |
+| `plate_4_w30_carrier_idler_vessel.stl` | w30_carrier_A, w30_idler_axle_pin x3, w30_vessel_clip_3mm x20 | 161.5 x 159.2 x 6.32 | True | True | 16.7 | 0.6-0.9 h | PASS |
 | `plate_5_w30_carrier_island.stl` | w30_island_B_F3_F4_G7, w30_island_A_F1_F2, w30_carrier_B, w30_island_C_F5 | 162.09 x 163.47 x 15.0 | True | True | 39.5 | 1.4-2.2 h | PASS |
 | `plate_6_w30_bl_eye_gear.stl` | w30_eye_pressure_collar, gear_G8_idler_24T, gear_G9_idler_24T, w30_bl_spill_armature, gear_G10_idler_20T | 147.92 x 140.84 x 8.5 | True | True | 22.2 | 0.8-1.2 h | PASS |
 
 ## Filament / time budget (print_pipeline.estimate_part_grams, PLA+)
 
-- W30 new parts: **78 g**, 2.8-4.3 h
+- W30 new parts: **78 g**, 2.8-4.4 h
 - W17 parts reused unchanged: **205 g**, 7.3-11.4 h
 - Study Edition total (PLA+, excl. optional TPU bellows): **284 g**, 10.1-15.8 h
 - Superseded (do not print): gear_carrier_plate (-> w30_carrier_A + w30_carrier_B); gear_G7_jammed_static_20T (-> fused on w30_island_B_F3_F4_G7, mirrored helix); plate_2_carrier_and_mould (print membrane_master_mould.stl alone)

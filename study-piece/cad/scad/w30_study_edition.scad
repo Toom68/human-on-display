@@ -150,7 +150,7 @@ module carrier_A2d() {
             for (e = EARS) hull() { at(P1) circle(r=8); at(e) circle(r=5); }
             for (s = [[P1, P2], [P2, P3], [P1, P8], [P2, P8], [P2, P10], [P3, P10], [P1, P4], [P4, P9], [P4, ju(-6, 0)]])
                 spar(s[0], s[1]);
-            hull() for (u = [-10, 1], v = [-8, 8]) translate(ju(u, v)) circle(r=0.5);   // dovetail socket pad
+            hull() for (u = [-10, 1], v = [-9.5, 9.5]) translate(ju(u, v)) circle(r=0.5);   // dovetail socket pad
         }
         offset(delta=DOVETAIL_CLEAR) polygon(TONGUE);
         translate(ju(1, -20)) rotate(JA) square([40, 40]);   // everything at u > 1 belongs to carrier B

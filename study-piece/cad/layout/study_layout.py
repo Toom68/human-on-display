@@ -429,6 +429,45 @@ def draw(g, path_svg, path_png):
     fig.savefig(path_png, bbox_inches="tight", facecolor=fig.get_facecolor())
 
 
+def write_drill_template(g, path):
+    """1:1 drilling template (297 x 210 mm, board coords) - print at 100 % and tape to the backing board."""
+    rot, _ = stepper_rotation(g)
+    c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    holes = [("G1", G1_BOARD, 10.0)]
+    for sy in (1, -1):
+        ex, ey = STEPPER_EAR[0] * c - STEPPER_EAR[1] * sy * s_, STEPPER_EAR[0] * s_ + STEPPER_EAR[1] * sy * c
+        holes.append(("ear", (G1_BOARD[0] + ex, G1_BOARD[1] - ey), 3.4))
+    for n in ("G2", "G3", "G4", "G5", "G6"):
+        holes.append((n, g[n]["board"], 5.2))
+    for n, v in g.items():
+        if v["kind"] == "fossil":
+            holes.append((n, v["board"], 3.4))
+    p4, p5 = g["G4"]["board"], g["G5"]["board"]
+    L = math.dist(p4, p5)
+    d = ((p5[0] - p4[0]) / L, (p5[1] - p4[1]) / L)
+    nrm = (d[1], -d[0])                       # board image of local +90 deg
+    jm = ((p4[0] + p5[0]) / 2, (p4[1] + p5[1]) / 2)
+    for u, v in ((-8.5, 6.5), (-8.5, -6.5), (-3.0, 0.0)):   # w30_carrier_A pad bolts + carrier_B tongue bolt
+        holes.append(("joint", (jm[0] + u * d[0] + v * nrm[0], jm[1] + u * d[1] + v * nrm[1]), 3.4))
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">',
+           '<rect x="0" y="0" width="297" height="210" fill="none" stroke="black" stroke-width="0.3"/>',
+           f'<rect x="{REBATE}" y="{REBATE}" width="{BOARD_W - 2 * REBATE}" height="{BOARD_H - 2 * REBATE}" '
+           'fill="none" stroke="grey" stroke-width="0.2" stroke-dasharray="2,1"/>',
+           f'<rect x="{EYE["c"][0] - EYE["half"]}" y="{EYE["c"][1] - EYE["half"]}" width="{2 * EYE["half"]}" '
+           f'height="{2 * EYE["half"]}" fill="none" stroke="grey" stroke-width="0.25"/>',
+           f'<circle cx="{LUNG["c"][0]}" cy="{LUNG["c"][1]}" r="{LUNG["r"]}" fill="none" stroke="grey" stroke-width="0.25"/>',
+           '<text x="6" y="208" font-size="3" font-family="sans-serif">HUMAN ON DISPLAY study edition - W30 drill template 1:1 '
+           '(check: outer frame = 297 x 210 mm). Eye housing / lung backplate: use the printed parts as jigs.</text>']
+    for name, (x, y), dia in holes:
+        out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{dia / 2:.2f}" fill="none" stroke="red" stroke-width="0.25"/>')
+        out.append(f'<path d="M{x - 3:.2f},{y:.2f}H{x + 3:.2f}M{x:.2f},{y - 3:.2f}V{y + 3:.2f}" stroke="black" stroke-width="0.15"/>')
+        out.append(f'<text x="{x + 2.5:.2f}" y="{y - 2.5:.2f}" font-size="2.6" font-family="sans-serif">{name} {dia:g}</text>')
+    out.append("</svg>")
+    with open(path, "w") as f:
+        f.write("\n".join(out) + "\n")
+    return len(holes)
+
+
 def main():
     g = solve()
     ok, report = validate(g)
@@ -453,6 +492,8 @@ def main():
     with open(os.path.join(HERE, "study_layout.json"), "w") as f:
         json.dump(data, f, indent=1, default=lambda o: [round(c, 4) for c in o])
     draw(g, os.path.join(HERE, "study_layout.svg"), os.path.join(HERE, "study_layout.png"))
+    print(f"DRILL TEMPLATE: {write_drill_template(g, os.path.join(HERE, 'drill_template_1to1.svg'))} holes "
+          "-> layout/drill_template_1to1.svg (297 x 210 mm)")
     if "--check-scad" in sys.argv:
         ok &= check_scad(g)
     print("LAYOUT VALID" if ok else "LAYOUT INVALID")

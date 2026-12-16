@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<rect x="0" y="0" width="297" height="210" fill="none" stroke="black" stroke-width="0.3"/>
+<rect x="5.0" y="5.0" width="287.0" height="200.0" fill="none" stroke="grey" stroke-width="0.2" stroke-dasharray="2,1"/>
+<rect x="225.0" y="24.5" width="67.0" height="67.0" fill="none" stroke="grey" stroke-width="0.25"/>
+<circle cx="40.0" cy="50.0" r="35.0" fill="none" stroke="grey" stroke-width="0.25"/>
+<text x="6" y="208" font-size="3" font-family="sans-serif">HUMAN ON DISPLAY study edition - W30 drill template 1:1 (check: outer frame = 297 x 210 mm). Eye housing / lung backplate: use the printed parts as jigs.</text>
+<circle cx="176.00" cy="98.00" r="5.00" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M173.00,98.00H179.00M176.00,95.00V101.00" stroke="black" stroke-width="0.15"/>
+<text x="178.50" y="95.50" font-size="2.6" font-family="sans-serif">G1 10</text>
+<circle cx="194.97" cy="94.80" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M191.97,94.80H197.97M194.97,91.80V97.80" stroke="black" stroke-width="0.15"/>
+<text x="197.47" y="92.30" font-size="2.6" font-family="sans-serif">ear 3.4</text>
+<circle cx="161.17" cy="85.74" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M158.17,85.74H164.17M161.17,82.74V88.74" stroke="black" stroke-width="0.15"/>
+<text x="163.67" y="83.24" font-size="2.6" font-family="sans-serif">ear 3.4</text>
+<circle cx="139.71" cy="111.21" r="2.60" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M136.71,111.21H142.71M139.71,108.21V114.21" stroke="black" stroke-width="0.15"/>
+<text x="142.21" y="108.71" font-size="2.6" font-family="sans-serif">G2 5.2</text>
+<circle cx="92.53" cy="94.04" r="2.60" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M89.53,94.04H95.53M92.53,91.04V97.04" stroke="black" stroke-width="0.15"/>
+<text x="95.03" y="91.54" font-size="2.6" font-family="sans-serif">G3 5.2</text>
+<circle cx="193.38" cy="128.10" r="2.60" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M190.38,128.10H196.38M193.38,125.10V131.10" stroke="black" stroke-width="0.15"/>
+<text x="195.88" y="125.60" font-size="2.6" font-family="sans-serif">G4 5.2</text>
+<circle cx="229.51" cy="134.47" r="2.60" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M226.51,134.47H232.51M229.51,131.47V137.47" stroke="black" stroke-width="0.15"/>
+<text x="232.01" y="131.97" font-size="2.6" font-family="sans-serif">G5 5.2</text>
+<circle cx="265.80" cy="121.26" r="2.60" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M262.80,121.26H268.80M265.80,118.26V124.26" stroke="black" stroke-width="0.15"/>
+<text x="268.30" y="118.76" font-size="2.6" font-family="sans-serif">G6 5.2</text>
+<circle cx="148.69" cy="31.42" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M145.69,31.42H151.69M148.69,28.42V34.42" stroke="black" stroke-width="0.15"/>
+<text x="151.19" y="28.92" font-size="2.6" font-family="sans-serif">F1 3.4</text>
+<circle cx="108.29" cy="34.96" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M105.29,34.96H111.29M108.29,31.96V37.96" stroke="black" stroke-width="0.15"/>
+<text x="110.79" y="32.46" font-size="2.6" font-family="sans-serif">F2 3.4</text>
+<circle cx="86.72" cy="173.33" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M83.72,173.33H89.72M86.72,170.33V176.33" stroke="black" stroke-width="0.15"/>
+<text x="89.22" y="170.83" font-size="2.6" font-family="sans-serif">F3 3.4</text>
+<circle cx="37.73" cy="155.50" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M34.73,155.50H40.73M37.73,152.50V158.50" stroke="black" stroke-width="0.15"/>
+<text x="40.23" y="153.00" font-size="2.6" font-family="sans-serif">F4 3.4</text>
+<circle cx="33.69" cy="109.34" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M30.69,109.34H36.69M33.69,106.34V112.34" stroke="black" stroke-width="0.15"/>
+<text x="36.19" y="106.84" font-size="2.6" font-family="sans-serif">G7 3.4</text>
+<circle cx="240.50" cy="175.50" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M237.50,175.50H243.50M240.50,172.50V178.50" stroke="black" stroke-width="0.15"/>
+<text x="243.00" y="173.00" font-size="2.6" font-family="sans-serif">F5 3.4</text>
+<circle cx="204.20" cy="123.41" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M201.20,123.41H207.20M204.20,120.41V126.41" stroke="black" stroke-width="0.15"/>
+<text x="206.70" y="120.91" font-size="2.6" font-family="sans-serif">joint 3.4</text>
+<circle cx="201.94" cy="136.21" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M198.94,136.21H204.94M201.94,133.21V139.21" stroke="black" stroke-width="0.15"/>
+<text x="204.44" y="133.71" font-size="2.6" font-family="sans-serif">joint 3.4</text>
+<circle cx="208.49" cy="130.76" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M205.49,130.76H211.49M208.49,127.76V133.76" stroke="black" stroke-width="0.15"/>
+<text x="210.99" y="128.26" font-size="2.6" font-family="sans-serif">joint 3.4</text>
+</svg>
