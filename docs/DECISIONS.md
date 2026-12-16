@@ -89,3 +89,6 @@ mass target < 3kg (from 5.7kg) via shell moulds, sparse thin plates, elimination
   through gears/valve — reads as accident. Physical trachea must be a ROUTED path: bent around machinery,
   clipped to standoffs, diving behind plates. When W29 compression render lands, verify trachea routing;
   if still clipping, run targeted routing fix (waypoint path + clips in LAYOUT, routed curve in render script).
+- 2026-12-16 10:30 consolidation complete: W29 advanced line merged (140 gears, 2.88kg), trachea dive-routing fixed
+  + rendered, W31 booklet sync merged + eye positions corrected to canonical, W30 study edition merged (15 gears,
+  vessels, fossils; A$53.54 Tier-1 preserved; PR#11 review-passed). Final v4 renders in renders/. Export zip refreshed.

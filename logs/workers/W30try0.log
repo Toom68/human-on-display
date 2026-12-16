@@ -1,3 +1,62 @@
 On it — reading the art direction/study-piece docs and CAD, then doing the A4 compression pass on branch w30-study-edition with frequent pushes.
 
 Heads-up: the existing W17 driven train physically overlaps itself (G3/G6 tips overlap ~20 mm, G3/G5 ~3.5 mm, G2/G4 ~0.7 mm at the angles in gear_train.scad). I'm keeping every W17 gear STL and every gear_dist centre distance, but re-angling the branches. That means a new carrier (v2, split into 2 lap-jointed pieces to fit the 180 mm bed). The old carrier/plate STLs stay in the repo, marked superseded.
+
+Created PR: [W30: Study Edition (A4) compression density pass — 15-position field, fossils, vessels](https://github.com/Toom68/human-on-display/pull/11)
+
+The A4 Study Edition is finished, and every check in the validation script passes: [PR #11](https://github.com/
+
+Toom68/human-on-display/pull/11). Nothing has been sliced or printed yet, so all of this is checked on paper only.
+
+**One change you should know about:** the original 7-gear layout overlapped itself. G3 hit G6 by about 20 mm, G3/G5 by 3.5 mm and G2/G4 by 0.7 mm. I kept every original gear file and spacing but turned the branches to new angles, so the old carrier plate no longer fits. It's replaced by a new carrier in 2 pieces (A and B) that slot together. The old carrier and G7 files stay in the repo, marked "do not print".
+
+**Gear count:** 15 positions. 9 are driven: the 6 original gears plus 3 new idlers. 6 are static dead gears ("fossils").
+- 3 fossils are packed with flesh (F2, F4, G7).
+- 3 are "chewed": teeth are cut away where a live gear passes, so they look meshed but never touch it.
+- The field reaches all four frame edges, 2.6–4.0 mm from the visible window.
+- Also added: 7 vessel runs (551 mm) held by 18 clips, a bottom-left flesh spill and the eye collar pressed against the right edge.
+
+**Validation:**
+- All 14 meshing gear pairs sit at exactly the spacing the gear library calculates.
+- In assembly position, nothing overlaps: no fixed part touches another, a turning gear, the eye or the lung.
+- All 12 new parts and the 3 new print plates are watertight and fit the 180 mm bed.
+- One existing file to note: `plate_3_box_pair_and_clamps.stl` is not watertight, though its four parts are. I didn't touch it; the docs now say to print those parts one by one.
+
+**Filament and time:** about 284 g PLA+ in total (78 g of it new), about 10–16 h. These come from the repo's estimate formula, not a slicer.
+
+**Cost:** the shopping list is unchanged at A$53.54. The new parts are filament only, the screws come from the basic stock the list already assumes, and the vessels are painted strands of the Tier-2 clear silicone.
+
+**Doc sections updated** in <ref_file file="/home/ubuntu/repos/human-on-display/study-piece/STUDY-PIECE.md" />:
+- Title is now "HUMAN ON DISPLAY — STUDY EDITION (A4)".
+- §1 explains what it is, with a new section on what it does NOT have: no liquid loop, no radar.
+- §2 has a new ASCII composition diagram and a table of all 15 gears.
+- §3 has a cost check confirming the A$53.54 total.
+- §5 has the print budget table, verification results and the screws needed.
+- §6 is a new 12-step build sequence; vessel routing and clips are step 9.
+- §7 adds a new test, T8, for the fossils and vessels.
+- §8 is the updated "not yet tested" section.
+
+I also added a study-edition section to `PRINTING.md`.
+
+**Also added:**
+- Scripted eye search and sweep patterns in the Pico firmware, since there's no radar.
+- A full-size drilling template for the backing board.
+- Plan-view and 3D preview images of the layout.
+
+I've also suggested a setup change so future sessions come with OpenSCAD and the CAD tools installed. It's in your timeline to approve.Image  w30_assembly_persp.png
+Image  w30_assembly_top.png
+
+
+Setup change saved. The only check on [PR #11](https://github.com/Toom68/human-on-display/pull/11) is Devin Review, which is still running; I'll fix anything it flags.
+
+Fixed all 4 problems Devin Review found on [PR #11](https://github.com/Toom68/human-on-display/pull/11). Everything still passes after re-exporting.
+
+- **Eye housing placement:** the housing is not centred on the eye, so it stuck out 7.5 mm past the space I'd checked. It's now positioned by the eye's centre and checked against the real housing shape, which clears the collar and turning gears. The drill template now marks the eye centre and the housing's 4 bolt holes (21 holes in total).
+- **Idler axle pins:** the build steps had you press the pins in before the gears, but the pin head can't then pass through the gear. The pin now goes through the gear into the carrier.
+- **Backlash retest:** the export script only rebuilds the new parts, so raising backlash didn't change the test gears. The guide now gives the commands to regenerate and reprint the original test coupon and gears.
+- **Vessel clip:** its curved sides stuck out 0.44 mm below the mounting foot, so the clip wouldn't sit flat. I trimmed them off and re-exported the clip.
+
+Devin Review is re-reviewing the updated PR now.
+
+Devin Review found nothing new on the updated [PR #11](https://github.com/Toom68/human-on-display/pull/11), and there are no other checks. It's ready for your review; I haven't merged it.
+W30 EXITED
