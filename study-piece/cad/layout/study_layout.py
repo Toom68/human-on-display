@@ -75,7 +75,10 @@ GEARS = [
 ]
 FLESH_PACKED = ["F2", "F4", "G7"]
 
-EYE = {"c": (258.5, 58.0), "half": 33.5}          # eye_housing_base 67 x 67 footprint
+EYE = {"c": (258.5, 58.0), "half": 33.5}          # eye_housing_base 67 x 67 bounding box
+# eye_housing_base is not centred on the eye axis: its bbox is [-41, +26] mm in X and Y (servo brackets
+# hang left and down), so the eye axis / part origin sits 7.5 mm right of and above the bbox centre.
+EYE["axis"] = (EYE["c"][0] + EYE["half"] - 26.0, EYE["c"][1] - (EYE["half"] - 26.0))
 LUNG = {"c": (40.0, 50.0), "r": 35.0}            # membrane_backplate / clamp ring D70
 ISLANDS = {"ISL_A": ["F1", "F2"], "ISL_B": ["F3", "F4", "G7"], "ISL_C": ["F5"]}
 CARRIERS = {"CARRIER_A": ["G1", "G2", "G3", "G4", "G8", "G9", "G10"], "CARRIER_B": ["G4", "G5", "G6"]}
@@ -339,6 +342,8 @@ def write_scad(g):
     lines.append(f"STEPPER_ROT = {rot};  // 28BYJ-48 rotated about G1 shaft; ear heads clear live gears by {gap:.2f} mm")
     lines.append("// tip radius per gear (for clearance cuts)")
     lines.append(" ".join(f"{n}_RA = {v['ra']:.4f};" for n, v in g.items()))
+    ax, ay = loc(EYE["axis"])
+    lines.append(f"EYE_AXIS = [{ax:.3f}, {ay:.3f}];  // eye_housing_base origin (eye axis)")
     lines += [f"EYE_C = [{ex:.3f}, {ey:.3f}];  EYE_HALF = {EYE['half']};",
               f"LUNG_C = [{lx:.3f}, {ly:.3f}];  LUNG_R = {LUNG['r']};",
               f"WIN_MIN = [{w0[0]:.3f}, {w0[1]:.3f}];  WIN_MAX = [{w1[0]:.3f}, {w1[1]:.3f}];",
@@ -442,6 +447,9 @@ def write_drill_template(g, path):
     for n, v in g.items():
         if v["kind"] == "fossil":
             holes.append((n, v["board"], 3.4))
+    for sx in (-1, 1):
+        for sy in (-1, 1):   # eye_housing_base 4 corner M3 holes at (+/-21.5, +/-21.5) about the eye axis
+            holes.append(("eye", (EYE["axis"][0] + sx * 21.5, EYE["axis"][1] + sy * 21.5), 3.4))
     p4, p5 = g["G4"]["board"], g["G5"]["board"]
     L = math.dist(p4, p5)
     d = ((p5[0] - p4[0]) / L, (p5[1] - p4[1]) / L)
@@ -455,9 +463,11 @@ def write_drill_template(g, path):
            'fill="none" stroke="grey" stroke-width="0.2" stroke-dasharray="2,1"/>',
            f'<rect x="{EYE["c"][0] - EYE["half"]}" y="{EYE["c"][1] - EYE["half"]}" width="{2 * EYE["half"]}" '
            f'height="{2 * EYE["half"]}" fill="none" stroke="grey" stroke-width="0.25"/>',
+           f'<path d="M{EYE["axis"][0] - 6},{EYE["axis"][1]}H{EYE["axis"][0] + 6}M{EYE["axis"][0]},{EYE["axis"][1] - 6}'
+           f'V{EYE["axis"][1] + 6}" stroke="blue" stroke-width="0.3"/>',
            f'<circle cx="{LUNG["c"][0]}" cy="{LUNG["c"][1]}" r="{LUNG["r"]}" fill="none" stroke="grey" stroke-width="0.25"/>',
            '<text x="6" y="208" font-size="3" font-family="sans-serif">HUMAN ON DISPLAY study edition - W30 drill template 1:1 '
-           '(check: outer frame = 297 x 210 mm). Eye housing / lung backplate: use the printed parts as jigs.</text>']
+           '(check: outer frame = 297 x 210 mm). Eye axis marked +. Lung backplate: use the printed part as a jig.</text>']
     for name, (x, y), dia in holes:
         out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{dia / 2:.2f}" fill="none" stroke="red" stroke-width="0.25"/>')
         out.append(f'<path d="M{x - 3:.2f},{y:.2f}H{x + 3:.2f}M{x:.2f},{y - 3:.2f}V{y + 3:.2f}" stroke="black" stroke-width="0.15"/>')

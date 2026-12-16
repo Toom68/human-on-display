@@ -38,6 +38,7 @@ F5_FLIP = true;  F5_REF = [64.5028, -77.5032];  // solver reference position (ch
 STEPPER_ROT = 255;  // 28BYJ-48 rotated about G1 shaft; ear heads clear live gears by 5.38 mm
 // tip radius per gear (for clearance cuts)
 G1_RA = 17.1973; G2_RA = 24.9209; G3_RA = 28.7828; G4_RA = 21.0591; G5_RA = 19.1282; G6_RA = 22.9900; G8_RA = 24.9209; G9_RA = 24.9209; G10_RA = 21.0591; F1_RA = 22.9900; F2_RA = 21.0591; F3_RA = 26.8518; F4_RA = 28.7828; G7_RA = 21.0591; F5_RA = 26.8518;
+EYE_AXIS = [90.000, 47.500];  // eye_housing_base origin (eye axis)
 EYE_C = [82.500, 40.000];  EYE_HALF = 33.5;
 LUNG_C = [-136.000, 48.000];  LUNG_R = 35.0;
 WIN_MIN = [-171.000, -107.000];  WIN_MAX = [116.000, 93.000];

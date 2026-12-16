@@ -20,6 +20,7 @@ include <BOSL2/std.scad>
 include <BOSL2/gears.scad>
 include <params.scad>
 use <gear_train.scad>
+use <eye_mech.scad>
 include <w30_layout.scad>
 
 GEAR_Z   = 6.5;   // gear underside above backing board (carrier 4 + boss 2 + 0.5), as W17
@@ -320,7 +321,7 @@ module w30_assembly() {
         at(P9, R9, GEAR_Z) gear_G9_idler();
         at(P10, R10, GEAR_Z) gear_G10_idler();
     }
-    color("#2a2d36") at(EYE_C) translate([-EYE_HALF, -EYE_HALF, 0]) cube([2 * EYE_HALF, 2 * EYE_HALF, 22]);
+    color("#2a2d36") at(EYE_AXIS) eye_housing_base();   // origin = eye axis; bbox == EYE_C +/- EYE_HALF
     color("#d8a898") at(LUNG_C) cylinder(r=LUNG_R, h=12);
     color("#a01818") for (v = VESSELS) for (i = [0:len(v) - 2]) hull() {
         translate([v[i][0], v[i][1], 1.5]) sphere(d=3, $fn=12);

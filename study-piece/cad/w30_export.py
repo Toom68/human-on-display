@@ -163,22 +163,23 @@ def main():
     static = ["CARRIER_A", "CARRIER_B", "ISLAND_A", "ISLAND_B", "ISLAND_C", "EYE_COLLAR", "BL_SPILL"]
     lay = json.load(open(os.path.join(HERE, "layout", "study_layout.json")))
     g1 = lay["G1_board"]
-    ex, ey = lay["eye"]["c"][0] - g1[0], g1[1] - lay["eye"]["c"][1]
-    hh = lay["eye"]["half"]
-    eye = trimesh.creation.box(extents=[2 * hh, 2 * hh, 22]); eye.apply_translation([ex, ey, 11])
+    # real W17 eye_housing_base mesh (origin = eye axis), not just its bbox
+    ex, ey = lay["eye"]["axis"][0] - g1[0], g1[1] - lay["eye"]["axis"][1]
+    eye = trimesh.load_mesh(os.path.join(STL, "eye_housing_base.stl"), force="mesh"); eye.apply_translation([ex, ey, 0])
     lx, ly = lay["lung"]["c"][0] - g1[0], g1[1] - lay["lung"]["c"][1]
     lung = trimesh.creation.cylinder(radius=lay["lung"]["r"], height=12, sections=96); lung.apply_translation([lx, ly, 6])
     M["EYE_HOUSING"], M["LUNG_CLAMP"] = to_manifold(eye), to_manifold(lung)
     worst = 0.0
     checks = [(a, b) for i, a in enumerate(static) for b in static[i + 1:]]
     checks += [(a, "LIVE_SWEPT") for a in static] + [(a, "EYE_HOUSING") for a in static] + [(a, "LUNG_CLAMP") for a in static]
+    checks += [("EYE_HOUSING", "LIVE_SWEPT"), ("LUNG_CLAMP", "LIVE_SWEPT")]
     for a, b in checks:
         v = ivol(M[a], M[b])
         worst = max(worst, v)
         if v > 1e-3:
             p(f"FAIL {a} x {b}: {v:.3f} mm3 overlap")
     clash_ok = worst <= 1e-3
-    p(f"{'PASS' if clash_ok else 'FAIL'} {len(checks)} static/static, static/live-swept, static/eye, static/lung "
+    p(f"{'PASS' if clash_ok else 'FAIL'} {len(checks)} static/static, static/live-swept, static/eye, static/lung, eye/live-swept, lung/live-swept "
       f"pairs: max overlap {worst:.4f} mm3")
     for a, b in [("FOSSIL_F1", "FOSSIL_F2"), ("FOSSIL_F3", "FOSSIL_F4"), ("FOSSIL_F4", "FOSSIL_G7")]:
         v = ivol(M[a], M[b])

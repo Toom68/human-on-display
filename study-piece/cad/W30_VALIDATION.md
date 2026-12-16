@@ -33,6 +33,7 @@ PASS 18 vessel clips inside window (min 0.34 mm) and clear of live gear tips (mi
 PASS vessels clear all live gear tips: min gap 5.21 mm (V6 vs G3) (>= 1.0)
 GEAR COUNT: 15 positions = 9 driven (G1, G2, G3, G4, G5, G6, G8, G9, G10) + 6 static fossils (F1, F2, F3, F4, G7, F5); flesh-packed: F2, F4, G7
 VESSELS: 7 runs, 551 mm total, 18 clips
+DRILL TEMPLATE: 21 holes -> layout/drill_template_1to1.svg (297 x 210 mm)
 PASS OpenSCAD/BOSL2 gear_dist positions vs Python solver: 15 gears, max deviation 2.20e-04 mm
 LAYOUT VALID
 ```
@@ -56,7 +57,7 @@ LAYOUT VALID
 
 ## Interference checks (assembly position, manifold3d boolean intersection volume)
 ```
-PASS 42 static/static, static/live-swept, static/eye, static/lung pairs: max overlap 0.0000 mm3
+PASS 44 static/static, static/live-swept, static/eye, static/lung, eye/live-swept, lung/live-swept pairs: max overlap 0.0000 mm3
 PASS fused fossil mesh phase F1-F2: tooth interpenetration 0.000 mm3 (< 5 mm3 = teeth seated in gaps)
 PASS fused fossil mesh phase F3-F4: tooth interpenetration 0.000 mm3 (< 5 mm3 = teeth seated in gaps)
 PASS fused fossil mesh phase F4-G7: tooth interpenetration 0.000 mm3 (< 5 mm3 = teeth seated in gaps)

@@ -2,8 +2,9 @@
 <rect x="0" y="0" width="297" height="210" fill="none" stroke="black" stroke-width="0.3"/>
 <rect x="5.0" y="5.0" width="287.0" height="200.0" fill="none" stroke="grey" stroke-width="0.2" stroke-dasharray="2,1"/>
 <rect x="225.0" y="24.5" width="67.0" height="67.0" fill="none" stroke="grey" stroke-width="0.25"/>
+<path d="M260.0,50.5H272.0M266.0,44.5V56.5" stroke="blue" stroke-width="0.3"/>
 <circle cx="40.0" cy="50.0" r="35.0" fill="none" stroke="grey" stroke-width="0.25"/>
-<text x="6" y="208" font-size="3" font-family="sans-serif">HUMAN ON DISPLAY study edition - W30 drill template 1:1 (check: outer frame = 297 x 210 mm). Eye housing / lung backplate: use the printed parts as jigs.</text>
+<text x="6" y="208" font-size="3" font-family="sans-serif">HUMAN ON DISPLAY study edition - W30 drill template 1:1 (check: outer frame = 297 x 210 mm). Eye axis marked +. Lung backplate: use the printed part as a jig.</text>
 <circle cx="176.00" cy="98.00" r="5.00" fill="none" stroke="red" stroke-width="0.25"/>
 <path d="M173.00,98.00H179.00M176.00,95.00V101.00" stroke="black" stroke-width="0.15"/>
 <text x="178.50" y="95.50" font-size="2.6" font-family="sans-serif">G1 10</text>
@@ -46,6 +47,18 @@
 <circle cx="240.50" cy="175.50" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
 <path d="M237.50,175.50H243.50M240.50,172.50V178.50" stroke="black" stroke-width="0.15"/>
 <text x="243.00" y="173.00" font-size="2.6" font-family="sans-serif">F5 3.4</text>
+<circle cx="244.50" cy="29.00" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M241.50,29.00H247.50M244.50,26.00V32.00" stroke="black" stroke-width="0.15"/>
+<text x="247.00" y="26.50" font-size="2.6" font-family="sans-serif">eye 3.4</text>
+<circle cx="244.50" cy="72.00" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M241.50,72.00H247.50M244.50,69.00V75.00" stroke="black" stroke-width="0.15"/>
+<text x="247.00" y="69.50" font-size="2.6" font-family="sans-serif">eye 3.4</text>
+<circle cx="287.50" cy="29.00" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M284.50,29.00H290.50M287.50,26.00V32.00" stroke="black" stroke-width="0.15"/>
+<text x="290.00" y="26.50" font-size="2.6" font-family="sans-serif">eye 3.4</text>
+<circle cx="287.50" cy="72.00" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
+<path d="M284.50,72.00H290.50M287.50,69.00V75.00" stroke="black" stroke-width="0.15"/>
+<text x="290.00" y="69.50" font-size="2.6" font-family="sans-serif">eye 3.4</text>
 <circle cx="204.20" cy="123.41" r="1.70" fill="none" stroke="red" stroke-width="0.25"/>
 <path d="M201.20,123.41H207.20M204.20,120.41V126.41" stroke="black" stroke-width="0.15"/>
 <text x="206.70" y="120.91" font-size="2.6" font-family="sans-serif">joint 3.4</text>
